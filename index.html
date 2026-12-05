@@ -217,7 +217,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 <div id="apiModal" class="modal" hidden><div class="mbox">
   <div class="mh"><span>إعدادات محرك الترجمة</span><button class="ibtn sm" onclick="show('apiModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
   <div class="mb">
-    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محرك ترجمة عصبي محلي — يعمل دون إنترنت</b><small>تنزيل نموذج NLLB متعدد اللغات (196 لغة) إلى جهازك. حجم التنزيل كبير وقد يتجاوز 1 غيغابايت، لذا يلزم توفير مساحة تخزين إضافية، وبعد اكتماله تُترجم الكلمات والجمل والسياق محلياً دون إرسال النصوص إلى أي خدمة ترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل محرك الترجمة المحلي</button><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل النموذج بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">يتطلب مساحة تخزين وذاكرة كافيتين. استخدم اتصالاً مستقراً، ولا تغلق الصفحة حتى يكتمل التنزيل. النموذج مرخّص للاستخدام غير التجاري (CC BY-NC 4.0).</small></div></div>
+    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محرك ترجمة عصبي محلي — يعمل دون إنترنت</b><small>تنزيل نموذج NLLB متعدد اللغات (196 لغة) إلى جهازك. حجم التنزيل كبير وقد يتجاوز 1 غيغابايت، لذا يلزم توفير مساحة تخزين إضافية، وبعد اكتماله تُترجم الكلمات والجمل والسياق محلياً دون إرسال النصوص إلى أي خدمة ترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل محرك الترجمة المحلي</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل النموذج بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">يتطلب مساحة تخزين وذاكرة كافيتين. استخدم اتصالاً مستقراً، ولا تغلق الصفحة حتى يكتمل التنزيل. النموذج مرخّص للاستخدام غير التجاري (CC BY-NC 4.0).</small></div></div>
     <b style="color:var(--tx)">محرك الترجمة المحلي هو الخيار الأساسي بعد تنزيله. قبل ذلك يستخدم التطبيق خدمات الترجمة الشبكية عند توفر الإنترنت.</b>
     <span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
     <input id="gemKey" type="password" dir="ltr" placeholder="مفتاح Gemini الشخصي" autocomplete="off">
@@ -475,7 +475,7 @@ async function readPDF(f){
    if(selectableChars<15){
     if(window.Tesseract){
      try{
-      if(!worker)worker=await Tesseract.createWorker(['eng','fra'],1,{logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}});
+      if(!worker)worker=await Tesseract.createWorker(['eng','fra'],1,{langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}});
       const viewport=pg.getViewport({scale:1.6}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
       canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
       await pg.render({canvasContext:ctx,viewport}).promise;
@@ -498,7 +498,7 @@ async function readDOCX(f){need(window.mammoth);progress(true,'جاري تحلي
  const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});
  openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(r.value||'')}])}
 async function readImage(f){need(window.Tesseract);progress(true,'تهيئة محرك التعرف الضوئي (OCR)...',10);
- const w=await Tesseract.createWorker(['eng','fra'],1,{logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
+ const w=await Tesseract.createWorker(['eng','fra'],1,{langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
  try{const{data:{text}}=await w.recognize(f);openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(text||'')}])}finally{await w.terminate()}}
 function readPasted(){const t=$('pasteInput').value;if(!t.trim())return;$('pasteInput').value='';show('pasteModal',0);openDoc('مستند نصي',[{pageNumber:1,blocks:verbatimLines(t)}])}
 
@@ -818,6 +818,7 @@ async function getLocalTranslator(){
    env.allowRemoteModels=true;
    const pipe=await pipeline('translation',LOCAL_MODEL_ID,{
     device:'wasm',
+    dtype:'q8',
     progress_callback:e=>{
      if(e.status==='progress'){
       const pct=Number.isFinite(e.progress)?Math.round(e.progress):0;
@@ -860,6 +861,27 @@ async function localHybrid(word,sent,lang){
   example_ar:'',
   sentence_ar:sentenceTranslation
  };
+}
+async function checkOfflineReadiness(){
+ const issues=[],checks=[];
+ checks.push(['اتصال آمن',location.protocol==='https:'||location.hostname==='localhost']);
+ checks.push(['Service Worker',!!navigator.serviceWorker?.controller]);
+ checks.push(['Cache API',!!window.caches]);
+ checks.push(['IndexedDB',!!window.indexedDB]);
+ checks.push(['WebAssembly',!!window.WebAssembly]);
+ let modelFiles=0;
+ try{
+  const cache=await caches.open('readdy-nllb-ar-v1');
+  modelFiles=(await cache.keys()).length;
+ }catch{}
+ checks.push(['ملفات نموذج الترجمة مخزنة',modelFiles>0]);
+ checks.push(['تأكيد تنزيل النموذج',localModelInstalled()]);
+ const report=checks.map(([label,ok])=>`${ok?'✓':'✕'} ${label}`).join(' · ');
+ const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
+ setLocalModelStatus(missing.length?'نتيجة الفحص: '+report:'جاهز مبدئياً للعمل دون اتصال: '+report,missing.length?null:100);
+ if(missing.length)toast('هناك متطلبات لم تكتمل بعد. راجع نتيجة الفحص في الإعدادات.');
+ else toast('اجتاز التطبيق فحص الجاهزية الأساسي دون اتصال.');
+ return {ready:missing.length===0,checks,modelFiles};
 }
 async function downloadLocalTranslator(){
  if(!navigator.onLine){setLocalModelStatus('اتصل بالإنترنت أولاً لتنزيل النموذج.');return}
