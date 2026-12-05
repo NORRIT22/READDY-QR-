@@ -53,4 +53,59 @@ assert.ok(html.includes("data?.format!=='readdy-vocabulary-backup'"), 'Backup im
 assert.ok(html.includes('vocabImportInput'), 'Backup import control is missing');
 assert.ok(manifest.name && manifest.start_url && manifest.display, 'PWA manifest is incomplete');
 
+function extractFunction(source, signature) {
+  const start = source.indexOf(signature);
+  assert.notEqual(start, -1, 'Function source not found: ' + signature);
+  const open = source.indexOf('{', start);
+  let depth = 0, quote = null, escaped = false;
+  for (let i = open; i < source.length; i++) {
+    const char = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\\\') escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === "'" || char === '"' || char === '`') { quote = char; continue; }
+    if (char === '{') depth++;
+    else if (char === '}' && --depth === 0) return source.slice(start, i + 1);
+  }
+  throw new Error('Unclosed function: ' + signature);
+}
+
+const importSource = extractFunction(html, 'async function importBackup(file)');
+const backupState = { saved: [{ word: 'bonjour', lang: 'fr', translation_ar: 'مرحبا' }] };
+let persisted = '', importToast = '', refreshed = false;
+const importBackup = new Function(
+  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console',
+  'return (' + importSource + ');'
+)(
+  backupState,
+  () => { persisted = JSON.stringify(backupState.saved); },
+  () => {},
+  () => { refreshed = true; },
+  () => {},
+  message => { importToast = message; },
+  { warn() {} }
+);
+await importBackup({
+  size: 128,
+  text: async () => JSON.stringify({
+    format: 'readdy-vocabulary-backup',
+    version: 1,
+    vocabulary: [
+      { word: 'hello', lang: 'en', translation_ar: 'مرحبا' },
+      { word: 'BONJOUR', lang: 'fr', translation_ar: 'صباح الخير' },
+      { word: 'bonjour', lang: 'de', translation_ar: 'invalid language' },
+      { word: '', lang: 'en' }
+    ]
+  })
+});
+assert.equal(backupState.saved.length, 2, 'Backup import must merge unique supported-language words');
+assert.ok(backupState.saved.some(item => item.lang === 'en' && item.word === 'hello'), 'Backup import must add valid entries');
+assert.ok(persisted && refreshed, 'Backup import must persist and refresh the vocabulary view');
+await importBackup({ size: 2, text: async () => '{}' });
+assert.ok(importToast.includes('غير صالح'), 'Backup import must reject invalid backup files');
+
+
 console.log('Readdy validation passed: ' + inlineScripts.length + ' inline scripts, ' + ids.length + ' element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' precached remote assets.');
