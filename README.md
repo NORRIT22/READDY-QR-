@@ -12,31 +12,31 @@ Readdy is installable as a Progressive Web App on supported browsers. When the b
 
 1. Open the published site while connected to the internet.
 2. Allow the service worker to install. If prompted by the app, reload once.
-3. Open **Translation settings** and choose **Download local translation engine**.
-4. Keep the page open until the model download and initialization finish.
-5. Use **Check offline readiness**. Then test by switching the browser to offline mode and reopening the app.
+3. Open **Translation settings** and choose **Download local engines**.
+4. Keep the page open while both language models download and their translation smoke tests finish.
+5. Run **Check offline readiness**. It verifies the shell, OCR/runtime resources, both model file sets, and actual English and French inference with remote model downloads disabled.
+6. Switch the browser to offline mode and reopen the app to verify the local workflow.
 
-The app shell and supported reading assets are cached by its service worker. The local NLLB-200 model is cached separately by Transformers.js in the browser Cache API. The current reader supports English/French to Arabic translation. The model supports many more languages, but the UI does not expose all of them. The readiness check verifies the active service-worker cache version, the expected OCR/runtime assets, the model files, and an actual local inference rather than only checking whether storage APIs exist.
+The app shell and reading/OCR resources are cached by the service worker. Translation models are cached separately by Transformers.js in the browser Cache API. Browser storage may be cleared or evicted, so rerun the readiness check after clearing site data or changing browsers.
 
-## Local translation model and license
+## Local translation models, attribution and licence
 
-- Model: [Xenova/nllb-200-distilled-600M](https://huggingface.co/Xenova/nllb-200-distilled-600M)
-- Runtime: [Transformers.js](https://huggingface.co/docs/transformers.js)
-- Browser quantization: Q8.
-- Approximate model weight download: about 900 MB, excluding tokenizer/runtime assets; actual transfer and storage size can vary.
-- License: CC BY-NC 4.0 (non-commercial use only). Review the model card and license before commercial distribution.
+Readdy uses two specialist ONNX translation models rather than one large multilingual model:
 
-The model is downloaded by each user to their own browser storage. It is not bundled into the Git repository or GitHub Pages deployment. Browser storage can be cleared or evicted by the browser or the user, so keep the readiness check available and repeat the download if the model files are removed.
+- [OptimaMT/en-ar](https://huggingface.co/OptimaMT/en-ar) — English to Arabic; repository size approximately 122 MB.
+- [OptimaMT/fr-ar](https://huggingface.co/OptimaMT/fr-ar) — French to Arabic; repository size approximately 119 MB.
+- Runtime: [Transformers.js 3.x](https://huggingface.co/docs/transformers.js), ONNX Runtime Web, Q8 configuration.
+- The model inputs are prefixed with the required Arabic target token `>>ara<<`.
+- The model cards identify the weights as **CC BY 4.0**. Credit the University of Helsinki OPUS-MT project and OptimaMT's ONNX export/decoder modification, and retain the licence and attribution notices when redistributing the models or derivatives. See the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/).
+
+The two repositories total roughly 241 MB before runtime/cache overhead; leave at least 600 MB free for the models and runtime. Model files are downloaded by each user into their own browser storage. They are not bundled into the Git repository or GitHub Pages deployment. The French and English models are separate; Readdy only exposes these two source-language pairs. Translation is automatic, can vary with context and text quality, and is not certified translation. The model architecture translates phrases and sentences but does not provide exact word-to-token alignment.
 
 ## Vocabulary backup and accessibility
 
-- JSON backups are limited to 16 MB and 5,000 entries. The app checks the generated backup size before downloading it; use CSV when a very large vocabulary needs spreadsheet export.
-- Existing valid saved entries are normalized on startup. Imports merge without replacing existing entries and clearly report duplicates or entries skipped at the maximum capacity.
-- Each rendered page contributes one tab stop to the word reader. Use the arrow keys to move between words, Home/End to jump within a page, and Enter/Space to open a word.
-
-- Export the saved vocabulary as a portable JSON backup and restore it later from the vocabulary drawer. Import validates the backup format, limits file size and entry count, filters unsupported languages, and merges entries without overwriting existing words.
-- CSV export remains available for spreadsheets.
-- Selectable words can be activated by mouse, Enter, or Space from the keyboard. Visible focus styling is provided for keyboard navigation.
+- Export saved words as a portable JSON backup and restore them from the vocabulary drawer. Import validates the format, file size and entry count, filters unsupported languages, and merges entries without overwriting existing words.
+- JSON backups are limited to 16 MB and 5,000 entries. For very large collections, CSV export remains available.
+- Existing saved entries are normalized on startup. Duplicate and over-limit import entries are reported.
+- Each rendered page contributes one tab stop to the word reader. Use the arrow keys to move between words, Home/End to jump within a page, and Enter/Space to open a word. Visible focus styling is provided for keyboard navigation.
 
 DOCX parsing first attempts to retain heading levels, paragraphs, numbered/bulleted lists, and table rows. If that conversion is unavailable or produces no readable structure, Readdy falls back to plain-text extraction. The reader does not reproduce Word page layout or embedded document images exactly.
 
@@ -51,7 +51,7 @@ OCR uses Tesseract.js with English and French trained data. PDF, DOCX, OCR, font
 
 ## Privacy
 
-Local model inference runs in the browser after model download. The local model is the primary translation engine after installation; if it fails while the device is online, the app may fall back to external translation providers. Before installation, the selected word, nearby phrase, and sentence are sent to online translation providers when connected. Optional Gemini analysis uses `gemini-3.5-flash-lite` and sends the selected word and its sentence to Google only when the user explicitly configures a personal API key. The key is kept in the current browser session, not in the site files. Do not enter shared API keys or process confidential documents unless the relevant service and privacy terms are acceptable.
+Local OptimaMT inference runs in the browser after both models are downloaded. Before installation, the selected word, nearby phrase, and sentence are sent to online translation providers when connected. If a local model fails while the device is online, the app may fall back to those providers. Optional Gemini analysis uses `gemini-3.5-flash-lite` and sends the selected word and its sentence to Google only when the user explicitly configures a personal API key. The key is kept in the current browser session, not in the site files. Do not enter shared API keys or process confidential documents unless the relevant service and privacy terms are acceptable.
 
 ## Development
 
