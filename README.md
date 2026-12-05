@@ -34,6 +34,8 @@ The model is downloaded by each user to their own browser storage. It is not bun
 - CSV export remains available for spreadsheets.
 - Selectable words can be activated by mouse, Enter, or Space from the keyboard. Visible focus styling is provided for keyboard navigation.
 
+DOCX parsing first attempts to retain heading levels, paragraphs, numbered/bulleted lists, and table rows. If that conversion is unavailable or produces no readable structure, Readdy falls back to plain-text extraction. The reader does not reproduce Word page layout or embedded document images exactly.
+
 ## Supported files
 
 - PDF
