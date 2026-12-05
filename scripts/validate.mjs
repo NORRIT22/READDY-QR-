@@ -42,6 +42,8 @@ assert.ok(html.includes('translation_ar:phraseTranslation||sentenceTranslation')
 assert.ok(sw.includes('req.mode === "navigate"'), 'Service worker must refresh navigation responses from the network');
 
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
+assert.ok(html.includes('toks.indexOf(el)'), 'Context selection must use the exact clicked word occurrence');
+assert.ok(html.includes('function localPhrase(sent,w,tokenIndex=-1)'), 'Occurrence-aware contextual phrase extraction is missing');
 assert.ok(html.includes('function rememberTranslation(key,rec)'), 'Bounded translation cache helper is missing');
 assert.ok(html.includes('while(S.cache.size>150)'), 'In-memory translation cache must be bounded');
 assert.ok(html.includes("s.setAttribute('role','button')"), 'Selectable words must expose button semantics');
@@ -130,5 +132,18 @@ await importWithStorageFailure({
 assert.ok(storageFailureToast.includes('تعذر حفظ'), 'A failed local save must not be reported as a successful restore');
 
 
+
+
+const phraseSource = extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)');
+const WORD = /[\\p{L}\\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*/gu;
+const localPhrase = new Function('WORD', 'return (' + phraseSource + ');')(WORD);
+const repeatedSentence = 'She saw the dog, and she saw the cat.';
+const repeatedTokens = [...repeatedSentence.matchAll(WORD)];
+const sawIndices = repeatedTokens.map((match, index) => match[0].toLowerCase() === 'saw' ? index : -1).filter(index => index >= 0);
+assert.equal(sawIndices.length, 2, 'Repeated-word test sentence must contain two occurrences');
+const firstSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[0]);
+const secondSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[1]);
+assert.notEqual(firstSawContext, secondSawContext, 'Repeated occurrences must use their own context');
+assert.ok(secondSawContext.includes('cat'), 'Second occurrence must retain its actual nearby context');
 
 console.log('Readdy validation passed: ' + inlineScripts.length + ' inline scripts, ' + ids.length + ' element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' precached remote assets.');
