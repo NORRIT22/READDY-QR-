@@ -61,6 +61,11 @@ assert.ok(html.includes('MAX_BACKUP_BYTES=16*1024*1024'), 'Backup import size li
 assert.ok(html.includes('const firstWord=body.querySelector(\'.wt\');if(firstWord)firstWord.tabIndex=0'), 'Only the first word on a page should enter the tab order');
 assert.ok(html.includes("if(e.key==='ArrowRight')next="), 'Keyboard users must be able to move between words');
 assert.ok(html.includes('!await caches.match(url)'), 'Offline readiness must include runtime-cached resources');
+assert.ok(html.includes('new URL(asset,location.href).href'), 'Relative offline resources must be resolved to absolute URLs before Cache API lookups');
+const resolvedOfflineURL = new URL('./index.html', 'https://example.github.io/readdy/').href;
+assert.equal(resolvedOfflineURL, 'https://example.github.io/readdy/index.html', 'Offline asset resolution must respect the app subpath');
+assert.ok(html.includes("translateLocalText('Bonjour.','fr')"), 'Local translation readiness must run a real inference smoke test before setting the ready flag');
+assert.ok(html.indexOf("translateLocalText('Bonjour.','fr')") < html.indexOf("store.set(LOCAL_MODEL_FLAG,'true')"), 'The local model must not be marked ready before the inference smoke test succeeds');
 assert.ok(html.includes('if(S.cache.has(key)){renderPanel(S.cache.get(key));return}'), 'Downloaded local translation results should be reused from cache');
 
 assert.ok(html.includes('toks.indexOf(el)'), 'Context selection must use the exact clicked word occurrence');
@@ -107,7 +112,7 @@ const importBackup = new Function(
   'return (' + importSource + ');'
 )(
   backupState,
-  () => { persisted = JSON.stringify(backupState.saved); },
+  () => { persisted = JSON.stringify(backupState.saved); return true; },
   () => {},
   () => { refreshed = true; },
   () => {},
@@ -204,6 +209,76 @@ const normalizedVocabulary = normalizeVocabulary([
 assert.equal(normalizedVocabulary.length, 2, 'Vocabulary normalization must remove invalid and duplicate entries');
 assert.equal(normalizedVocabulary[0].word, 'Hello', 'Vocabulary normalization must trim words');
 assert.equal(normalizedVocabulary[0].lang, 'en', 'Vocabulary normalization must normalize supported language codes');
+
+
+const docxTextSource = extractFunction(html, 'function docxTextOf(node)');
+const docxBlocksSource = extractFunction(html, 'function docxHtmlBlocks(markup)');
+const docxMocks = new Function(
+  'DOMParser', 'document',
+  'const docxTextOf = ' + docxTextSource + '; return ' + docxBlocksSource + ';'
+);
+class MockText {
+  constructor(value) { this.value = value; this.parent = null; }
+  get textContent() { return this.value; }
+  cloneNode() { return new MockText(this.value); }
+}
+class MockElement {
+  constructor(tag, children = [], text = '') {
+    this.tagName = tag.toUpperCase(); this.children = children; this.ownText = text; this.parent = null;
+    for (const child of children) child.parent = this;
+  }
+  get textContent() { return this.ownText + this.children.map(child => child.textContent).join(''); }
+  cloneNode(deep = false) {
+    return new MockElement(this.tagName, deep ? this.children.map(child => child.cloneNode(true)) : [], this.ownText);
+  }
+  querySelectorAll(selector) {
+    const tags = selector.split(',').map(x => x.trim().toUpperCase()), found = [];
+    const visit = node => { for (const child of node.children || []) { if (tags.includes(child.tagName)) found.push(child); visit(child); } };
+    visit(this); return found;
+  }
+  remove() { if (this.parent) this.parent.children = this.parent.children.filter(x => x !== this); }
+  replaceWith(node) {
+    if (!this.parent) return;
+    const index = this.parent.children.indexOf(this);
+    if (index >= 0) { node.parent = this.parent; this.parent.children.splice(index, 1, node); }
+  }
+}
+const textNode = value => new MockText(value);
+const el = (tag, children = [], text = '') => new MockElement(tag, children, text);
+const docxBody = el('body', [
+  el('h1', [], 'Chapter one'),
+  el('p', [], 'Opening paragraph'),
+  el('ol', [
+    el('li', [textNode('First item'), el('ul', [el('li', [], 'Nested item')])]),
+    el('li', [], 'Second item')
+  ]),
+  el('table', [el('tr', [el('th', [], 'Term'), el('td', [], 'Definition')])]),
+  el('blockquote', [el('p', [], 'Quoted words')])
+]);
+class MockDOMParser {
+  parseFromString() { return { body: docxBody }; }
+}
+const docxHtmlBlocks = docxMocks(MockDOMParser, { createTextNode: textNode });
+const extractedDocx = docxHtmlBlocks('<mock-docx/>');
+const extractedDocxText = extractedDocx.map(block => block.text).filter(Boolean);
+assert.ok(extractedDocx.some(block => block.type === 'h1' && block.text === 'Chapter one'), 'DOCX heading level must be retained');
+assert.ok(extractedDocxText.includes('Opening paragraph'), 'DOCX paragraphs must be retained');
+assert.ok(extractedDocxText.includes('1. First item') && extractedDocxText.includes('  • Nested item'), 'DOCX numbered and nested bulleted lists must be retained');
+assert.ok(extractedDocxText.includes('Term   |   Definition'), 'DOCX table rows must be retained as readable cells');
+assert.ok(extractedDocxText.includes('“Quoted words”'), 'DOCX block quotes must be retained');
+
+const afterVocabSource = extractFunction(html, 'function afterVocab(successMessage)');
+let vocabToast = '';
+const afterVocab = new Function('saveVocab', 'updBm', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'return (' + afterVocabSource + ');')(
+  () => true, () => {}, () => {}, () => {}, () => {}, message => { vocabToast = message; }
+);
+assert.equal(afterVocab('Saved.'), true, 'Vocabulary save handler must return the persistence result');
+assert.equal(vocabToast, 'Saved.', 'Successful vocabulary mutations must be reported accurately');
+const afterVocabFailure = new Function('saveVocab', 'updBm', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'return (' + afterVocabSource + ');')(
+  () => false, () => {}, () => {}, () => {}, () => {}, message => { vocabToast = message; }
+);
+assert.equal(afterVocabFailure('Saved.'), false, 'Failed vocabulary writes must not return success');
+assert.ok(vocabToast.includes('تعذر حفظ'), 'Failed vocabulary writes must produce an accurate warning');
 
 const phraseSource = extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)');
 const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
