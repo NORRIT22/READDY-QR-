@@ -1,5 +1,5 @@
 /* Readdy offline-first service worker */
-const VERSION = "readdy-offline-v4";
+const VERSION = "readdy-offline-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -16,6 +16,10 @@ const REMOTE = [
   "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd.wasm.js",
   "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-lstm.wasm.js",
   "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd-lstm.wasm.js",
+  "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core.wasm",
+  "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd.wasm",
+  "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-lstm.wasm",
+  "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd-lstm.wasm",
   "https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int/eng.traineddata.gz",
   "https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/4.0.0_best_int/fra.traineddata.gz",
   "https://tessdata.projectnaptha.com/4.0.0_best/eng.traineddata.gz",
@@ -48,9 +52,12 @@ self.addEventListener("install", event => {
         try {
           response = await fetchWithTimeout("cors");
         } catch (_) {
+          // ES modules must be cached as CORS-readable responses. An opaque
+          // no-cors response breaks dynamic import when the app is offline.
+          if (url.includes("@huggingface/transformers")) return;
           response = await fetchWithTimeout("no-cors");
         }
-        if (response && (response.ok || response.type === "opaque")) {
+        if (response && (response.ok || (response.type === "opaque" && !url.includes("@huggingface/transformers")))) {
           await cache.put(url, response);
         }
       } catch (_) {}
@@ -79,7 +86,9 @@ self.addEventListener("fetch", event => {
     if (cached) return cached;
     try {
       const response = await fetch(req);
-      if (response && (response.ok || response.type === "opaque")) {
+      // Never persist opaque responses for CORS/module requests.
+      // Dynamic imports require readable CORS responses.
+      if (response && (response.ok || (response.type === "opaque" && req.mode !== "cors"))) {
         const cache = await caches.open(RUNTIME);
         cache.put(req, response.clone()).catch(() => {});
       }
