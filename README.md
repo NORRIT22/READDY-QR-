@@ -45,7 +45,7 @@ OCR uses Tesseract.js with English and French trained data. PDF, DOCX, OCR, font
 
 ## Privacy
 
-Local model inference runs in the browser after model download. When the local model is installed, word and sentence translation uses the local model. Before installation, the app can use external translation providers while online. Optional Gemini analysis sends text to Google when the user explicitly configures a personal API key. Do not enter shared API keys or process confidential documents unless the relevant service and privacy terms are acceptable.
+Local model inference runs in the browser after model download. The local model is the primary translation engine after installation; if it fails while the device is online, the app may fall back to external translation providers. Before installation, the selected word, nearby phrase, and sentence are sent to online translation providers when connected. Optional Gemini analysis uses `gemini-3.5-flash-lite` and sends the selected word and its sentence to Google only when the user explicitly configures a personal API key. The key is kept in the current browser session, not in the site files. Do not enter shared API keys or process confidential documents unless the relevant service and privacy terms are acceptable.
 
 ## Development
 
