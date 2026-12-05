@@ -520,9 +520,60 @@ async function readPDF(f){
  openDoc(f.name,pages);
  if(ocrDone||ocrSkipped)toast(ocrSkipped?`اكتمل OCR لـ ${ocrDone} صفحة، وتعذّر على ${ocrSkipped} صفحة.`:`اكتمل OCR لـ ${ocrDone} صفحة ممسوحة ضوئياً.`);
 }
-async function readDOCX(f){need(window.mammoth);progress(true,'جاري تحليل مستند Word...',45);
- const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});
- openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(r.value||'')}])}
+function docxTextOf(node){
+ const copy=node.cloneNode(true);
+ copy.querySelectorAll('br').forEach(br=>br.replaceWith(document.createTextNode('\n')));
+ return String(copy.textContent||'').replace(/\u00a0/g,' ').trim();
+}
+function docxHtmlBlocks(markup){
+ let parsed;
+ try{parsed=new DOMParser().parseFromString(String(markup||''),'text/html')}catch{return[]}
+ const blocks=[];
+ const add=(type,text)=>{
+  const value=String(text||'').trim();if(!value)return;
+  if(blocks.length)blocks.push({type:'gap',text:''});
+  blocks.push({type,text:value,indent:0});
+ };
+ const walkList=(list,depth=0)=>{
+  [...list.children].filter(x=>x.tagName==='LI').forEach((item,index)=>{
+   const copy=item.cloneNode(true);copy.querySelectorAll('ul,ol').forEach(n=>n.remove());
+   add('line','  '.repeat(Math.min(depth,4))+(list.tagName==='OL'?(index+1)+'. ':'• ')+docxTextOf(copy));
+   [...item.children].filter(x=>x.tagName==='UL'||x.tagName==='OL').forEach(n=>walkList(n,depth+1));
+  });
+ };
+ const walk=parent=>{
+  [...parent.children].forEach(el=>{
+   const tag=el.tagName.toLowerCase();
+   if(tag==='h1')add('h1',docxTextOf(el));
+   else if(tag==='h2'||tag==='h3'||tag==='h4')add('h2',docxTextOf(el));
+   else if(tag==='p')add('line',docxTextOf(el));
+   else if(tag==='ul'||tag==='ol')walkList(el);
+   else if(tag==='table'){
+    [...el.querySelectorAll('tr')].forEach(row=>{
+     const cells=[...row.children].filter(cell=>cell.tagName==='TD'||cell.tagName==='TH').map(docxTextOf).filter(Boolean);
+     if(cells.length)add('line',cells.join('   |   '));
+    });
+   }else if(tag==='blockquote'){
+    const paragraphs=[...el.querySelectorAll('p')];
+    if(paragraphs.length)paragraphs.forEach(p=>add('line','“'+docxTextOf(p)+'”'));
+    else add('line','“'+docxTextOf(el)+'”');
+   }else walk(el);
+  });
+ };
+ walk(parsed.body);
+ return blocks;
+}
+async function readDOCX(f){
+ need(window.mammoth);progress(true,'جاري تحليل مستند Word...',25);
+ const arrayBuffer=await f.arrayBuffer();
+ try{
+  const converted=await mammoth.convertToHtml({arrayBuffer:arrayBuffer.slice(0)});
+  const blocks=docxHtmlBlocks(converted.value||'');
+  if(blocks.some(b=>b.text.trim())){openDoc(f.name,[{pageNumber:1,blocks}]);return}
+ }catch(error){console.warn('DOCX structure conversion failed; using plain text:',error)}
+ const r=await mammoth.extractRawText({arrayBuffer:arrayBuffer.slice(0)});
+ openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(r.value||'')}]);
+}
 async function readImage(f){need(window.Tesseract);progress(true,'تهيئة محرك التعرف الضوئي (OCR)...',10);
  const w=await Tesseract.createWorker(['eng','fra'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
  try{const{data:{text}}=await w.recognize(f);openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(text||'')}])}finally{await w.terminate()}}
