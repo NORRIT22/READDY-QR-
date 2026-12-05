@@ -217,7 +217,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 <div id="apiModal" class="modal" hidden><div class="mbox">
   <div class="mh"><span>إعدادات محرك الترجمة</span><button class="ibtn sm" onclick="show('apiModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
   <div class="mb">
-    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محرك ترجمة عصبي محلي — يعمل دون إنترنت</b><small>تنزيل نموذج NLLB متعدد اللغات (196 لغة) إلى جهازك. حجم التنزيل كبير وقد يتجاوز 1 غيغابايت، لذا يلزم توفير مساحة تخزين إضافية، وبعد اكتماله تُترجم الكلمات والجمل والسياق محلياً دون إرسال النصوص إلى أي خدمة ترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل محرك الترجمة المحلي</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل النموذج بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">يتطلب مساحة تخزين وذاكرة كافيتين. استخدم اتصالاً مستقراً، ولا تغلق الصفحة حتى يكتمل التنزيل. النموذج مرخّص للاستخدام غير التجاري (CC BY-NC 4.0).</small></div></div>
+    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محرك ترجمة عصبي محلي — يعمل دون إنترنت</b><small>تنزيل نموذج NLLB متعدد اللغات إلى جهازك (نحو 900 ميغابايت لنسخة Q8، وقد يختلف الحجم). يدعم النموذج 196 لغة؛ ويتيح Readdy حالياً الترجمة من الإنجليزية والفرنسية إلى العربية. بعد اكتمال التنزيل تعمل ترجمة الكلمات والعبارات والجمل محلياً دون إرسال النصوص إلى أي خدمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل محرك الترجمة المحلي</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل النموذج بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">يتطلب مساحة تخزين وذاكرة كافيتين؛ نوصي بتوفير 1.5 غيغابايت حرة على الأقل. استخدم اتصالاً مستقراً، وأبقِ الصفحة مفتوحة حتى يكتمل التنزيل. النموذج مرخّص للاستخدام غير التجاري فقط (CC BY-NC 4.0).</small></div></div>
     <b style="color:var(--tx)">محرك الترجمة المحلي هو الخيار الأساسي بعد تنزيله. قبل ذلك يستخدم التطبيق خدمات الترجمة الشبكية عند توفر الإنترنت.</b>
     <span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
     <input id="gemKey" type="password" dir="ltr" placeholder="مفتاح Gemini الشخصي" autocomplete="off">
@@ -882,6 +882,18 @@ async function checkOfflineReadiness(){
  if(missing.length)toast('هناك متطلبات لم تكتمل بعد. راجع نتيجة الفحص في الإعدادات.');
  else toast('اجتاز التطبيق فحص الجاهزية الأساسي دون اتصال.');
  return {ready:missing.length===0,checks,modelFiles};
+}
+async function ensureOfflineController(){
+ if(!('serviceWorker' in navigator))throw new Error('هذا المتصفح لا يدعم تجهيز التطبيق للعمل دون اتصال.');
+ await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+ await navigator.serviceWorker.ready;
+ if(!navigator.serviceWorker.controller){
+  await Promise.race([
+   new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true})),
+   new Promise(resolve=>setTimeout(resolve,6000))
+  ]);
+ }
+ if(!navigator.serviceWorker.controller)throw new Error('أعد تحميل صفحة Readdy مرة واحدة ثم أعد تنزيل المحرك لضمان حفظ ملفات التشغيل دون اتصال.');
 }
 async function downloadLocalTranslator(){
  if(!navigator.onLine){setLocalModelStatus('اتصل بالإنترنت أولاً لتنزيل النموذج.');return}
