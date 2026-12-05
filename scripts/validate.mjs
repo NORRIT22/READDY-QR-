@@ -73,8 +73,12 @@ const resolvedOfflineURL = new URL('./index.html', 'https://example.github.io/re
 assert.equal(resolvedOfflineURL, 'https://example.github.io/readdy/index.html', 'Offline asset resolution must respect the app subpath');
 assert.ok(html.includes("translateLocalText('Hello.','en')"), 'English local model must run a real translation smoke test');
 assert.ok(html.includes("translateLocalText('Bonjour.','fr')"), 'French local model must run a real translation smoke test');
-assert.ok(html.indexOf("translateLocalText('Hello.','en')") < html.indexOf("store.set(LOCAL_MODEL_FLAG,'true')"), 'The local pair must not be marked ready before English inference succeeds');
-assert.ok(html.indexOf("translateLocalText('Bonjour.','fr')") < html.indexOf("store.set(LOCAL_MODEL_FLAG,'true')"), 'The local pair must not be marked ready before French inference succeeds');
+const downloaderStart = html.indexOf('async function downloadLocalTranslator(){');
+const downloaderEnd = html.indexOf('\nif(localModelInstalled())', downloaderStart);
+const downloaderSource = html.slice(downloaderStart, downloaderEnd);
+assert.ok(downloaderStart >= 0 && downloaderEnd > downloaderStart, 'Local model downloader block must be present');
+assert.ok(downloaderSource.indexOf("translateLocalText('Hello.','en')") < downloaderSource.indexOf("store.set(LOCAL_MODEL_FLAG,'true')"), 'The local pair must not be marked ready before English inference succeeds');
+assert.ok(downloaderSource.indexOf("translateLocalText('Bonjour.','fr')") < downloaderSource.indexOf("store.set(LOCAL_MODEL_FLAG,'true')"), 'The local pair must not be marked ready before French inference succeeds');
 assert.ok(html.includes("LOCAL_MODEL_IDS={en:'OptimaMT/en-ar',fr:'OptimaMT/fr-ar'}"), 'Both specialist ONNX translation models must be configured');
 assert.ok(html.includes("pipe('>>ara<< '+input,{max_new_tokens:256})"), 'OPUS-MT requests must include the required Arabic target token');
 assert.ok(html.includes("dtype:'q8'"), 'Local ONNX models must use Q8');
