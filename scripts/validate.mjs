@@ -135,7 +135,7 @@ assert.ok(storageFailureToast.includes('تعذر حفظ'), 'A failed local save 
 
 
 const phraseSource = extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)');
-const WORD = /[\\p{L}\\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*/gu;
+const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
 const localPhrase = new Function('WORD', 'return (' + phraseSource + ');')(WORD);
 const repeatedSentence = 'She saw the dog, and she saw the cat.';
 const repeatedTokens = [...repeatedSentence.matchAll(WORD)];
