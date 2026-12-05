@@ -1003,12 +1003,14 @@ async function onWord(el,word,sent,toks,sIdx){
    const a=await localHybrid(word,sent,lang);
    if(req!==S.req)return;
    const rec={word,lang,sentence_original:sent,...a};
-   S.cache.set(`local::${lang}::${low}::${sent}`,rec);
+   S.cache.set(key,rec);
+   try{store.set(K.cache,JSON.stringify(Object.fromEntries([...S.cache].slice(-150))))}catch{}
    renderPanel(rec);
    return;
   }catch(err){
    console.warn('Local contextual translation unavailable; trying online engines:',err);
    if(!navigator.onLine){
+    if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
     if(hit){
      renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — تعذّر تحميل نموذج الترجمة المحلي من الذاكرة؛ هذا معنى معجمي أساسي.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
     }else{
