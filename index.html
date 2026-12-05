@@ -981,6 +981,10 @@ async function onWord(el,word,sent,toks,sIdx){
  S.activeEl?.classList.remove('act');hl(toks);el.classList.add('act');S.activeEl=el;S.selIdx=sIdx;if(Speech.loop)Speech.stop();openPanel();
  if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:'smooth'})}
  const lang=S.lang,low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,''),req=++S.req,hit=LEX[lang][low];
+ const key=`${lang}::${low}::${sent}`;
+
+ // A previously downloaded model is preferred, but its failure must never
+ // disable the online engines while the device is connected.
  if(localModelInstalled()){
   showSkel(true);
   try{
@@ -991,26 +995,54 @@ async function onWord(el,word,sent,toks,sIdx){
    renderPanel(rec);
    return;
   }catch(err){
-   console.warn('Local contextual translation unavailable:',err);
-   if(!navigator.onLine&&hit){
-    renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — تعذّر تحميل نموذج الترجمة المحلي من الذاكرة؛ هذا معنى معجمي أساسي.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
-    return;
-   }
+   console.warn('Local contextual translation unavailable; trying online engines:',err);
    if(!navigator.onLine){
-    renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'تعذر تحميل النموذج المحلي',explanation_ar:'تأكد من إكمال تنزيل محرك NLLB سابقاً وعدم حذف بيانات الموقع من المتصفح.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+    if(hit){
+     renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — تعذّر تحميل نموذج الترجمة المحلي من الذاكرة؛ هذا معنى معجمي أساسي.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+    }else{
+     renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'تعذر تحميل النموذج المحلي',explanation_ar:'تأكد من إكمال تنزيل محرك NLLB سابقاً وعدم حذف بيانات الموقع من المتصفح.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+    }
     return;
    }
   }
  }
- if(hit){const rec={word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — معنى معجمي مدمج؛ قد يتغير المعنى الدقيق بحسب السياق.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''};
-  renderPanel(rec);if(navigator.onLine)trText(sent,lang).then(t=>{if(req===S.req&&t){rec.sentence_ar=t;$('pSA').textContent=t}});return}
- const key=`${lang}::${low}::${sent}`;
+
+ // Offline mode uses saved translations and the embedded dictionary only.
+ if(!navigator.onLine){
+  if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
+  if(hit){
+   renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — معنى معجمي مدمج؛ قد يتغير المعنى الدقيق بحسب السياق.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+   return;
+  }
+  renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'لا توجد ترجمة محفوظة لهذه الكلمة',explanation_ar:'هذه المفردة غير محفوظة محلياً. اتصل بالإنترنت لترجمتها، أو نزّل محرك الترجمة المحلي لاستخدامه دون اتصال.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+  return;
+ }
+
+ // Online-first before the NLLB download: Google Translate, Lingva and
+ // MyMemory are tried in sequence; optional Gemini is used when configured.
  if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
- if(!navigator.onLine){renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'لا توجد ترجمة محفوظة لهذه الكلمة',explanation_ar:'هذه الكلمة غير موجودة في القاموس المحلي. الترجمات التي سبق حفظها والكلمات الموجودة في القاموس المدمج تعمل دون اتصال.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});return}
  showSkel(true);
- try{let a;if(navigator.onLine&&S.gem.trim().length>10){try{a=await gemini(word,sent,lang,S.gem.trim());a.source_label='Gemini AI'}catch{a=await hybrid(word,sent,lang)}}else a=await hybrid(word,sent,lang);
-  if(req!==S.req)return;const rec={word,lang,sentence_original:sent,...a};S.cache.set(key,rec);try{store.set(K.cache,JSON.stringify(Object.fromEntries([...S.cache].slice(-150))))}catch{}renderPanel(rec)}
- catch{if(req!==S.req)return;const local=LEX[lang][low];if(local){renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:local.tr,explanation_ar:local.pos+' — معنى معجمي مدمج؛ قد يتغير المعنى الدقيق بحسب السياق.',ipa:'',pos_ar:local.pos,lemma:local.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});return}renderPanel({word,lang,source_label:'غير متاح دون اتصال',translation_ar:'لا توجد ترجمة محفوظة لهذه الكلمة',explanation_ar:'اتصل بالإنترنت مرة واحدة لترجمة هذه الكلمة وحفظ نتيجتها، أو استخدم كلمة موجودة في القاموس المحلي المدمج.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''})}}
+ try{
+  let a;
+  if(S.gem.trim().length>10){
+   try{a=await gemini(word,sent,lang,S.gem.trim());a.source_label='Gemini AI'}
+   catch{a=await hybrid(word,sent,lang)}
+  }else a=await hybrid(word,sent,lang);
+  if(req!==S.req)return;
+  const rec={word,lang,sentence_original:sent,...a};
+  S.cache.set(key,rec);
+  try{store.set(K.cache,JSON.stringify(Object.fromEntries([...S.cache].slice(-150))))}catch{}
+  renderPanel(rec);
+ }catch(err){
+  if(req!==S.req)return;
+  console.warn('Online translation failed:',err);
+  if(hit){
+   renderPanel({word,lang,source_label:'قاموس محلي — تعذر الاتصال بخدمات الترجمة',translation_ar:hit.tr,explanation_ar:hit.pos+' — معنى معجمي مدمج؛ أعد المحاولة عند استقرار الإنترنت للحصول على المعنى السياقي.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+   return;
+  }
+  renderPanel({word,lang,source_label:'تعذر الاتصال بخدمات الترجمة',translation_ar:'لم نتمكن من جلب الترجمة الآن',explanation_ar:'تحقق من اتصال الإنترنت ثم أعد الضغط على الكلمة. لم يعد تنزيل النموذج المحلي شرطاً لاستخدام الترجمة عبر الإنترنت.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+ }
+}
 function showSkel(v){$('skel').hidden=!v;$('pContent').hidden=v}
 function openPanel(){$('panel').hidden=false;document.body.classList.add('panel-open')}
 function closePanel(){S.req++;$('panel').hidden=true;document.body.classList.remove('panel-open');S.activeEl?.classList.remove('act');S.activeEl=null;hl([]);S.selIdx=-1}
