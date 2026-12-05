@@ -989,6 +989,11 @@ async function downloadLocalTranslator(){
 }
 if(localModelInstalled())setLocalModelStatus('سبق تنزيل النموذج؛ سيُحمّل من الذاكرة المحلية عند أول استخدام.',100);
 
+function rememberTranslation(key,rec){
+ S.cache.set(key,rec);
+ while(S.cache.size>150)S.cache.delete(S.cache.keys().next().value);
+ try{store.set(K.cache,JSON.stringify(Object.fromEntries(S.cache)))}catch{}
+}
 async function onWord(el,word,sent,toks,sIdx){
  S.activeEl?.classList.remove('act');hl(toks);el.classList.add('act');S.activeEl=el;S.selIdx=sIdx;if(Speech.loop)Speech.stop();openPanel();
  if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:'smooth'})}
@@ -1003,8 +1008,7 @@ async function onWord(el,word,sent,toks,sIdx){
    const a=await localHybrid(word,sent,lang);
    if(req!==S.req)return;
    const rec={word,lang,sentence_original:sent,...a};
-   S.cache.set(key,rec);
-   try{store.set(K.cache,JSON.stringify(Object.fromEntries([...S.cache].slice(-150))))}catch{}
+   rememberTranslation(key,rec);
    renderPanel(rec);
    return;
   }catch(err){
@@ -1044,8 +1048,7 @@ async function onWord(el,word,sent,toks,sIdx){
   }else a=await hybrid(word,sent,lang);
   if(req!==S.req)return;
   const rec={word,lang,sentence_original:sent,...a};
-  S.cache.set(key,rec);
-  try{store.set(K.cache,JSON.stringify(Object.fromEntries([...S.cache].slice(-150))))}catch{}
+  rememberTranslation(key,rec);
   renderPanel(rec);
  }catch(err){
   if(req!==S.req)return;
