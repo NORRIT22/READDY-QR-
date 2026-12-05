@@ -261,7 +261,7 @@ try{
  const savedCache=JSON.parse(store.get(K.cache,'{}'));
  if(savedCache&&typeof savedCache==='object'&&!Array.isArray(savedCache)){
   Object.entries(savedCache).slice(-MAX_TRANSLATIONS).forEach(([key,value])=>{
-   if(typeof key==='string'&&value&&typeof value==='object'&&['en','fr'].includes(value.lang)&&typeof value.word==='string'&&typeof value.translation_ar==='string')S.cache.set(key,value);
+   if(typeof key==='string'&&value&&typeof value==='object'&&['en','fr'].includes(value.lang)&&typeof value.word==='string'&&typeof value.translation_ar==='string'&&!String(value.source_label||'').includes('NLLB'))S.cache.set(key,value);
   });
  }
 }catch{}
@@ -983,7 +983,7 @@ async function checkOfflineReadiness(){
 
  // Verify the actual application shell and the complete OCR runtime, not
  // merely that Cache Storage exists.
- const assetCacheName='readdy-offline-v9-assets';
+ const assetCacheName='readdy-offline-v10-assets';
  const requiredAssets=[
   './index.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
@@ -1065,7 +1065,7 @@ async function checkOfflineReadiness(){
  checks.push(['ترجمة إنجليزية فعلية دون اتصال',!!englishProbe]);
  checks.push(['ترجمة فرنسية فعلية دون اتصال',!!frenchProbe]);
  checks.push(['اختبار المحركين المحليين دون اتصال',inferenceOK]);
- if(inferenceOK)store.del(LEGACY_NLLB_FLAG);
+ if(inferenceOK){store.del(LEGACY_NLLB_FLAG);try{await caches.delete(LEGACY_NLLB_CACHE)}catch{}}
 
  const report=checks.map(([label,ok])=>`${ok?'✓':'✕'} ${label}`).join(' · ');
  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
