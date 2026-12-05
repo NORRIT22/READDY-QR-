@@ -320,6 +320,23 @@ assert.equal(promptCount, 1, 'PWA install action must invoke the browser prompt'
 assert.equal(installButton.hidden, true, 'PWA install action must hide after the prompt is consumed');
 assert.ok(installToast.includes('بدأ تثبيت'), 'Accepted PWA installation must produce accurate feedback');
 
+
+const ingestSource = extractFunction(html, 'async function ingest(f)');
+let ingestToast = '';
+const ingest = new Function('MAX_FILE_BYTES', 'toast', 'return (' + ingestSource + ');')(
+  25 * 1024 * 1024,
+  message => { ingestToast = message; }
+);
+await ingest({ size: 25 * 1024 * 1024 + 1, name: 'large.pdf', type: 'application/pdf' });
+assert.ok(ingestToast.includes('25 ميغابايت'), 'Oversized documents must be rejected before parsing');
+ingestToast = '';
+await ingest({ size: 128, name: 'unknown.exe', type: 'application/octet-stream' });
+assert.ok(ingestToast.includes('صيغة الملف غير مدعومة'), 'Unsupported file formats must be rejected');
+assert.ok(html.includes("n.endsWith('.docx')"), 'DOCX must remain a supported input');
+assert.ok(html.includes("n.endsWith('.pdf')"), 'PDF must remain a supported input');
+assert.ok(html.includes("n.endsWith('.txt')"), 'TXT must remain a supported input');
+assert.ok(html.includes('isImage='), 'Image OCR formats must remain supported');
+
 const importSource = extractFunction(html, 'async function importBackup(file)');
 const backupState = { saved: [{ word: 'bonjour', lang: 'fr', translation_ar: 'مرحبا' }] };
 let persisted = '', importToast = '', refreshed = false;
