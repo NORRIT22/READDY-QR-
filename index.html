@@ -216,7 +216,13 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 
 <div id="apiModal" class="modal" hidden><div class="mbox">
   <div class="mh"><span>إعدادات محرك الترجمة</span><button class="ibtn sm" onclick="show('apiModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
-  <div class="mb"><b style="color:var(--tx)">يستخدم التطبيق عدة خدمات ترجمة خارجية مع دمج السياق التلقائي، وقد تتغير حدودها أو درجة توافرها.</b><span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span><input id="gemKey" type="password" dir="ltr" placeholder="مفتاح Gemini الشخصي" autocomplete="off"><small style="color:var(--sub)">تنبيه أمني: لأن Readdy يعمل حالياً من المتصفح دون خادم وسيط، يُرسل المفتاح من المتصفح مباشرة إلى Google. لا تضع مفتاحاً مشتركاً.</small></div>
+  <div class="mb">
+    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محرك ترجمة عصبي محلي — يعمل دون إنترنت</b><small>تنزيل نموذج NLLB متعدد اللغات (196 لغة) إلى جهازك. حجم التنزيل كبير وقد يقترب من 1 غيغابايت أو يتجاوزه حسب ملفات النموذج، وبعد اكتماله تُترجم الكلمات والجمل والسياق محلياً دون إرسال النصوص إلى أي خدمة ترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل محرك الترجمة المحلي</button><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل النموذج بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">يتطلب مساحة تخزين وذاكرة كافيتين. استخدم اتصالاً مستقراً، ولا تغلق الصفحة حتى يكتمل التنزيل. النموذج مرخّص للاستخدام غير التجاري (CC BY-NC 4.0).</small></div></div>
+    <b style="color:var(--tx)">محرك الترجمة المحلي هو الخيار الأساسي بعد تنزيله. قبل ذلك يستخدم التطبيق خدمات الترجمة الشبكية عند توفر الإنترنت.</b>
+    <span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
+    <input id="gemKey" type="password" dir="ltr" placeholder="مفتاح Gemini الشخصي" autocomplete="off">
+    <small style="color:var(--sub)">تنبيه أمني: لأن Readdy يعمل حالياً من المتصفح دون خادم وسيط، يُرسل المفتاح من المتصفح مباشرة إلى Google. لا تضع مفتاحاً مشتركاً.</small>
+  </div>
   <div class="mf" style="justify-content:space-between"><button class="btn" style="color:#d93025" onclick="clearCache()">مسح ذاكرة الترجمة</button><span style="display:flex;gap:8px"><button class="btn" onclick="show('apiModal',0)">إغلاق</button><button class="btn pri" onclick="saveKey()">حفظ</button></span></div></div></div>
 
 <div id="toast" class="toast" role="status"></div>
@@ -790,10 +796,120 @@ async function gemini(word,sent,lang,key){
  return JSON.parse(d.candidates[0].content.parts[0].text)
 }
 
+/* ---------- on-device multilingual contextual translation ---------- */
+const LOCAL_MODEL_ID='Xenova/nllb-200-distilled-600M';
+const LOCAL_MODEL_FLAG='readdy_nllb_local_model_ready_v1';
+let localTranslator=null,localTranslatorPromise=null,transformersModule=null;
+function localModelInstalled(){return store.get(LOCAL_MODEL_FLAG)==='true'}
+function setLocalModelStatus(message,progress=null){
+ const s=$('localModelStatus'),p=$('localModelProgress');
+ if(s)s.textContent=message;
+ if(p){p.hidden=progress===null;if(progress!==null)p.value=Math.max(0,Math.min(100,progress))}
+}
+async function getLocalTranslator(){
+ if(localTranslator)return localTranslator;
+ if(!localTranslatorPromise){
+  localTranslatorPromise=(async()=>{
+   if(!transformersModule)transformersModule=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
+   const {env,pipeline}=transformersModule;
+   env.useBrowserCache=true;
+   env.useWasmCache=true;
+   env.cacheKey='readdy-nllb-ar-v1';
+   env.allowRemoteModels=true;
+   const pipe=await pipeline('translation',LOCAL_MODEL_ID,{
+    device:'wasm',
+    progress_callback:e=>{
+     if(e.status==='progress'){
+      const pct=Number.isFinite(e.progress)?Math.round(e.progress):0;
+      setLocalModelStatus(`تنزيل ملفات النموذج: ${e.file||'ملف'} — ${pct}%`,pct);
+     }else if(e.status==='download')setLocalModelStatus(`بدء تنزيل: ${e.file||'ملف النموذج'}`,0);
+     else if(e.status==='done')setLocalModelStatus(`تم تنزيل: ${e.file||'أحد ملفات النموذج'}`,100);
+     else if(e.status==='ready')setLocalModelStatus('تهيئة محرك الترجمة المحلي...',100);
+    }
+   });
+   localTranslator=pipe;
+   return pipe;
+  })().catch(err=>{localTranslatorPromise=null;throw err});
+ }
+ return localTranslatorPromise;
+}
+async function translateLocalText(text,lang){
+ const input=String(text||'').trim();
+ if(!input)return '';
+ const pipe=await getLocalTranslator();
+ const result=await pipe(input,{src_lang:lang==='fr'?'fra_Latn':'eng_Latn',tgt_lang:'arb_Arab',max_new_tokens:256});
+ return result?.[0]?.translation_text?.trim()||'';
+}
+async function localHybrid(word,sent,lang){
+ const w=word.replace(/^['’-]+|['’-]+$/g,'');
+ const phrase=localPhrase(sent,w);
+ const [wordTranslation,phraseTranslation,sentenceTranslation]=await Promise.all([
+  translateLocalText(w,lang),
+  phrase.toLowerCase()!==w.toLowerCase()?translateLocalText(phrase,lang):Promise.resolve(''),
+  translateLocalText(sent,lang)
+ ]);
+ return {
+  source_label:'NLLB محلي — دون اتصال',
+  translation_ar:phraseTranslation||wordTranslation||'تعذر توليد ترجمة لهذه المفردة',
+  explanation_ar:phraseTranslation
+   ?`المعنى المستخلص من السياق («${phrase}»): ${phraseTranslation}\\nالترجمة مبنية على العبارة المحيطة، لا على معنى الكلمة المعزول.`
+   :`ترجمة معجمية محلية للكلمة: ${wordTranslation||'غير متاحة'}.`,
+  ipa:'',
+  pos_ar:lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية',
+  lemma:w.toLowerCase(),
+  example_original:'',
+  example_ar:'',
+  sentence_ar:sentenceTranslation
+ };
+}
+async function downloadLocalTranslator(){
+ if(!navigator.onLine){setLocalModelStatus('اتصل بالإنترنت أولاً لتنزيل النموذج.');return}
+ const b=$('localModelBtn');if(b)b.disabled=true;
+ setLocalModelStatus('التحقق من مساحة التخزين وتهيئة التنزيل...',0);
+ try{
+  try{await navigator.storage?.persist?.()}catch{}
+  if(navigator.storage?.estimate){
+   const estimate=await navigator.storage.estimate();
+   const free=(estimate.quota||0)-(estimate.usage||0);
+   if(free>0&&free<700*1024*1024)throw new Error('مساحة التخزين المتاحة أقل من 700 ميغابايت؛ أفرغ مساحة قبل التنزيل.');
+  }
+  await getLocalTranslator();
+  store.set(LOCAL_MODEL_FLAG,'true');
+  setLocalModelStatus('اكتمل تنزيل النموذج وتجهيزه. الترجمة المحلية جاهزة.',100);
+  toast('أصبح محرك الترجمة المحلي جاهزاً للعمل دون إنترنت.');
+ }catch(err){
+  console.error('Local translation model setup failed:',err);
+  setLocalModelStatus(err?.message||'تعذر تنزيل النموذج. تحقق من الاتصال والمساحة ثم أعد المحاولة.');
+  toast('لم يكتمل تجهيز محرك الترجمة المحلي.');
+ }finally{if(b)b.disabled=false}
+}
+if(localModelInstalled())setLocalModelStatus('سبق تنزيل النموذج؛ سيُحمّل من الذاكرة المحلية عند أول استخدام.',100);
+
 async function onWord(el,word,sent,toks,sIdx){
  S.activeEl?.classList.remove('act');hl(toks);el.classList.add('act');S.activeEl=el;S.selIdx=sIdx;if(Speech.loop)Speech.stop();openPanel();
  if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:'smooth'})}
  const lang=S.lang,low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,''),req=++S.req,hit=LEX[lang][low];
+ if(localModelInstalled()){
+  showSkel(true);
+  try{
+   const a=await localHybrid(word,sent,lang);
+   if(req!==S.req)return;
+   const rec={word,lang,sentence_original:sent,...a};
+   S.cache.set(`local::${lang}::${low}::${sent}`,rec);
+   renderPanel(rec);
+   return;
+  }catch(err){
+   console.warn('Local contextual translation unavailable:',err);
+   if(!navigator.onLine&&hit){
+    renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — تعذّر تحميل نموذج الترجمة المحلي من الذاكرة؛ هذا معنى معجمي أساسي.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+    return;
+   }
+   if(!navigator.onLine){
+    renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'تعذر تحميل النموذج المحلي',explanation_ar:'تأكد من إكمال تنزيل محرك NLLB سابقاً وعدم حذف بيانات الموقع من المتصفح.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+    return;
+   }
+  }
+ }
  if(hit){const rec={word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — معنى معجمي مدمج؛ قد يتغير المعنى الدقيق بحسب السياق.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''};
   renderPanel(rec);if(navigator.onLine)trText(sent,lang).then(t=>{if(req===S.req&&t){rec.sentence_ar=t;$('pSA').textContent=t}});return}
  const key=`${lang}::${low}::${sent}`;
