@@ -42,6 +42,10 @@ assert.ok(html.includes('translation_ar:phraseTranslation||sentenceTranslation')
 assert.ok(sw.includes('req.mode === "navigate"'), 'Service worker must refresh navigation responses from the network');
 
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
+assert.ok(html.includes('function exportBackup()'), 'JSON vocabulary backup export is missing');
+assert.ok(html.includes('async function importBackup(file)'), 'JSON vocabulary backup import is missing');
+assert.ok(html.includes("data?.format!=='readdy-vocabulary-backup'"), 'Backup import must validate its format before restoring data');
+assert.ok(html.includes('vocabImportInput'), 'Backup import control is missing');
 assert.ok(manifest.name && manifest.start_url && manifest.display, 'PWA manifest is incomplete');
 
 console.log('Readdy validation passed: ' + inlineScripts.length + ' inline scripts, ' + ids.length + ' element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' precached remote assets.');
