@@ -134,6 +134,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
   <label class="pill" title="لغة المستند"><i class="ms hide-sm" style="font-size:16px">language</i>
     <select id="langSel" onchange="setLang(this.value)"><option value="auto">Auto</option><option value="en">English</option><option value="fr">Français</option></select></label>
   <button class="btn pri" onclick="$('fileInput').click()" aria-label="رفع ملف"><i class="ms">upload_file</i><span class="lbl">رفع ملف</span></button>
+  <button id="installBtn" class="btn hide-sm" onclick="installApp()" aria-label="تثبيت Readdy" title="تثبيت التطبيق على جهازك" hidden><i class="ms">install_mobile</i><span class="lbl">تثبيت</span></button>
   <button class="ibtn" onclick="toggleTheme()" aria-label="تبديل الوضع"><i id="themeIcon" class="ms">dark_mode</i></button>
   <button class="ibtn hide-sm" onclick="openWelcome(true)" aria-label="دليل المنصة"><i class="ms">info</i></button>
   <button class="ibtn" onclick="show('apiModal',1)" aria-label="إعدادات الترجمة"><i class="ms">tune</i></button>
@@ -210,6 +211,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
     <div class="feat"><i class="ms">psychology</i><div><b>ترجمة سياقية دقيقة</b><small>تحليل معنى الكلمة داخل الجملة والعبارة المحيطة لتقديم ترجمة عربية طبيعية ودقيقة.</small></div></div>
     <div class="feat"><i class="ms">description</i><div><b>استخراج منظم للمستندات</b><small>قراءة PDF وDOCX وTXT والصور، مع الحفاظ على النص والفقرات وعلامات الترقيم قدر الإمكان. قد يختلف تنسيق بعض الملفات بحسب بنيتها وجودة المسح.</small></div></div>
     <div class="feat"><i class="ms">record_voice_over</i><div><b>نطق صوتي وحقيبة مفردات</b><small>استماع بسرعات متعددة وتصدير كلماتك المحفوظة.</small></div></div>
+    <small style="text-align:center;color:var(--sub)">يمكن تثبيت Readdy كتطبيق مستقل من زر «تثبيت» عند ظهوره، أو من قائمة المتصفح. على iPhone وiPad استخدم «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».</small>
     <button class="btn pri lg" style="justify-content:center" onclick="closeWelcome()">الدخول إلى مساحة القراءة</button>
     <label style="display:flex;gap:8px;justify-content:center;align-items:center;cursor:pointer"><input id="noWelcome" type="checkbox">عدم إظهار هذه البطاقة مجدداً</label>
   </div></div></div>
@@ -1262,6 +1264,30 @@ function exportCSV(){if(!S.saved.length){toast('لا توجد كلمات محف�
  a.href=u;a.download='readdy-vocabulary.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('تم تصدير ملف المفردات بنجاح')}
 function saveKey(){S.gem=$('gemKey').value.trim();S.gem?session.set(K.gem,S.gem):session.del(K.gem);show('apiModal',0);toast(S.gem?'تم تفعيل Gemini لهذه الجلسة':'تم اعتماد المحركات المدمجة')}
 function clearCache(){S.cache.clear();store.del(K.cache);toast('تم مسح الذاكرة المؤقتة')}
+
+
+/* ---------- progressive web app installation ---------- */
+let deferredInstallPrompt=null;
+addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ const button=$('installBtn');if(button)button.hidden=false;
+});
+async function installApp(){
+ if(!deferredInstallPrompt){toast('افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');return}
+ const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;
+ const button=$('installBtn');if(button)button.hidden=true;
+ try{
+  await promptEvent.prompt();
+  const choice=await promptEvent.userChoice;
+  toast(choice?.outcome==='accepted'?'بدأ تثبيت Readdy على جهازك.':'يمكنك تثبيت Readdy لاحقاً من قائمة المتصفح.');
+ }catch(error){console.warn('PWA installation prompt failed:',error);toast('تعذر فتح نافذة التثبيت؛ استخدم قائمة المتصفح.')}
+}
+addEventListener('appinstalled',()=>{
+ deferredInstallPrompt=null;
+ const button=$('installBtn');if(button)button.hidden=true;
+ toast('تم تثبيت Readdy بنجاح.');
+});
 
 /* ---------- init ---------- */
 setThemeIcon();Speech.init();updBadge();openWelcome(false);
