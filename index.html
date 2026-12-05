@@ -843,16 +843,23 @@ async function translateLocalText(text,lang){
 async function localHybrid(word,sent,lang){
  const w=word.replace(/^['’-]+|['’-]+$/g,'');
  const phrase=localPhrase(sent,w);
- const phraseTranslation=await translateLocalText(phrase,lang);
+ // Keep the main field a translation of the selected word, not the whole
+ // surrounding phrase. The phrase and full sentence remain explicit context.
+ const wordTranslation=await translateLocalText(w,lang);
+ const phraseTranslation=phrase.toLowerCase()===w.toLowerCase()
+  ?wordTranslation
+  :await translateLocalText(phrase,lang);
  const sentenceTranslation=phrase.toLowerCase()===sent.trim().toLowerCase()
   ?phraseTranslation
   :await translateLocalText(sent,lang);
+ const notes=[];
+ if(phraseTranslation)notes.push(`المعنى داخل العبارة («${phrase}»): ${phraseTranslation}`);
+ if(!wordTranslation)notes.push('لم ينتج النموذج مقابلاً موثوقاً للكلمة منفردة؛ راجع ترجمة العبارة لتحديد معناها.');
+ notes.push('الترجمة المحلية آلية؛ وقد تحتاج الكلمات متعددة المعاني إلى مراجعة السياق.');
  return {
   source_label:'NLLB محلي — دون اتصال',
-  translation_ar:phraseTranslation||'تعذر توليد ترجمة لهذه المفردة',
-  explanation_ar:phraseTranslation
-   ?`المعنى المستخلص من السياق («${phrase}»): ${phraseTranslation}\nالترجمة مبنية على العبارة المحيطة، لا على معنى الكلمة المعزول.`
-   :'تعذر توليد معنى محلي لهذه المفردة.',
+  translation_ar:wordTranslation||phraseTranslation||'تعذر توليد ترجمة لهذه المفردة',
+  explanation_ar:notes.join('\\n'),
   ipa:'',
   pos_ar:lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية',
   lemma:w.toLowerCase(),
@@ -871,7 +878,7 @@ async function checkOfflineReadiness(){
 
  // Verify the actual application shell and the complete OCR runtime, not
  // merely that Cache Storage exists.
- const assetCacheName='readdy-offline-v5-assets';
+ const assetCacheName='readdy-offline-v7-assets';
  const requiredAssets=[
   './index.html','./manifest.webmanifest','./icon.svg',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
@@ -887,8 +894,13 @@ async function checkOfflineReadiness(){
   'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd.wasm',
   'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-lstm.wasm',
   'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd-lstm.wasm',
+  'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int/eng.traineddata.gz',
+  'https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/4.0.0_best_int/fra.traineddata.gz',
   'https://tessdata.projectnaptha.com/4.0.0_best/eng.traineddata.gz',
-  'https://tessdata.projectnaptha.com/4.0.0_best/fra.traineddata.gz'
+  'https://tessdata.projectnaptha.com/4.0.0_best/fra.traineddata.gz',
+  'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2',
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@600;700&display=swap',
+  'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0&display=block'
  ];
  let missingAssets=[];
  try{
