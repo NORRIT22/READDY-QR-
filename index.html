@@ -529,15 +529,15 @@ function docxHtmlBlocks(markup){
  let parsed;
  try{parsed=new DOMParser().parseFromString(String(markup||''),'text/html')}catch{return[]}
  const blocks=[];
- const add=(type,text)=>{
+ const add=(type,text,indent=0)=>{
   const value=String(text||'').trim();if(!value)return;
   if(blocks.length)blocks.push({type:'gap',text:''});
-  blocks.push({type,text:value,indent:0});
+  blocks.push({type,text:value,indent:Math.max(0,Math.min(96,Number(indent)||0))});
  };
  const walkList=(list,depth=0)=>{
   [...list.children].filter(x=>x.tagName==='LI').forEach((item,index)=>{
    const copy=item.cloneNode(true);copy.querySelectorAll('ul,ol').forEach(n=>n.remove());
-   add('line','  '.repeat(Math.min(depth,4))+(list.tagName==='OL'?(index+1)+'. ':'• ')+docxTextOf(copy));
+   add('line',(list.tagName==='OL'?(index+1)+'. ':'• ')+docxTextOf(copy),Math.min(depth*24,96));
    [...item.children].filter(x=>x.tagName==='UL'||x.tagName==='OL').forEach(n=>walkList(n,depth+1));
   });
  };
