@@ -815,7 +815,6 @@ async function getLocalTranslator(){
    env.useBrowserCache=true;
    env.useWasmCache=true;
    env.cacheKey='readdy-nllb-ar-v1';
-   env.allowRemoteModels=true;
    const pipe=await pipeline('translation',LOCAL_MODEL_ID,{
     device:'wasm',
     dtype:{encoder_model:'q8',decoder_model_merged:'q8'},
