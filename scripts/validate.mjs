@@ -42,6 +42,9 @@ assert.ok(html.includes('translation_ar:phraseTranslation||sentenceTranslation')
 assert.ok(sw.includes('req.mode === "navigate"'), 'Service worker must refresh navigation responses from the network');
 
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
+assert.ok(html.includes("s.setAttribute('role','button')"), 'Selectable words must expose button semantics');
+assert.ok(html.includes("e.key!=='Enter'&&e.key!==' '"), 'Selectable words must support keyboard activation');
+assert.ok(html.includes('.wt:focus-visible'), 'Keyboard focus indicator is missing');
 assert.ok(html.includes('function exportBackup()'), 'JSON vocabulary backup export is missing');
 assert.ok(html.includes('async function importBackup(file)'), 'JSON vocabulary backup import is missing');
 assert.ok(html.includes("data?.format!=='readdy-vocabulary-backup'"), 'Backup import must validate its format before restoring data');
