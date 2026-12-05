@@ -1200,6 +1200,17 @@ async function onWord(el,word,sent,toks,sIdx){
  }catch(err){
   if(req!==S.req)return;
   console.warn('Online translation failed:',err);
+  if(localModelInstalled()){
+   try{
+    const localResult=await localHybrid(word,sent,lang,toks.indexOf(el));
+    if(req!==S.req)return;
+    const localRecord={word,lang,sentence_original:sent,...localResult};
+    rememberTranslation(key,localRecord);
+    renderPanel(localRecord);
+    toast('تعذر المحرك الشبكي؛ تم استخدام الترجمة المحلية.');
+    return;
+   }catch(localError){console.warn('Local fallback unavailable:',localError)}
+  }
   if(hit){
    renderPanel({word,lang,source_label:'قاموس محلي — تعذر الاتصال بخدمات الترجمة',translation_ar:hit.tr,explanation_ar:hit.pos+' — معنى معجمي مدمج؛ أعد المحاولة عند استقرار الإنترنت للحصول على المعنى السياقي.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
    return;
