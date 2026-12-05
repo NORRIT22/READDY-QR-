@@ -42,6 +42,8 @@ assert.ok(html.includes('translation_ar:phraseTranslation||sentenceTranslation')
 assert.ok(sw.includes('req.mode === "navigate"'), 'Service worker must refresh navigation responses from the network');
 
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
+assert.ok(html.includes('function rememberTranslation(key,rec)'), 'Bounded translation cache helper is missing');
+assert.ok(html.includes('while(S.cache.size>150)'), 'In-memory translation cache must be bounded');
 assert.ok(html.includes("s.setAttribute('role','button')"), 'Selectable words must expose button semantics');
 assert.ok(html.includes("e.key!=='Enter'&&e.key!==' '"), 'Selectable words must support keyboard activation');
 assert.ok(html.includes('.wt:focus-visible'), 'Keyboard focus indicator is missing');
