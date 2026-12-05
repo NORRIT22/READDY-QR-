@@ -179,7 +179,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
           <button class="btn" style="flex:1;justify-content:center" onclick="sayWord(.65)"><i class="ms" style="font-size:17px">slow_motion_video</i>بطيء</button>
           <button id="wRepeat" class="ibtn" style="border-radius:12px" onclick="loopWord()" aria-label="تكرار"><i class="ms" style="font-size:18px">repeat</i></button>
         </div>
-        <div class="card"><div class="lbl2"><span>الترجمة السياقية الدقيقة</span><button onclick="copyTr()"><i class="ms" style="font-size:14px">content_copy</i>نسخ</button></div><p id="pTr"></p><p id="pLemma" class="sm2"></p></div>
+        <div class="card"><div class="lbl2"><span>المعنى السياقي والترجمة</span><button onclick="copyTr()"><i class="ms" style="font-size:14px">content_copy</i>نسخ</button></div><p id="pTr"></p><p id="pLemma" class="sm2"></p></div>
         <div class="card"><h3>المعنى والشرح</h3><p id="pExp" style="font-size:13px;line-height:1.8;white-space:pre-line"></p></div>
         <div id="exBox" class="card"><div class="lbl2 g"><span>مثال تطبيقي</span><span><button class="mini" onclick="sayEx(1)"><i class="ms" style="font-size:14px">volume_up</i>1x</button><button class="mini g" onclick="sayEx(.65)">0.65x</button></span></div><p id="pExO" class="ex"></p><p id="pExA" class="exa"></p></div>
         <div style="border-top:1px solid var(--bd);padding-top:12px;display:grid;gap:8px">
@@ -843,22 +843,20 @@ async function translateLocalText(text,lang){
 async function localHybrid(word,sent,lang){
  const w=word.replace(/^['’-]+|['’-]+$/g,'');
  const phrase=localPhrase(sent,w);
- // Keep the main field a translation of the selected word, not the whole
- // surrounding phrase. The phrase and full sentence remain explicit context.
- const wordTranslation=await translateLocalText(w,lang);
- const phraseTranslation=phrase.toLowerCase()===w.toLowerCase()
-  ?wordTranslation
-  :await translateLocalText(phrase,lang);
+ // NLLB is a sentence translator, not a word-alignment model. Translate the
+ // surrounding phrase and the full sentence; never present an isolated-word
+ // guess as if it were the context-specific meaning.
+ const phraseTranslation=await translateLocalText(phrase,lang);
  const sentenceTranslation=phrase.toLowerCase()===sent.trim().toLowerCase()
   ?phraseTranslation
   :await translateLocalText(sent,lang);
  const notes=[];
- if(phraseTranslation)notes.push(`المعنى داخل العبارة («${phrase}»): ${phraseTranslation}`);
- if(!wordTranslation)notes.push('لم ينتج النموذج مقابلاً موثوقاً للكلمة منفردة؛ راجع ترجمة العبارة لتحديد معناها.');
- notes.push('الترجمة المحلية آلية؛ وقد تحتاج الكلمات متعددة المعاني إلى مراجعة السياق.');
+ if(phraseTranslation)notes.push(`ترجمة العبارة المحيطة بالكلمة («${phrase}»): ${phraseTranslation}`);
+ notes.push('النموذج المحلي يترجم العبارات والجمل ولا يحدد مقابلاً منفصلاً للكلمة بمحاذاة دقيقة؛ استنتج معناها من العبارة والجملة المترجمتين.');
+ notes.push('الترجمة آلية وقد تحتاج الكلمات متعددة المعاني إلى مراجعة السياق.');
  return {
   source_label:'NLLB محلي — دون اتصال',
-  translation_ar:wordTranslation||phraseTranslation||'تعذر توليد ترجمة لهذه المفردة',
+  translation_ar:phraseTranslation||sentenceTranslation||'تعذر توليد ترجمة سياقية',
   explanation_ar:notes.join('\n'),
   ipa:'',
   pos_ar:lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية',
