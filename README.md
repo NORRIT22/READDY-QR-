@@ -2,30 +2,43 @@
 
 **A contextual reading and translation platform.**
 
-Readdy is a web application focused on helping readers work with English and French documents through a clean, multilingual reading interface.
+Readdy is a browser-based reader for English and French documents with Arabic contextual translation, vocabulary saving, speech, PDF/DOCX/TXT/image import, and OCR.
 
-## Highlights
+## Offline setup
 
-- Arabic-friendly right-to-left interface.
-- Reading and contextual translation workflow.
-- Document processing in the browser.
-- OCR support through Tesseract.js.
-- PDF support through PDF.js.
-- Word document support through Mammoth.js.
-- Light and dark themes.
+1. Open the published site while connected to the internet.
+2. Allow the service worker to install. If prompted by the app, reload once.
+3. Open **Translation settings** and choose **Download local translation engine**.
+4. Keep the page open until the model download and initialization finish.
+5. Use **Check offline readiness**. Then test by switching the browser to offline mode and reopening the app.
 
-## Run locally
+The app shell and supported reading assets are cached by its service worker. The local NLLB-200 model is cached separately by Transformers.js in the browser Cache API. The current reader supports English/French to Arabic translation. The model supports many more languages, but the UI does not expose all of them.
 
-Clone the repository and open `index.html` in a modern browser. Some browser features and external libraries may require a local web server and an internet connection.
+## Local translation model and license
+
+- Model: [Xenova/nllb-200-distilled-600M](https://huggingface.co/Xenova/nllb-200-distilled-600M)
+- Runtime: [Transformers.js](https://huggingface.co/docs/transformers.js)
+- Browser quantization: Q8.
+- Approximate model weight download: about 900 MB, excluding tokenizer/runtime assets; actual transfer and storage size can vary.
+- License: CC BY-NC 4.0 (non-commercial use only). Review the model card and license before commercial distribution.
+
+The model is downloaded by each user to their own browser storage. It is not bundled into the Git repository or GitHub Pages deployment.
+
+## Supported files
+
+- PDF
+- DOCX
+- TXT
+- PNG, JPG/JPEG, WEBP, BMP
+
+OCR uses Tesseract.js with English and French trained data. PDF, DOCX, OCR, fonts, and app-shell resources need to be loaded/cached once while online before offline use. Large or scanned documents may require substantial device memory.
 
 ## Privacy
 
-Process sensitive documents carefully. Do not publish private documents, credentials, or personal information in this repository.
+Local model inference runs in the browser after model download. When the local model is installed, word and sentence translation uses the local model. Before installation, the app can use external translation providers while online. Optional Gemini analysis sends text to Google when the user explicitly configures a personal API key. Do not enter shared API keys or process confidential documents unless the relevant service and privacy terms are acceptable.
 
-## Status
+## Development
 
-Under active development.
-
----
+This is a static web app. Serve it over HTTPS or localhost; opening `index.html` directly as a `file://` URL does not support service workers.
 
 Built by [NORRIT22](https://github.com/NORRIT22).
