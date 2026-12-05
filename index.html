@@ -869,7 +869,36 @@ async function checkOfflineReadiness(){
  checks.push(['Cache API',!!window.caches]);
  checks.push(['IndexedDB',!!window.indexedDB]);
  checks.push(['WebAssembly',!!window.WebAssembly]);
- let cacheKeys=[],modelFiles=0,hasEncoder=false,hasDecoder=false,hasTokenizer=false;
+
+ // Verify the actual application shell and the complete OCR runtime, not
+ // merely that Cache Storage exists.
+ const assetCacheName='readdy-offline-v5-assets';
+ const requiredAssets=[
+  './index.html','./manifest.webmanifest','./icon.svg',
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core.wasm.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd.wasm.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-lstm.wasm.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd-lstm.wasm.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core.wasm',
+  'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd.wasm',
+  'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-lstm.wasm',
+  'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd-lstm.wasm',
+  'https://tessdata.projectnaptha.com/4.0.0_best/eng.traineddata.gz',
+  'https://tessdata.projectnaptha.com/4.0.0_best/fra.traineddata.gz'
+ ];
+ let missingAssets=[];
+ try{
+  const shell=await caches.open(assetCacheName);
+  for(const url of requiredAssets)if(!await shell.match(url))missingAssets.push(url);
+ }catch{missingAssets=requiredAssets.slice()}
+ checks.push(['ملفات القراءة وOCR محفوظة دون اتصال',missingAssets.length===0]);
+
+ let cacheKeys=[],modelFiles=0,hasEncoder=false,hasDecoder=false,hasTokenizer=false,hasConfig=false,hasGenerationConfig=false;
  try{
   const cache=await caches.open('readdy-nllb-ar-v1');
   cacheKeys=(await cache.keys()).map(r=>r.url);
@@ -877,18 +906,41 @@ async function checkOfflineReadiness(){
   modelFiles=modelKeys.length;
   hasEncoder=modelKeys.some(u=>/encoder_model.*quantized.*onnx/i.test(u));
   hasDecoder=modelKeys.some(u=>/decoder_model_merged.*quantized.*onnx/i.test(u));
-  hasTokenizer=modelKeys.some(u=>/tokenizer(_config)?\.json/i.test(u));
+  hasTokenizer=modelKeys.some(u=>/tokenizer\.json/i.test(u));
+  hasConfig=modelKeys.some(u=>/config\.json/i.test(u));
+  hasGenerationConfig=modelKeys.some(u=>/generation_config\.json/i.test(u));
  }catch{}
- const completeModel=hasEncoder&&hasDecoder&&hasTokenizer;
+ const completeModel=hasEncoder&&hasDecoder&&hasTokenizer&&hasConfig&&hasGenerationConfig;
  if(localModelInstalled()&&!completeModel)store.del(LOCAL_MODEL_FLAG);
- checks.push(['ملفات نموذج NLLB مخزنة',completeModel]);
+ checks.push(['ملفات نموذج NLLB الأساسية مكتملة',completeModel]);
  checks.push(['تأكيد تنزيل النموذج',localModelInstalled()&&completeModel]);
+
+ // A real offline-only inference catches missing tokenizer/config/WASM files
+ // that a filename-only cache check cannot detect.
+ let inferenceOK=false;
+ if(completeModel&&localModelInstalled()){
+  let envRef=null,previousRemote=true;
+  try{
+   if(!transformersModule)transformersModule=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
+   envRef=transformersModule.env;
+   previousRemote=envRef.allowRemoteModels;
+   envRef.allowRemoteModels=false;
+   const pipe=await getLocalTranslator();
+   const probe=await pipe('Bonjour.',{src_lang:'fra_Latn',tgt_lang:'arb_Arab',max_new_tokens:48});
+   inferenceOK=!!probe?.[0]?.translation_text?.trim();
+  }catch(err){console.warn('Offline inference verification failed:',err)}
+  finally{if(envRef)envRef.allowRemoteModels=previousRemote}
+ }
+ checks.push(['اختبار ترجمة محلية فعلي دون تنزيل شبكي',inferenceOK]);
+
  const report=checks.map(([label,ok])=>`${ok?'✓':'✕'} ${label}`).join(' · ');
  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
- setLocalModelStatus(missing.length?'نتيجة الفحص: '+report:'جاهز مبدئياً للعمل دون اتصال: '+report,missing.length?null:100);
- if(missing.length)toast('لم تكتمل الجاهزية دون اتصال. راجع نتيجة الفحص وأعد تنزيل المحرك إذا لزم.');
- else toast('اجتاز التطبيق فحص الجاهزية الأساسي دون اتصال.');
- return {ready:missing.length===0,checks,modelFiles,hasEncoder,hasDecoder,hasTokenizer};
+ setLocalModelStatus(missing.length?'نتيجة الفحص: '+report:'اجتاز Readdy فحص الملفات واختبار الترجمة المحلية دون اتصال: '+report,missing.length?null:100);
+ if(missing.length){
+  const hint=missingAssets.length?' بعض ملفات القراءة/OCR غير موجودة في التخزين؛ افتح التطبيق متصلاً بالإنترنت ثم أعد تحميل الصفحة.':'';
+  toast('الجاهزية غير مكتملة: '+missing.join('، ')+hint);
+ }else toast('نجح اختبار الجاهزية والترجمة المحلية دون اتصال.');
+ return {ready:missing.length===0,checks,modelFiles,hasEncoder,hasDecoder,hasTokenizer,hasConfig,hasGenerationConfig,missingAssets,inferenceOK};
 }
 async function ensureOfflineController(){
  if(!('serviceWorker' in navigator))throw new Error('هذا المتصفح لا يدعم تجهيز التطبيق للعمل دون اتصال.');
