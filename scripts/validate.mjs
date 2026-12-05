@@ -118,196 +118,7 @@ const installPrompt = {
   userChoice: Promise.resolve({ outcome: 'accepted' })
 };
 const installApp = new Function(
-  'deferredInstallPrompt', '
-const backupState = { saved: [{ word: 'bonjour', lang: 'fr', translation_ar: 'مرحبا' }] };
-let persisted = '', importToast = '', refreshed = false;
-const importBackup = new Function(
-  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console', 'MAX_BACKUP_BYTES', 'MAX_VOCAB_ITEMS',
-  'return (' + importSource + ');'
-)(
-  backupState,
-  () => { persisted = JSON.stringify(backupState.saved); return true; },
-  () => {},
-  () => { refreshed = true; },
-  () => {},
-  message => { importToast = message; },
-  { warn() {} },
-  16 * 1024 * 1024,
-  5000
-);
-await importBackup({
-  size: 128,
-  text: async () => JSON.stringify({
-    format: 'readdy-vocabulary-backup',
-    version: 1,
-    vocabulary: [
-      { word: 'hello', lang: 'en', translation_ar: 'مرحبا' },
-      { word: 'BONJOUR', lang: 'fr', translation_ar: 'صباح الخير' },
-      { word: 'bonjour', lang: 'de', translation_ar: 'invalid language' },
-      { word: '', lang: 'en' }
-    ]
-  })
-});
-assert.equal(backupState.saved.length, 2, 'Backup import must merge unique supported-language words');
-assert.ok(backupState.saved.some(item => item.lang === 'en' && item.word === 'hello'), 'Backup import must add valid entries');
-assert.ok(persisted && refreshed, 'Backup import must persist and refresh the vocabulary view');
-await importBackup({ size: 2, text: async () => '{}' });
-assert.ok(importToast.includes('غير صالح'), 'Backup import must reject invalid backup files');
-
-let oversizedWasRead = false;
-importToast = '';
-await importBackup({
-  size: 16 * 1024 * 1024 + 1,
-  text: async () => { oversizedWasRead = true; return '{}'; }
-});
-assert.equal(oversizedWasRead, false, 'Oversized JSON backups must be rejected before reading their contents');
-assert.ok(importToast.includes('أكبر من 16'), 'Oversized backup must produce a size warning');
-
-const exportSource = extractFunction(html, 'function exportBackup()');
-let exportLimitToast = '', downloadAttempted = false;
-const exportBackup = new Function(
-  'S', 'toast', 'URL', 'Blob', 'document', 'setTimeout', 'MAX_BACKUP_BYTES',
-  'return (' + exportSource + ');'
-)(
-  { saved: [{ word: 'hello', lang: 'en', translation_ar: 'مرحبا' }] },
-  message => { exportLimitToast = message; },
-  {},
-  Blob,
-  { createElement: () => { downloadAttempted = true; return {}; }, body: { append() {} } },
-  () => {},
-  1
-);
-exportBackup();
-assert.equal(downloadAttempted, false, 'Oversized backup export must stop before initiating a download');
-assert.ok(exportLimitToast.includes('16 ميغابايت'), 'Oversized export must explain the limit');
-
-
-const storageFailureState = { saved: [] };
-let storageFailureToast = '';
-const importWithStorageFailure = new Function(
-  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console', 'MAX_BACKUP_BYTES', 'MAX_VOCAB_ITEMS',
-  'return (' + importSource + ');'
-)(
-  storageFailureState,
-  () => { storageFailureToast = 'تعذر حفظ المفردات في مساحة المتصفح'; return false; },
-  () => {}, () => {}, () => {},
-  message => { storageFailureToast = message; },
-  { warn() {} },
-  16 * 1024 * 1024,
-  5000
-);
-await importWithStorageFailure({
-  size: 64,
-  text: async () => JSON.stringify({
-    format: 'readdy-vocabulary-backup',
-    version: 1,
-    vocabulary: [{ word: 'test', lang: 'en', translation_ar: 'اختبار' }]
-  })
-});
-assert.ok(storageFailureToast.includes('تعذر حفظ'), 'A failed local save must not be reported as a successful restore');
-
-
-
-
-
-const normalizeSource = extractFunction(html, 'function normalizeVocabulary(items)');
-const normalizeVocabulary = new Function('MAX_VOCAB_ITEMS', 'return (' + normalizeSource + ');')(5000);
-const normalizedVocabulary = normalizeVocabulary([
-  { word: ' Hello ', lang: 'EN', translation_ar: 'مرحبا', ipa: 'x' },
-  { word: 'hello', lang: 'en', translation_ar: 'duplicate' },
-  { word: 'bonjour', lang: 'fr', translation_ar: 'صباح الخير' },
-  { word: 'ignored', lang: 'de', translation_ar: 'لغة غير مدعومة' },
-  { word: ' '.repeat(1), lang: 'en' },
-  null
-]);
-assert.equal(normalizedVocabulary.length, 2, 'Vocabulary normalization must remove invalid and duplicate entries');
-assert.equal(normalizedVocabulary[0].word, 'Hello', 'Vocabulary normalization must trim words');
-assert.equal(normalizedVocabulary[0].lang, 'en', 'Vocabulary normalization must normalize supported language codes');
-
-
-const docxTextSource = extractFunction(html, 'function docxTextOf(node)');
-const docxBlocksSource = extractFunction(html, 'function docxHtmlBlocks(markup)');
-const docxMocks = new Function(
-  'DOMParser', 'document',
-  'const docxTextOf = ' + docxTextSource + '; return ' + docxBlocksSource + ';'
-);
-class MockText {
-  constructor(value) { this.value = value; this.parent = null; }
-  get textContent() { return this.value; }
-  cloneNode() { return new MockText(this.value); }
-}
-class MockElement {
-  constructor(tag, children = [], text = '') {
-    this.tagName = tag.toUpperCase(); this.children = children; this.ownText = text; this.parent = null;
-    for (const child of children) child.parent = this;
-  }
-  get textContent() { return this.ownText + this.children.map(child => child.textContent).join(''); }
-  cloneNode(deep = false) {
-    return new MockElement(this.tagName, deep ? this.children.map(child => child.cloneNode(true)) : [], this.ownText);
-  }
-  querySelectorAll(selector) {
-    const tags = selector.split(',').map(x => x.trim().toUpperCase()), found = [];
-    const visit = node => { for (const child of node.children || []) { if (tags.includes(child.tagName)) found.push(child); visit(child); } };
-    visit(this); return found;
-  }
-  remove() { if (this.parent) this.parent.children = this.parent.children.filter(x => x !== this); }
-  replaceWith(node) {
-    if (!this.parent) return;
-    const index = this.parent.children.indexOf(this);
-    if (index >= 0) { node.parent = this.parent; this.parent.children.splice(index, 1, node); }
-  }
-}
-const textNode = value => new MockText(value);
-const el = (tag, children = [], text = '') => new MockElement(tag, children, text);
-const docxBody = el('body', [
-  el('h1', [], 'Chapter one'),
-  el('p', [], 'Opening paragraph'),
-  el('ol', [
-    el('li', [textNode('First item'), el('ul', [el('li', [], 'Nested item')])]),
-    el('li', [], 'Second item')
-  ]),
-  el('table', [el('tr', [el('th', [], 'Term'), el('td', [], 'Definition')])]),
-  el('blockquote', [el('p', [], 'Quoted words')])
-]);
-class MockDOMParser {
-  parseFromString() { return { body: docxBody }; }
-}
-const docxHtmlBlocks = docxMocks(MockDOMParser, { createTextNode: textNode });
-const extractedDocx = docxHtmlBlocks('<mock-docx/>');
-const extractedDocxText = extractedDocx.map(block => block.text).filter(Boolean);
-assert.ok(extractedDocx.some(block => block.type === 'h1' && block.text === 'Chapter one'), 'DOCX heading level must be retained');
-assert.ok(extractedDocxText.includes('Opening paragraph'), 'DOCX paragraphs must be retained');
-assert.ok(extractedDocxText.includes('1. First item') && extractedDocx.some(block => block.text === '• Nested item' && block.indent === 24), 'DOCX numbered and nested bulleted lists must be retained with hierarchy indentation');
-assert.ok(extractedDocxText.includes('Term   |   Definition'), 'DOCX table rows must be retained as readable cells');
-assert.ok(extractedDocxText.includes('“Quoted words”'), 'DOCX block quotes must be retained');
-
-const afterVocabSource = extractFunction(html, 'function afterVocab(successMessage)');
-let vocabToast = '';
-const afterVocab = new Function('saveVocab', 'updBm', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'return (' + afterVocabSource + ');')(
-  () => true, () => {}, () => {}, () => {}, () => {}, message => { vocabToast = message; }
-);
-assert.equal(afterVocab('Saved.'), true, 'Vocabulary save handler must return the persistence result');
-assert.equal(vocabToast, 'Saved.', 'Successful vocabulary mutations must be reported accurately');
-const afterVocabFailure = new Function('saveVocab', 'updBm', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'return (' + afterVocabSource + ');')(
-  () => false, () => {}, () => {}, () => {}, () => {}, message => { vocabToast = message; }
-);
-assert.equal(afterVocabFailure('Saved.'), false, 'Failed vocabulary writes must not return success');
-assert.ok(vocabToast.includes('تعذر حفظ'), 'Failed vocabulary writes must produce an accurate warning');
-
-const phraseSource = extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)');
-const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
-const localPhrase = new Function('WORD', 'return (' + phraseSource + ');')(WORD);
-const repeatedSentence = 'She saw the dog, and she saw the cat.';
-const repeatedTokens = [...repeatedSentence.matchAll(WORD)];
-const sawIndices = repeatedTokens.map((match, index) => match[0].toLowerCase() === 'saw' ? index : -1).filter(index => index >= 0);
-assert.equal(sawIndices.length, 2, 'Repeated-word test sentence must contain two occurrences');
-const firstSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[0]);
-const secondSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[1]);
-assert.notEqual(firstSawContext, secondSawContext, 'Repeated occurrences must use their own context');
-assert.ok(secondSawContext.includes('cat'), 'Second occurrence must retain its actual nearby context');
-
-console.log('Readdy validation passed: ' + inlineScripts.length + ' inline scripts, ' + ids.length + ' element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' precached remote assets.');
-, 'toast', 'console',
+  'deferredInstallPrompt', '$', 'toast', 'console',
   'return (' + installSource + ');'
 )(
   installPrompt,
@@ -319,23 +130,6 @@ await installApp();
 assert.equal(promptCount, 1, 'PWA install action must invoke the browser prompt');
 assert.equal(installButton.hidden, true, 'PWA install action must hide after the prompt is consumed');
 assert.ok(installToast.includes('بدأ تثبيت'), 'Accepted PWA installation must produce accurate feedback');
-
-
-const ingestSource = extractFunction(html, 'async function ingest(f)');
-let ingestToast = '';
-const ingest = new Function('MAX_FILE_BYTES', 'toast', 'return (' + ingestSource + ');')(
-  25 * 1024 * 1024,
-  message => { ingestToast = message; }
-);
-await ingest({ size: 25 * 1024 * 1024 + 1, name: 'large.pdf', type: 'application/pdf' });
-assert.ok(ingestToast.includes('25 ميغابايت'), 'Oversized documents must be rejected before parsing');
-ingestToast = '';
-await ingest({ size: 128, name: 'unknown.exe', type: 'application/octet-stream' });
-assert.ok(ingestToast.includes('صيغة الملف غير مدعومة'), 'Unsupported file formats must be rejected');
-assert.ok(html.includes("n.endsWith('.docx')"), 'DOCX must remain a supported input');
-assert.ok(html.includes("n.endsWith('.pdf')"), 'PDF must remain a supported input');
-assert.ok(html.includes("n.endsWith('.txt')"), 'TXT must remain a supported input');
-assert.ok(html.includes('isImage='), 'Image OCR formats must remain supported');
 
 const importSource = extractFunction(html, 'async function importBackup(file)');
 const backupState = { saved: [{ word: 'bonjour', lang: 'fr', translation_ar: 'مرحبا' }] };
@@ -524,5 +318,224 @@ const firstSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[0]);
 const secondSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[1]);
 assert.notEqual(firstSawContext, secondSawContext, 'Repeated occurrences must use their own context');
 assert.ok(secondSawContext.includes('cat'), 'Second occurrence must retain its actual nearby context');
+
+, 'toast', 'console',
+  'return (' + installSource + ');'
+)(
+  installPrompt,
+  () => installButton,
+  message => { installToast = message; },
+  { warn() {} }
+);
+await installApp();
+assert.equal(promptCount, 1, 'PWA install action must invoke the browser prompt');
+assert.equal(installButton.hidden, true, 'PWA install action must hide after the prompt is consumed');
+assert.ok(installToast.includes('بدأ تثبيت'), 'Accepted PWA installation must produce accurate feedback');
+
+
+const ingestSource = extractFunction(html, 'async function ingest(f)');
+let ingestToast = '';
+const ingest = new Function('MAX_FILE_BYTES', 'toast', 'return (' + ingestSource + ');')(
+  25 * 1024 * 1024,
+  message => { ingestToast = message; }
+);
+await ingest({ size: 25 * 1024 * 1024 + 1, name: 'large.pdf', type: 'application/pdf' });
+assert.ok(ingestToast.includes('25 ميغابايت'), 'Oversized documents must be rejected before parsing');
+ingestToast = '';
+await ingest({ size: 128, name: 'unknown.exe', type: 'application/octet-stream' });
+assert.ok(ingestToast.includes('صيغة الملف غير مدعومة'), 'Unsupported file formats must be rejected');
+assert.ok(html.includes("n.endsWith('.docx')"), 'DOCX must remain a supported input');
+assert.ok(html.includes("n.endsWith('.pdf')"), 'PDF must remain a supported input');
+assert.ok(html.includes("n.endsWith('.txt')"), 'TXT must remain a supported input');
+assert.ok(html.includes('isImage='), 'Image OCR formats must remain supported');
+
+const backupState = { saved: [{ word: 'bonjour', lang: 'fr', translation_ar: 'مرحبا' }] };
+let persisted = '', importToast = '', refreshed = false;
+const importBackup = new Function(
+  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console', 'MAX_BACKUP_BYTES', 'MAX_VOCAB_ITEMS',
+  'return (' + importSource + ');'
+)(
+  backupState,
+  () => { persisted = JSON.stringify(backupState.saved); return true; },
+  () => {},
+  () => { refreshed = true; },
+  () => {},
+  message => { importToast = message; },
+  { warn() {} },
+  16 * 1024 * 1024,
+  5000
+);
+await importBackup({
+  size: 128,
+  text: async () => JSON.stringify({
+    format: 'readdy-vocabulary-backup',
+    version: 1,
+    vocabulary: [
+      { word: 'hello', lang: 'en', translation_ar: 'مرحبا' },
+      { word: 'BONJOUR', lang: 'fr', translation_ar: 'صباح الخير' },
+      { word: 'bonjour', lang: 'de', translation_ar: 'invalid language' },
+      { word: '', lang: 'en' }
+    ]
+  })
+});
+assert.equal(backupState.saved.length, 2, 'Backup import must merge unique supported-language words');
+assert.ok(backupState.saved.some(item => item.lang === 'en' && item.word === 'hello'), 'Backup import must add valid entries');
+assert.ok(persisted && refreshed, 'Backup import must persist and refresh the vocabulary view');
+await importBackup({ size: 2, text: async () => '{}' });
+assert.ok(importToast.includes('غير صالح'), 'Backup import must reject invalid backup files');
+
+let oversizedWasRead = false;
+importToast = '';
+await importBackup({
+  size: 16 * 1024 * 1024 + 1,
+  text: async () => { oversizedWasRead = true; return '{}'; }
+});
+assert.equal(oversizedWasRead, false, 'Oversized JSON backups must be rejected before reading their contents');
+assert.ok(importToast.includes('أكبر من 16'), 'Oversized backup must produce a size warning');
+
+const exportSource = extractFunction(html, 'function exportBackup()');
+let exportLimitToast = '', downloadAttempted = false;
+const exportBackup = new Function(
+  'S', 'toast', 'URL', 'Blob', 'document', 'setTimeout', 'MAX_BACKUP_BYTES',
+  'return (' + exportSource + ');'
+)(
+  { saved: [{ word: 'hello', lang: 'en', translation_ar: 'مرحبا' }] },
+  message => { exportLimitToast = message; },
+  {},
+  Blob,
+  { createElement: () => { downloadAttempted = true; return {}; }, body: { append() {} } },
+  () => {},
+  1
+);
+exportBackup();
+assert.equal(downloadAttempted, false, 'Oversized backup export must stop before initiating a download');
+assert.ok(exportLimitToast.includes('16 ميغابايت'), 'Oversized export must explain the limit');
+
+
+const storageFailureState = { saved: [] };
+let storageFailureToast = '';
+const importWithStorageFailure = new Function(
+  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console', 'MAX_BACKUP_BYTES', 'MAX_VOCAB_ITEMS',
+  'return (' + importSource + ');'
+)(
+  storageFailureState,
+  () => { storageFailureToast = 'تعذر حفظ المفردات في مساحة المتصفح'; return false; },
+  () => {}, () => {}, () => {},
+  message => { storageFailureToast = message; },
+  { warn() {} },
+  16 * 1024 * 1024,
+  5000
+);
+await importWithStorageFailure({
+  size: 64,
+  text: async () => JSON.stringify({
+    format: 'readdy-vocabulary-backup',
+    version: 1,
+    vocabulary: [{ word: 'test', lang: 'en', translation_ar: 'اختبار' }]
+  })
+});
+assert.ok(storageFailureToast.includes('تعذر حفظ'), 'A failed local save must not be reported as a successful restore');
+
+
+
+
+
+const normalizeSource = extractFunction(html, 'function normalizeVocabulary(items)');
+const normalizeVocabulary = new Function('MAX_VOCAB_ITEMS', 'return (' + normalizeSource + ');')(5000);
+const normalizedVocabulary = normalizeVocabulary([
+  { word: ' Hello ', lang: 'EN', translation_ar: 'مرحبا', ipa: 'x' },
+  { word: 'hello', lang: 'en', translation_ar: 'duplicate' },
+  { word: 'bonjour', lang: 'fr', translation_ar: 'صباح الخير' },
+  { word: 'ignored', lang: 'de', translation_ar: 'لغة غير مدعومة' },
+  { word: ' '.repeat(1), lang: 'en' },
+  null
+]);
+assert.equal(normalizedVocabulary.length, 2, 'Vocabulary normalization must remove invalid and duplicate entries');
+assert.equal(normalizedVocabulary[0].word, 'Hello', 'Vocabulary normalization must trim words');
+assert.equal(normalizedVocabulary[0].lang, 'en', 'Vocabulary normalization must normalize supported language codes');
+
+
+const docxTextSource = extractFunction(html, 'function docxTextOf(node)');
+const docxBlocksSource = extractFunction(html, 'function docxHtmlBlocks(markup)');
+const docxMocks = new Function(
+  'DOMParser', 'document',
+  'const docxTextOf = ' + docxTextSource + '; return ' + docxBlocksSource + ';'
+);
+class MockText {
+  constructor(value) { this.value = value; this.parent = null; }
+  get textContent() { return this.value; }
+  cloneNode() { return new MockText(this.value); }
+}
+class MockElement {
+  constructor(tag, children = [], text = '') {
+    this.tagName = tag.toUpperCase(); this.children = children; this.ownText = text; this.parent = null;
+    for (const child of children) child.parent = this;
+  }
+  get textContent() { return this.ownText + this.children.map(child => child.textContent).join(''); }
+  cloneNode(deep = false) {
+    return new MockElement(this.tagName, deep ? this.children.map(child => child.cloneNode(true)) : [], this.ownText);
+  }
+  querySelectorAll(selector) {
+    const tags = selector.split(',').map(x => x.trim().toUpperCase()), found = [];
+    const visit = node => { for (const child of node.children || []) { if (tags.includes(child.tagName)) found.push(child); visit(child); } };
+    visit(this); return found;
+  }
+  remove() { if (this.parent) this.parent.children = this.parent.children.filter(x => x !== this); }
+  replaceWith(node) {
+    if (!this.parent) return;
+    const index = this.parent.children.indexOf(this);
+    if (index >= 0) { node.parent = this.parent; this.parent.children.splice(index, 1, node); }
+  }
+}
+const textNode = value => new MockText(value);
+const el = (tag, children = [], text = '') => new MockElement(tag, children, text);
+const docxBody = el('body', [
+  el('h1', [], 'Chapter one'),
+  el('p', [], 'Opening paragraph'),
+  el('ol', [
+    el('li', [textNode('First item'), el('ul', [el('li', [], 'Nested item')])]),
+    el('li', [], 'Second item')
+  ]),
+  el('table', [el('tr', [el('th', [], 'Term'), el('td', [], 'Definition')])]),
+  el('blockquote', [el('p', [], 'Quoted words')])
+]);
+class MockDOMParser {
+  parseFromString() { return { body: docxBody }; }
+}
+const docxHtmlBlocks = docxMocks(MockDOMParser, { createTextNode: textNode });
+const extractedDocx = docxHtmlBlocks('<mock-docx/>');
+const extractedDocxText = extractedDocx.map(block => block.text).filter(Boolean);
+assert.ok(extractedDocx.some(block => block.type === 'h1' && block.text === 'Chapter one'), 'DOCX heading level must be retained');
+assert.ok(extractedDocxText.includes('Opening paragraph'), 'DOCX paragraphs must be retained');
+assert.ok(extractedDocxText.includes('1. First item') && extractedDocx.some(block => block.text === '• Nested item' && block.indent === 24), 'DOCX numbered and nested bulleted lists must be retained with hierarchy indentation');
+assert.ok(extractedDocxText.includes('Term   |   Definition'), 'DOCX table rows must be retained as readable cells');
+assert.ok(extractedDocxText.includes('“Quoted words”'), 'DOCX block quotes must be retained');
+
+const afterVocabSource = extractFunction(html, 'function afterVocab(successMessage)');
+let vocabToast = '';
+const afterVocab = new Function('saveVocab', 'updBm', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'return (' + afterVocabSource + ');')(
+  () => true, () => {}, () => {}, () => {}, () => {}, message => { vocabToast = message; }
+);
+assert.equal(afterVocab('Saved.'), true, 'Vocabulary save handler must return the persistence result');
+assert.equal(vocabToast, 'Saved.', 'Successful vocabulary mutations must be reported accurately');
+const afterVocabFailure = new Function('saveVocab', 'updBm', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'return (' + afterVocabSource + ');')(
+  () => false, () => {}, () => {}, () => {}, () => {}, message => { vocabToast = message; }
+);
+assert.equal(afterVocabFailure('Saved.'), false, 'Failed vocabulary writes must not return success');
+assert.ok(vocabToast.includes('تعذر حفظ'), 'Failed vocabulary writes must produce an accurate warning');
+
+const phraseSource = extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)');
+const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+const localPhrase = new Function('WORD', 'return (' + phraseSource + ');')(WORD);
+const repeatedSentence = 'She saw the dog, and she saw the cat.';
+const repeatedTokens = [...repeatedSentence.matchAll(WORD)];
+const sawIndices = repeatedTokens.map((match, index) => match[0].toLowerCase() === 'saw' ? index : -1).filter(index => index >= 0);
+assert.equal(sawIndices.length, 2, 'Repeated-word test sentence must contain two occurrences');
+const firstSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[0]);
+const secondSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[1]);
+assert.notEqual(firstSawContext, secondSawContext, 'Repeated occurrences must use their own context');
+assert.ok(secondSawContext.includes('cat'), 'Second occurrence must retain its actual nearby context');
+
+console.log('Readdy validation passed: ' + inlineScripts.length + ' inline scripts, ' + ids.length + ' element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' precached remote assets.');
 
 console.log('Readdy validation passed: ' + inlineScripts.length + ' inline scripts, ' + ids.length + ' element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' precached remote assets.');
