@@ -49,9 +49,15 @@ DOCX parsing first attempts to retain heading levels, paragraphs, numbered/bulle
 
 OCR uses Tesseract.js with English and French trained data. PDF, DOCX, OCR, fonts, and app-shell resources need to be loaded/cached once while online before offline use. Large or scanned documents may require substantial device memory.
 
+## Translation engine preference
+
+The default **Balanced** mode uses the online translation providers while connected and the two local OptimaMT models while offline. Choose **Local-first** in Translation settings to keep selected text on-device whenever both models are installed, even while online. In either mode, an explicitly configured Gemini key takes priority while connected; if online providers fail, downloaded local models are attempted before the built-in dictionary fallback.
+
+Changing the mode is saved in this browser. Local-first requires both language models to be downloaded and to pass the offline inference check. If they are missing, Readdy uses online providers temporarily when connected.
+
 ## Privacy
 
-Local OptimaMT inference runs in the browser after both models are downloaded. Before installation, the selected word, nearby phrase, and sentence are sent to online translation providers when connected. If a local model fails while the device is online, the app may fall back to those providers. Optional Gemini analysis uses `gemini-3.5-flash-lite` and sends the selected word and its sentence to Google only when the user explicitly configures a personal API key. The key is kept in the current browser session, not in the site files. Do not enter shared API keys or process confidential documents unless the relevant service and privacy terms are acceptable.
+Local OptimaMT inference runs in the browser after both models are downloaded. In Balanced mode, the selected word, nearby phrase, and sentence are sent to online translation providers while connected; in Local-first mode they are processed by the downloaded local model instead. When an online request fails, Readdy attempts local inference if the models are installed. Optional Gemini analysis uses `gemini-3.5-flash-lite` and sends the selected word and its sentence to Google only when the user explicitly configures a personal API key. The key is kept in the current browser session, not in the site files. Do not enter shared API keys or process confidential documents unless the relevant service and privacy terms are acceptable.
 
 ## Development
 
