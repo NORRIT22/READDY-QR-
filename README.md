@@ -12,7 +12,7 @@ Readdy is a browser-based reader for English and French documents with Arabic co
 4. Keep the page open until the model download and initialization finish.
 5. Use **Check offline readiness**. Then test by switching the browser to offline mode and reopening the app.
 
-The app shell and supported reading assets are cached by its service worker. The local NLLB-200 model is cached separately by Transformers.js in the browser Cache API. The current reader supports English/French to Arabic translation. The model supports many more languages, but the UI does not expose all of them.
+The app shell and supported reading assets are cached by its service worker. The local NLLB-200 model is cached separately by Transformers.js in the browser Cache API. The current reader supports English/French to Arabic translation. The model supports many more languages, but the UI does not expose all of them. The readiness check verifies the active service-worker cache version, the expected OCR/runtime assets, the model files, and an actual local inference rather than only checking whether storage APIs exist.
 
 ## Local translation model and license
 
@@ -22,7 +22,7 @@ The app shell and supported reading assets are cached by its service worker. The
 - Approximate model weight download: about 900 MB, excluding tokenizer/runtime assets; actual transfer and storage size can vary.
 - License: CC BY-NC 4.0 (non-commercial use only). Review the model card and license before commercial distribution.
 
-The model is downloaded by each user to their own browser storage. It is not bundled into the Git repository or GitHub Pages deployment.
+The model is downloaded by each user to their own browser storage. It is not bundled into the Git repository or GitHub Pages deployment. Browser storage can be cleared or evicted by the browser or the user, so keep the readiness check available and repeat the download if the model files are removed.
 
 ## Supported files
 
