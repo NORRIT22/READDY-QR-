@@ -1001,7 +1001,10 @@ async function checkOfflineReadiness(){
  let missingAssets=[];
  try{
   const shell=await caches.open(assetCacheName);
-  for(const url of requiredAssets)if(!await shell.match(url)&&!await caches.match(url))missingAssets.push(url);
+  for(const asset of requiredAssets){
+   const url=new URL(asset,location.href).href;
+   if(!await shell.match(url)&&!await caches.match(url))missingAssets.push(asset);
+  }
  }catch{missingAssets=requiredAssets.slice()}
  checks.push(['ملفات القراءة وOCR محفوظة دون اتصال',missingAssets.length===0]);
 
