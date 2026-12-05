@@ -26,6 +26,10 @@ The model is downloaded by each user to their own browser storage. It is not bun
 
 ## Vocabulary backup and accessibility
 
+- JSON backups are limited to 16 MB and 5,000 entries. The app checks the generated backup size before downloading it; use CSV when a very large vocabulary needs spreadsheet export.
+- Existing valid saved entries are normalized on startup. Imports merge without replacing existing entries and clearly report duplicates or entries skipped at the maximum capacity.
+- Each rendered page contributes one tab stop to the word reader. Use the arrow keys to move between words, Home/End to jump within a page, and Enter/Space to open a word.
+
 - Export the saved vocabulary as a portable JSON backup and restore it later from the vocabulary drawer. Import validates the backup format, limits file size and entry count, filters unsupported languages, and merges entries without overwriting existing words.
 - CSV export remains available for spreadsheets.
 - Selectable words can be activated by mouse, Enter, or Space from the keyboard. Visible focus styling is provided for keyboard navigation.
