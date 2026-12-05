@@ -263,7 +263,7 @@ const extractedDocx = docxHtmlBlocks('<mock-docx/>');
 const extractedDocxText = extractedDocx.map(block => block.text).filter(Boolean);
 assert.ok(extractedDocx.some(block => block.type === 'h1' && block.text === 'Chapter one'), 'DOCX heading level must be retained');
 assert.ok(extractedDocxText.includes('Opening paragraph'), 'DOCX paragraphs must be retained');
-assert.ok(extractedDocxText.includes('1. First item') && extractedDocxText.includes('  • Nested item'), 'DOCX numbered and nested bulleted lists must be retained');
+assert.ok(extractedDocxText.includes('1. First item') && extractedDocx.some(block => block.text === '• Nested item' && block.indent === 24), 'DOCX numbered and nested bulleted lists must be retained with hierarchy indentation');
 assert.ok(extractedDocxText.includes('Term   |   Definition'), 'DOCX table rows must be retained as readable cells');
 assert.ok(extractedDocxText.includes('“Quoted words”'), 'DOCX block quotes must be retained');
 
