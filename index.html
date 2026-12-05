@@ -1182,17 +1182,25 @@ function repeatUI(){$('wRepeat').classList.toggle('on',Speech.loop==='word');$('
 
 /* ---------- vocabulary ---------- */
 const isBm=w=>S.saved.some(x=>String(x.word||'').toLowerCase()===w.toLowerCase()&&x.lang===S.sel?.lang);
-const saveVocab=()=>{const ok=store.set(K.vocab,JSON.stringify(S.saved));if(!ok)toast('تعذر حفظ المفردات في مساحة المتصفح؛ صدّر نسخة احتياطية لتجنب فقدانها.');return ok};
+const saveVocab=()=>store.set(K.vocab,JSON.stringify(S.saved));
 function syncBm(){const s=new Set(S.saved.filter(w=>w.lang===S.lang).map(w=>String(w.word||'').toLowerCase()));document.querySelectorAll('.wt').forEach(x=>x.classList.toggle('bm',s.has(x.dataset.w)))}
 function updBm(){if(!S.sel)return;const b=isBm(S.sel.word);$('bmBtn').classList.toggle('on',b);$('bmIcon').textContent=b?'bookmark_added':'bookmark_add';$('bmIcon').classList.toggle('fill',b)}
 function updBadge(){const n=S.saved.length;$('vCount').textContent=n;$('badge').textContent=n;$('badge').hidden=!n}
-function afterVocab(){saveVocab();updBm();updBadge();renderVocab();syncBm()}
-function toggleBookmark(){if(!S.sel)return;const i=S.saved.findIndex(w=>w.word.toLowerCase()===S.sel.word.toLowerCase()&&w.lang===S.sel.lang);
- if(i>=0){S.saved.splice(i,1);toast('تمت إزالة الكلمة من المحفوظات')}
- else{if(S.saved.length>=MAX_VOCAB_ITEMS){toast('بلغت المفردات الحد الأقصى (5000). صدّر نسخة احتياطية قبل إضافة المزيد.');return}
-  const d=S.sel,word=String(d.word||'').trim();if(!word||word.length>160){toast('لا يمكن حفظ هذه المفردة لأن طولها يتجاوز الحد المسموح.');return}
-  S.saved.unshift({word,lang:d.lang,ipa:String(d.ipa||'').slice(0,100),translation_ar:String(d.translation_ar||'').slice(0,2000),pos_ar:String(d.pos_ar||'').slice(0,160)});toast('تم حفظ الكلمة في المفردات')}
- afterVocab()}
+function afterVocab(successMessage){
+ const persisted=saveVocab();updBm();updBadge();renderVocab();syncBm();
+ toast(persisted?successMessage:'تعذر حفظ التغييرات في مساحة المتصفح؛ صدّر نسخة احتياطية لتجنب فقدانها.');
+ return persisted;
+}
+function toggleBookmark(){
+ if(!S.sel)return;
+ const i=S.saved.findIndex(w=>w.word.toLowerCase()===S.sel.word.toLowerCase()&&w.lang===S.sel.lang);
+ if(i>=0){S.saved.splice(i,1);afterVocab('تمت إزالة الكلمة من المحفوظات');return}
+ if(S.saved.length>=MAX_VOCAB_ITEMS){toast('بلغت المفردات الحد الأقصى (5000). صدّر نسخة احتياطية قبل إضافة المزيد.');return}
+ const d=S.sel,word=String(d.word||'').trim();
+ if(!word||word.length>160){toast('لا يمكن حفظ هذه المفردة لأن طولها يتجاوز الحد المسموح.');return}
+ S.saved.unshift({word,lang:d.lang,ipa:String(d.ipa||'').slice(0,100),translation_ar:String(d.translation_ar||'').slice(0,2000),pos_ar:String(d.pos_ar||'').slice(0,160)});
+ afterVocab('تم حفظ الكلمة في المفردات');
+}
 function drawer(o){$('drawer').classList.toggle('open',!!o);$('drawer').inert=!o;$('bdrop').classList.toggle('open',!!o);if(o)renderVocab()}
 function renderVocab(){const q=$('vsearch').value.trim().toLowerCase(),l=$('vlist'),it=S.saved.filter(x=>String(x.word||'').toLowerCase().includes(q)||String(x.translation_ar||'').includes(q));
  if(!it.length){l.innerHTML=`<div class="none"><i class="ms" style="font-size:30px;opacity:.5">bookmark_border</i><p>${S.saved.length?'لا توجد نتائج مطابقة':'لا توجد كلمات محفوظة'}</p></div>`;return}
@@ -1202,7 +1210,7 @@ function renderVocab(){const q=$('vsearch').value.trim().toLowerCase(),l=$('vlis
 
 $('vlist').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
  if(b.dataset.a==='say')Speech.speak(b.dataset.w,b.dataset.l);
- else{S.saved=S.saved.filter(w=>!(w.word.toLowerCase()===b.dataset.w.toLowerCase()&&w.lang===b.dataset.l));afterVocab()}
+ else{S.saved=S.saved.filter(w=>!(w.word.toLowerCase()===b.dataset.w.toLowerCase()&&w.lang===b.dataset.l));afterVocab('تم حذف الكلمة من المفردات')}
 });
 
 function exportBackup(){
