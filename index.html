@@ -945,7 +945,8 @@ async function checkOfflineReadiness(){
  ];
  let missingAssets=[];
  try{
-  for(const url of requiredAssets)if(!await caches.match(url))missingAssets.push(url);
+  const shell=await caches.open(assetCacheName);
+  for(const url of requiredAssets)if(!await shell.match(url)&&!await caches.match(url))missingAssets.push(url);
  }catch{missingAssets=requiredAssets.slice()}
  checks.push(['ملفات القراءة وOCR محفوظة دون اتصال',missingAssets.length===0]);
 
@@ -1044,6 +1045,7 @@ async function onWord(el,word,sent,toks,sIdx){
  // A previously downloaded model is preferred, but its failure must never
  // disable the online engines while the device is connected.
  if(localModelInstalled()){
+  if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
   showSkel(true);
   try{
    const a=await localHybrid(word,sent,lang,toks.indexOf(el));
