@@ -91,8 +91,8 @@ assert.ok(html.includes('.wt:focus-visible'), 'Visible keyboard focus style miss
 assert.ok(html.includes("const firstWord=body.querySelector('.wt');if(firstWord)firstWord.tabIndex=0"), 'Word reader needs roving tabindex');
 assert.ok(html.includes('models/gemini-3.5-flash-lite:generateContent'), 'Gemini Flash-Lite model ID missing');
 assert.ok(!html.includes('models/gemini-2.5-flash:generateContent'), 'Obsolete Gemini model ID remains');
-assert.ok(html.includes('addEventListener(\\'online\\''), 'Online state listener missing');
-assert.ok(html.includes('addEventListener(\\'offline\\''), 'Offline state listener missing');
+assert.ok(html.includes("addEventListener('online'"), 'Online state listener missing');
+assert.ok(html.includes("addEventListener('offline'"), 'Offline state listener missing');
 
 function extractFunction(source, signature) {
   const start = source.indexOf(signature);
