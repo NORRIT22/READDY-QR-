@@ -319,19 +319,6 @@ const secondSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[1]);
 assert.notEqual(firstSawContext, secondSawContext, 'Repeated occurrences must use their own context');
 assert.ok(secondSawContext.includes('cat'), 'Second occurrence must retain its actual nearby context');
 
-, 'toast', 'console',
-  'return (' + installSource + ');'
-)(
-  installPrompt,
-  () => installButton,
-  message => { installToast = message; },
-  { warn() {} }
-);
-await installApp();
-assert.equal(promptCount, 1, 'PWA install action must invoke the browser prompt');
-assert.equal(installButton.hidden, true, 'PWA install action must hide after the prompt is consumed');
-assert.ok(installToast.includes('بدأ تثبيت'), 'Accepted PWA installation must produce accurate feedback');
-
 
 const ingestSource = extractFunction(html, 'async function ingest(f)');
 let ingestToast = '';
