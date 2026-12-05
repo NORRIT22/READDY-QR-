@@ -204,7 +204,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
   <div class="mh"><span>منصة القراءة الذكية • Readdy</span><button class="ibtn sm" onclick="closeWelcome()" aria-label="إغلاق"><i class="ms">close</i></button></div>
   <div class="mb">
     <div class="feat"><i class="ms">psychology</i><div><b>ترجمة سياقية دقيقة</b><small>تحليل معنى الكلمة داخل الجملة والعبارة المحيطة لتقديم ترجمة عربية طبيعية ودقيقة.</small></div></div>
-    <div class="feat"><i class="ms">description</i><div><b>مطابقة تامة للنص الأصلي</b><small>استخراج نصوص PDF وDOCX وTXT والصور بنفس التموضع والأسطر وعلامات الترقيم دون أي تعديل.</small></div></div>
+    <div class="feat"><i class="ms">description</i><div><b>استخراج منظم للمستندات</b><small>قراءة PDF وDOCX وTXT والصور، مع الحفاظ على النص والفقرات وعلامات الترقيم قدر الإمكان. قد يختلف تنسيق بعض الملفات بحسب بنيتها وجودة المسح.</small></div></div>
     <div class="feat"><i class="ms">record_voice_over</i><div><b>نطق صوتي وحقيبة مفردات</b><small>استماع بسرعات متعددة وتصدير كلماتك المحفوظة.</small></div></div>
     <button class="btn pri lg" style="justify-content:center" onclick="closeWelcome()">الدخول إلى مساحة القراءة</button>
     <label style="display:flex;gap:8px;justify-content:center;align-items:center;cursor:pointer"><input id="noWelcome" type="checkbox">عدم إظهار هذه البطاقة مجدداً</label>
@@ -235,8 +235,29 @@ const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v6'
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const session={get(k,d=''){try{const v=sessionStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 function loadSessionGemKey(){const active=session.get(K.gem,'');const legacy=store.get(K.gem,'');if(!active&&legacy)session.set(K.gem,legacy);if(legacy)store.del(K.gem);return active||legacy||''}
+const MAX_VOCAB_ITEMS=5000,MAX_BACKUP_BYTES=16*1024*1024,MAX_TRANSLATIONS=150;
+function normalizeVocabulary(items){
+ const output=[],seen=new Set();
+ for(const item of Array.isArray(items)?items:[]){
+  if(!item||typeof item!=='object')continue;
+  const word=String(item.word||'').trim(),lang=String(item.lang||'').toLowerCase();
+  if(!word||word.length>160||!['en','fr'].includes(lang))continue;
+  const key=lang+'::'+word.toLowerCase();if(seen.has(key))continue;seen.add(key);
+  output.push({word,lang,ipa:String(item.ipa||'').slice(0,100),translation_ar:String(item.translation_ar||'').slice(0,2000),pos_ar:String(item.pos_ar||'').slice(0,160)});
+  if(output.length>=MAX_VOCAB_ITEMS)break;
+ }
+ return output;
+}
 const S={title:'',pages:[],recs:[],override:'auto',lang:'en',size:18,activeEl:null,toks:[],selIdx:-1,sel:null,req:0,cache:new Map(),saved:[],gem:loadSessionGemKey(),io:null};
-try{const v=JSON.parse(store.get(K.vocab,'[]'));if(Array.isArray(v))S.saved=v;Object.entries(JSON.parse(store.get(K.cache,'{}'))).forEach(([k,v])=>S.cache.set(k,v))}catch{}
+try{S.saved=normalizeVocabulary(JSON.parse(store.get(K.vocab,'[]')))}catch{}
+try{
+ const savedCache=JSON.parse(store.get(K.cache,'{}'));
+ if(savedCache&&typeof savedCache==='object'&&!Array.isArray(savedCache)){
+  Object.entries(savedCache).slice(-MAX_TRANSLATIONS).forEach(([key,value])=>{
+   if(typeof key==='string'&&value&&typeof value==='object'&&['en','fr'].includes(value.lang)&&typeof value.word==='string'&&typeof value.translation_ar==='string')S.cache.set(key,value);
+  });
+ }
+}catch{}
 
 /* ---------- built-in function-word lexicon: word|translation|pos|lemma ---------- */
 const LEX={fr:{},en:{}};
@@ -509,7 +530,7 @@ function splitSentences(text){
  const out=[],re=/[.!?…]+["'»”)\]]*\s*/g;let last=0,m;
  while((m=re.exec(p))){const end=m.index+m[0].length;if(!/\s$/.test(m[0])&&end<p.length)continue;out.push(p.slice(last,end));last=end}
  if(last<p.length)out.push(p.slice(last));return out.map(s=>s.split(N).join('.'))}
-function openDoc(title,pages){progress(false);
+function openDoc(title,pages){Speech.stop();progress(false);
  if(!pages.some(p=>p.blocks.some(b=>b.text.trim().length>0))){toast('لا يوجد نص قابل للقراءة في هذا الملف.');return}
  S.title=title;S.pages=pages;S.recs=[];S.sel=null;S.selIdx=-1;S.lang=detect(pages.slice(0,6).flatMap(p=>p.blocks.map(b=>b.text)).join(' '));$('langSel').value=S.override;Speech.fill(S.lang);
  pages.forEach((pg,pi)=>pg.blocks.forEach(b=>{
@@ -535,12 +556,29 @@ function renderPage(pi){const a=$('pages').children[pi];if(!a||a.dataset.done)re
   if(!b.sents||!b.sents.length){el.textContent=b.text;body.append(el);return}
   b.sents.forEach(({raw,id})=>{const rec=S.recs[id];rec.tokens=[];let last=0;
    for(const m of raw.matchAll(WORD)){const w=m[0];if(m.index>last)el.append(raw.slice(last,m.index));
-    const s=document.createElement('span');s.className='wt'+(saved.has(w.toLowerCase())?' bm':'');s.textContent=w;s.dataset.s=id;s.dataset.w=w.toLowerCase();s.setAttribute('role','button');s.setAttribute('aria-label','ترجمة '+w);s.tabIndex=0;rec.tokens.push(s);el.append(s);last=m.index+w.length}
+    const s=document.createElement('span');s.className='wt'+(saved.has(w.toLowerCase())?' bm':'');s.textContent=w;s.dataset.s=id;s.dataset.w=w.toLowerCase();s.setAttribute('role','button');s.setAttribute('aria-label','ترجمة '+w);s.tabIndex=-1;rec.tokens.push(s);el.append(s);last=m.index+w.length}
    if(last<raw.length)el.append(raw.slice(last))});
   body.append(el);
- })}
-$('pages').addEventListener('click',e=>{const t=e.target.closest('.wt');if(!t)return;const id=+t.dataset.s;onWord(t,t.textContent,S.recs[id].text,S.recs[id].tokens,id)});
-$('pages').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('.wt');if(!t)return;e.preventDefault();const id=+t.dataset.s;onWord(t,t.textContent,S.recs[id].text,S.recs[id].tokens,id)});
+ });
+ const firstWord=body.querySelector('.wt');if(firstWord)firstWord.tabIndex=0;
+}
+function activateWordToken(t){
+ if(!t)return;
+ const sheet=t.closest('.sheet');sheet?.querySelectorAll('.wt').forEach(x=>x.tabIndex=x===t?0:-1);
+ const id=+t.dataset.s,rec=S.recs[id];if(rec)onWord(t,t.textContent,rec.text,rec.tokens,id);
+}
+$('pages').addEventListener('click',e=>{const t=e.target.closest('.wt');if(t)activateWordToken(t)});
+$('pages').addEventListener('keydown',e=>{
+ const t=e.target.closest('.wt');if(!t)return;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();activateWordToken(t);return}
+ const sheet=t.closest('.sheet');if(!sheet)return;
+ const words=[...sheet.querySelectorAll('.wt')],current=words.indexOf(t);let next=-1;
+ if(e.key==='ArrowRight')next=Math.min(words.length-1,current+1);
+ else if(e.key==='ArrowLeft')next=Math.max(0,current-1);
+ else if(e.key==='Home')next=0;
+ else if(e.key==='End')next=words.length-1;
+ if(next>=0&&next!==current){e.preventDefault();t.tabIndex=-1;words[next].tabIndex=0;words[next].focus()}
+});
 function jumpPage(v){const n=Math.max(1,Math.min(S.pages.length,parseInt(v,10)||1));$('jump').value=n;$('doc-page-'+n)?.scrollIntoView({behavior:'smooth',block:'start'})}
 function setFont(m){document.documentElement.style.setProperty('--df',m==='serif'?"'Literata',Georgia,serif":"'Inter',system-ui,sans-serif");$('fSerif').classList.toggle('on',m==='serif');$('fSans').classList.toggle('on',m!=='serif')}
 function setSize(d){S.size=Math.min(24,Math.max(14,S.size+d));$('fSize').textContent=S.size+'px';document.documentElement.style.setProperty('--fs',S.size+'px')}
@@ -907,8 +945,7 @@ async function checkOfflineReadiness(){
  ];
  let missingAssets=[];
  try{
-  const shell=await caches.open(assetCacheName);
-  for(const url of requiredAssets)if(!await shell.match(url))missingAssets.push(url);
+  for(const url of requiredAssets)if(!await caches.match(url))missingAssets.push(url);
  }catch{missingAssets=requiredAssets.slice()}
  checks.push(['ملفات القراءة وOCR محفوظة دون اتصال',missingAssets.length===0]);
 
@@ -1000,8 +1037,9 @@ function rememberTranslation(key,rec){
 async function onWord(el,word,sent,toks,sIdx){
  S.activeEl?.classList.remove('act');hl(toks);el.classList.add('act');S.activeEl=el;S.selIdx=sIdx;if(Speech.loop)Speech.stop();openPanel();
  if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:'smooth'})}
- const lang=S.lang,low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,''),req=++S.req,hit=LEX[lang][low];
- const key=`${lang}::${low}::${sent}`;
+ const lang=S.lang,low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,''),req=++S.req,hit=LEX[lang][low],occurrenceIndex=Math.max(0,toks.indexOf(el));
+ const key=`${lang}::${low}::${sent}::${occurrenceIndex}`,legacyKey=`${lang}::${low}::${sent}`;
+ if(!S.cache.has(key)&&toks.filter(x=>x.textContent.toLowerCase()===low).length===1&&S.cache.has(legacyKey))rememberTranslation(key,S.cache.get(legacyKey));
 
  // A previously downloaded model is preferred, but its failure must never
  // disable the online engines while the device is connected.
@@ -1087,7 +1125,10 @@ function updBm(){if(!S.sel)return;const b=isBm(S.sel.word);$('bmBtn').classList.
 function updBadge(){const n=S.saved.length;$('vCount').textContent=n;$('badge').textContent=n;$('badge').hidden=!n}
 function afterVocab(){saveVocab();updBm();updBadge();renderVocab();syncBm()}
 function toggleBookmark(){if(!S.sel)return;const i=S.saved.findIndex(w=>w.word.toLowerCase()===S.sel.word.toLowerCase()&&w.lang===S.sel.lang);
- if(i>=0){S.saved.splice(i,1);toast('تمت إزالة الكلمة من المحفوظات')}else{const d=S.sel;S.saved.unshift({word:d.word,lang:d.lang,ipa:d.ipa||'',translation_ar:d.translation_ar,pos_ar:d.pos_ar||''});toast('تم حفظ الكلمة في المفردات')}afterVocab()}
+ if(i>=0){S.saved.splice(i,1);toast('تمت إزالة الكلمة من المحفوظات')}
+ else{if(S.saved.length>=MAX_VOCAB_ITEMS){toast('بلغت المفردات الحد الأقصى (5000). صدّر نسخة احتياطية قبل إضافة المزيد.');return}
+  const d=S.sel;S.saved.unshift({word:d.word,lang:d.lang,ipa:d.ipa||'',translation_ar:d.translation_ar,pos_ar:d.pos_ar||''});toast('تم حفظ الكلمة في المفردات')}
+ afterVocab()}
 function drawer(o){$('drawer').classList.toggle('open',!!o);$('drawer').inert=!o;$('bdrop').classList.toggle('open',!!o);if(o)renderVocab()}
 function renderVocab(){const q=$('vsearch').value.trim().toLowerCase(),l=$('vlist'),it=S.saved.filter(x=>String(x.word||'').toLowerCase().includes(q)||String(x.translation_ar||'').includes(q));
  if(!it.length){l.innerHTML=`<div class="none"><i class="ms" style="font-size:30px;opacity:.5">bookmark_border</i><p>${S.saved.length?'لا توجد نتائج مطابقة':'لا توجد كلمات محفوظة'}</p></div>`;return}
@@ -1108,11 +1149,11 @@ function exportBackup(){
 }
 async function importBackup(file){
  if(!file)return;
- if(file.size>2*1024*1024){toast('ملف النسخة الاحتياطية أكبر من 2 ميغابايت.');return}
+ if(file.size>MAX_BACKUP_BYTES){toast('ملف النسخة الاحتياطية أكبر من 16 ميغابايت.');return}
  try{
   const data=JSON.parse(await file.text());
   if(data?.format!=='readdy-vocabulary-backup'||data?.version!==1||!Array.isArray(data.vocabulary))throw new Error('invalid');
-  if(data.vocabulary.length>5000)throw new Error('limit');
+  if(data.vocabulary.length>MAX_VOCAB_ITEMS)throw new Error('limit');
   const clean=[];
   for(const item of data.vocabulary){
    const word=String(item?.word||'').trim(),lang=String(item?.lang||'').toLowerCase();
@@ -1121,11 +1162,19 @@ async function importBackup(file){
   }
   if(!clean.length)throw new Error('empty');
   const merged=new Map(S.saved.map(x=>[String(x.lang).toLowerCase()+'::'+String(x.word).toLowerCase(),x]));
-  let added=0;
-  for(const item of clean){const key=item.lang+'::'+item.word.toLowerCase();if(!merged.has(key)){merged.set(key,item);added++}}
-  S.saved=[...merged.values()].slice(0,5000);
+  let added=0,duplicates=0,limitSkipped=0;
+  for(const item of clean){
+   const key=item.lang+'::'+item.word.toLowerCase();
+   if(merged.has(key)){duplicates++;continue}
+   if(merged.size>=MAX_VOCAB_ITEMS){limitSkipped++;continue}
+   merged.set(key,item);added++;
+  }
+  S.saved=[...merged.values()];
   const persisted=saveVocab();updBadge();renderVocab();syncBm();
-  if(persisted)toast('اكتمل الاستيراد: أضيفت '+added+' كلمة، وتم الاحتفاظ بالمفردات الموجودة.');
+  if(persisted){
+   const skipped=limitSkipped?' لم تُضف '+limitSkipped+' كلمة لأن الحد الأقصى 5000 كلمة قد بُلغ.':'';
+   toast('اكتمل الاستيراد: أضيفت '+added+' كلمة، وتُركت '+duplicates+' مكررة.'+skipped);
+  }
  }catch(err){
   console.warn('Vocabulary backup import failed:',err);
   toast(err.message==='limit'?'النسخة تحتوي على عدد يتجاوز الحد (5000).':err.message==='empty'?'لا توجد مفردات صالحة في الملف.':'ملف النسخة الاحتياطية غير صالح أو تالف.');
