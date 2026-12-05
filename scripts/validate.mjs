@@ -45,6 +45,8 @@ assert.ok(html.includes('async function localHybrid'), 'Local contextual transla
 assert.ok(html.includes('translateLocalText(phrase,lang)'), 'Local translation must process the selected word in its surrounding phrase');
 assert.ok(html.includes('translation_ar:phraseTranslation||sentenceTranslation'), 'Local translation must not present an isolated-word guess as contextual output');
 assert.ok(sw.includes('req.mode === "navigate"'), 'Service worker must refresh navigation responses from the network');
+assert.ok(sw.includes('return cached || fresh || Response.error()'), 'A failed navigation response must fall back to the last good cached app shell');
+assert.ok(sw.includes('"./icon-maskable.svg"'), 'The offline shell must cache the maskable PWA icon');
 
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
 assert.ok(html.includes('function docxHtmlBlocks(markup)'), 'DOCX structured content extraction is missing');
