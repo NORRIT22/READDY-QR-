@@ -226,8 +226,9 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
   <div class="mh"><span>إعدادات محرك الترجمة</span><button class="ibtn sm" onclick="show('apiModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
   <div class="mb">
     <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محركان محليان متخصصان — الإنجليزية والفرنسية إلى العربية</b><small>تنزيل محركي OptimaMT/OPUS‑MT بصيغة ONNX: نحو 122 ميغابايت للإنجليزية و119 ميغابايت للفرنسية (نحو 241 ميغابايت إجمالاً بحسب أحجام الملفات الحالية). نزّل المحركين مرة واحدة؛ بعد ذلك تُترجم العبارات والجمل محلياً دون إرسال النص إلى خدمات الترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل المحركين المحليين</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل المحركين بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">اترك مساحة حرة لا تقل عن 600 ميغابايت قبل التنزيل، واستخدم Chrome أو Edge حديثاً واتصالاً مستقراً. قد يختلف حجم التنزيل الفعلي بحسب الملفات التي يحتفظ بها المتصفح. يتطلب تشغيل ONNX ذاكرة تشغيل كافية؛ يوصى بحاسوب بذاكرة RAM سعتها 8 غيغابايت. الأوزان مرخّصة بـ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. الإسناد المطلوب: <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-ar" target="_blank" rel="noopener noreferrer">Helsinki-NLP / OPUS-MT</a> و<a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT</a> (تصدير ONNX وتعديلات فك الترميز).</small><small style="display:block;margin-top:4px">النماذج: <a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT English → Arabic</a> · <a href="https://huggingface.co/OptimaMT/fr-ar" target="_blank" rel="noopener noreferrer">OptimaMT French → Arabic</a>.</small></div></div>
-    <b style="color:var(--tx)">محرك الترجمة المحلي هو الخيار الأساسي بعد تنزيله. قبل ذلك تُرسل الكلمة والعبارة والجملة المحددة إلى مزودي الترجمة الشبكيين. وإذا تعذّر المحرك المحلي أثناء الاتصال بالإنترنت فقد يعود التطبيق إلى الترجمة الشبكية.</b>
-    <span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
+    <b style="color:var(--tx)">المحركات المحلية لا ترسل النصوص إلى أي خدمة. اختر أدناه بين الترجمة الشبكية عند الاتصال (أعلى مرونة) أو المحلية أولاً (أعلى خصوصية). قبل تنزيل المحركات، تُرسل الكلمة والعبارة والجملة المحددة إلى مزودي الترجمة الشبكيين. وعند تعذّر الترجمة المختارة يمكن استخدام المحرك البديل أثناء الاتصال.</b>
+    <label style="display:grid;gap:6px"><b style="color:var(--tx)">طريقة اختيار محرك الترجمة</b><select id="translationModeSel" onchange="setTranslationMode(this.value)" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:10px"><option value="balanced">متوازن — استخدم الإنترنت عند الاتصال، والمحلي عند انقطاعه</option><option value="local">محلي أولاً — حافظ على خصوصية النصوص حتى أثناء الاتصال</option></select><small>إعداد «محلي أولاً» يتطلب تنزيل المحركين. إذا لم يكونا جاهزين، يستعمل التطبيق الترجمة الشبكية مؤقتاً عند الاتصال.</small></label>
+<span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
     <input id="gemKey" type="password" dir="ltr" placeholder="مفتاح Gemini الشخصي" autocomplete="off">
     <small style="color:var(--sub)">تنبيه أمني: لأن Readdy يعمل حالياً من المتصفح دون خادم وسيط، يُرسل المفتاح من المتصفح مباشرة إلى Google. لا تضع مفتاحاً مشتركاً.</small>
   </div>
@@ -238,7 +239,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v6',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1'};
+const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v6',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const session={get(k,d=''){try{const v=sessionStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 function loadSessionGemKey(){const active=session.get(K.gem,'');const legacy=store.get(K.gem,'');if(!active&&legacy)session.set(K.gem,legacy);if(legacy)store.del(K.gem);return active||legacy||''}
@@ -255,7 +256,7 @@ function normalizeVocabulary(items){
  }
  return output;
 }
-const S={title:'',pages:[],recs:[],override:'auto',lang:'en',size:18,activeEl:null,toks:[],selIdx:-1,sel:null,req:0,cache:new Map(),saved:[],gem:loadSessionGemKey(),io:null};
+const S={title:'',pages:[],recs:[],override:'auto',lang:'en',size:18,activeEl:null,toks:[],selIdx:-1,sel:null,req:0,cache:new Map(),saved:[],gem:loadSessionGemKey(),translationMode:store.get(K.mode,'balanced')==='local'?'local':'balanced',io:null};
 try{S.saved=normalizeVocabulary(JSON.parse(store.get(K.vocab,'[]')))}catch{}
 try{
  const savedCache=JSON.parse(store.get(K.cache,'{}'));
@@ -388,11 +389,18 @@ did|فعل (في الماضي)|فعل مساعد (do)|do`);
 /* ---------- theme / modals / toast ---------- */
 function setThemeIcon(){$('themeIcon').textContent=document.documentElement.classList.contains('dark')?'light_mode':'dark_mode'}
 function toggleTheme(){const d=document.documentElement.classList.toggle('dark');store.set(K.theme,d?'dark':'light');setThemeIcon()}
-function show(id,o){$(id).hidden=!o;if(o){const f=$(id).querySelector('textarea,input[type=password]');f&&setTimeout(()=>{if(id==='apiModal')$('gemKey').value=S.gem;f.focus()},50)}}
+function show(id,o){$(id).hidden=!o;if(o){const f=$(id).querySelector('textarea,input[type=password]');if(id==='apiModal'){$('gemKey').value=S.gem;$('translationModeSel').value=S.translationMode}f&&setTimeout(()=>f.focus(),50)}}
 function openWelcome(f){if(!f&&store.get(K.wel)==='true')return;$('noWelcome').checked=store.get(K.wel)==='true';$('welcomeModal').hidden=false}
 function closeWelcome(){$('noWelcome').checked?store.set(K.wel,'true'):store.del(K.wel);$('welcomeModal').hidden=true}
 let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
 
+function setTranslationMode(value){
+ const mode=value==='local'?'local':'balanced';
+ if(!store.set(K.mode,mode)){$('translationModeSel').value=S.translationMode;toast('تعذر حفظ إعداد محرك الترجمة في المتصفح.');return}
+ S.translationMode=mode;
+ toast(mode==='local'?'تم اختيار المحرك المحلي أولاً.':'تم اختيار الترجمة الشبكية عند توفر الاتصال.');
+}
+ 
 /* ---------- speech ---------- */
 const Speech={voices:[],uri:'',rate:1,playing:false,paused:false,idx:0,loop:null,timer:null,sid:0,
 init(){if(!('speechSynthesis' in window))return;const l=()=>{const v=speechSynthesis.getVoices()||[];if(v.length){this.voices=v;this.fill(S.lang)}};l();speechSynthesis.onvoiceschanged=l;setTimeout(l,600)},
@@ -1134,11 +1142,12 @@ async function onWord(el,word,sent,toks,sIdx){
  const lang=S.lang,low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,''),req=++S.req,hit=LEX[lang][low],occurrenceIndex=Math.max(0,toks.indexOf(el));
  const key=`${lang}::${low}::${sent}::${occurrenceIndex}`,legacyKey=`${lang}::${low}::${sent}`;
  const preferGemini=S.gem.trim().length>10&&navigator.onLine;
+ const preferLocal=S.translationMode==='local'&&localModelInstalled()&&!preferGemini;
  if(!S.cache.has(key)&&toks.filter(x=>x.textContent.toLowerCase()===low).length===1&&S.cache.has(legacyKey))rememberTranslation(key,S.cache.get(legacyKey));
 
  // A previously downloaded model is preferred, but its failure must never
  // disable the online engines while the device is connected.
- if(localModelInstalled()&&!preferGemini){
+ if(localModelInstalled()&&(!navigator.onLine||preferLocal)&&!preferGemini){
   if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
   showSkel(true);
   try{
@@ -1175,7 +1184,8 @@ async function onWord(el,word,sent,toks,sIdx){
 
  // Online-first before the local OPUS models are installed: Google Translate, Lingva and
  // MyMemory are tried in sequence; optional Gemini is used when configured.
- if(S.cache.has(key)&&(!preferGemini||S.cache.get(key)?.source_label==='Gemini AI')){renderPanel(S.cache.get(key));return}
+ const cached=S.cache.get(key),cachedLocal=String(cached?.source_label||'').includes('OptimaMT المحلي');
+ if(cached&&(!preferGemini||cached.source_label==='Gemini AI')&&!(navigator.onLine&&S.translationMode==='balanced'&&cachedLocal)){renderPanel(cached);return}
  showSkel(true);
  try{
   let a;
