@@ -973,6 +973,20 @@ async function localHybrid(word,sent,lang,tokenIndex=-1){
   sentence_ar:sentenceTranslation
  };
 }
+function localModelCacheStatus(cacheKeys,modelId){
+ const modelKeys=cacheKeys.filter(url=>String(url).toLowerCase().includes(String(modelId).toLowerCase()));
+ return {
+  files:modelKeys.length,
+  encoder:modelKeys.some(url=>/encoder_model_quantized\.onnx/i.test(url)),
+  decoder:modelKeys.some(url=>/decoder_model_merged_quantized\.onnx/i.test(url)),
+  tokenizer:modelKeys.some(url=>/tokenizer\.json/i.test(url)),
+  config:modelKeys.some(url=>/config\.json/i.test(url)),
+  generationConfig:modelKeys.some(url=>/generation_config\.json/i.test(url))
+ };
+}
+function localModelCacheReady(status){
+ return !!(status&&status.encoder&&status.decoder&&status.tokenizer&&status.config&&status.generationConfig);
+}
 async function checkOfflineReadiness(){
  const checks=[];
  checks.push(['اتصال آمن',location.protocol==='https:'||location.hostname==='localhost']);
@@ -1024,19 +1038,8 @@ async function checkOfflineReadiness(){
   cacheKeys=(await cache.keys()).map(r=>r.url);
   modelFiles=cacheKeys.length;
  }catch{}
- for(const lang of ['en','fr']){
-  const repoPart=LOCAL_MODEL_IDS[lang].toLowerCase();
-  const modelKeys=cacheKeys.filter(url=>url.toLowerCase().includes(repoPart));
-  pairStatus[lang]={
-   files:modelKeys.length,
-   encoder:modelKeys.some(url=>/encoder_model_quantized\.onnx/i.test(url)),
-   decoder:modelKeys.some(url=>/decoder_model_merged_quantized\.onnx/i.test(url)),
-   tokenizer:modelKeys.some(url=>/tokenizer\.json/i.test(url)),
-   config:modelKeys.some(url=>/config\.json/i.test(url)),
-   generationConfig:modelKeys.some(url=>/generation_config\.json/i.test(url))
-  };
- }
- const modelReady=lang=>{const m=pairStatus[lang];return !!(m&&m.encoder&&m.decoder&&m.tokenizer&&m.config&&m.generationConfig)};
+ for(const lang of ['en','fr'])pairStatus[lang]=localModelCacheStatus(cacheKeys,LOCAL_MODEL_IDS[lang]);
+ const modelReady=lang=>localModelCacheReady(pairStatus[lang]);
  const completeModel=modelReady('en')&&modelReady('fr');
  if(localModelInstalled()&&!completeModel)store.del(LOCAL_MODEL_FLAG);
  checks.push(['ملفات محرك الإنجليزية إلى العربية مكتملة',modelReady('en')]);
