@@ -1121,8 +1121,8 @@ async function importBackup(file){
   let added=0;
   for(const item of clean){const key=item.lang+'::'+item.word.toLowerCase();if(!merged.has(key)){merged.set(key,item);added++}}
   S.saved=[...merged.values()].slice(0,5000);
-  saveVocab();updBadge();renderVocab();syncBm();
-  toast('اكتمل الاستيراد: أضيفت '+added+' كلمة، وتم الاحتفاظ بالمفردات الموجودة.');
+  const persisted=saveVocab();updBadge();renderVocab();syncBm();
+  if(persisted)toast('اكتمل الاستيراد: أضيفت '+added+' كلمة، وتم الاحتفاظ بالمفردات الموجودة.');
  }catch(err){
   console.warn('Vocabulary backup import failed:',err);
   toast(err.message==='limit'?'النسخة تحتوي على عدد يتجاوز الحد (5000).':err.message==='empty'?'لا توجد مفردات صالحة في الملف.':'ملف النسخة الاحتياطية غير صالح أو تالف.');
