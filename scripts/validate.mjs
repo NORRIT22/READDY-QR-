@@ -42,6 +42,16 @@ assert.ok(html.includes('translation_ar:phraseTranslation||sentenceTranslation')
 assert.ok(sw.includes('req.mode === "navigate"'), 'Service worker must refresh navigation responses from the network');
 
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
+assert.ok(html.includes('occurrenceIndex=Math.max(0,toks.indexOf(el))'), 'Translation cache keys must distinguish repeated word occurrences');
+assert.ok(html.includes('const key=`${lang}::${low}::${sent}::${occurrenceIndex}`'), 'Occurrence index must be part of the translation cache key');
+assert.ok(html.includes('function normalizeVocabulary(items)'), 'Persisted vocabulary must be normalized before use');
+assert.ok(html.includes('MAX_VOCAB_ITEMS=5000'), 'Vocabulary storage must have a bounded entry count');
+assert.ok(html.includes('MAX_BACKUP_BYTES=16*1024*1024'), 'Backup import size limit must match the supported backup format');
+assert.ok(html.includes('const firstWord=body.querySelector(\'.wt\');if(firstWord)firstWord.tabIndex=0'), 'Only the first word on a page should enter the tab order');
+assert.ok(html.includes("if(e.key==='ArrowRight')next="), 'Keyboard users must be able to move between words');
+assert.ok(html.includes('!await caches.match(url)'), 'Offline readiness must include runtime-cached resources');
+assert.ok(html.includes('if(S.cache.has(key)){renderPanel(S.cache.get(key));return}'), 'Downloaded local translation results should be reused from cache');
+
 assert.ok(html.includes('toks.indexOf(el)'), 'Context selection must use the exact clicked word occurrence');
 assert.ok(html.includes('function localPhrase(sent,w,tokenIndex=-1)'), 'Occurrence-aware contextual phrase extraction is missing');
 assert.ok(html.includes('function rememberTranslation(key,rec)'), 'Bounded translation cache helper is missing');
@@ -79,7 +89,7 @@ const importSource = extractFunction(html, 'async function importBackup(file)');
 const backupState = { saved: [{ word: 'bonjour', lang: 'fr', translation_ar: 'مرحبا' }] };
 let persisted = '', importToast = '', refreshed = false;
 const importBackup = new Function(
-  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console',
+  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console', 'MAX_BACKUP_BYTES', 'MAX_VOCAB_ITEMS',
   'return (' + importSource + ');'
 )(
   backupState,
@@ -88,7 +98,9 @@ const importBackup = new Function(
   () => { refreshed = true; },
   () => {},
   message => { importToast = message; },
-  { warn() {} }
+  { warn() {} },
+  16 * 1024 * 1024,
+  5000
 );
 await importBackup({
   size: 128,
@@ -112,14 +124,16 @@ assert.ok(importToast.includes('غير صالح'), 'Backup import must reject in
 const storageFailureState = { saved: [] };
 let storageFailureToast = '';
 const importWithStorageFailure = new Function(
-  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console',
+  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console', 'MAX_BACKUP_BYTES', 'MAX_VOCAB_ITEMS',
   'return (' + importSource + ');'
 )(
   storageFailureState,
   () => { storageFailureToast = 'تعذر حفظ المفردات في مساحة المتصفح'; return false; },
   () => {}, () => {}, () => {},
   message => { storageFailureToast = message; },
-  { warn() {} }
+  { warn() {} },
+  16 * 1024 * 1024,
+  5000
 );
 await importWithStorageFailure({
   size: 64,
@@ -133,6 +147,21 @@ assert.ok(storageFailureToast.includes('تعذر حفظ'), 'A failed local save 
 
 
 
+
+
+const normalizeSource = extractFunction(html, 'function normalizeVocabulary(items)');
+const normalizeVocabulary = new Function('MAX_VOCAB_ITEMS', 'return (' + normalizeSource + ');')(5000);
+const normalizedVocabulary = normalizeVocabulary([
+  { word: ' Hello ', lang: 'EN', translation_ar: 'مرحبا', ipa: 'x' },
+  { word: 'hello', lang: 'en', translation_ar: 'duplicate' },
+  { word: 'bonjour', lang: 'fr', translation_ar: 'صباح الخير' },
+  { word: 'ignored', lang: 'de', translation_ar: 'لغة غير مدعومة' },
+  { word: ' '.repeat(1), lang: 'en' },
+  null
+]);
+assert.equal(normalizedVocabulary.length, 2, 'Vocabulary normalization must remove invalid and duplicate entries');
+assert.equal(normalizedVocabulary[0].word, 'Hello', 'Vocabulary normalization must trim words');
+assert.equal(normalizedVocabulary[0].lang, 'en', 'Vocabulary normalization must normalize supported language codes');
 
 const phraseSource = extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)');
 const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
