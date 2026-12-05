@@ -225,7 +225,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 <div id="apiModal" class="modal" hidden><div class="mbox">
   <div class="mh"><span>إعدادات محرك الترجمة</span><button class="ibtn sm" onclick="show('apiModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
   <div class="mb">
-    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محرك ترجمة عصبي محلي — يعمل دون إنترنت</b><small>تنزيل نموذج NLLB متعدد اللغات إلى جهازك (نحو 900 ميغابايت لنسخة Q8، وقد يختلف الحجم). يدعم النموذج 196 لغة؛ ويتيح Readdy حالياً الترجمة من الإنجليزية والفرنسية إلى العربية. بعد اكتمال التنزيل تعمل ترجمة الكلمات والعبارات والجمل محلياً دون إرسال النصوص إلى أي خدمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل محرك الترجمة المحلي</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل النموذج بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">يتطلب نحو 900 ميغابايت للتنزيل ومساحة حرة 1.5 غيغابايت على الأقل، إضافة إلى ذاكرة تشغيل كبيرة (يوصى بحاسوب بذاكرة RAM سعتها 8 غيغابايت أو أكثر). استخدم Chrome أو Edge حديثاً واتصالاً مستقراً، وأبقِ الصفحة مفتوحة حتى يكتمل التنزيل. النموذج مرخّص للاستخدام غير التجاري فقط (CC BY-NC 4.0).</small></div></div>
+    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محركان محليان متخصصان — الإنجليزية والفرنسية إلى العربية</b><small>تنزيل محركي OptimaMT/OPUS‑MT بصيغة ONNX: نحو 122 ميغابايت للإنجليزية و119 ميغابايت للفرنسية (نحو 241 ميغابايت إجمالاً بحسب أحجام الملفات الحالية). نزّل المحركين مرة واحدة؛ بعد ذلك تُترجم العبارات والجمل محلياً دون إرسال النص إلى خدمات الترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل المحركين المحليين</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل المحركين بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">اترك مساحة حرة لا تقل عن 600 ميغابايت قبل التنزيل، واستخدم Chrome أو Edge حديثاً واتصالاً مستقراً. قد يختلف حجم التنزيل الفعلي بحسب الملفات التي يحتفظ بها المتصفح. يتطلب تشغيل ONNX ذاكرة تشغيل كافية؛ يوصى بحاسوب بذاكرة RAM سعتها 8 غيغابايت. ترخيص أوزان النموذجين CC BY 4.0 مع وجوب الإسناد.</small><small style="display:block;margin-top:4px">النماذج: <a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT English → Arabic</a> · <a href="https://huggingface.co/OptimaMT/fr-ar" target="_blank" rel="noopener noreferrer">OptimaMT French → Arabic</a>.</small></div></div>
     <b style="color:var(--tx)">محرك الترجمة المحلي هو الخيار الأساسي بعد تنزيله. قبل ذلك تُرسل الكلمة والعبارة والجملة المحددة إلى مزودي الترجمة الشبكيين. وإذا تعذّر المحرك المحلي أثناء الاتصال بالإنترنت فقد يعود التطبيق إلى الترجمة الشبكية.</b>
     <span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
     <input id="gemKey" type="password" dir="ltr" placeholder="مفتاح Gemini الشخصي" autocomplete="off">
@@ -897,66 +897,72 @@ async function gemini(word,sent,lang,key){
  return JSON.parse(d.candidates[0].content.parts[0].text)
 }
 
-/* ---------- on-device multilingual contextual translation ---------- */
-const LOCAL_MODEL_ID='Xenova/nllb-200-distilled-600M';
-const LOCAL_MODEL_FLAG='readdy_nllb_local_model_ready_v1';
-let localTranslator=null,localTranslatorPromise=null,transformersModule=null;
+/* ---------- on-device English/French to Arabic translation ---------- */
+const LOCAL_MODEL_IDS={en:'OptimaMT/en-ar',fr:'OptimaMT/fr-ar'};
+const LOCAL_MODEL_FLAG='readdy_opus_ar_pair_ready_v1';
+const LEGACY_NLLB_FLAG='readdy_nllb_local_model_ready_v1';
+const LOCAL_MODEL_CACHE='readdy-opus-ar-v1';
+const LEGACY_NLLB_CACHE='readdy-nllb-ar-v1';
+let localTranslators={en:null,fr:null},localTranslatorPromises={en:null,fr:null},transformersModule=null;
 function localModelInstalled(){return store.get(LOCAL_MODEL_FLAG)==='true'}
 function setLocalModelStatus(message,progress=null){
  const s=$('localModelStatus'),p=$('localModelProgress');
  if(s)s.textContent=message;
  if(p){p.hidden=progress===null;if(progress!==null)p.value=Math.max(0,Math.min(100,progress))}
 }
-async function getLocalTranslator(){
- if(localTranslator)return localTranslator;
- if(!localTranslatorPromise){
-  localTranslatorPromise=(async()=>{
+async function getLocalTranslator(lang){
+ if(!LOCAL_MODEL_IDS[lang])throw new Error('لغة المحرك المحلي غير مدعومة.');
+ if(localTranslators[lang])return localTranslators[lang];
+ if(!localTranslatorPromises[lang]){
+  localTranslatorPromises[lang]=(async()=>{
    if(!transformersModule)transformersModule=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
    const {env,pipeline}=transformersModule;
    env.useBrowserCache=true;
    env.useWasmCache=true;
-   env.cacheKey='readdy-nllb-ar-v1';
-   const pipe=await pipeline('translation',LOCAL_MODEL_ID,{
+   env.cacheKey=LOCAL_MODEL_CACHE;
+   const label=lang==='fr'?'الفرنسية':'الإنجليزية';
+   const pipe=await pipeline('translation',LOCAL_MODEL_IDS[lang],{
     device:'wasm',
-    dtype:{encoder_model:'q8',decoder_model_merged:'q8'},
+    dtype:'q8',
+    session_options:{extra:{session:{disable_quant_qdq:'1'}}},
     progress_callback:e=>{
      if(e.status==='progress'){
       const pct=Number.isFinite(e.progress)?Math.round(e.progress):0;
-      setLocalModelStatus(`تنزيل ملفات النموذج: ${e.file||'ملف'} — ${pct}%`,pct);
-     }else if(e.status==='download')setLocalModelStatus(`بدء تنزيل: ${e.file||'ملف النموذج'}`,0);
-     else if(e.status==='done')setLocalModelStatus(`تم تنزيل: ${e.file||'أحد ملفات النموذج'}`,100);
-     else if(e.status==='ready')setLocalModelStatus('تهيئة محرك الترجمة المحلي...',100);
+      setLocalModelStatus(label+' — تنزيل '+(e.file||'ملف النموذج')+': '+pct+'%',pct);
+     }else if(e.status==='download')setLocalModelStatus(label+' — بدء تنزيل '+(e.file||'ملف النموذج'),0);
+     else if(e.status==='done')setLocalModelStatus(label+' — تم تنزيل '+(e.file||'أحد الملفات'),100);
+     else if(e.status==='ready')setLocalModelStatus('تهيئة محرك '+label+'...',100);
     }
    });
-   localTranslator=pipe;
+   localTranslators[lang]=pipe;
    return pipe;
-  })().catch(err=>{localTranslatorPromise=null;throw err});
+  })().catch(err=>{localTranslatorPromises[lang]=null;throw err});
  }
- return localTranslatorPromise;
+ return localTranslatorPromises[lang];
 }
 async function translateLocalText(text,lang){
  const input=String(text||'').trim();
  if(!input)return '';
- const pipe=await getLocalTranslator();
- const result=await pipe(input,{src_lang:lang==='fr'?'fra_Latn':'eng_Latn',tgt_lang:'arb_Arab',max_new_tokens:256});
+ const pipe=await getLocalTranslator(lang);
+ // OPUS-MT Marian checkpoints require the Arabic target token on every input.
+ const result=await pipe('>>ara<< '+input,{max_new_tokens:256});
  return result?.[0]?.translation_text?.trim()||'';
 }
 async function localHybrid(word,sent,lang,tokenIndex=-1){
  const w=word.replace(/^['’-]+|['’-]+$/g,'');
  const phrase=localPhrase(sent,w,tokenIndex);
- // NLLB is a sentence translator, not a word-alignment model. Translate the
- // surrounding phrase and the full sentence; never present an isolated-word
- // guess as if it were the context-specific meaning.
+ // OPUS-MT translates the surrounding phrase and complete sentence; it does
+ // not return word-level alignment, so the UI never invents a token mapping.
  const phraseTranslation=await translateLocalText(phrase,lang);
  const sentenceTranslation=phrase.toLowerCase()===sent.trim().toLowerCase()
   ?phraseTranslation
   :await translateLocalText(sent,lang);
  const notes=[];
- if(phraseTranslation)notes.push(`ترجمة العبارة المحيطة بالكلمة («${phrase}»): ${phraseTranslation}`);
- notes.push('النموذج المحلي يترجم العبارات والجمل ولا يحدد مقابلاً منفصلاً للكلمة بمحاذاة دقيقة؛ استنتج معناها من العبارة والجملة المترجمتين.');
+ if(phraseTranslation)notes.push('ترجمة العبارة المحيطة بالكلمة («'+phrase+'»): '+phraseTranslation);
+ notes.push('المحرك المحلي يترجم العبارات والجمل ولا يحدد مقابلاً منفصلاً للكلمة بمحاذاة دقيقة؛ استنتج معناها من العبارة والجملة المترجمتين.');
  notes.push('الترجمة آلية وقد تحتاج الكلمات متعددة المعاني إلى مراجعة السياق.');
  return {
-  source_label:'NLLB محلي — دون اتصال',
+  source_label:'OptimaMT المحلي — دون اتصال',
   translation_ar:phraseTranslation||sentenceTranslation||'تعذر توليد ترجمة سياقية',
   explanation_ar:notes.join('\n'),
   ipa:'',
@@ -1011,40 +1017,55 @@ async function checkOfflineReadiness(){
  }catch{missingAssets=requiredAssets.slice()}
  checks.push(['ملفات القراءة وOCR محفوظة دون اتصال',missingAssets.length===0]);
 
- let cacheKeys=[],modelFiles=0,hasEncoder=false,hasDecoder=false,hasTokenizer=false,hasConfig=false,hasGenerationConfig=false;
+ const pairStatus={en:null,fr:null};
+ let cacheKeys=[],modelFiles=0;
  try{
-  const cache=await caches.open('readdy-nllb-ar-v1');
+  const cache=await caches.open(LOCAL_MODEL_CACHE);
   cacheKeys=(await cache.keys()).map(r=>r.url);
-  const modelKeys=cacheKeys.filter(u=>u.toLowerCase().includes('xenova/nllb-200-distilled-600m'));
-  modelFiles=modelKeys.length;
-  hasEncoder=modelKeys.some(u=>/encoder_model.*quantized.*onnx/i.test(u));
-  hasDecoder=modelKeys.some(u=>/decoder_model_merged.*quantized.*onnx/i.test(u));
-  hasTokenizer=modelKeys.some(u=>/tokenizer\.json/i.test(u));
-  hasConfig=modelKeys.some(u=>/config\.json/i.test(u));
-  hasGenerationConfig=modelKeys.some(u=>/generation_config\.json/i.test(u));
+  modelFiles=cacheKeys.length;
  }catch{}
- const completeModel=hasEncoder&&hasDecoder&&hasTokenizer&&hasConfig&&hasGenerationConfig;
+ for(const lang of ['en','fr']){
+  const repoPart=LOCAL_MODEL_IDS[lang].toLowerCase();
+  const modelKeys=cacheKeys.filter(url=>url.toLowerCase().includes(repoPart));
+  pairStatus[lang]={
+   files:modelKeys.length,
+   encoder:modelKeys.some(url=>/encoder_model_quantized\.onnx/i.test(url)),
+   decoder:modelKeys.some(url=>/decoder_model_merged_quantized\.onnx/i.test(url)),
+   tokenizer:modelKeys.some(url=>/tokenizer\.json/i.test(url)),
+   config:modelKeys.some(url=>/config\.json/i.test(url)),
+   generationConfig:modelKeys.some(url=>/generation_config\.json/i.test(url))
+  };
+ }
+ const modelReady=lang=>{const m=pairStatus[lang];return !!(m&&m.encoder&&m.decoder&&m.tokenizer&&m.config&&m.generationConfig)};
+ const completeModel=modelReady('en')&&modelReady('fr');
  if(localModelInstalled()&&!completeModel)store.del(LOCAL_MODEL_FLAG);
- checks.push(['ملفات نموذج NLLB الأساسية مكتملة',completeModel]);
- checks.push(['تأكيد تنزيل النموذج',localModelInstalled()&&completeModel]);
+ checks.push(['ملفات محرك الإنجليزية إلى العربية مكتملة',modelReady('en')]);
+ checks.push(['ملفات محرك الفرنسية إلى العربية مكتملة',modelReady('fr')]);
+ checks.push(['حالة المحركين المحليين محفوظة',localModelInstalled()&&completeModel]);
 
- // A real offline-only inference catches missing tokenizer/config/WASM files
- // that a filename-only cache check cannot detect.
- let inferenceOK=false;
- if(completeModel&&localModelInstalled()){
-  let envRef=null,previousRemote=true;
+ // Verify both translators with remote model downloads explicitly disabled.
+ let inferenceOK=false,englishProbe='',frenchProbe='',envRef=null,previousRemote=true;
+ if(completeModel){
   try{
    if(!transformersModule)transformersModule=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
    envRef=transformersModule.env;
    previousRemote=envRef.allowRemoteModels;
    envRef.allowRemoteModels=false;
-   const pipe=await getLocalTranslator();
-   const probe=await pipe('Bonjour.',{src_lang:'fra_Latn',tgt_lang:'arb_Arab',max_new_tokens:48});
-   inferenceOK=!!probe?.[0]?.translation_text?.trim();
-  }catch(err){console.warn('Offline inference verification failed:',err)}
+   const enPipe=await getLocalTranslator('en');
+   const enResult=await enPipe('>>ara<< Hello.',{max_new_tokens:48});
+   englishProbe=enResult?.[0]?.translation_text?.trim()||'';
+   const frPipe=await getLocalTranslator('fr');
+   const frResult=await frPipe('>>ara<< Bonjour.',{max_new_tokens:48});
+   frenchProbe=frResult?.[0]?.translation_text?.trim()||'';
+   inferenceOK=!!englishProbe&&!!frenchProbe;
+   if(inferenceOK&&!store.set(LOCAL_MODEL_FLAG,'true'))inferenceOK=false;
+  }catch(err){console.warn('Offline OPUS inference verification failed:',err)}
   finally{if(envRef)envRef.allowRemoteModels=previousRemote}
  }
- checks.push(['اختبار ترجمة محلية فعلي دون تنزيل شبكي',inferenceOK]);
+ checks.push(['ترجمة إنجليزية فعلية دون اتصال',!!englishProbe]);
+ checks.push(['ترجمة فرنسية فعلية دون اتصال',!!frenchProbe]);
+ checks.push(['اختبار المحركين المحليين دون اتصال',inferenceOK]);
+ if(inferenceOK)store.del(LEGACY_NLLB_FLAG);
 
  const report=checks.map(([label,ok])=>`${ok?'✓':'✕'} ${label}`).join(' · ');
  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
@@ -1053,7 +1074,7 @@ async function checkOfflineReadiness(){
   const hint=missingAssets.length?' بعض ملفات القراءة/OCR غير موجودة في التخزين؛ افتح التطبيق متصلاً بالإنترنت ثم أعد تحميل الصفحة.':'';
   toast('الجاهزية غير مكتملة: '+missing.join('، ')+hint);
  }else toast('نجح اختبار الجاهزية والترجمة المحلية دون اتصال.');
- return {ready:missing.length===0,checks,modelFiles,hasEncoder,hasDecoder,hasTokenizer,hasConfig,hasGenerationConfig,missingAssets,inferenceOK};
+ return {ready:missing.length===0,checks,modelFiles,pairStatus,missingAssets,inferenceOK,englishProbe,frenchProbe};
 }
 async function ensureOfflineController(){
  if(!('serviceWorker' in navigator))throw new Error('هذا المتصفح لا يدعم تجهيز التطبيق للعمل دون اتصال.');
@@ -1068,31 +1089,36 @@ async function ensureOfflineController(){
  if(!navigator.serviceWorker.controller)throw new Error('أعد تحميل صفحة Readdy مرة واحدة ثم أعد تنزيل المحرك لضمان حفظ ملفات التشغيل دون اتصال.');
 }
 async function downloadLocalTranslator(){
- if(!navigator.onLine){setLocalModelStatus('اتصل بالإنترنت أولاً لتنزيل النموذج.');return}
+ if(!navigator.onLine){setLocalModelStatus('اتصل بالإنترنت أولاً لتنزيل المحركين.');return}
  const b=$('localModelBtn');if(b)b.disabled=true;
- setLocalModelStatus('التحقق من مساحة التخزين وتهيئة التنزيل...',0);
+ setLocalModelStatus('التحقق من مساحة التخزين وتهيئة تنزيل المحركين...',0);
  try{
   await ensureOfflineController();
   try{await navigator.storage?.persist?.()}catch{}
   if(navigator.storage?.estimate){
    const estimate=await navigator.storage.estimate();
    const free=(estimate.quota||0)-(estimate.usage||0);
-   if(free>0&&free<1500*1024*1024)throw new Error('نوصي بتوفير 1.5 غيغابايت على الأقل من المساحة الحرة لتجنب فشل تنزيل النموذج أو تخزينه.');
+   if(free>0&&free<600*1024*1024)throw new Error('اترك مساحة حرة لا تقل عن 600 ميغابايت لتنزيل المحركين وملفات التشغيل.');
   }
-  await getLocalTranslator();
-  setLocalModelStatus('اكتمل التنزيل؛ يجري الآن اختبار الترجمة الفعلية...',100);
-  const smokeTranslation=await translateLocalText('Bonjour.','fr');
-  if(!smokeTranslation)throw new Error('تم تنزيل ملفات النموذج، لكن اختبار الترجمة لم يُنتج نتيجة. أعد المحاولة بعد التحقق من الذاكرة والاتصال.');
-  if(!store.set(LOCAL_MODEL_FLAG,'true'))throw new Error('اكتمل اختبار النموذج، لكن تعذر حفظ حالة الجاهزية في المتصفح. تحقق من مساحة التخزين ثم أعد المحاولة.');
-  setLocalModelStatus('نجح اختبار الترجمة الفعلية. المحرك المحلي جاهز.',100);
-  toast('نجح اختبار النموذج؛ أصبح محرك الترجمة المحلي جاهزاً للعمل دون إنترنت.');
+  await getLocalTranslator('en');
+  await getLocalTranslator('fr');
+  setLocalModelStatus('اكتمل تنزيل الملفات؛ يجري اختبار الترجمتين فعلياً...',100);
+  const englishProbe=await translateLocalText('Hello.','en');
+  const frenchProbe=await translateLocalText('Bonjour.','fr');
+  if(!englishProbe||!frenchProbe)throw new Error('اكتمل تنزيل الملفات لكن اختبار أحد المحركين لم يُنتج ترجمة. أعد المحاولة بعد التحقق من المساحة والاتصال.');
+  if(!store.set(LOCAL_MODEL_FLAG,'true'))throw new Error('نجح اختبار المحركين، لكن تعذر حفظ حالة الجاهزية في المتصفح.');
+  store.del(LEGACY_NLLB_FLAG);
+  // Release the obsolete NLLB cache only after both replacement models pass.
+  try{await caches.delete(LEGACY_NLLB_CACHE)}catch{}
+  setLocalModelStatus('نجح اختبار المحركين؛ الترجمة الإنجليزية والفرنسية جاهزة دون إنترنت.',100);
+  toast('تم تجهيز محركي Readdy المحليين بنجاح.');
  }catch(err){
-  console.error('Local translation model setup failed:',err);
-  setLocalModelStatus(err?.message||'تعذر تنزيل النموذج. تحقق من الاتصال والمساحة ثم أعد المحاولة.');
-  toast('لم يكتمل تجهيز محرك الترجمة المحلي.');
+  console.error('Local OPUS translation setup failed:',err);
+  setLocalModelStatus(err?.message||'تعذر تنزيل المحركين. تحقق من الاتصال والمساحة ثم أعد المحاولة.');
+  toast('لم يكتمل تجهيز المحركين المحليين.');
  }finally{if(b)b.disabled=false}
 }
-if(localModelInstalled())setLocalModelStatus('سبق تنزيل النموذج؛ سيُحمّل من الذاكرة المحلية عند أول استخدام.',100);
+if(localModelInstalled())setLocalModelStatus('سبق تنزيل المحركين؛ سيتحقق Readdy من جاهزيتهما عند الفحص.',100);
 
 function rememberTranslation(key,rec){
  S.cache.set(key,rec);
@@ -1125,7 +1151,7 @@ async function onWord(el,word,sent,toks,sIdx){
     if(hit){
      renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — تعذّر تحميل نموذج الترجمة المحلي من الذاكرة؛ هذا معنى معجمي أساسي.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
     }else{
-     renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'تعذر تحميل النموذج المحلي',explanation_ar:'تأكد من إكمال تنزيل محرك NLLB سابقاً وعدم حذف بيانات الموقع من المتصفح.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+     renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'تعذر تحميل النموذج المحلي',explanation_ar:'تأكد من تنزيل محركي الإنجليزية والفرنسية سابقاً وعدم حذف بيانات الموقع من المتصفح.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
     }
     return;
    }
@@ -1143,7 +1169,7 @@ async function onWord(el,word,sent,toks,sIdx){
   return;
  }
 
- // Online-first before the NLLB download: Google Translate, Lingva and
+ // Online-first before the local OPUS models are installed: Google Translate, Lingva and
  // MyMemory are tried in sequence; optional Gemini is used when configured.
  if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
  showSkel(true);
