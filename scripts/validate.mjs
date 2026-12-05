@@ -124,13 +124,14 @@ assert.ok(persisted && refreshed, 'Backup import must persist and refresh the vo
 await importBackup({ size: 2, text: async () => '{}' });
 assert.ok(importToast.includes('غير صالح'), 'Backup import must reject invalid backup files');
 
-let oversizedWasRead = false, oversizedToast = '';
+let oversizedWasRead = false;
+importToast = '';
 await importBackup({
   size: 16 * 1024 * 1024 + 1,
   text: async () => { oversizedWasRead = true; return '{}'; }
 });
 assert.equal(oversizedWasRead, false, 'Oversized JSON backups must be rejected before reading their contents');
-assert.ok(oversizedToast === '' || importToast.includes('أكبر من 16'), 'Oversized backup must produce a size warning');
+assert.ok(importToast.includes('أكبر من 16'), 'Oversized backup must produce a size warning');
 
 const exportSource = extractFunction(html, 'function exportBackup()');
 let exportLimitToast = '', downloadAttempted = false;
