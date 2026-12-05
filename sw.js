@@ -32,7 +32,14 @@ self.addEventListener("install", event => {
     await cache.addAll(SHELL);
     await Promise.allSettled(REMOTE.map(async url => {
       try {
-        const response = await fetch(url, { mode: "no-cors", cache: "reload" });
+        // Prefer CORS-readable responses: ES modules (including Transformers.js)
+        // cannot be imported from opaque no-cors cache entries.
+        let response;
+        try {
+          response = await fetch(url, { mode: "cors", cache: "reload" });
+        } catch (_) {
+          response = await fetch(url, { mode: "no-cors", cache: "reload" });
+        }
         if (response && (response.ok || response.type === "opaque")) {
           await cache.put(url, response);
         }
