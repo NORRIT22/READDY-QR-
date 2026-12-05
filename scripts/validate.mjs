@@ -71,8 +71,20 @@ assert.ok(html.includes('!await caches.match(url)'), 'Offline readiness must inc
 assert.ok(html.includes('new URL(asset,location.href).href'), 'Relative offline resources must be resolved to absolute URLs before Cache API lookups');
 const resolvedOfflineURL = new URL('./index.html', 'https://example.github.io/readdy/').href;
 assert.equal(resolvedOfflineURL, 'https://example.github.io/readdy/index.html', 'Offline asset resolution must respect the app subpath');
-assert.ok(html.includes("translateLocalText('Bonjour.','fr')"), 'Local translation readiness must run a real inference smoke test before setting the ready flag');
-assert.ok(html.indexOf("translateLocalText('Bonjour.','fr')") < html.indexOf("store.set(LOCAL_MODEL_FLAG,'true')"), 'The local model must not be marked ready before the inference smoke test succeeds');
+assert.ok(html.includes("translateLocalText('Hello.','en')"), 'English local model must run a real translation smoke test');
+assert.ok(html.includes("translateLocalText('Bonjour.','fr')"), 'French local model must run a real translation smoke test');
+assert.ok(html.indexOf("translateLocalText('Hello.','en')") < html.indexOf("store.set(LOCAL_MODEL_FLAG,'true')"), 'The local pair must not be marked ready before English inference succeeds');
+assert.ok(html.indexOf("translateLocalText('Bonjour.','fr')") < html.indexOf("store.set(LOCAL_MODEL_FLAG,'true')"), 'The local pair must not be marked ready before French inference succeeds');
+assert.ok(html.includes("LOCAL_MODEL_IDS={en:'OptimaMT/en-ar',fr:'OptimaMT/fr-ar'}"), 'Both specialist ONNX translation models must be configured');
+assert.ok(html.includes("pipe('>>ara<< '+input,{max_new_tokens:256})"), 'OPUS-MT requests must include the required Arabic target token');
+assert.ok(html.includes("dtype:'q8'"), 'Local ONNX models must use Q8');
+assert.ok(html.includes("disable_quant_qdq:'1'"), 'OptimaMT merged decoder optimization must be enabled');
+assert.ok(html.includes("await getLocalTranslator('en')")&&html.includes("await getLocalTranslator('fr')"), 'Both local language pipelines must be downloaded');
+assert.ok(html.includes('function localModelCacheStatus(cacheKeys,modelId)'), 'Model cache validation must be reusable and testable');
+assert.ok(html.includes('function localModelCacheReady(status)'), 'The model readiness predicate must validate every required artifact');
+assert.ok(html.includes('600*1024*1024'), 'The downloader must verify at least 600 MB of free storage');
+assert.ok(html.includes('caches.delete(LEGACY_NLLB_CACHE)'), 'The obsolete NLLB cache must only be removed after replacement models pass');
+assert.ok(!html.includes("source_label:'NLLB محلي"), 'Old NLLB output must not be shown as a current local model result');
 assert.ok(html.includes('if(S.cache.has(key)){renderPanel(S.cache.get(key));return}'), 'Downloaded local translation results should be reused from cache');
 
 assert.ok(html.includes('toks.indexOf(el)'), 'Context selection must use the exact clicked word occurrence');
@@ -308,6 +320,43 @@ const afterVocabFailure = new Function('saveVocab', 'updBm', 'updBadge', 'render
 );
 assert.equal(afterVocabFailure('Saved.'), false, 'Failed vocabulary writes must not return success');
 assert.ok(vocabToast.includes('تعذر حفظ'), 'Failed vocabulary writes must produce an accurate warning');
+
+
+const pairCacheStatusSource = extractFunction(html, 'function localModelCacheStatus(cacheKeys,modelId)');
+const pairCacheReadySource = extractFunction(html, 'function localModelCacheReady(status)');
+const localModelCacheStatus = new Function('return (' + pairCacheStatusSource + ');')();
+const localModelCacheReady = new Function('return (' + pairCacheReadySource + ');')();
+function mockModelCache(modelId) {
+  return [
+    'https://huggingface.co/' + modelId + '/resolve/main/config.json',
+    'https://huggingface.co/' + modelId + '/resolve/main/generation_config.json',
+    'https://huggingface.co/' + modelId + '/resolve/main/tokenizer.json',
+    'https://huggingface.co/' + modelId + '/resolve/main/onnx/encoder_model_quantized.onnx',
+    'https://huggingface.co/' + modelId + '/resolve/main/onnx/decoder_model_merged_quantized.onnx'
+  ];
+}
+const englishModelStatus = localModelCacheStatus(mockModelCache('OptimaMT/en-ar'), 'OptimaMT/en-ar');
+const frenchModelStatus = localModelCacheStatus(mockModelCache('OptimaMT/fr-ar'), 'OptimaMT/fr-ar');
+assert.ok(localModelCacheReady(englishModelStatus), 'English model should be considered ready only when all required artifacts exist');
+assert.ok(localModelCacheReady(frenchModelStatus), 'French model should be considered ready only when all required artifacts exist');
+assert.equal(localModelCacheReady(localModelCacheStatus(mockModelCache('OptimaMT/en-ar').slice(0, 4), 'OptimaMT/en-ar')), false, 'A missing ONNX decoder must keep a model incomplete');
+assert.equal(localModelCacheReady(localModelCacheStatus(mockModelCache('OptimaMT/en-ar'), 'OptimaMT/fr-ar')), false, 'English model cache entries must not satisfy French model readiness');
+
+const localTranslateSource = extractFunction(html, 'async function translateLocalText(text,lang)');
+const localTranslateCalls = [];
+const translateLocalText = new Function(
+  'getLocalTranslator',
+  'return (' + localTranslateSource + ');'
+)(async lang => async (input, options) => {
+  localTranslateCalls.push({ lang, input, options });
+  return [{ translation_text: 'تمت الترجمة' }];
+});
+assert.equal(await translateLocalText('Bonjour.', 'fr'), 'تمت الترجمة', 'Local French translation should return its generated text');
+assert.deepEqual(localTranslateCalls[0], {
+  lang: 'fr',
+  input: '>>ara<< Bonjour.',
+  options: { max_new_tokens: 256 }
+}, 'Local OPUS translation must add the required Arabic target token and generation limit');
 
 const phraseSource = extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)');
 const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
