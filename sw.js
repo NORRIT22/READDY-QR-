@@ -1,5 +1,5 @@
 /* Readdy offline-first service worker */
-const VERSION = "readdy-offline-v7";
+const VERSION = "readdy-offline-v8";
 const SHELL = [
   "./",
   "./index.html",
@@ -25,7 +25,7 @@ const REMOTE = [
   "https://tessdata.projectnaptha.com/4.0.0_best/eng.traineddata.gz",
   "https://tessdata.projectnaptha.com/4.0.0_best/fra.traineddata.gz",
   "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2",
-  "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@600;700&display=swap",
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap",
   "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block"
 ];
 const CACHE = VERSION + "-assets";
