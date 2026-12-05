@@ -831,7 +831,7 @@ async function gemini(word,sent,lang,key){
  const sl=lang==='fr'?'French':'English',str={type:'STRING'};
  const keys=['translation_ar','explanation_ar','ipa','pos_ar','lemma','example_original','example_ar','sentence_ar'];
  const prompt=`Target word: "${word}" (${sl})\nFull sentence context: "${sent}"\n\nProvide:\n1. translation_ar: The exact, natural Arabic translation of "${word}" as used specifically in this sentence (not a generic dictionary list).\n2. explanation_ar: Clear Arabic explanation of why it means this in this context, plus any subtle nuance.\n3. ipa: IPA pronunciation.\n4. pos_ar: Part of speech in Arabic (e.g., اسم، فعل، صفة، ظرف).\n5. lemma: Dictionary base/root form in ${sl}.\n6. example_original: A fresh, natural ${sl} sentence illustrating "${word}" with the exact same contextual meaning.\n7. example_ar: Natural Arabic translation of example_original.\n8. sentence_ar: Accurate, fluent Arabic translation of the full sentence context.`;
- const d=await jfetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',12000,{
+ const d=await jfetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',12000,{
   method:'POST',
   headers:{'Content-Type':'application/json','x-goog-api-key':key},
   body:JSON.stringify({
