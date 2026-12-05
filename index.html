@@ -923,7 +923,7 @@ async function checkOfflineReadiness(){
 
  // Verify the actual application shell and the complete OCR runtime, not
  // merely that Cache Storage exists.
- const assetCacheName='readdy-offline-v7-assets';
+ const assetCacheName='readdy-offline-v8-assets';
  const requiredAssets=[
   './index.html','./manifest.webmanifest','./icon.svg',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
@@ -1133,7 +1133,8 @@ function afterVocab(){saveVocab();updBm();updBadge();renderVocab();syncBm()}
 function toggleBookmark(){if(!S.sel)return;const i=S.saved.findIndex(w=>w.word.toLowerCase()===S.sel.word.toLowerCase()&&w.lang===S.sel.lang);
  if(i>=0){S.saved.splice(i,1);toast('تمت إزالة الكلمة من المحفوظات')}
  else{if(S.saved.length>=MAX_VOCAB_ITEMS){toast('بلغت المفردات الحد الأقصى (5000). صدّر نسخة احتياطية قبل إضافة المزيد.');return}
-  const d=S.sel;S.saved.unshift({word:d.word,lang:d.lang,ipa:d.ipa||'',translation_ar:d.translation_ar,pos_ar:d.pos_ar||''});toast('تم حفظ الكلمة في المفردات')}
+  const d=S.sel,word=String(d.word||'').trim();if(!word||word.length>160){toast('لا يمكن حفظ هذه المفردة لأن طولها يتجاوز الحد المسموح.');return}
+  S.saved.unshift({word,lang:d.lang,ipa:String(d.ipa||'').slice(0,100),translation_ar:String(d.translation_ar||'').slice(0,2000),pos_ar:String(d.pos_ar||'').slice(0,160)});toast('تم حفظ الكلمة في المفردات')}
  afterVocab()}
 function drawer(o){$('drawer').classList.toggle('open',!!o);$('drawer').inert=!o;$('bdrop').classList.toggle('open',!!o);if(o)renderVocab()}
 function renderVocab(){const q=$('vsearch').value.trim().toLowerCase(),l=$('vlist'),it=S.saved.filter(x=>String(x.word||'').toLowerCase().includes(q)||String(x.translation_ar||'').includes(q));
@@ -1150,7 +1151,9 @@ $('vlist').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
 function exportBackup(){
  if(!S.saved.length){toast('لا توجد مفردات لإنشاء نسخة احتياطية');return}
  const payload={format:'readdy-vocabulary-backup',version:1,createdAt:new Date().toISOString(),count:S.saved.length,vocabulary:S.saved.map(x=>({word:String(x.word||''),lang:String(x.lang||'en'),ipa:String(x.ipa||''),translation_ar:String(x.translation_ar||''),pos_ar:String(x.pos_ar||'')}))};
- const u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'})),a=document.createElement('a');
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+ if(blob.size>MAX_BACKUP_BYTES){toast('النسخة أكبر من 16 ميغابايت؛ استخدم CSV أو قلّص البيانات قبل إنشاء نسخة JSON.');return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=u;a.download='readdy-vocabulary-backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('تم إنشاء النسخة الاحتياطية. احتفظ بها في مكان آمن.');
 }
 async function importBackup(file){
