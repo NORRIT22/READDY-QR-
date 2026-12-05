@@ -64,6 +64,9 @@ assert.ok(html.includes('async function importBackup(file)'), 'JSON vocabulary b
 assert.ok(html.includes("data?.format!=='readdy-vocabulary-backup'"), 'Backup import must validate its format before restoring data');
 assert.ok(html.includes('vocabImportInput'), 'Backup import control is missing');
 assert.ok(manifest.name && manifest.start_url && manifest.display, 'PWA manifest is incomplete');
+assert.ok(Array.isArray(manifest.icons) && manifest.icons.some(icon => icon.sizes === '192x192') && manifest.icons.some(icon => icon.sizes === '512x512'), 'PWA manifest must declare install icon sizes');
+assert.ok(html.includes('<link rel="icon" href="./icon.svg"'), 'Browser favicon must use the Readdy app icon');
+
 
 function extractFunction(source, signature) {
   const start = source.indexOf(signature);
@@ -120,6 +123,33 @@ assert.ok(backupState.saved.some(item => item.lang === 'en' && item.word === 'he
 assert.ok(persisted && refreshed, 'Backup import must persist and refresh the vocabulary view');
 await importBackup({ size: 2, text: async () => '{}' });
 assert.ok(importToast.includes('غير صالح'), 'Backup import must reject invalid backup files');
+
+let oversizedWasRead = false, oversizedToast = '';
+await importBackup({
+  size: 16 * 1024 * 1024 + 1,
+  text: async () => { oversizedWasRead = true; return '{}'; }
+});
+assert.equal(oversizedWasRead, false, 'Oversized JSON backups must be rejected before reading their contents');
+assert.ok(oversizedToast === '' || importToast.includes('أكبر من 16'), 'Oversized backup must produce a size warning');
+
+const exportSource = extractFunction(html, 'function exportBackup()');
+let exportLimitToast = '', downloadAttempted = false;
+const exportBackup = new Function(
+  'S', 'toast', 'URL', 'Blob', 'document', 'setTimeout', 'MAX_BACKUP_BYTES',
+  'return (' + exportSource + ');'
+)(
+  { saved: [{ word: 'hello', lang: 'en', translation_ar: 'مرحبا' }] },
+  message => { exportLimitToast = message; },
+  {},
+  Blob,
+  { createElement: () => { downloadAttempted = true; return {}; }, body: { append() {} } },
+  () => {},
+  1
+);
+exportBackup();
+assert.equal(downloadAttempted, false, 'Oversized backup export must stop before initiating a download');
+assert.ok(exportLimitToast.includes('16 ميغابايت'), 'Oversized export must explain the limit');
+
 
 const storageFailureState = { saved: [] };
 let storageFailureToast = '';
