@@ -1133,11 +1133,12 @@ async function onWord(el,word,sent,toks,sIdx){
  if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:'smooth'})}
  const lang=S.lang,low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,''),req=++S.req,hit=LEX[lang][low],occurrenceIndex=Math.max(0,toks.indexOf(el));
  const key=`${lang}::${low}::${sent}::${occurrenceIndex}`,legacyKey=`${lang}::${low}::${sent}`;
+ const preferGemini=S.gem.trim().length>10&&navigator.onLine;
  if(!S.cache.has(key)&&toks.filter(x=>x.textContent.toLowerCase()===low).length===1&&S.cache.has(legacyKey))rememberTranslation(key,S.cache.get(legacyKey));
 
  // A previously downloaded model is preferred, but its failure must never
  // disable the online engines while the device is connected.
- if(localModelInstalled()){
+ if(localModelInstalled()&&!preferGemini){
   if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
   showSkel(true);
   try{
@@ -1174,7 +1175,7 @@ async function onWord(el,word,sent,toks,sIdx){
 
  // Online-first before the local OPUS models are installed: Google Translate, Lingva and
  // MyMemory are tried in sequence; optional Gemini is used when configured.
- if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
+ if(S.cache.has(key)&&(!preferGemini||S.cache.get(key)?.source_label==='Gemini AI')){renderPanel(S.cache.get(key));return}
  showSkel(true);
  try{
   let a;
