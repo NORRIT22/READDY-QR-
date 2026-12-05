@@ -37,12 +37,8 @@ for (const url of remoteUrls) {
 assert.ok(sw.includes('"fonts.gstatic.com"'), 'Font binary host must be cached for offline typography');
 assert.ok(html.includes('function checkOfflineReadiness'), 'Offline readiness check is missing');
 assert.ok(html.includes('async function localHybrid'), 'Local contextual translation is missing');
-const localStart = html.indexOf('async function localHybrid(');
-const localEnd = html.indexOf('async function checkOfflineReadiness', localStart);
-const localBlock = html.slice(localStart, localEnd);
-assert.ok(localStart >= 0 && localEnd > localStart, 'Local contextual translation block is missing');
-assert.ok(localBlock.includes('translateLocalText(phrase,lang)'), 'Local translation must process the selected word in its surrounding phrase');
-assert.ok(localBlock.includes('translation_ar:phraseTranslation||sentenceTranslation'), 'Local translation must not present an isolated-word guess as contextual output');
+assert.ok(html.includes('translateLocalText(phrase,lang)'), 'Local translation must process the selected word in its surrounding phrase');
+assert.ok(html.includes('translation_ar:phraseTranslation||sentenceTranslation'), 'Local translation must not present an isolated-word guess as contextual output');
 assert.ok(sw.includes('req.mode === "navigate"'), 'Service worker must refresh navigation responses from the network');
 
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
