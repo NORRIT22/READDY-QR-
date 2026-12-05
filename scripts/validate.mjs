@@ -49,6 +49,9 @@ assert.ok(sw.includes('return cached || fresh || Response.error()'), 'A failed n
 assert.ok(sw.includes('"./icon-maskable.svg"'), 'The offline shell must cache the maskable PWA icon');
 
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
+assert.ok(html.includes('const preferGemini=S.gem.trim().length>10&&navigator.onLine'), 'An explicitly configured Gemini key must be preferred while online');
+assert.ok(html.includes('if(localModelInstalled()&&!preferGemini)'), 'Downloaded local models must defer to an explicitly configured Gemini engine while online');
+assert.ok(html.includes("(!preferGemini||S.cache.get(key)?.source_label==='Gemini AI')"), 'Cached local/online results must not silently override an explicit Gemini preference');
 assert.ok(html.includes('function docxHtmlBlocks(markup)'), 'DOCX structured content extraction is missing');
 assert.ok(html.includes('mammoth.convertToHtml'), 'DOCX conversion must preserve headings and structure when available');
 assert.ok(html.includes("el.querySelectorAll('tr')"), 'DOCX table row extraction is missing');
