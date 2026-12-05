@@ -42,6 +42,17 @@ assert.ok(html.includes('translation_ar:phraseTranslation||sentenceTranslation')
 assert.ok(sw.includes('req.mode === "navigate"'), 'Service worker must refresh navigation responses from the network');
 
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
+assert.ok(html.includes('function docxHtmlBlocks(markup)'), 'DOCX structured content extraction is missing');
+assert.ok(html.includes('mammoth.convertToHtml'), 'DOCX conversion must preserve headings and structure when available');
+assert.ok(html.includes("el.querySelectorAll('tr')"), 'DOCX table row extraction is missing');
+assert.ok(html.includes('walkList(el)'), 'DOCX list extraction is missing');
+assert.ok(html.includes('mammoth.extractRawText'), 'DOCX plain-text fallback must remain available');
+assert.ok(html.includes('models/gemini-3.5-flash-lite:generateContent'), 'Optional Gemini engine must use the current Flash-Lite model');
+assert.ok(!html.includes('models/gemini-2.5-flash:generateContent'), 'Retired Gemini 2.5 model must not remain hard-coded');
+assert.ok(sw.includes('"./icon-maskable.svg"'), 'Maskable PWA icon must be included in the offline shell');
+assert.ok(readinessBlock.includes('./icon-maskable.svg'), 'Offline readiness must check the maskable icon');
+assert.ok(manifest.icons.some(icon => icon.src === './icon-maskable.svg' && icon.purpose === 'maskable'), 'Manifest must declare the dedicated maskable icon');
+
 assert.ok(html.includes('occurrenceIndex=Math.max(0,toks.indexOf(el))'), 'Translation cache keys must distinguish repeated word occurrences');
 assert.ok(html.includes('const key=`${lang}::${low}::${sent}::${occurrenceIndex}`'), 'Occurrence index must be part of the translation cache key');
 assert.ok(html.includes('function normalizeVocabulary(items)'), 'Persisted vocabulary must be normalized before use');
