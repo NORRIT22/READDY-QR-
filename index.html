@@ -736,15 +736,18 @@ async function lexMeta(w,lang){const o={ipa:'',pos_ar:'',lemma:w.toLowerCase(),d
   else{const d=(await jfetch(`https://fr.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(w.toLowerCase())}`,3200)).fr?.[0],i=d?.definitions?.[0],pr=(d?.partOfSpeech||'').toLowerCase(),st=s=>(s||'').replace(/<[^>]+>/g,'').trim().slice(0,180);
    Object.assign(o,{pos_ar:POS_MAP[pr]||pr,def:st(i?.definition),ex:st(i?.examples?.[0])})}}catch{}return o}
 
-function localPhrase(sent,w){
- const ws=sent.trim().split(/\s+/),t=w.toLowerCase();
- const i=ws.findIndex(x=>x.toLowerCase().replace(/[^\p{L}\p{N}'’-]/gu,'')===t);
+function localPhrase(sent,w,tokenIndex=-1){
+ const matches=[...String(sent).matchAll(WORD)];
+ if(!matches.length)return w;
+ let i=Number.isInteger(tokenIndex)&&tokenIndex>=0&&tokenIndex<matches.length?tokenIndex:-1;
+ if(i<0||matches[i][0].toLowerCase()!==w.toLowerCase())i=matches.findIndex(m=>m[0].toLowerCase()===w.toLowerCase());
  if(i<0)return w;
- return ws.slice(Math.max(0,i-2),Math.min(ws.length,i+3)).join(' ');
+ const first=matches[Math.max(0,i-2)],last=matches[Math.min(matches.length-1,i+2)];
+ return String(sent).slice(first.index,last.index+last[0].length);
 }
 
-async function hybrid(word,sent,lang){
- const w=word.replace(/^['’-]+|['’-]+$/g,''),ph=localPhrase(sent,w);
+async function hybrid(word,sent,lang,tokenIndex=-1){
+ const w=word.replace(/^['’-]+|['’-]+$/g,''),ph=localPhrase(sent,w,tokenIndex);
  const[wt,pt,st,m]=await Promise.all([
   translate(w,lang,'ar',100),
   ph.toLowerCase()!==w.toLowerCase()?trText(ph,lang):Promise.resolve(''),
@@ -842,9 +845,9 @@ async function translateLocalText(text,lang){
  const result=await pipe(input,{src_lang:lang==='fr'?'fra_Latn':'eng_Latn',tgt_lang:'arb_Arab',max_new_tokens:256});
  return result?.[0]?.translation_text?.trim()||'';
 }
-async function localHybrid(word,sent,lang){
+async function localHybrid(word,sent,lang,tokenIndex=-1){
  const w=word.replace(/^['’-]+|['’-]+$/g,'');
- const phrase=localPhrase(sent,w);
+ const phrase=localPhrase(sent,w,tokenIndex);
  // NLLB is a sentence translator, not a word-alignment model. Translate the
  // surrounding phrase and the full sentence; never present an isolated-word
  // guess as if it were the context-specific meaning.
@@ -1005,7 +1008,7 @@ async function onWord(el,word,sent,toks,sIdx){
  if(localModelInstalled()){
   showSkel(true);
   try{
-   const a=await localHybrid(word,sent,lang);
+   const a=await localHybrid(word,sent,lang,toks.indexOf(el));
    if(req!==S.req)return;
    const rec={word,lang,sentence_original:sent,...a};
    rememberTranslation(key,rec);
@@ -1044,8 +1047,8 @@ async function onWord(el,word,sent,toks,sIdx){
   let a;
   if(S.gem.trim().length>10){
    try{a=await gemini(word,sent,lang,S.gem.trim());a.source_label='Gemini AI'}
-   catch{a=await hybrid(word,sent,lang)}
-  }else a=await hybrid(word,sent,lang);
+   catch{a=await hybrid(word,sent,lang,toks.indexOf(el))}
+  }else a=await hybrid(word,sent,lang,toks.indexOf(el));
   if(req!==S.req)return;
   const rec={word,lang,sentence_original:sent,...a};
   rememberTranslation(key,rec);
