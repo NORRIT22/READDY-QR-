@@ -1074,9 +1074,12 @@ async function downloadLocalTranslator(){
    if(free>0&&free<1500*1024*1024)throw new Error('نوصي بتوفير 1.5 غيغابايت على الأقل من المساحة الحرة لتجنب فشل تنزيل النموذج أو تخزينه.');
   }
   await getLocalTranslator();
-  store.set(LOCAL_MODEL_FLAG,'true');
-  setLocalModelStatus('اكتمل تنزيل النموذج وتجهيزه. الترجمة المحلية جاهزة.',100);
-  toast('أصبح محرك الترجمة المحلي جاهزاً للعمل دون إنترنت.');
+  setLocalModelStatus('اكتمل التنزيل؛ يجري الآن اختبار الترجمة الفعلية...',100);
+  const smokeTranslation=await translateLocalText('Bonjour.','fr');
+  if(!smokeTranslation)throw new Error('تم تنزيل ملفات النموذج، لكن اختبار الترجمة لم يُنتج نتيجة. أعد المحاولة بعد التحقق من الذاكرة والاتصال.');
+  if(!store.set(LOCAL_MODEL_FLAG,'true'))throw new Error('اكتمل اختبار النموذج، لكن تعذر حفظ حالة الجاهزية في المتصفح. تحقق من مساحة التخزين ثم أعد المحاولة.');
+  setLocalModelStatus('نجح اختبار الترجمة الفعلية. المحرك المحلي جاهز.',100);
+  toast('نجح اختبار النموذج؛ أصبح محرك الترجمة المحلي جاهزاً للعمل دون إنترنت.');
  }catch(err){
   console.error('Local translation model setup failed:',err);
   setLocalModelStatus(err?.message||'تعذر تنزيل النموذج. تحقق من الاتصال والمساحة ثم أعد المحاولة.');
