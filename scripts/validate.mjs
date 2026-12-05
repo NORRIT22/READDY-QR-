@@ -57,7 +57,7 @@ assert.ok(html.includes('function localPhrase(sent,w,tokenIndex=-1)'), 'Occurren
 assert.ok(html.includes('function rememberTranslation(key,rec)'), 'Bounded translation cache helper is missing');
 assert.ok(html.includes('while(S.cache.size>150)'), 'In-memory translation cache must be bounded');
 assert.ok(html.includes("s.setAttribute('role','button')"), 'Selectable words must expose button semantics');
-assert.ok(html.includes("e.key!=='Enter'&&e.key!==' '"), 'Selectable words must support keyboard activation');
+assert.ok(html.includes("e.key==='Enter'||e.key===' '"), 'Selectable words must support keyboard activation');
 assert.ok(html.includes('.wt:focus-visible'), 'Keyboard focus indicator is missing');
 assert.ok(html.includes('function exportBackup()'), 'JSON vocabulary backup export is missing');
 assert.ok(html.includes('async function importBackup(file)'), 'JSON vocabulary backup import is missing');
