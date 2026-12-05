@@ -107,5 +107,28 @@ assert.ok(persisted && refreshed, 'Backup import must persist and refresh the vo
 await importBackup({ size: 2, text: async () => '{}' });
 assert.ok(importToast.includes('غير صالح'), 'Backup import must reject invalid backup files');
 
+const storageFailureState = { saved: [] };
+let storageFailureToast = '';
+const importWithStorageFailure = new Function(
+  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console',
+  'return (' + importSource + ');'
+)(
+  storageFailureState,
+  () => { storageFailureToast = 'تعذر حفظ المفردات في مساحة المتصفح'; return false; },
+  () => {}, () => {}, () => {},
+  message => { storageFailureToast = message; },
+  { warn() {} }
+);
+await importWithStorageFailure({
+  size: 64,
+  text: async () => JSON.stringify({
+    format: 'readdy-vocabulary-backup',
+    version: 1,
+    vocabulary: [{ word: 'test', lang: 'en', translation_ar: 'اختبار' }]
+  })
+});
+assert.ok(storageFailureToast.includes('تعذر حفظ'), 'A failed local save must not be reported as a successful restore');
+
+
 
 console.log('Readdy validation passed: ' + inlineScripts.length + ' inline scripts, ' + ids.length + ' element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' precached remote assets.');
