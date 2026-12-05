@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#080e21">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>Readdy — منصة القراءة والترجمة السياقية</title>
 <meta name="description" content="منصة لقراءة مستندات الإنجليزية والفرنسية، والترجمة السياقية، والنطق، وحفظ المفردات.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -557,6 +559,167 @@ async function translate(q,sl,tl='ar',max=600){const e=encodeURIComponent(q.slic
  for(const f of tries){try{return await f()}catch{}}throw new Error('fail')}
 const trText=(t,l)=>t&&t.trim()?translate(t,l).then(r=>r.primary).catch(()=>''):Promise.resolve('');
 
+load('fr',`bonjour|مرحباً|تحية
+bonsoir|مساء الخير|تحية
+merci|شكراً|تعبير
+homme|رجل|اسم
+femme|امرأة|اسم
+enfant|طفل|اسم
+maison|منزل|اسم
+livre|كتاب|اسم
+école|مدرسة|اسم
+professeur|أستاذ|اسم
+étudiant|طالب|اسم
+ami|صديق|اسم
+famille|عائلة|اسم
+jour|يوم|اسم
+nuit|ليل|اسم
+temps|وقت / طقس|اسم
+monde|عالم|اسم
+travail|عمل|اسم
+vie|حياة|اسم
+amour|حب|اسم
+peur|خوف|اسم
+joie|فرح|اسم
+tristesse|حزن|اسم
+chagrin|أسى / حزن|اسم
+cœur|قلب|اسم
+tête|رأس|اسم
+main|يد|اسم
+yeux|عيون|اسم
+eau|ماء|اسم
+feu|نار|اسم
+terre|أرض|اسم
+ciel|سماء|اسم
+arbre|شجرة|اسم
+fleur|زهرة|اسم
+chien|كلب|اسم
+chat|قط|اسم
+cheval|حصان|اسم
+manger|يأكل|فعل
+boire|يشرب|فعل
+parler|يتحدث|فعل
+dire|يقول|فعل
+faire|يفعل / يصنع|فعل
+aller|يذهب|فعل
+venir|يأتي|فعل
+voir|يرى|فعل
+savoir|يعرف|فعل
+pouvoir|يستطيع|فعل
+vouloir|يريد|فعل
+devoir|يجب عليه|فعل
+prendre|يأخذ|فعل
+donner|يعطي|فعل
+trouver|يجد|فعل
+penser|يفكر|فعل
+croire|يعتقد|فعل
+aimer|يحب|فعل
+vivre|يعيش|فعل
+mourir|يموت|فعل
+grand|كبير / طويل|صفة
+petit|صغير / قصير|صفة
+beau|جميل|صفة
+bon|جيد / طيب|صفة
+mauvais|سيئ|صفة
+nouveau|جديد|صفة
+vieux|قديم / مسن|صفة
+heureux|سعيد|صفة
+triste|حزين|صفة
+seul|وحيد|صفة
+difficile|صعب|صفة
+facile|سهل|صفة
+important|مهم|صفة
+toujours|دائماً|ظرف
+jamais|أبداً|ظرف
+aujourd'hui|اليوم|ظرف
+demain|غداً|ظرف
+hier|أمس|ظرف
+maintenant|الآن|ظرف
+beaucoup|كثيراً|ظرف
+peu|قليلاً|ظرف
+très|جداً|ظرف`);
+load('en',`hello|مرحباً|تحية
+goodbye|إلى اللقاء|تعبير
+please|من فضلك|تعبير
+thanks|شكراً|تعبير
+man|رجل|اسم
+woman|امرأة|اسم
+child|طفل|اسم
+house|منزل|اسم
+home|بيت / منزل|اسم
+book|كتاب|اسم
+school|مدرسة|اسم
+teacher|معلّم / أستاذ|اسم
+student|طالب|اسم
+friend|صديق|اسم
+family|عائلة|اسم
+day|يوم|اسم
+night|ليل|اسم
+time|وقت|اسم
+world|عالم|اسم
+work|عمل|اسم
+life|حياة|اسم
+love|حب|اسم
+fear|خوف|اسم
+joy|فرح|اسم
+sadness|حزن|اسم
+sorrow|أسى / حزن|اسم
+heart|قلب|اسم
+head|رأس|اسم
+hand|يد|اسم
+eyes|عيون|اسم
+water|ماء|اسم
+fire|نار|اسم
+earth|أرض|اسم
+sky|سماء|اسم
+tree|شجرة|اسم
+flower|زهرة|اسم
+dog|كلب|اسم
+cat|قط|اسم
+horse|حصان|اسم
+eat|يأكل|فعل
+drink|يشرب|فعل
+speak|يتحدث|فعل
+say|يقول|فعل
+make|يصنع|فعل
+go|يذهب|فعل
+come|يأتي|فعل
+see|يرى|فعل
+know|يعرف|فعل
+can|يستطيع|فعل
+want|يريد|فعل
+must|يجب|فعل
+take|يأخذ|فعل
+give|يعطي|فعل
+find|يجد|فعل
+think|يفكر|فعل
+believe|يعتقد|فعل
+like|يعجب بـ|فعل
+live|يعيش|فعل
+die|يموت|فعل
+big|كبير|صفة
+small|صغير|صفة
+beautiful|جميل|صفة
+good|جيد|صفة
+bad|سيئ|صفة
+new|جديد|صفة
+old|قديم / مسن|صفة
+happy|سعيد|صفة
+sad|حزين|صفة
+alone|وحيد|صفة
+difficult|صعب|صفة
+easy|سهل|صفة
+important|مهم|صفة
+always|دائماً|ظرف
+never|أبداً|ظرف
+today|اليوم|ظرف
+tomorrow|غداً|ظرف
+yesterday|أمس|ظرف
+now|الآن|ظرف
+very|جداً|ظرف
+much|كثير|ظرف
+little|قليل|صفة`);
+
 const POS_MAP={noun:'اسم',verb:'فعل',adjective:'صفة',adverb:'ظرف / حال',pronoun:'ضمير',preposition:'حرف جر',conjunction:'أداة ربط',interjection:'تعجب',nom:'اسم',verbe:'فعل',adjectif:'صفة',adverbe:'ظرف','préposition':'حرف جر',pronom:'ضمير'};
 
 async function lexMeta(w,lang){const o={ipa:'',pos_ar:'',lemma:w.toLowerCase(),def:'',ex:''};
@@ -631,14 +794,14 @@ async function onWord(el,word,sent,toks,sIdx){
  S.activeEl?.classList.remove('act');hl(toks);el.classList.add('act');S.activeEl=el;S.selIdx=sIdx;if(Speech.loop)Speech.stop();openPanel();
  if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:'smooth'})}
  const lang=S.lang,low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,''),req=++S.req,hit=LEX[lang][low];
- if(hit){const rec={word,lang,source_label:'قاموس نحوي',translation_ar:hit.tr,explanation_ar:`${hit.pos}${hit.lemma!==low?` — من الأصل «${hit.lemma}»`:''}.`,ipa:'',pos_ar:hit.pos,lemma:hit.lemma,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''};
-  renderPanel(rec);trText(sent,lang).then(t=>{if(req===S.req&&t){rec.sentence_ar=t;$('pSA').textContent=t}});return}
+ if(hit){const rec={word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — معنى معجمي مدمج؛ قد يتغير المعنى الدقيق بحسب السياق.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''};
+  renderPanel(rec);if(navigator.onLine)trText(sent,lang).then(t=>{if(req===S.req&&t){rec.sentence_ar=t;$('pSA').textContent=t}});return}
  const key=`${lang}::${low}::${sent}`;
  if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
  showSkel(true);
- try{let a;if(S.gem.trim().length>10){try{a=await gemini(word,sent,lang,S.gem.trim());a.source_label='Gemini AI'}catch{a=await hybrid(word,sent,lang)}}else a=await hybrid(word,sent,lang);
+ try{let a;if(navigator.onLine&&S.gem.trim().length>10){try{a=await gemini(word,sent,lang,S.gem.trim());a.source_label='Gemini AI'}catch{a=await hybrid(word,sent,lang)}}else a=await hybrid(word,sent,lang);
   if(req!==S.req)return;const rec={word,lang,sentence_original:sent,...a};S.cache.set(key,rec);try{store.set(K.cache,JSON.stringify(Object.fromEntries([...S.cache].slice(-150))))}catch{}renderPanel(rec)}
- catch{if(req!==S.req)return;renderPanel({word,lang,source_label:'Offline',translation_ar:'تعذر الاتصال بخدمة الترجمة',explanation_ar:'تحقق من اتصال الإنترنت ثم انقر على الكلمة مجدداً.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''})}}
+ catch{if(req!==S.req)return;const local=LEX[lang][low];if(local){renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:local.tr,explanation_ar:local.pos+' — معنى معجمي مدمج؛ قد يتغير المعنى الدقيق بحسب السياق.',ipa:'',pos_ar:local.pos,lemma:local.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});return}renderPanel({word,lang,source_label:'غير متاح دون اتصال',translation_ar:'لا توجد ترجمة محفوظة لهذه الكلمة',explanation_ar:'اتصل بالإنترنت مرة واحدة لترجمة هذه الكلمة وحفظ نتيجتها، أو استخدم كلمة موجودة في القاموس المحلي المدمج.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''})}}
 function showSkel(v){$('skel').hidden=!v;$('pContent').hidden=v}
 function openPanel(){$('panel').hidden=false;document.body.classList.add('panel-open')}
 function closePanel(){S.req++;$('panel').hidden=true;document.body.classList.remove('panel-open');S.activeEl?.classList.remove('act');S.activeEl=null;hl([]);S.selIdx=-1}
@@ -692,6 +855,14 @@ addEventListener('drop',e=>{e.preventDefault();dc=0;document.body.classList.remo
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;let c=false;['welcomeModal','pasteModal','apiModal'].forEach(i=>{if(!$(i).hidden){$(i).hidden=true;c=true}});
  if($('drawer').classList.contains('open')){drawer(0);c=true}if(!c&&!$('panel').hidden)closePanel()});
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true}));
+
+/* Offline-first app shell registration */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(err => console.warn('Readdy offline worker registration failed:', err));
+}
+addEventListener('offline',()=>toast('أنت الآن دون اتصال — القارئ والقاموس المحلي والنتائج المحفوظة متاحة.'));
+addEventListener('online',()=>toast('عاد الاتصال — يمكن حفظ ترجمات إضافية للاستخدام لاحقاً.'));
+
 </script>
 </body>
 </html>
