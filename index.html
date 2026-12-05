@@ -118,6 +118,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 </head>
 <body>
 <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp,.bmp,image/png,image/jpeg,image/webp,image/bmp" hidden>
+<input id="vocabImportInput" type="file" accept=".json,application/json" hidden aria-label="استيراد نسخة المفردات">
 
 <header class="hdr">
   <button class="brand" onclick="goHome()" aria-label="Readdy — الرئيسية">
@@ -194,7 +195,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 <div id="bdrop" class="bdrop" onclick="drawer(0)"></div>
 <aside id="drawer" class="drawer" inert aria-label="الكلمات المحفوظة">
   <div class="dh"><i class="ms" style="color:var(--ac)">bookmarks</i><span>الكلمات المحفوظة</span><span id="vCount" class="tag">0</span><span class="sp"></span>
-    <button class="btn" style="color:var(--ac)" onclick="exportCSV()"><i class="ms" style="font-size:16px">download</i>CSV</button><button class="ibtn sm" onclick="drawer(0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
+    <button class="btn" style="color:var(--ac)" onclick="exportBackup()" title="نسخة احتياطية JSON"><i class="ms" style="font-size:16px">backup</i>نسخة</button><button class="btn" onclick="$('vocabImportInput').click()" title="استيراد نسخة احتياطية"><i class="ms" style="font-size:16px">upload</i>استيراد</button><button class="btn" onclick="exportCSV()" title="تصدير CSV"><i class="ms" style="font-size:16px">download</i>CSV</button><button class="ibtn sm" onclick="drawer(0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
   <div class="dsr"><input id="vsearch" type="search" placeholder="بحث في المفردات..." oninput="renderVocab()"></div>
   <div id="vlist"></div>
 </aside>
@@ -231,7 +232,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v6',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1'};
-const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const session={get(k,d=''){try{const v=sessionStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 function loadSessionGemKey(){const active=session.get(K.gem,'');const legacy=store.get(K.gem,'');if(!active&&legacy)session.set(K.gem,legacy);if(legacy)store.del(K.gem);return active||legacy||''}
 const S={title:'',pages:[],recs:[],override:'auto',lang:'en',size:18,activeEl:null,toks:[],selIdx:-1,sel:null,req:0,cache:new Map(),saved:[],gem:loadSessionGemKey(),io:null};
@@ -1073,7 +1074,7 @@ function repeatUI(){$('wRepeat').classList.toggle('on',Speech.loop==='word');$('
 
 /* ---------- vocabulary ---------- */
 const isBm=w=>S.saved.some(x=>String(x.word||'').toLowerCase()===w.toLowerCase()&&x.lang===S.sel?.lang);
-const saveVocab=()=>store.set(K.vocab,JSON.stringify(S.saved));
+const saveVocab=()=>{const ok=store.set(K.vocab,JSON.stringify(S.saved));if(!ok)toast('تعذر حفظ المفردات في مساحة المتصفح؛ صدّر نسخة احتياطية لتجنب فقدانها.');return ok};
 function syncBm(){const s=new Set(S.saved.filter(w=>w.lang===S.lang).map(w=>String(w.word||'').toLowerCase()));document.querySelectorAll('.wt').forEach(x=>x.classList.toggle('bm',s.has(x.dataset.w)))}
 function updBm(){if(!S.sel)return;const b=isBm(S.sel.word);$('bmBtn').classList.toggle('on',b);$('bmIcon').textContent=b?'bookmark_added':'bookmark_add';$('bmIcon').classList.toggle('fill',b)}
 function updBadge(){const n=S.saved.length;$('vCount').textContent=n;$('badge').textContent=n;$('badge').hidden=!n}
@@ -1091,6 +1092,39 @@ $('vlist').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
  if(b.dataset.a==='say')Speech.speak(b.dataset.w,b.dataset.l);
  else{S.saved=S.saved.filter(w=>!(w.word.toLowerCase()===b.dataset.w.toLowerCase()&&w.lang===b.dataset.l));afterVocab()}
 });
+
+function exportBackup(){
+ if(!S.saved.length){toast('لا توجد مفردات لإنشاء نسخة احتياطية');return}
+ const payload={format:'readdy-vocabulary-backup',version:1,createdAt:new Date().toISOString(),count:S.saved.length,vocabulary:S.saved.map(x=>({word:String(x.word||''),lang:String(x.lang||'en'),ipa:String(x.ipa||''),translation_ar:String(x.translation_ar||''),pos_ar:String(x.pos_ar||'')}))};
+ const u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'})),a=document.createElement('a');
+ a.href=u;a.download='readdy-vocabulary-backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('تم إنشاء النسخة الاحتياطية. احتفظ بها في مكان آمن.');
+}
+async function importBackup(file){
+ if(!file)return;
+ if(file.size>2*1024*1024){toast('ملف النسخة الاحتياطية أكبر من 2 ميغابايت.');return}
+ try{
+  const data=JSON.parse(await file.text());
+  if(data?.format!=='readdy-vocabulary-backup'||data?.version!==1||!Array.isArray(data.vocabulary))throw new Error('invalid');
+  if(data.vocabulary.length>5000)throw new Error('limit');
+  const clean=[];
+  for(const item of data.vocabulary){
+   const word=String(item?.word||'').trim(),lang=String(item?.lang||'').toLowerCase();
+   if(!word||word.length>160||!['en','fr'].includes(lang))continue;
+   clean.push({word,lang,ipa:String(item.ipa||'').slice(0,100),translation_ar:String(item.translation_ar||'').slice(0,2000),pos_ar:String(item.pos_ar||'').slice(0,160)});
+  }
+  if(!clean.length)throw new Error('empty');
+  const merged=new Map(S.saved.map(x=>[String(x.lang).toLowerCase()+'::'+String(x.word).toLowerCase(),x]));
+  let added=0;
+  for(const item of clean){const key=item.lang+'::'+item.word.toLowerCase();if(!merged.has(key)){merged.set(key,item);added++}}
+  S.saved=[...merged.values()].slice(0,5000);
+  saveVocab();updBadge();renderVocab();syncBm();
+  toast('اكتمل الاستيراد: أضيفت '+added+' كلمة، وتم الاحتفاظ بالمفردات الموجودة.');
+ }catch(err){
+  console.warn('Vocabulary backup import failed:',err);
+  toast(err.message==='limit'?'النسخة تحتوي على عدد يتجاوز الحد (5000).':err.message==='empty'?'لا توجد مفردات صالحة في الملف.':'ملف النسخة الاحتياطية غير صالح أو تالف.');
+ }
+}
+
 function exportCSV(){if(!S.saved.length){toast('لا توجد كلمات محفوظة للتصدير');return}
  const q=v=>{v=String(v||'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return`"${v.replace(/"/g,'""')}"`};
  const rows=S.saved.map(w=>[w.word,w.lang.toUpperCase(),w.ipa,w.pos_ar,w.translation_ar].map(q).join(','));
@@ -1103,6 +1137,7 @@ function clearCache(){S.cache.clear();store.del(K.cache);toast('تم مسح ال
 setThemeIcon();Speech.init();updBadge();openWelcome(false);
 Promise.race([document.fonts.load('20px "Material Symbols Outlined"','search'),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}).then(()=>document.documentElement.classList.add('icons'));
 $('fileInput').addEventListener('change',e=>{const f=e.target.files?.[0];if(f){ingest(f);e.target.value=''}});
+$('vocabImportInput').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)importBackup(f);e.target.value=''});
 $('docTitleInput').addEventListener('input',e=>S.title=e.target.value);
 let dc=0;addEventListener('dragenter',e=>{if(e.dataTransfer?.types?.includes('Files')){dc++;document.body.classList.add('drag')}});
 addEventListener('dragleave',()=>{dc=Math.max(0,dc-1);if(!dc)document.body.classList.remove('drag')});
