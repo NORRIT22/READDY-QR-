@@ -83,6 +83,24 @@ self.addEventListener("fetch", event => {
   if (!sameOrigin && !cacheableRemote(url)) return;
   event.respondWith((async () => {
     const cached = await caches.match(req, { ignoreSearch: false });
+
+    // Keep navigations fresh after GitHub Pages deployments, while retaining
+    // a cached shell as the offline fallback. This avoids stale index.html
+    // responses when the service-worker version itself has not changed.
+    if (sameOrigin && (req.mode === "navigate" || url.pathname.endsWith("/index.html"))) {
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) {
+          const shellCache = await caches.open(CACHE);
+          shellCache.put(req, fresh.clone()).catch(() => {});
+          shellCache.put(new URL("./index.html", self.location).href, fresh.clone()).catch(() => {});
+        }
+        return fresh;
+      } catch (_) {
+        return cached || await caches.match("./index.html") || Response.error();
+      }
+    }
+
     if (cached) return cached;
     try {
       const response = await fetch(req);
