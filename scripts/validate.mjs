@@ -50,8 +50,8 @@ assert.ok(sw.includes('"./icon-maskable.svg"'), 'The offline shell must cache th
 
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
 assert.ok(html.includes('const preferGemini=S.gem.trim().length>10&&navigator.onLine'), 'An explicitly configured Gemini key must be preferred while online');
-assert.ok(html.includes('if(localModelInstalled()&&!preferGemini)'), 'Downloaded local models must defer to an explicitly configured Gemini engine while online');
-assert.ok(html.includes("(!preferGemini||S.cache.get(key)?.source_label==='Gemini AI')"), 'Cached local/online results must not silently override an explicit Gemini preference');
+assert.ok(html.includes('function shouldUseLocalModel(installed,online,mode,preferGemini)'), 'Translation engine priority must be isolated in a testable policy helper');
+assert.ok(html.includes('function shouldUseCachedTranslation(cached,online,mode,preferGemini)'), 'Cache reuse must respect the selected translation engine mode');
 assert.ok(html.includes('function docxHtmlBlocks(markup)'), 'DOCX structured content extraction is missing');
 assert.ok(html.includes('mammoth.convertToHtml'), 'DOCX conversion must preserve headings and structure when available');
 assert.ok(html.includes("el.querySelectorAll('tr')"), 'DOCX table row extraction is missing');
@@ -131,6 +131,306 @@ function extractFunction(source, signature) {
   throw new Error('Unclosed function: ' + signature);
 }
 
+
+
+const localPolicySource = extractFunction(html, 'function shouldUseLocalModel(installed,online,mode,preferGemini)');
+const localPolicy = new Function('return (' + localPolicySource + ');')();
+assert.equal(localPolicy(true, true, 'balanced', false), false, 'Balanced mode must use online engines while connected');
+assert.equal(localPolicy(true, false, 'balanced', false), true, 'Balanced mode must use local engines when offline');
+assert.equal(localPolicy(true, true, 'local', false), true, 'Local-first mode must use the downloaded local models while online');
+assert.equal(localPolicy(true, true, 'local', true), false, 'An explicitly configured Gemini key must override local-first mode while online');
+assert.equal(localPolicy(false, true, 'local', false), false, 'Local-first mode must not claim local inference before models are downloaded');
+
+const cachedPolicySource = extractFunction(html, 'function shouldUseCachedTranslation(cached,online,mode,preferGemini)');
+const cachedPolicy = new Function('return (' + cachedPolicySource + ');')();
+const localRecord = { source_label: 'OptimaMT المحلي — دون اتصال' };
+const onlineRecord = { source_label: 'Google + سياق' };
+const geminiRecord = { source_label: 'Gemini AI' };
+assert.equal(cachedPolicy(localRecord, true, 'balanced', false), false, 'Balanced online mode must not reuse an old local translation');
+assert.equal(cachedPolicy(localRecord, true, 'local', false), true, 'Local-first mode should reuse a cached local translation');
+assert.equal(cachedPolicy(onlineRecord, true, 'balanced', false), true, 'Balanced mode may reuse a cached online translation');
+assert.equal(cachedPolicy(localRecord, true, 'balanced', true), false, 'An explicit Gemini preference must not be bypassed by a local cache entry');
+assert.equal(cachedPolicy(geminiRecord, true, 'balanced', true), true, 'A cached Gemini response may satisfy an explicit Gemini preference');
+assert.ok(html.includes("if(localModelInstalled()){\n   try{\n    const localResult=await localHybrid"), 'A local model must be attempted when online providers fail');
+assert.ok(html.includes('function setTranslationMode(value)'), 'Translation engine preference must be saved by a dedicated handler');
+
+const modeSetterSource = extractFunction(html, 'function setTranslationMode(value)');
+let savedMode = '', modeToast = '';
+const modeState = { translationMode: 'balanced' };
+const modeSetter = new Function('store', '
+let installToast = '', promptCount = 0;
+const installButton = { hidden: false };
+const installPrompt = {
+  prompt: async () => { promptCount++; },
+  userChoice: Promise.resolve({ outcome: 'accepted' })
+};
+const installApp = new Function(
+  'deferredInstallPrompt', '$', 'toast', 'console',
+  'return (' + installSource + ');'
+)(
+  installPrompt,
+  () => installButton,
+  message => { installToast = message; },
+  { warn() {} }
+);
+await installApp();
+assert.equal(promptCount, 1, 'PWA install action must invoke the browser prompt');
+assert.equal(installButton.hidden, true, 'PWA install action must hide after the prompt is consumed');
+assert.ok(installToast.includes('بدأ تثبيت'), 'Accepted PWA installation must produce accurate feedback');
+
+const importSource = extractFunction(html, 'async function importBackup(file)');
+const backupState = { saved: [{ word: 'bonjour', lang: 'fr', translation_ar: 'مرحبا' }] };
+let persisted = '', importToast = '', refreshed = false;
+const importBackup = new Function(
+  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console', 'MAX_BACKUP_BYTES', 'MAX_VOCAB_ITEMS',
+  'return (' + importSource + ');'
+)(
+  backupState,
+  () => { persisted = JSON.stringify(backupState.saved); return true; },
+  () => {},
+  () => { refreshed = true; },
+  () => {},
+  message => { importToast = message; },
+  { warn() {} },
+  16 * 1024 * 1024,
+  5000
+);
+await importBackup({
+  size: 128,
+  text: async () => JSON.stringify({
+    format: 'readdy-vocabulary-backup',
+    version: 1,
+    vocabulary: [
+      { word: 'hello', lang: 'en', translation_ar: 'مرحبا' },
+      { word: 'BONJOUR', lang: 'fr', translation_ar: 'صباح الخير' },
+      { word: 'bonjour', lang: 'de', translation_ar: 'invalid language' },
+      { word: '', lang: 'en' }
+    ]
+  })
+});
+assert.equal(backupState.saved.length, 2, 'Backup import must merge unique supported-language words');
+assert.ok(backupState.saved.some(item => item.lang === 'en' && item.word === 'hello'), 'Backup import must add valid entries');
+assert.ok(persisted && refreshed, 'Backup import must persist and refresh the vocabulary view');
+await importBackup({ size: 2, text: async () => '{}' });
+assert.ok(importToast.includes('غير صالح'), 'Backup import must reject invalid backup files');
+
+let oversizedWasRead = false;
+importToast = '';
+await importBackup({
+  size: 16 * 1024 * 1024 + 1,
+  text: async () => { oversizedWasRead = true; return '{}'; }
+});
+assert.equal(oversizedWasRead, false, 'Oversized JSON backups must be rejected before reading their contents');
+assert.ok(importToast.includes('أكبر من 16'), 'Oversized backup must produce a size warning');
+
+const exportSource = extractFunction(html, 'function exportBackup()');
+let exportLimitToast = '', downloadAttempted = false;
+const exportBackup = new Function(
+  'S', 'toast', 'URL', 'Blob', 'document', 'setTimeout', 'MAX_BACKUP_BYTES',
+  'return (' + exportSource + ');'
+)(
+  { saved: [{ word: 'hello', lang: 'en', translation_ar: 'مرحبا' }] },
+  message => { exportLimitToast = message; },
+  {},
+  Blob,
+  { createElement: () => { downloadAttempted = true; return {}; }, body: { append() {} } },
+  () => {},
+  1
+);
+exportBackup();
+assert.equal(downloadAttempted, false, 'Oversized backup export must stop before initiating a download');
+assert.ok(exportLimitToast.includes('16 ميغابايت'), 'Oversized export must explain the limit');
+
+
+const storageFailureState = { saved: [] };
+let storageFailureToast = '';
+const importWithStorageFailure = new Function(
+  'S', 'saveVocab', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'console', 'MAX_BACKUP_BYTES', 'MAX_VOCAB_ITEMS',
+  'return (' + importSource + ');'
+)(
+  storageFailureState,
+  () => { storageFailureToast = 'تعذر حفظ المفردات في مساحة المتصفح'; return false; },
+  () => {}, () => {}, () => {},
+  message => { storageFailureToast = message; },
+  { warn() {} },
+  16 * 1024 * 1024,
+  5000
+);
+await importWithStorageFailure({
+  size: 64,
+  text: async () => JSON.stringify({
+    format: 'readdy-vocabulary-backup',
+    version: 1,
+    vocabulary: [{ word: 'test', lang: 'en', translation_ar: 'اختبار' }]
+  })
+});
+assert.ok(storageFailureToast.includes('تعذر حفظ'), 'A failed local save must not be reported as a successful restore');
+
+
+
+
+
+const normalizeSource = extractFunction(html, 'function normalizeVocabulary(items)');
+const normalizeVocabulary = new Function('MAX_VOCAB_ITEMS', 'return (' + normalizeSource + ');')(5000);
+const normalizedVocabulary = normalizeVocabulary([
+  { word: ' Hello ', lang: 'EN', translation_ar: 'مرحبا', ipa: 'x' },
+  { word: 'hello', lang: 'en', translation_ar: 'duplicate' },
+  { word: 'bonjour', lang: 'fr', translation_ar: 'صباح الخير' },
+  { word: 'ignored', lang: 'de', translation_ar: 'لغة غير مدعومة' },
+  { word: ' '.repeat(1), lang: 'en' },
+  null
+]);
+assert.equal(normalizedVocabulary.length, 2, 'Vocabulary normalization must remove invalid and duplicate entries');
+assert.equal(normalizedVocabulary[0].word, 'Hello', 'Vocabulary normalization must trim words');
+assert.equal(normalizedVocabulary[0].lang, 'en', 'Vocabulary normalization must normalize supported language codes');
+
+
+const docxTextSource = extractFunction(html, 'function docxTextOf(node)');
+const docxBlocksSource = extractFunction(html, 'function docxHtmlBlocks(markup)');
+const docxMocks = new Function(
+  'DOMParser', 'document',
+  'const docxTextOf = ' + docxTextSource + '; return ' + docxBlocksSource + ';'
+);
+class MockText {
+  constructor(value) { this.value = value; this.parent = null; }
+  get textContent() { return this.value; }
+  cloneNode() { return new MockText(this.value); }
+}
+class MockElement {
+  constructor(tag, children = [], text = '') {
+    this.tagName = tag.toUpperCase(); this.children = children; this.ownText = text; this.parent = null;
+    for (const child of children) child.parent = this;
+  }
+  get textContent() { return this.ownText + this.children.map(child => child.textContent).join(''); }
+  cloneNode(deep = false) {
+    return new MockElement(this.tagName, deep ? this.children.map(child => child.cloneNode(true)) : [], this.ownText);
+  }
+  querySelectorAll(selector) {
+    const tags = selector.split(',').map(x => x.trim().toUpperCase()), found = [];
+    const visit = node => { for (const child of node.children || []) { if (tags.includes(child.tagName)) found.push(child); visit(child); } };
+    visit(this); return found;
+  }
+  remove() { if (this.parent) this.parent.children = this.parent.children.filter(x => x !== this); }
+  replaceWith(node) {
+    if (!this.parent) return;
+    const index = this.parent.children.indexOf(this);
+    if (index >= 0) { node.parent = this.parent; this.parent.children.splice(index, 1, node); }
+  }
+}
+const textNode = value => new MockText(value);
+const el = (tag, children = [], text = '') => new MockElement(tag, children, text);
+const docxBody = el('body', [
+  el('h1', [], 'Chapter one'),
+  el('p', [], 'Opening paragraph'),
+  el('ol', [
+    el('li', [textNode('First item'), el('ul', [el('li', [], 'Nested item')])]),
+    el('li', [], 'Second item')
+  ]),
+  el('table', [el('tr', [el('th', [], 'Term'), el('td', [], 'Definition')])]),
+  el('blockquote', [el('p', [], 'Quoted words')])
+]);
+class MockDOMParser {
+  parseFromString() { return { body: docxBody }; }
+}
+const docxHtmlBlocks = docxMocks(MockDOMParser, { createTextNode: textNode });
+const extractedDocx = docxHtmlBlocks('<mock-docx/>');
+const extractedDocxText = extractedDocx.map(block => block.text).filter(Boolean);
+assert.ok(extractedDocx.some(block => block.type === 'h1' && block.text === 'Chapter one'), 'DOCX heading level must be retained');
+assert.ok(extractedDocxText.includes('Opening paragraph'), 'DOCX paragraphs must be retained');
+assert.ok(extractedDocxText.includes('1. First item') && extractedDocx.some(block => block.text === '• Nested item' && block.indent === 24), 'DOCX numbered and nested bulleted lists must be retained with hierarchy indentation');
+assert.ok(extractedDocxText.includes('Term   |   Definition'), 'DOCX table rows must be retained as readable cells');
+assert.ok(extractedDocxText.includes('“Quoted words”'), 'DOCX block quotes must be retained');
+
+const afterVocabSource = extractFunction(html, 'function afterVocab(successMessage)');
+let vocabToast = '';
+const afterVocab = new Function('saveVocab', 'updBm', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'return (' + afterVocabSource + ');')(
+  () => true, () => {}, () => {}, () => {}, () => {}, message => { vocabToast = message; }
+);
+assert.equal(afterVocab('Saved.'), true, 'Vocabulary save handler must return the persistence result');
+assert.equal(vocabToast, 'Saved.', 'Successful vocabulary mutations must be reported accurately');
+const afterVocabFailure = new Function('saveVocab', 'updBm', 'updBadge', 'renderVocab', 'syncBm', 'toast', 'return (' + afterVocabSource + ');')(
+  () => false, () => {}, () => {}, () => {}, () => {}, message => { vocabToast = message; }
+);
+assert.equal(afterVocabFailure('Saved.'), false, 'Failed vocabulary writes must not return success');
+assert.ok(vocabToast.includes('تعذر حفظ'), 'Failed vocabulary writes must produce an accurate warning');
+
+
+const pairCacheStatusSource = extractFunction(html, 'function localModelCacheStatus(cacheKeys,modelId)');
+const pairCacheReadySource = extractFunction(html, 'function localModelCacheReady(status)');
+const localModelCacheStatus = new Function('return (' + pairCacheStatusSource + ');')();
+const localModelCacheReady = new Function('return (' + pairCacheReadySource + ');')();
+function mockModelCache(modelId) {
+  return [
+    'https://huggingface.co/' + modelId + '/resolve/main/config.json',
+    'https://huggingface.co/' + modelId + '/resolve/main/generation_config.json',
+    'https://huggingface.co/' + modelId + '/resolve/main/tokenizer.json',
+    'https://huggingface.co/' + modelId + '/resolve/main/onnx/encoder_model_quantized.onnx',
+    'https://huggingface.co/' + modelId + '/resolve/main/onnx/decoder_model_merged_quantized.onnx'
+  ];
+}
+const englishModelStatus = localModelCacheStatus(mockModelCache('OptimaMT/en-ar'), 'OptimaMT/en-ar');
+const frenchModelStatus = localModelCacheStatus(mockModelCache('OptimaMT/fr-ar'), 'OptimaMT/fr-ar');
+assert.ok(localModelCacheReady(englishModelStatus), 'English model should be considered ready only when all required artifacts exist');
+assert.ok(localModelCacheReady(frenchModelStatus), 'French model should be considered ready only when all required artifacts exist');
+assert.equal(localModelCacheReady(localModelCacheStatus(mockModelCache('OptimaMT/en-ar').slice(0, 4), 'OptimaMT/en-ar')), false, 'A missing ONNX decoder must keep a model incomplete');
+assert.equal(localModelCacheReady(localModelCacheStatus(mockModelCache('OptimaMT/en-ar'), 'OptimaMT/fr-ar')), false, 'English model cache entries must not satisfy French model readiness');
+
+const localTranslateSource = extractFunction(html, 'async function translateLocalText(text,lang)');
+const localTranslateCalls = [];
+const translateLocalText = new Function(
+  'getLocalTranslator',
+  'return (' + localTranslateSource + ');'
+)(async lang => async (input, options) => {
+  localTranslateCalls.push({ lang, input, options });
+  return [{ translation_text: 'تمت الترجمة' }];
+});
+assert.equal(await translateLocalText('Bonjour.', 'fr'), 'تمت الترجمة', 'Local French translation should return its generated text');
+assert.deepEqual(localTranslateCalls[0], {
+  lang: 'fr',
+  input: '>>ara<< Bonjour.',
+  options: { max_new_tokens: 256 }
+}, 'Local OPUS translation must add the required Arabic target token and generation limit');
+
+const phraseSource = extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)');
+const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+const localPhrase = new Function('WORD', 'return (' + phraseSource + ');')(WORD);
+const repeatedSentence = 'She saw the dog, and she saw the cat.';
+const repeatedTokens = [...repeatedSentence.matchAll(WORD)];
+const sawIndices = repeatedTokens.map((match, index) => match[0].toLowerCase() === 'saw' ? index : -1).filter(index => index >= 0);
+assert.equal(sawIndices.length, 2, 'Repeated-word test sentence must contain two occurrences');
+const firstSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[0]);
+const secondSawContext = localPhrase(repeatedSentence, 'saw', sawIndices[1]);
+assert.notEqual(firstSawContext, secondSawContext, 'Repeated occurrences must use their own context');
+assert.ok(secondSawContext.includes('cat'), 'Second occurrence must retain its actual nearby context');
+
+
+const ingestSource = extractFunction(html, 'async function ingest(f)');
+let ingestToast = '';
+const ingest = new Function('MAX_FILE_BYTES', 'toast', 'return (' + ingestSource + ');')(
+  25 * 1024 * 1024,
+  message => { ingestToast = message; }
+);
+await ingest({ size: 25 * 1024 * 1024 + 1, name: 'large.pdf', type: 'application/pdf' });
+assert.ok(ingestToast.includes('25 ميغابايت'), 'Oversized documents must be rejected before parsing');
+ingestToast = '';
+await ingest({ size: 128, name: 'unknown.exe', type: 'application/octet-stream' });
+assert.ok(ingestToast.includes('صيغة الملف غير مدعومة'), 'Unsupported file formats must be rejected');
+assert.ok(html.includes("n.endsWith('.docx')"), 'DOCX must remain a supported input');
+assert.ok(html.includes("n.endsWith('.pdf')"), 'PDF must remain a supported input');
+assert.ok(html.includes("n.endsWith('.txt')"), 'TXT must remain a supported input');
+assert.ok(html.includes('isImage='), 'Image OCR formats must remain supported');
+
+console.log('Readdy validation passed: ' + inlineScripts.length + ' inline scripts, ' + ids.length + ' element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' precached remote assets.');
+, 'S', 'toast', 'return (' + modeSetterSource + ');')(
+  { set: (_key, value) => { savedMode = value; return true; } },
+  () => ({ value: 'balanced' }),
+  modeState,
+  message => { modeToast = message; }
+);
+modeSetter('local');
+assert.equal(modeState.translationMode, 'local', 'Selecting local-first must update the in-memory preference');
+assert.equal(savedMode, 'local', 'Selecting local-first must persist the preference');
+assert.ok(modeToast.includes('المحلي أولاً'), 'Selecting local-first must confirm the setting');
 
 const installSource = extractFunction(html, 'async function installApp()');
 let installToast = '', promptCount = 0;
