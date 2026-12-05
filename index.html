@@ -475,7 +475,7 @@ async function readPDF(f){
    if(selectableChars<15){
     if(window.Tesseract){
      try{
-      if(!worker)worker=await Tesseract.createWorker(['eng','fra'],1,{langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}});
+      if(!worker)worker=await Tesseract.createWorker(['eng','fra'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}});
       const viewport=pg.getViewport({scale:1.6}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
       canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
       await pg.render({canvasContext:ctx,viewport}).promise;
@@ -498,7 +498,7 @@ async function readDOCX(f){need(window.mammoth);progress(true,'جاري تحلي
  const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});
  openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(r.value||'')}])}
 async function readImage(f){need(window.Tesseract);progress(true,'تهيئة محرك التعرف الضوئي (OCR)...',10);
- const w=await Tesseract.createWorker(['eng','fra'],1,{langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
+ const w=await Tesseract.createWorker(['eng','fra'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
  try{const{data:{text}}=await w.recognize(f);openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(text||'')}])}finally{await w.terminate()}}
 function readPasted(){const t=$('pasteInput').value;if(!t.trim())return;$('pasteInput').value='';show('pasteModal',0);openDoc('مستند نصي',[{pageNumber:1,blocks:verbatimLines(t)}])}
 
