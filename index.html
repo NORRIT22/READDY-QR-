@@ -900,6 +900,7 @@ async function downloadLocalTranslator(){
  const b=$('localModelBtn');if(b)b.disabled=true;
  setLocalModelStatus('التحقق من مساحة التخزين وتهيئة التنزيل...',0);
  try{
+  await ensureOfflineController();
   try{await navigator.storage?.persist?.()}catch{}
   if(navigator.storage?.estimate){
    const estimate=await navigator.storage.estimate();
