@@ -4,6 +4,10 @@
 
 Readdy is a browser-based reader for English and French documents with Arabic contextual translation, vocabulary saving, speech, PDF/DOCX/TXT/image import, and OCR.
 
+## Install the app
+
+Readdy is installable as a Progressive Web App on supported browsers. When the browser exposes an installation prompt, use the **تثبيت** button in the app header. On iPhone or iPad, open the browser Share menu and choose **Add to Home Screen**. The install experience depends on the browser and operating system; the app remains usable as a normal website when installation is unavailable.
+
 ## Offline setup
 
 1. Open the published site while connected to the internet.
