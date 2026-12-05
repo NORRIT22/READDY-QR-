@@ -37,6 +37,12 @@ for (const url of remoteUrls) {
 assert.ok(sw.includes('"fonts.gstatic.com"'), 'Font binary host must be cached for offline typography');
 assert.ok(html.includes('function checkOfflineReadiness'), 'Offline readiness check is missing');
 assert.ok(html.includes('async function localHybrid'), 'Local contextual translation is missing');
+const localBlock = html.match(/async function localHybrid\\([\\s\\S]*?\\n}\\nasync function checkOfflineReadiness/)?.[0] ?? '';
+assert.ok(localBlock.includes('translateLocalText(phrase, lang)'), 'Local translation must process the selected word in its surrounding phrase');
+assert.ok(localBlock.includes('translation_ar:phraseTranslation||sentenceTranslation'), 'Local translation must not present an isolated-word guess as contextual output');
+assert.ok(localBlock.includes('does not') === false, 'Unexpected placeholder in local translation implementation');
+assert.ok(sw.includes('req.mode === "navigate"'), 'Service worker must refresh navigation responses from the network');
+
 assert.ok(html.includes('async function onWord'), 'Word selection and translation handler is missing');
 assert.ok(manifest.name && manifest.start_url && manifest.display, 'PWA manifest is incomplete');
 
