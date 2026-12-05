@@ -24,6 +24,12 @@ The app shell and supported reading assets are cached by its service worker. The
 
 The model is downloaded by each user to their own browser storage. It is not bundled into the Git repository or GitHub Pages deployment. Browser storage can be cleared or evicted by the browser or the user, so keep the readiness check available and repeat the download if the model files are removed.
 
+## Vocabulary backup and accessibility
+
+- Export the saved vocabulary as a portable JSON backup and restore it later from the vocabulary drawer. Import validates the backup format, limits file size and entry count, filters unsupported languages, and merges entries without overwriting existing words.
+- CSV export remains available for spreadsheets.
+- Selectable words can be activated by mouse, Enter, or Space from the keyboard. Visible focus styling is provided for keyboard navigation.
+
 ## Supported files
 
 - PDF
