@@ -86,6 +86,7 @@ assert.ok(html.includes("disable_quant_qdq:'1'"), 'OptimaMT merged decoder optim
 assert.ok(html.includes("await getLocalTranslator('en')")&&html.includes("await getLocalTranslator('fr')"), 'Both local language pipelines must be downloaded');
 assert.ok(html.includes('function localModelCacheStatus(cacheKeys,modelId)'), 'Model cache validation must be reusable and testable');
 assert.ok(html.includes('function localModelCacheReady(status)'), 'The model readiness predicate must validate every required artifact');
+assert.ok(html.indexOf("checks.push(['اختبار المحركين المحليين دون اتصال',inferenceOK])") < html.indexOf("checks.push(['حالة المحركين المحليين محفوظة',localModelInstalled()&&completeModel])"), 'Saved readiness must be evaluated after both offline inference tests');
 assert.ok(html.includes('600*1024*1024'), 'The downloader must verify at least 600 MB of free storage');
 assert.ok(html.includes('caches.delete(LEGACY_NLLB_CACHE)'), 'The obsolete NLLB cache must only be removed after replacement models pass');
 assert.ok(!html.includes("source_label:'NLLB محلي"), 'Old NLLB output must not be shown as a current local model result');
