@@ -843,17 +843,16 @@ async function translateLocalText(text,lang){
 async function localHybrid(word,sent,lang){
  const w=word.replace(/^['’-]+|['’-]+$/g,'');
  const phrase=localPhrase(sent,w);
- const [wordTranslation,phraseTranslation,sentenceTranslation]=await Promise.all([
-  translateLocalText(w,lang),
-  phrase.toLowerCase()!==w.toLowerCase()?translateLocalText(phrase,lang):Promise.resolve(''),
-  translateLocalText(sent,lang)
- ]);
+ const phraseTranslation=await translateLocalText(phrase,lang);
+ const sentenceTranslation=phrase.toLowerCase()===sent.trim().toLowerCase()
+  ?phraseTranslation
+  :await translateLocalText(sent,lang);
  return {
   source_label:'NLLB محلي — دون اتصال',
-  translation_ar:phraseTranslation||wordTranslation||'تعذر توليد ترجمة لهذه المفردة',
+  translation_ar:phraseTranslation||'تعذر توليد ترجمة لهذه المفردة',
   explanation_ar:phraseTranslation
    ?`المعنى المستخلص من السياق («${phrase}»): ${phraseTranslation}\nالترجمة مبنية على العبارة المحيطة، لا على معنى الكلمة المعزول.`
-   :`ترجمة معجمية محلية للكلمة: ${wordTranslation||'غير متاحة'}.`,
+   :'تعذر توليد معنى محلي لهذه المفردة.',
   ipa:'',
   pos_ar:lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية',
   lemma:w.toLowerCase(),
