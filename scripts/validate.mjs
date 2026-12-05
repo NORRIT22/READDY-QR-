@@ -29,7 +29,7 @@ assert.equal(checkedCacheVersion, swVersion + '-assets', 'Offline readiness chec
 
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
 const remoteUrls = [...remoteBlock.matchAll(/["'](https:\/\/[^"']+)["']/g)].map(match => match[1]);
-const readinessBlock = html.match(/const requiredAssets = \[([\s\S]*?)\];/)?.[1] ?? '';
+const readinessBlock = html.match(/const requiredAssets\s*=\s*\[([\s\S]*?)\];/)?.[1] ?? '';
 for (const url of remoteUrls) {
   assert.ok(readinessBlock.includes(url), 'Offline readiness audit is missing a precached asset: ' + url);
 }
