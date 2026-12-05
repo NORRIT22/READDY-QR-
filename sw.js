@@ -95,8 +95,12 @@ self.addEventListener("fetch", event => {
           const shellCache = await caches.open(CACHE);
           shellCache.put(req, fresh.clone()).catch(() => {});
           shellCache.put(new URL("./index.html", self.location).href, fresh.clone()).catch(() => {});
+          return fresh;
         }
-        return fresh;
+        // A server-side error is not a useful "online" result for the app shell.
+        // Prefer the last known-good cached page, but preserve the HTTP response
+        // when no cached copy exists.
+        return cached || fresh || Response.error();
       } catch (_) {
         return cached || await caches.match("./index.html") || Response.error();
       }
