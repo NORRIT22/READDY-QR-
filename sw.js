@@ -1,5 +1,5 @@
 /* Readdy offline-first service worker */
-const VERSION = "readdy-offline-v3";
+const VERSION = "readdy-offline-v4";
 const SHELL = [
   "./",
   "./index.html",
@@ -35,10 +35,20 @@ self.addEventListener("install", event => {
         // Prefer CORS-readable responses: ES modules (including Transformers.js)
         // cannot be imported from opaque no-cors cache entries.
         let response;
+        // A stalled CDN must never hold the service-worker install event forever.
+        const fetchWithTimeout = async mode => {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 15000);
+          try {
+            return await fetch(url, { mode, cache: "reload", signal: controller.signal });
+          } finally {
+            clearTimeout(timer);
+          }
+        };
         try {
-          response = await fetch(url, { mode: "cors", cache: "reload" });
+          response = await fetchWithTimeout("cors");
         } catch (_) {
-          response = await fetch(url, { mode: "no-cors", cache: "reload" });
+          response = await fetchWithTimeout("no-cors");
         }
         if (response && (response.ok || response.type === "opaque")) {
           await cache.put(url, response);
