@@ -863,25 +863,32 @@ async function localHybrid(word,sent,lang){
  };
 }
 async function checkOfflineReadiness(){
- const issues=[],checks=[];
+ const checks=[];
  checks.push(['اتصال آمن',location.protocol==='https:'||location.hostname==='localhost']);
- checks.push(['Service Worker',!!navigator.serviceWorker?.controller]);
+ checks.push(['Service Worker يتحكم بالصفحة',!!navigator.serviceWorker?.controller]);
  checks.push(['Cache API',!!window.caches]);
  checks.push(['IndexedDB',!!window.indexedDB]);
  checks.push(['WebAssembly',!!window.WebAssembly]);
- let modelFiles=0;
+ let cacheKeys=[],modelFiles=0,hasEncoder=false,hasDecoder=false,hasTokenizer=false;
  try{
   const cache=await caches.open('readdy-nllb-ar-v1');
-  modelFiles=(await cache.keys()).length;
+  cacheKeys=(await cache.keys()).map(r=>r.url);
+  const modelKeys=cacheKeys.filter(u=>u.toLowerCase().includes('xenova/nllb-200-distilled-600m'));
+  modelFiles=modelKeys.length;
+  hasEncoder=modelKeys.some(u=>/encoder_model.*quantized.*onnx/i.test(u));
+  hasDecoder=modelKeys.some(u=>/decoder_model_merged.*quantized.*onnx/i.test(u));
+  hasTokenizer=modelKeys.some(u=>/tokenizer(_config)?\.json/i.test(u));
  }catch{}
- checks.push(['ملفات نموذج الترجمة مخزنة',modelFiles>0]);
- checks.push(['تأكيد تنزيل النموذج',localModelInstalled()]);
+ const completeModel=hasEncoder&&hasDecoder&&hasTokenizer;
+ if(localModelInstalled()&&!completeModel)store.del(LOCAL_MODEL_FLAG);
+ checks.push(['ملفات نموذج NLLB مخزنة',completeModel]);
+ checks.push(['تأكيد تنزيل النموذج',localModelInstalled()&&completeModel]);
  const report=checks.map(([label,ok])=>`${ok?'✓':'✕'} ${label}`).join(' · ');
  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
  setLocalModelStatus(missing.length?'نتيجة الفحص: '+report:'جاهز مبدئياً للعمل دون اتصال: '+report,missing.length?null:100);
- if(missing.length)toast('هناك متطلبات لم تكتمل بعد. راجع نتيجة الفحص في الإعدادات.');
+ if(missing.length)toast('لم تكتمل الجاهزية دون اتصال. راجع نتيجة الفحص وأعد تنزيل المحرك إذا لزم.');
  else toast('اجتاز التطبيق فحص الجاهزية الأساسي دون اتصال.');
- return {ready:missing.length===0,checks,modelFiles};
+ return {ready:missing.length===0,checks,modelFiles,hasEncoder,hasDecoder,hasTokenizer};
 }
 async function ensureOfflineController(){
  if(!('serviceWorker' in navigator))throw new Error('هذا المتصفح لا يدعم تجهيز التطبيق للعمل دون اتصال.');
@@ -970,22 +977,25 @@ function loopSent(){if(!S.sel)return;Speech.loop==='sentence'?Speech.stop():(Spe
 function repeatUI(){$('wRepeat').classList.toggle('on',Speech.loop==='word');$('sRepeat').classList.toggle('on',Speech.loop==='sentence')}
 
 /* ---------- vocabulary ---------- */
-const isBm=w=>S.saved.some(x=>String(x.word||'').toLowerCase()===w.toLowerCase());
+const isBm=w=>S.saved.some(x=>String(x.word||'').toLowerCase()===w.toLowerCase()&&x.lang===S.sel?.lang);
 const saveVocab=()=>store.set(K.vocab,JSON.stringify(S.saved));
-function syncBm(){const s=new Set(S.saved.map(w=>String(w.word||'').toLowerCase()));document.querySelectorAll('.wt').forEach(x=>x.classList.toggle('bm',s.has(x.dataset.w)))}
+function syncBm(){const s=new Set(S.saved.filter(w=>w.lang===S.lang).map(w=>String(w.word||'').toLowerCase()));document.querySelectorAll('.wt').forEach(x=>x.classList.toggle('bm',s.has(x.dataset.w)))}
 function updBm(){if(!S.sel)return;const b=isBm(S.sel.word);$('bmBtn').classList.toggle('on',b);$('bmIcon').textContent=b?'bookmark_added':'bookmark_add';$('bmIcon').classList.toggle('fill',b)}
 function updBadge(){const n=S.saved.length;$('vCount').textContent=n;$('badge').textContent=n;$('badge').hidden=!n}
 function afterVocab(){saveVocab();updBm();updBadge();renderVocab();syncBm()}
-function toggleBookmark(){if(!S.sel)return;const i=S.saved.findIndex(w=>w.word.toLowerCase()===S.sel.word.toLowerCase());
+function toggleBookmark(){if(!S.sel)return;const i=S.saved.findIndex(w=>w.word.toLowerCase()===S.sel.word.toLowerCase()&&w.lang===S.sel.lang);
  if(i>=0){S.saved.splice(i,1);toast('تمت إزالة الكلمة من المحفوظات')}else{const d=S.sel;S.saved.unshift({word:d.word,lang:d.lang,ipa:d.ipa||'',translation_ar:d.translation_ar,pos_ar:d.pos_ar||''});toast('تم حفظ الكلمة في المفردات')}afterVocab()}
 function drawer(o){$('drawer').classList.toggle('open',!!o);$('drawer').inert=!o;$('bdrop').classList.toggle('open',!!o);if(o)renderVocab()}
 function renderVocab(){const q=$('vsearch').value.trim().toLowerCase(),l=$('vlist'),it=S.saved.filter(x=>String(x.word||'').toLowerCase().includes(q)||String(x.translation_ar||'').includes(q));
  if(!it.length){l.innerHTML=`<div class="none"><i class="ms" style="font-size:30px;opacity:.5">bookmark_border</i><p>${S.saved.length?'لا توجد نتائج مطابقة':'لا توجد كلمات محفوظة'}</p></div>`;return}
  l.innerHTML=it.map(x=>`<div class="vitem"><div><div dir="ltr" class="vw"><span class="tag">${esc(x.lang)}</span><b>${esc(x.word)}</b></div><p>${esc(x.translation_ar)}</p></div>
   <div style="display:flex;flex:none"><button class="ibtn sm" style="border:0;background:none;color:var(--ac)" data-a="say" data-w="${esc(x.word)}" data-l="${esc(x.lang)}" aria-label="نطق"><i class="ms">volume_up</i></button>
-  <button class="ibtn sm" style="border:0;background:none;color:#d93025" data-a="del" data-w="${esc(x.word)}" aria-label="حذف"><i class="ms">delete</i></button></div></div>`).join('')}
+  <button class="ibtn sm" style="border:0;background:none;color:#d93025" data-a="del" data-w="${esc(x.word)}" data-l="${esc(x.lang)}" aria-label="حذف"><i class="ms">delete</i></button></div></div>`).join('')}
+
 $('vlist').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
- if(b.dataset.a==='say')Speech.speak(b.dataset.w,b.dataset.l);else{S.saved=S.saved.filter(w=>w.word.toLowerCase()!==b.dataset.w.toLowerCase());afterVocab()}});
+ if(b.dataset.a==='say')Speech.speak(b.dataset.w,b.dataset.l);
+ else{S.saved=S.saved.filter(w=>!(w.word.toLowerCase()===b.dataset.w.toLowerCase()&&w.lang===b.dataset.l));afterVocab()}
+});
 function exportCSV(){if(!S.saved.length){toast('لا توجد كلمات محفوظة للتصدير');return}
  const q=v=>{v=String(v||'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return`"${v.replace(/"/g,'""')}"`};
  const rows=S.saved.map(w=>[w.word,w.lang.toUpperCase(),w.ipa,w.pos_ar,w.translation_ar].map(q).join(','));
