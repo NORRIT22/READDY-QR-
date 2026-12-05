@@ -1131,6 +1131,15 @@ async function downloadLocalTranslator(){
 }
 if(localModelInstalled())setLocalModelStatus('سبق تنزيل المحركين؛ سيتحقق Readdy من جاهزيتهما عند الفحص.',100);
 
+function shouldUseLocalModel(installed,online,mode,preferGemini){
+ return !!installed&&(!online||(mode==='local'&&!preferGemini));
+}
+function shouldUseCachedTranslation(cached,online,mode,preferGemini){
+ if(!cached)return false;
+ const isGemini=cached.source_label==='Gemini AI';
+ const isLocal=String(cached.source_label||'').includes('OptimaMT المحلي');
+ return (!preferGemini||isGemini)&&!(online&&mode==='balanced'&&isLocal);
+}
 function rememberTranslation(key,rec){
  S.cache.set(key,rec);
  while(S.cache.size>150)S.cache.delete(S.cache.keys().next().value);
@@ -1142,12 +1151,12 @@ async function onWord(el,word,sent,toks,sIdx){
  const lang=S.lang,low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,''),req=++S.req,hit=LEX[lang][low],occurrenceIndex=Math.max(0,toks.indexOf(el));
  const key=`${lang}::${low}::${sent}::${occurrenceIndex}`,legacyKey=`${lang}::${low}::${sent}`;
  const preferGemini=S.gem.trim().length>10&&navigator.onLine;
- const preferLocal=S.translationMode==='local'&&localModelInstalled()&&!preferGemini;
+ 
  if(!S.cache.has(key)&&toks.filter(x=>x.textContent.toLowerCase()===low).length===1&&S.cache.has(legacyKey))rememberTranslation(key,S.cache.get(legacyKey));
 
  // A previously downloaded model is preferred, but its failure must never
  // disable the online engines while the device is connected.
- if(localModelInstalled()&&(!navigator.onLine||preferLocal)&&!preferGemini){
+ if(shouldUseLocalModel(localModelInstalled(),navigator.onLine,S.translationMode,preferGemini)){
   if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
   showSkel(true);
   try{
@@ -1184,8 +1193,8 @@ async function onWord(el,word,sent,toks,sIdx){
 
  // Online-first before the local OPUS models are installed: Google Translate, Lingva and
  // MyMemory are tried in sequence; optional Gemini is used when configured.
- const cached=S.cache.get(key),cachedLocal=String(cached?.source_label||'').includes('OptimaMT المحلي');
- if(cached&&(!preferGemini||cached.source_label==='Gemini AI')&&!(navigator.onLine&&S.translationMode==='balanced'&&cachedLocal)){renderPanel(cached);return}
+ const cached=S.cache.get(key);
+ if(shouldUseCachedTranslation(cached,navigator.onLine,S.translationMode,preferGemini)){renderPanel(cached);return}
  showSkel(true);
  try{
   let a;
