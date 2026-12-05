@@ -859,7 +859,7 @@ async function localHybrid(word,sent,lang){
  return {
   source_label:'NLLB محلي — دون اتصال',
   translation_ar:wordTranslation||phraseTranslation||'تعذر توليد ترجمة لهذه المفردة',
-  explanation_ar:notes.join('\\n'),
+  explanation_ar:notes.join('\n'),
   ipa:'',
   pos_ar:lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية',
   lemma:w.toLowerCase(),
