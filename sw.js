@@ -1,0 +1,67 @@
+/* Readdy offline-first service worker */
+const VERSION = "readdy-offline-v1";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon.svg"
+];
+const REMOTE = [
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js",
+  "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@600;700&display=swap",
+  "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block"
+];
+const CACHE = VERSION + "-assets";
+const RUNTIME = VERSION + "-runtime";
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(SHELL);
+    await Promise.allSettled(REMOTE.map(async url => {
+      try {
+        const response = await fetch(url, { mode: "no-cors", cache: "reload" });
+        if (response && (response.ok || response.type === "opaque")) {
+          await cache.put(url, response);
+        }
+      } catch (_) {}
+    }));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith("readdy-offline-") && k !== CACHE && k !== RUNTIME).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+function cacheableRemote(url) {
+  return ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "tessdata.projectnaptha.com"].includes(url.hostname);
+}
+self.addEventListener("fetch", event => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  const sameOrigin = url.origin === self.location.origin;
+  if (!sameOrigin && !cacheableRemote(url)) return;
+  event.respondWith((async () => {
+    const cached = await caches.match(req, { ignoreSearch: false });
+    if (cached) return cached;
+    try {
+      const response = await fetch(req);
+      if (response && (response.ok || response.type === "opaque")) {
+        const cache = await caches.open(RUNTIME);
+        cache.put(req, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch (error) {
+      if (req.mode === "navigate") {
+        return (await caches.match("./index.html")) || new Response("Readdy is not available offline yet. Open it once while connected to prepare offline files.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      }
+      return cached || Response.error();
+    }
+  })());
+});
