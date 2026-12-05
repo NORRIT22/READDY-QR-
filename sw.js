@@ -1,10 +1,11 @@
 /* Readdy offline-first service worker */
-const VERSION = "readdy-offline-v8";
+const VERSION = "readdy-offline-v9";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-maskable.svg"
 ];
 const REMOTE = [
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
