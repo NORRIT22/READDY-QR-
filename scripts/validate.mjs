@@ -545,6 +545,14 @@ assert.ok(html.includes('let pendingControllerReload=false'), 'PWA update hand-o
 assert.ok(html.includes("if(document.body.classList.contains('has-doc'))"), 'PWA updates must not interrupt an open document');
 assert.ok(html.includes('if(pendingControllerReload)location.reload()'), 'A pending PWA update must apply when leaving the document');
 assert.ok(html.includes("registration.update().catch(()=>{})"), 'PWA registration must check for app updates');
+/* Official Readdy brand identity regression checks */
+assert.ok(html.includes('--ac:#9bbf4e') && html.includes('--navy:#080e21'), 'Light UI must use the official Readdy lime/navy palette');
+assert.ok(html.includes('--ac:#c5e371') && html.includes('html.dark{--bg:#080e21'), 'Dark UI must use the Readdy navy canvas and lime accent');
+assert.ok(html.includes('href="./icon-512.webp"') && html.includes('src="./icon-192.webp"'), 'Favicon, app header and hero must use the official icon assets');
+assert.ok(manifest.icons.some(icon => icon.src === './icon-192.webp' && icon.sizes === '192x192'), 'PWA must expose a 192px official icon');
+assert.ok(manifest.icons.some(icon => icon.src === './icon-512.webp' && icon.sizes === '512x512'), 'PWA must expose a 512px official icon');
+assert.ok(sw.includes('readdy-offline-v11') && sw.includes('./icon-192.webp') && sw.includes('./icon-512.webp'), 'Service worker must cache the new identity assets in the new shell version');
+
 /* Motion system regression checks */
 for (const animation of ['headerEnter','heroEnter','ambientDrift','orbitDrift','bookFloat','playPulse','pageEnter','wordActivate','panelRise','panelSlide','panelContentIn','vocabIn','backdropEnter','modalEnter','equalizer','progressFlow','dropPulse']) {
   assert.ok(html.includes('@keyframes ' + animation), 'Missing motion keyframes: ' + animation);

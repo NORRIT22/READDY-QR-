@@ -9,7 +9,8 @@
 <title>Readdy — منصة القراءة والترجمة السياقية</title>
 <meta name="description" content="منصة لقراءة مستندات الإنجليزية والفرنسية، والترجمة السياقية، والنطق، وحفظ المفردات.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icon-512.webp" type="image/webp">
+<link rel="apple-touch-icon" href="./icon-192.webp">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,8 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block" rel="stylesheet">
 <style>
-:root{--bg:#fff;--cv:#f3f6fa;--sheet:#fff;--s1:#f8fafd;--s2:#f0f4f9;--bd:#dde3ea;--tx:#1f1f1f;--sub:#444746;--ac:#1a73e8;--ach:#1557b0;--acs:#d3e3fd;--onac:#fff;--onact:#041e49;--ok:#1e8e3e;--hl:#e8f0fe;--sh:0 12px 32px rgba(0,0,0,.18);--hh:56px;--th:46px;--df:'Literata',Georgia,serif;--fs:18px}
-html.dark{--bg:#131314;--cv:#131314;--sheet:#1e1f20;--s1:#1e1f20;--s2:#282a2c;--bd:#333537;--tx:#e3e3e3;--sub:#c4c7c5;--ac:#8ab4f8;--ach:#aecbfa;--acs:#004a77;--onac:#041e49;--onact:#d3e3fd;--ok:#81c995;--hl:#282a2c}
+:root{--bg:#fbfbf7;--cv:#f3f5ed;--sheet:#fff;--s1:#fafbf5;--s2:#eff2e6;--bd:#dfe4d5;--tx:#10182b;--sub:#515c6c;--ac:#9bbf4e;--ach:#7f9f39;--acs:#e7f0d1;--onac:#10182b;--onact:#293719;--ok:#78983b;--hl:#f1f5e5;--navy:#080e21;--sh:0 12px 32px rgba(0,0,0,.18);--hh:56px;--th:46px;--df:'Literata',Georgia,serif;--fs:18px}
+html.dark{--bg:#080e21;--cv:#0b142b;--sheet:#111a31;--s1:#101a32;--s2:#18233a;--bd:#2b3650;--tx:#f2f4e9;--sub:#bac2ab;--ac:#c5e371;--ach:#d6eb92;--acs:#35442a;--onac:#080e21;--onact:#eef4dc;--ok:#c5e371;--hl:#202b1b;--navy:#080e21}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column;transition:background .2s,color .2s}
@@ -50,7 +51,7 @@ html:not(.icons) .ms{visibility:hidden}
 .badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--ac);color:var(--onac);font:700 10px/16px sans-serif;text-align:center}
 #empty{flex:1;display:grid;place-items:center;padding:24px 16px}
 .hero{position:relative;width:100%;max-width:640px;background:var(--s1);border:1px solid var(--bd);border-radius:28px;padding:clamp(24px,6vw,48px);text-align:center;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:-40%;background:radial-gradient(closest-side at 30% 30%,rgba(26,115,232,.13),transparent 60%),radial-gradient(closest-side at 70% 70%,rgba(138,180,248,.15),transparent 60%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.hero::before{content:'';position:absolute;inset:-40%;background:radial-gradient(closest-side at 30% 30%,rgba(155,191,78,.13),transparent 60%),radial-gradient(closest-side at 70% 70%,rgba(197,227,113,.15),transparent 60%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
 .hero>*{position:relative;animation:rise .6s both}.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}
 .hero h1{font-size:clamp(19px,5vw,25px);margin:0 0 8px}.hero p{font-size:14px;color:var(--sub);line-height:1.8;max-width:430px;margin:0 auto 24px}
 .hero .big{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:14px}.hero .big svg{width:56px;height:56px}.hero .big span{font:700 clamp(28px,8vw,34px)/1 Outfit,sans-serif}
@@ -108,27 +109,27 @@ body.panel-open .canvas{padding-bottom:62dvh}
 .mbox textarea,.mbox input[type=password]{width:100%;border-radius:14px;background:var(--s2);border:1px solid var(--bd);padding:12px;font-size:14px;outline:0}.mbox textarea{font-family:Literata,serif;resize:vertical}
 .feat{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:var(--s2);border:1px solid var(--bd);text-align:right}.feat .ms{color:var(--ac);background:var(--acs);border-radius:10px;padding:5px;box-sizing:content-box}.feat b{display:block;color:var(--tx);font-size:12px}.feat small{font-size:11px}
 .toast{position:fixed;top:calc(var(--hh) + 10px);left:50%;transform:translate(-50%,-16px);opacity:0;pointer-events:none;transition:.25s;background:#1f1f1f;color:#fff;font-size:12px;font-weight:500;padding:9px 18px;border-radius:99px;box-shadow:var(--sh);z-index:80;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}html.dark .toast{background:#e3e3e3;color:#131314}
-body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;border:2px dashed var(--ac);border-radius:24px;background:rgba(26,115,232,.08);display:grid;place-items:center;z-index:90;pointer-events:none;font-weight:700;color:var(--ac)}
+body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;border:2px dashed var(--ac);border-radius:24px;background:rgba(155,191,78,.08);display:grid;place-items:center;z-index:90;pointer-events:none;font-weight:700;color:var(--ac)}
 /* Readdy motion system — restrained, tactile and performance-aware */
 :root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.2,.85,.25,1.16);--ease-soft:cubic-bezier(.22,.61,.36,1);--motion-fast:160ms;--motion-mid:360ms;--motion-slow:680ms}
 .hdr{animation:headerEnter .62s var(--ease-out) both;transition:background .28s ease,border-color .28s ease}
 .brand img{transition:transform .48s var(--ease-spring),filter .35s ease}
 .brand span{transition:letter-spacing .35s var(--ease-out),opacity .25s ease}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.brand:hover img{transform:rotate(-7deg) scale(1.09);filter:drop-shadow(0 5px 9px rgba(26,115,232,.2))}.brand:hover span{letter-spacing:.25px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.brand:hover img{transform:rotate(-7deg) scale(1.09);filter:drop-shadow(0 5px 9px rgba(155,191,78,.2))}.brand:hover span{letter-spacing:.25px}}
 .btn{transition:transform var(--motion-fast) var(--ease-out),box-shadow var(--motion-mid) var(--ease-out),background var(--motion-fast) ease,border-color var(--motion-fast) ease,color var(--motion-fast) ease}
 .btn .ms,.ibtn .ms,.mini .ms{transition:transform .28s var(--ease-spring)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(8,14,33,.09)}.btn:hover .ms{transform:translateY(-1px) scale(1.08)}.btn.pri:hover{filter:saturate(1.08)}.ibtn:hover{transform:translateY(-1px);box-shadow:0 5px 13px rgba(8,14,33,.08)}.ibtn:hover .ms{transform:rotate(-8deg) scale(1.08)}.mini:hover .ms{transform:scale(1.16)}}
 .btn:active{transform:translateY(0) scale(.97);box-shadow:none}.ibtn:active{transform:scale(.92)}
 .btn:focus-visible,.ibtn:focus-visible,.mini:focus-visible,.seg button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .hero{isolation:isolate;animation:heroEnter .78s var(--ease-out) both;box-shadow:0 18px 55px rgba(8,14,33,.045);transition:box-shadow .5s ease,border-color .35s ease}
-.hero::before{z-index:0;background:radial-gradient(ellipse at 22% 25%,rgba(26,115,232,.16),transparent 42%),radial-gradient(ellipse at 82% 78%,rgba(138,180,248,.19),transparent 45%),radial-gradient(ellipse at 50% 0%,rgba(26,115,232,.055),transparent 60%);animation:ambientDrift 18s ease-in-out infinite alternate}
-.hero::after{content:'';position:absolute;z-index:0;width:clamp(260px,45vw,460px);aspect-ratio:1;inset-block-start:-63%;inset-inline-start:-27%;border:1px solid rgba(138,180,248,.2);border-radius:50%;box-shadow:0 0 0 22px rgba(138,180,248,.035),0 0 0 46px rgba(138,180,248,.025),inset 0 0 38px rgba(26,115,232,.035);pointer-events:none;animation:orbitDrift 28s linear infinite}
+.hero::before{z-index:0;background:radial-gradient(ellipse at 22% 25%,rgba(155,191,78,.16),transparent 42%),radial-gradient(ellipse at 82% 78%,rgba(197,227,113,.19),transparent 45%),radial-gradient(ellipse at 50% 0%,rgba(155,191,78,.055),transparent 60%);animation:ambientDrift 18s ease-in-out infinite alternate}
+.hero::after{content:'';position:absolute;z-index:0;width:clamp(260px,45vw,460px);aspect-ratio:1;inset-block-start:-63%;inset-inline-start:-27%;border:1px solid rgba(197,227,113,.2);border-radius:50%;box-shadow:0 0 0 22px rgba(197,227,113,.035),0 0 0 46px rgba(197,227,113,.025),inset 0 0 38px rgba(155,191,78,.035);pointer-events:none;animation:orbitDrift 28s linear infinite}
 .hero>*{position:relative;z-index:1;animation:rise .72s var(--ease-out) both}
 .hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}
-.hero .big svg{filter:drop-shadow(0 8px 13px rgba(26,115,232,.12));animation:bookFloat 5.6s ease-in-out infinite}
+.hero .big img{width:56px;height:56px;object-fit:contain;border-radius:14px;filter:drop-shadow(0 8px 13px rgba(155,191,78,.16));animation:bookFloat 5.6s ease-in-out infinite}
 .play{transform-origin:43px 32px;animation:playPulse 3.2s ease-in-out infinite}
 .chips span{transition:transform .35s var(--ease-spring),box-shadow .3s ease,border-color .3s ease;animation:chipFloat 5s ease-in-out infinite;animation-delay:var(--d)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.chips span:hover{transform:translateY(-5px) rotate(-2deg);box-shadow:0 7px 15px rgba(26,115,232,.1);border-color:var(--ac)}.fmts span:hover{transform:translateY(-3px);border-color:var(--ac);color:var(--ac)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.chips span:hover{transform:translateY(-5px) rotate(-2deg);box-shadow:0 7px 15px rgba(155,191,78,.1);border-color:var(--ac)}.fmts span:hover{transform:translateY(-3px);border-color:var(--ac);color:var(--ac)}}
 .bar i{background:linear-gradient(90deg,var(--ac),var(--ach),var(--ac));background-size:220% 100%;animation:progressFlow 2.8s linear infinite;transition:width .38s var(--ease-out)}
 .tb{transition:background .3s ease,border-color .3s ease}
 .seg button{transition:background .25s var(--ease-out),color .25s ease,box-shadow .25s var(--ease-out),transform .25s var(--ease-out)}
@@ -140,8 +141,8 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 .sheet{animation:pageEnter .72s var(--ease-out) both;animation-delay:calc(var(--page-index,0)*42ms);box-shadow:0 1px 3px rgba(0,0,0,.045);transition:box-shadow .35s ease,border-color .3s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.sheet:hover{box-shadow:0 10px 28px rgba(8,14,33,.055);border-color:color-mix(in srgb,var(--bd) 65%,var(--ac))}}
 .wt{display:inline-block;vertical-align:baseline;transition:background .18s ease,color .18s ease,box-shadow .2s ease}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.wt:hover{border-radius:4px;box-shadow:0 0 0 2px rgba(26,115,232,.07)}}
-.wt.act{animation:wordActivate .42s var(--ease-spring);box-shadow:0 0 0 3px rgba(26,115,232,.09)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.wt:hover{border-radius:4px;box-shadow:0 0 0 2px rgba(155,191,78,.07)}}
+.wt.act{animation:wordActivate .42s var(--ease-spring);box-shadow:0 0 0 3px rgba(155,191,78,.09)}
 #panel{animation:panelRise .5s var(--ease-spring) both;transform-origin:bottom center}
 @media(min-width:1024px){#panel{animation:panelSlide .48s var(--ease-out) both;transform-origin:right center}}
 .pc{animation:panelContentIn .42s var(--ease-out) both}
@@ -159,7 +160,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.feat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--bd) 55%,var(--ac));box-shadow:0 6px 17px rgba(8,14,33,.045)}}
 .toast{transition:opacity .28s ease,transform .48s var(--ease-spring),box-shadow .28s ease}
 .toast.show{box-shadow:0 10px 30px rgba(8,14,33,.16)}
-body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(26,115,232,.1);backdrop-filter:blur(3px)}
+body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(155,191,78,.1);backdrop-filter:blur(3px)}
 @keyframes headerEnter{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes heroEnter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes ambientDrift{0%{transform:translate3d(-2%,-1%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.06)}}
@@ -168,7 +169,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(2
 @keyframes playPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.13);opacity:1}}
 @keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes pageEnter{from{opacity:0;transform:translateY(18px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes wordActivate{0%{box-shadow:0 0 0 0 rgba(26,115,232,0);transform:scale(1)}45%{box-shadow:0 0 0 5px rgba(26,115,232,.12);transform:scale(1.045)}100%{box-shadow:0 0 0 3px rgba(26,115,232,.09);transform:scale(1)}}
+@keyframes wordActivate{0%{box-shadow:0 0 0 0 rgba(155,191,78,0);transform:scale(1)}45%{box-shadow:0 0 0 5px rgba(155,191,78,.12);transform:scale(1.045)}100%{box-shadow:0 0 0 3px rgba(155,191,78,.09);transform:scale(1)}}
 @keyframes panelRise{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes panelSlide{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
 @keyframes panelContentIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
@@ -177,7 +178,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(2
 @keyframes modalEnter{from{opacity:0;transform:translateY(16px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes equalizer{0%,100%{transform:scaleY(.35);opacity:.7}50%{transform:scaleY(1.65);opacity:1}}
 @keyframes progressFlow{to{background-position:220% 0}}
-@keyframes dropPulse{0%,100%{box-shadow:inset 0 0 0 0 rgba(26,115,232,0)}50%{box-shadow:inset 0 0 0 8px rgba(26,115,232,.045)}}
+@keyframes dropPulse{0%,100%{box-shadow:inset 0 0 0 0 rgba(155,191,78,0)}50%{box-shadow:inset 0 0 0 8px rgba(155,191,78,.045)}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{50%{transform:scale(1.06)}}
@@ -193,7 +194,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(2
 
 <header class="hdr">
   <button class="brand" onclick="goHome()" aria-label="Readdy — الرئيسية">
-    <img src="./icon.svg" alt="" aria-hidden="true">
+    <img src="./icon-192.webp" alt="" aria-hidden="true">
     <span dir="ltr">Readdy</span>
   </button>
   <input id="docTitleInput" dir="ltr" type="text" aria-label="عنوان المستند">
@@ -211,7 +212,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(2
 <main id="empty">
   <div class="hero">
     <div class="chips" aria-hidden="true"><span style="--d:0s">Bonjour</span><span style="--d:.5s">Hello</span><span style="--d:1s">Lecture</span><span style="--d:1.5s">Words</span></div>
-    <div class="big"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 18C10 15.8 11.8 14 14 14H30V50H14C11.8 50 10 48.2 10 46V18Z" fill="#1A73E8"/><path d="M34 14H50C52.2 14 54 15.8 54 18V46C54 48.2 52.2 50 50 50H34V14Z" fill="#8AB4F8"/><path d="M30 14H34V50H30V14Z" fill="#D3E3FD"/><rect x="15" y="22" width="10" height="2.6" rx="1.3" fill="#fff"/><rect x="15" y="28.5" width="10" height="2.6" rx="1.3" fill="#fff"/><rect x="15" y="35" width="7" height="2.6" rx="1.3" fill="#fff"/><path class="play" d="M40 25.5L48.5 32L40 38.5V25.5Z" fill="#041E49"/></svg><span dir="ltr">Readdy</span></div>
+    <div class="big"><img src="./icon-192.webp" alt="" aria-hidden="true"><span dir="ltr">Readdy</span></div>
     <div><h1>اقرأ المستندات الإنجليزية والفرنسية بذكاء</h1><p>ارفع ملف PDF أو مستند Word أو صورة نصية، ليُستخرج النص مطابقاً للأصل تماماً، وانقر على أي كلمة للحصول على ترجمتها وشرحها داخل السياق مع النطق الصوتي.</p></div>
     <div class="row">
       <button class="btn pri lg" onclick="$('fileInput').click()"><i class="ms">folder_open</i>اختيار ملف من الجهاز</button>
@@ -1107,9 +1108,9 @@ function localModelCacheStatus(cacheKeys,modelId){
 function localModelCacheReady(status){
  return !!(status&&status.encoder&&status.decoder&&status.tokenizer&&status.config&&status.generationConfig);
 }
-const OFFLINE_ASSET_CACHE='readdy-offline-v10-assets';
+const OFFLINE_ASSET_CACHE='readdy-offline-v11-assets';
 const REQUIRED_OFFLINE_ASSETS=[
-  './index.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg',
+  './index.html','./manifest.webmanifest','./icon-192.webp','./icon-512.webp',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',

@@ -4,6 +4,10 @@
 
 Readdy is a browser-based reader for English and French documents with Arabic contextual translation, vocabulary saving, speech, PDF/DOCX/TXT/image import, and OCR.
 
+## Brand identity
+
+Readdy's approved visual identity uses the dark navy `#080E21` with a lime-green star mark. The official 192px and 512px WebP app icons are used consistently by the app header, home hero, favicon, PWA manifest and offline cache. Light and dark interface accents are derived from the same navy/lime palette.
+
 ## Install the app
 
 Readdy is installable as a Progressive Web App on supported browsers. When the browser exposes an installation prompt, use the **تثبيت** button in the app header. On iPhone or iPad, open the browser Share menu and choose **Add to Home Screen**. The install experience depends on the browser and operating system; the app remains usable as a normal website when installation is unavailable.
