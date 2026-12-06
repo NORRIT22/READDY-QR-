@@ -139,7 +139,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 .canvas{transition:padding .38s var(--ease-out),background .3s ease}
 .sheet{animation:pageEnter .72s var(--ease-out) both;animation-delay:calc(var(--page-index,0)*42ms);box-shadow:0 1px 3px rgba(0,0,0,.045);transition:box-shadow .35s ease,border-color .3s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.sheet:hover{box-shadow:0 10px 28px rgba(8,14,33,.055);border-color:color-mix(in srgb,var(--bd) 65%,var(--ac))}}
-.wt{transition:background .18s ease,color .18s ease,box-shadow .2s ease}
+.wt{display:inline-block;vertical-align:baseline;transition:background .18s ease,color .18s ease,box-shadow .2s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.wt:hover{border-radius:4px;box-shadow:0 0 0 2px rgba(26,115,232,.07)}}
 .wt.act{animation:wordActivate .42s var(--ease-spring);box-shadow:0 0 0 3px rgba(26,115,232,.09)}
 #panel{animation:panelRise .5s var(--ease-spring) both;transform-origin:bottom center}
@@ -757,7 +757,7 @@ $('pages').addEventListener('keydown',e=>{
  else if(e.key==='End')next=words.length-1;
  if(next>=0&&next!==current){e.preventDefault();t.tabIndex=-1;words[next].tabIndex=0;words[next].focus()}
 });
-function jumpPage(v){const n=Math.max(1,Math.min(S.pages.length,parseInt(v,10)||1));$('jump').value=n;$('doc-page-'+n)?.scrollIntoView({behavior:'smooth',block:'start'})}
+function jumpPage(v){const n=Math.max(1,Math.min(S.pages.length,parseInt(v,10)||1));$('jump').value=n;$('doc-page-'+n)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 function setFont(m){document.documentElement.style.setProperty('--df',m==='serif'?"'Literata',Georgia,serif":"'Inter',system-ui,sans-serif");$('fSerif').classList.toggle('on',m==='serif');$('fSans').classList.toggle('on',m!=='serif')}
 function setSize(d){S.size=Math.min(24,Math.max(14,S.size+d));$('fSize').textContent=S.size+'px';document.documentElement.style.setProperty('--fs',S.size+'px')}
 function hl(t){S.toks.forEach(x=>x.classList.remove('sh'));t.forEach(x=>x.classList.add('sh'));S.toks=t}
@@ -1331,7 +1331,7 @@ function rememberTranslation(key,rec){
 }
 async function onWord(el,word,sent,toks,sIdx){
  S.activeEl?.classList.remove('act');hl(toks);el.classList.add('act');S.activeEl=el;S.selIdx=sIdx;if(Speech.loop)Speech.stop();openPanel();
- if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:'smooth'})}
+ if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
  const lang=S.lang,low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,''),req=++S.req,hit=LEX[lang][low],occurrenceIndex=Math.max(0,toks.indexOf(el));
  const key=`${lang}::${low}::${sent}::${occurrenceIndex}`,legacyKey=`${lang}::${low}::${sent}`;
  const preferGemini=S.gem.trim().length>10&&navigator.onLine;
