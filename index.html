@@ -222,7 +222,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 <div id="apiModal" class="modal" hidden><div class="mbox">
   <div class="mh"><span>إعدادات محرك الترجمة</span><button class="ibtn sm" onclick="show('apiModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
   <div class="mb">
-    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محركان محليان متخصصان — الإنجليزية والفرنسية إلى العربية</b><small>تنزيل محركي OptimaMT/OPUS‑MT بصيغة ONNX: نحو 122 ميغابايت للإنجليزية و119 ميغابايت للفرنسية (نحو 241 ميغابايت إجمالاً بحسب أحجام الملفات الحالية). نزّل المحركين مرة واحدة؛ بعد ذلك تُترجم العبارات والجمل محلياً دون إرسال النص إلى خدمات الترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل المحركين المحليين</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button><button id="offlineAssetsBtn" class="btn" onclick="prepareOfflineResources()">إكمال تجهيز ملفات القراءة دون اتصال</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل المحركين بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">اترك مساحة حرة لا تقل عن 600 ميغابايت قبل التنزيل، واستخدم Chrome أو Edge حديثاً واتصالاً مستقراً. قد يختلف حجم التنزيل الفعلي بحسب الملفات التي يحتفظ بها المتصفح. يتطلب تشغيل ONNX ذاكرة تشغيل كافية؛ يوصى بحاسوب بذاكرة RAM سعتها 8 غيغابايت. الأوزان مرخّصة بـ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. الإسناد المطلوب: <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-ar" target="_blank" rel="noopener noreferrer">Helsinki-NLP / OPUS-MT</a> و<a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT</a> (تصدير ONNX وتعديلات فك الترميز).</small><small style="display:block;margin-top:4px">النماذج: <a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT English → Arabic</a> · <a href="https://huggingface.co/OptimaMT/fr-ar" target="_blank" rel="noopener noreferrer">OptimaMT French → Arabic</a>.</small></div></div>
+    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محركان محليان متخصصان — الإنجليزية والفرنسية إلى العربية</b><small>تنزيل محركي OptimaMT/OPUS‑MT بصيغة ONNX: نحو 122 ميغابايت للإنجليزية و119 ميغابايت للفرنسية (نحو 241 ميغابايت إجمالاً بحسب أحجام الملفات الحالية). نزّل المحركين مرة واحدة؛ بعد ذلك تُترجم العبارات والجمل محلياً دون إرسال النص إلى خدمات الترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل المحركين المحليين</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button><button id="offlineAssetsBtn" class="btn" onclick="prepareOfflineResources()">إكمال تجهيز ملفات القراءة دون اتصال</button><button id="removeLocalEnginesBtn" class="btn" style="color:#d93025" onclick="removeLocalEngines()">حذف المحركين وتحرير المساحة</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل المحركين بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">اترك مساحة حرة لا تقل عن 600 ميغابايت قبل التنزيل، واستخدم Chrome أو Edge حديثاً واتصالاً مستقراً. قد يختلف حجم التنزيل الفعلي بحسب الملفات التي يحتفظ بها المتصفح. يتطلب تشغيل ONNX ذاكرة تشغيل كافية؛ يوصى بحاسوب بذاكرة RAM سعتها 8 غيغابايت. الأوزان مرخّصة بـ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. الإسناد المطلوب: <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-ar" target="_blank" rel="noopener noreferrer">Helsinki-NLP / OPUS-MT</a> و<a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT</a> (تصدير ONNX وتعديلات فك الترميز).</small><small style="display:block;margin-top:4px">النماذج: <a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT English → Arabic</a> · <a href="https://huggingface.co/OptimaMT/fr-ar" target="_blank" rel="noopener noreferrer">OptimaMT French → Arabic</a>.</small></div></div>
     <b style="color:var(--tx)">المحركات المحلية لا ترسل النصوص إلى أي خدمة. اختر أدناه بين الترجمة الشبكية عند الاتصال (أعلى مرونة) أو المحلية أولاً (أعلى خصوصية). قبل تنزيل المحركات، تُرسل الكلمة والعبارة والجملة المحددة إلى مزودي الترجمة الشبكيين. وعند تعذّر الترجمة المختارة يمكن استخدام المحرك البديل أثناء الاتصال.</b>
     <label style="display:grid;gap:6px"><b style="color:var(--tx)">طريقة اختيار محرك الترجمة</b><select id="translationModeSel" onchange="setTranslationMode(this.value)" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:10px"><option value="balanced">متوازن — استخدم الإنترنت عند الاتصال، والمحلي عند انقطاعه</option><option value="local">محلي أولاً — حافظ على خصوصية النصوص حتى أثناء الاتصال</option></select><small>إعداد «محلي أولاً» يتطلب تنزيل المحركين. إذا لم يكونا جاهزين، يستعمل التطبيق الترجمة الشبكية مؤقتاً عند الاتصال.</small></label>
 <span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
@@ -1189,6 +1189,27 @@ async function ensureOfflineController(){
   ]);
  }
  if(!navigator.serviceWorker.controller)throw new Error('أعد تحميل صفحة Readdy مرة واحدة ثم أعد تنزيل المحرك لضمان حفظ ملفات التشغيل دون اتصال.');
+}
+async function removeLocalEngines(){
+ if($('localModelBtn')?.disabled){toast('انتظر انتهاء تنزيل المحركين قبل حذفهما.');return}
+ if(!confirm('سيحذف هذا الإجراء محركي الترجمة المحليين من مساحة هذا المتصفح (نحو 241 ميغابايت أو أكثر)، وستحتاج إلى تنزيلهما مجدداً لاستخدام الترجمة دون اتصال. هل تريد المتابعة؟'))return;
+ const button=$('removeLocalEnginesBtn');if(button)button.disabled=true;
+ try{
+  await caches.delete(LOCAL_MODEL_CACHE);
+  store.del(LOCAL_MODEL_FLAG);
+  S.translationMode='balanced';
+  store.set(K.mode,'balanced');
+  $('translationModeSel').value='balanced';
+  localTranslators={en:null,fr:null};
+  localTranslatorPromises={en:null,fr:null};
+  setLocalModelStatus('تم حذف المحركين المحليين. يمكنك تنزيلهما مجدداً متى احتجت إليهما.');
+  toast('حُذفت ملفات المحركين لتحرير مساحة التخزين. ستُحدّث الصفحة الآن.');
+  setTimeout(()=>location.reload(),700);
+ }catch(error){
+  console.warn('Local model cache removal failed:',error);
+  toast('تعذر حذف المحركين من مساحة المتصفح.');
+  if(button)button.disabled=false;
+ }
 }
 async function downloadLocalTranslator(){
  if(!navigator.onLine){setLocalModelStatus('اتصل بالإنترنت أولاً لتنزيل المحركين.');return}
