@@ -148,7 +148,7 @@ delete globalThis.__modeToast;
 assert.ok(html.includes('const preferGemini=S.gem.trim().length>10&&navigator.onLine'), 'Configured Gemini must be preferred online');
 assert.ok(html.includes('const preferLocal') === false, 'No stale local-preference variable should remain');
 assert.ok(html.includes('const preferGemini=S.gem.trim().length>10&&navigator.onLine'), 'Gemini preference flag missing');
-assert.ok(html.includes("if(localModelInstalled()){\\n   try{\\n    const localResult=await localHybrid"), 'Online failure must fall back to local inference');
+assert.ok(/if\(localModelInstalled\(\)\)\s*\{\s*try\{\s*const localResult=await localHybrid/.test(html), 'Online failure should attempt a local fallback');
 
 /* Model cache completeness */
 const cacheStatus = new Function('return (' + extractFunction(html, 'function localModelCacheStatus(cacheKeys,modelId)') + ');')();
@@ -173,7 +173,7 @@ assert.equal(await localTranslate('Bonjour.', 'fr'), 'fr:>>ara<< Bonjour.', 'OPU
 assert.equal(await localTranslate('', 'en'), '', 'Empty text should not run inference');
 
 /* Repeated-word context extraction */
-const WORD = /[\p{L}\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*/gu;
+const WORD = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
 const localPhrase = new Function('WORD', 'return (' + extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)') + ');')(WORD);
 const repeatedSentence = 'She saw the dog, and she saw the cat.';
 const repeatedWords = [...repeatedSentence.matchAll(WORD)].map((m, i) => m[0].toLowerCase() === 'saw' ? i : -1).filter(i => i >= 0);
@@ -316,7 +316,6 @@ assert.equal(installButton.hidden, true);
 assert.ok(installToast.includes('بدأ تثبيت'));
 
 /* Final checks: translation fallback and accessibility */
-assert.ok(html.includes("if(localModelInstalled()){\n   try{\n    const localResult=await localHybrid"), 'Online failure should attempt a local fallback');
 assert.ok(html.includes("e.key==='Enter'||e.key===' '"), 'Keyboard activation missing');
 assert.ok(html.includes("if(e.key==='ArrowRight')next="), 'Keyboard word navigation missing');
 assert.ok(html.includes('function setTranslationMode(value)'), 'Translation mode selector handler missing');
