@@ -1,0 +1,507 @@
+{
+  "version": 1,
+  "language": "fr",
+  "level": "A1-A2",
+  "categories": [
+    {
+      "id": "nature",
+      "title": "La nature",
+      "subtitle": "Les paysages, les plantes et les animaux",
+      "icon": "park",
+      "texts": [
+        {
+          "id": "nature-1",
+          "title": "Une promenade dans la forêt",
+          "text": "Le dimanche, Lina se promène dans la forêt. Les grands arbres donnent de l’ombre. Elle entend les oiseaux et regarde les fleurs près du chemin. L’air est frais et le ciel est bleu. Elle aime marcher dans la nature parce que cela la calme.",
+          "vocabulary": [
+            [
+              "forêt",
+              "غابة"
+            ],
+            [
+              "arbre",
+              "شجرة"
+            ],
+            [
+              "ombre",
+              "ظل"
+            ],
+            [
+              "oiseau",
+              "طائر"
+            ],
+            [
+              "fleur",
+              "زهرة"
+            ],
+            [
+              "chemin",
+              "طريق"
+            ],
+            [
+              "air",
+              "هواء"
+            ],
+            [
+              "calmer",
+              "يهدّئ"
+            ]
+          ]
+        },
+        {
+          "id": "nature-2",
+          "title": "Au bord de la mer",
+          "text": "La mer est calme ce matin. De petites vagues arrivent sur la plage. Quelques enfants construisent un château de sable. Un pêcheur prépare son bateau. Les mouettes volent au-dessus de l’eau et le soleil brille doucement.",
+          "vocabulary": [
+            [
+              "mer",
+              "بحر"
+            ],
+            [
+              "vague",
+              "موجة"
+            ],
+            [
+              "plage",
+              "شاطئ"
+            ],
+            [
+              "sable",
+              "رمل"
+            ],
+            [
+              "pêcheur",
+              "صياد"
+            ],
+            [
+              "bateau",
+              "قارب"
+            ],
+            [
+              "mouette",
+              "نورس"
+            ],
+            [
+              "briller",
+              "يلمع"
+            ]
+          ]
+        },
+        {
+          "id": "nature-3",
+          "title": "Le jardin au printemps",
+          "text": "Au printemps, le jardin change de couleur. Les arbres portent de nouvelles feuilles et les roses commencent à fleurir. Les abeilles visitent les fleurs pour chercher du nectar. Chaque jour, Sami arrose les plantes et enlève les mauvaises herbes.",
+          "vocabulary": [
+            [
+              "printemps",
+              "ربيع"
+            ],
+            [
+              "feuille",
+              "ورقة نبات"
+            ],
+            [
+              "rose",
+              "وردة"
+            ],
+            [
+              "fleurir",
+              "يزهر"
+            ],
+            [
+              "abeille",
+              "نحلة"
+            ],
+            [
+              "nectar",
+              "رحيق"
+            ],
+            [
+              "arroser",
+              "يسقي"
+            ],
+            [
+              "herbe",
+              "عشب"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "title": "Le sport",
+      "subtitle": "L’entraînement, les équipes et la santé",
+      "icon": "sports_soccer",
+      "texts": [
+        {
+          "id": "sport-1",
+          "title": "Une séance de football",
+          "text": "L’équipe arrive au stade à quatre heures. Les joueurs commencent par un échauffement. Ensuite, ils font des passes et travaillent leur vitesse. L’entraîneur explique une nouvelle stratégie. À la fin, tout le monde boit de l’eau et se repose.",
+          "vocabulary": [
+            [
+              "équipe",
+              "فريق"
+            ],
+            [
+              "stade",
+              "ملعب"
+            ],
+            [
+              "joueur",
+              "لاعب"
+            ],
+            [
+              "échauffement",
+              "إحماء"
+            ],
+            [
+              "passe",
+              "تمريرة"
+            ],
+            [
+              "vitesse",
+              "سرعة"
+            ],
+            [
+              "entraîneur",
+              "مدرّب"
+            ],
+            [
+              "stratégie",
+              "خطة"
+            ]
+          ]
+        },
+        {
+          "id": "sport-2",
+          "title": "Courir pour être en forme",
+          "text": "Nadia court trois fois par semaine dans le parc. Elle commence lentement, puis augmente son rythme. Elle porte des chaussures confortables et garde une bouteille d’eau avec elle. Après la course, elle fait quelques étirements et prend un bon petit-déjeuner.",
+          "vocabulary": [
+            [
+              "courir",
+              "يركض"
+            ],
+            [
+              "parc",
+              "حديقة"
+            ],
+            [
+              "rythme",
+              "وتيرة"
+            ],
+            [
+              "chaussures",
+              "أحذية"
+            ],
+            [
+              "bouteille",
+              "قارورة"
+            ],
+            [
+              "course",
+              "جري"
+            ],
+            [
+              "étirement",
+              "تمدد عضلي"
+            ],
+            [
+              "petit-déjeuner",
+              "فطور"
+            ]
+          ]
+        },
+        {
+          "id": "sport-3",
+          "title": "Le plaisir de nager",
+          "text": "La natation est un sport complet. À la piscine, Karim nage plusieurs longueurs. Il apprend à contrôler sa respiration et à garder une bonne position dans l’eau. Il ne cherche pas à gagner une compétition : il veut surtout progresser et rester en bonne santé.",
+          "vocabulary": [
+            [
+              "natation",
+              "سباحة"
+            ],
+            [
+              "piscine",
+              "مسبح"
+            ],
+            [
+              "longueur",
+              "طول المسبح"
+            ],
+            [
+              "respiration",
+              "تنفّس"
+            ],
+            [
+              "position",
+              "وضعية"
+            ],
+            [
+              "compétition",
+              "منافسة"
+            ],
+            [
+              "progresser",
+              "يتطوّر"
+            ],
+            [
+              "santé",
+              "صحة"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "title": "L’art",
+      "subtitle": "La peinture, la musique et la création",
+      "icon": "palette",
+      "texts": [
+        {
+          "id": "art-1",
+          "title": "Dans un musée",
+          "text": "Une classe visite un musée d’art. Les élèves observent des tableaux de différentes époques. Certains artistes utilisent des couleurs vives, tandis que d’autres préfèrent des tons sombres. Le guide raconte l’histoire des œuvres et explique les techniques des peintres.",
+          "vocabulary": [
+            [
+              "musée",
+              "متحف"
+            ],
+            [
+              "tableau",
+              "لوحة"
+            ],
+            [
+              "époque",
+              "حقبة"
+            ],
+            [
+              "artiste",
+              "فنان"
+            ],
+            [
+              "couleur vive",
+              "لون زاهٍ"
+            ],
+            [
+              "ton",
+              "درجة لونية"
+            ],
+            [
+              "œuvre",
+              "عمل فني"
+            ],
+            [
+              "peintre",
+              "رسام"
+            ]
+          ]
+        },
+        {
+          "id": "art-2",
+          "title": "La musique dans la ville",
+          "text": "Dans une petite salle, un groupe répète avant son concert. La chanteuse travaille sa voix et le pianiste joue une mélodie douce. Le batteur garde le rythme. Ils écoutent chaque détail pour créer une belle harmonie. Le concert aura lieu samedi soir.",
+          "vocabulary": [
+            [
+              "salle",
+              "قاعة"
+            ],
+            [
+              "répéter",
+              "يتدرّب"
+            ],
+            [
+              "concert",
+              "حفل موسيقي"
+            ],
+            [
+              "voix",
+              "صوت"
+            ],
+            [
+              "pianiste",
+              "عازف البيانو"
+            ],
+            [
+              "mélodie",
+              "لحن"
+            ],
+            [
+              "batteur",
+              "عازف الطبول"
+            ],
+            [
+              "harmonie",
+              "انسجام"
+            ]
+          ]
+        },
+        {
+          "id": "art-3",
+          "title": "Créer avec ses mains",
+          "text": "Yanis aime dessiner pendant son temps libre. Il choisit un crayon, ouvre son carnet et observe les objets autour de lui. Il commence par les formes simples, puis ajoute les détails et les ombres. Pour lui, l’art est une manière de montrer ce qu’il imagine.",
+          "vocabulary": [
+            [
+              "dessiner",
+              "يرسم"
+            ],
+            [
+              "temps libre",
+              "وقت الفراغ"
+            ],
+            [
+              "crayon",
+              "قلم رصاص"
+            ],
+            [
+              "carnet",
+              "دفتر"
+            ],
+            [
+              "objet",
+              "غرض"
+            ],
+            [
+              "forme",
+              "شكل"
+            ],
+            [
+              "détail",
+              "تفصيل"
+            ],
+            [
+              "imaginer",
+              "يتخيّل"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "literature",
+      "title": "La littérature",
+      "subtitle": "Les livres, les histoires et les écrivains",
+      "icon": "menu_book",
+      "texts": [
+        {
+          "id": "literature-1",
+          "title": "Une visite à la bibliothèque",
+          "text": "Après les cours, Amine va à la bibliothèque. Il cherche un roman d’aventure dans les rayons. La bibliothécaire lui conseille un livre court et facile à lire. Il emprunte le roman pour une semaine et note le titre dans son carnet.",
+          "vocabulary": [
+            [
+              "bibliothèque",
+              "مكتبة"
+            ],
+            [
+              "roman",
+              "رواية"
+            ],
+            [
+              "aventure",
+              "مغامرة"
+            ],
+            [
+              "rayon",
+              "رفّ"
+            ],
+            [
+              "bibliothécaire",
+              "أمين مكتبة"
+            ],
+            [
+              "conseiller",
+              "ينصح"
+            ],
+            [
+              "emprunter",
+              "يستعير"
+            ],
+            [
+              "titre",
+              "عنوان"
+            ]
+          ]
+        },
+        {
+          "id": "literature-2",
+          "title": "Le plaisir de lire",
+          "text": "Lire permet de découvrir des idées et des mondes nouveaux. Dans un récit, les personnages vivent des expériences et rencontrent parfois des difficultés. Le lecteur suit leur histoire, imagine les lieux et comprend peu à peu leurs émotions. Chaque livre ouvre une porte différente.",
+          "vocabulary": [
+            [
+              "découvrir",
+              "يكتشف"
+            ],
+            [
+              "récit",
+              "سرد / حكاية"
+            ],
+            [
+              "personnage",
+              "شخصية"
+            ],
+            [
+              "expérience",
+              "تجربة"
+            ],
+            [
+              "difficulté",
+              "صعوبة"
+            ],
+            [
+              "lecteur",
+              "قارئ"
+            ],
+            [
+              "lieu",
+              "مكان"
+            ],
+            [
+              "émotion",
+              "عاطفة"
+            ]
+          ]
+        },
+        {
+          "id": "literature-3",
+          "title": "Le travail d’un écrivain",
+          "text": "Un écrivain observe le monde et rassemble des idées. Il prépare un plan, choisit ses mots et construit ses phrases. Parfois, il relit plusieurs fois le même paragraphe pour améliorer son style. Ensuite, il corrige le texte avant de le partager avec ses lecteurs.",
+          "vocabulary": [
+            [
+              "écrivain",
+              "كاتب"
+            ],
+            [
+              "observer",
+              "يلاحظ"
+            ],
+            [
+              "rassembler",
+              "يجمع"
+            ],
+            [
+              "plan",
+              "خطة"
+            ],
+            [
+              "choisir",
+              "يختار"
+            ],
+            [
+              "phrase",
+              "جملة"
+            ],
+            [
+              "paragraphe",
+              "فقرة"
+            ],
+            [
+              "style",
+              "أسلوب"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
