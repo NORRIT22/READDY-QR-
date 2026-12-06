@@ -222,7 +222,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 <div id="apiModal" class="modal" hidden><div class="mbox">
   <div class="mh"><span>إعدادات محرك الترجمة</span><button class="ibtn sm" onclick="show('apiModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
   <div class="mb">
-    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محركان محليان متخصصان — الإنجليزية والفرنسية إلى العربية</b><small>تنزيل محركي OptimaMT/OPUS‑MT بصيغة ONNX: نحو 122 ميغابايت للإنجليزية و119 ميغابايت للفرنسية (نحو 241 ميغابايت إجمالاً بحسب أحجام الملفات الحالية). نزّل المحركين مرة واحدة؛ بعد ذلك تُترجم العبارات والجمل محلياً دون إرسال النص إلى خدمات الترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل المحركين المحليين</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل المحركين بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">اترك مساحة حرة لا تقل عن 600 ميغابايت قبل التنزيل، واستخدم Chrome أو Edge حديثاً واتصالاً مستقراً. قد يختلف حجم التنزيل الفعلي بحسب الملفات التي يحتفظ بها المتصفح. يتطلب تشغيل ONNX ذاكرة تشغيل كافية؛ يوصى بحاسوب بذاكرة RAM سعتها 8 غيغابايت. الأوزان مرخّصة بـ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. الإسناد المطلوب: <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-ar" target="_blank" rel="noopener noreferrer">Helsinki-NLP / OPUS-MT</a> و<a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT</a> (تصدير ONNX وتعديلات فك الترميز).</small><small style="display:block;margin-top:4px">النماذج: <a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT English → Arabic</a> · <a href="https://huggingface.co/OptimaMT/fr-ar" target="_blank" rel="noopener noreferrer">OptimaMT French → Arabic</a>.</small></div></div>
+    <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محركان محليان متخصصان — الإنجليزية والفرنسية إلى العربية</b><small>تنزيل محركي OptimaMT/OPUS‑MT بصيغة ONNX: نحو 122 ميغابايت للإنجليزية و119 ميغابايت للفرنسية (نحو 241 ميغابايت إجمالاً بحسب أحجام الملفات الحالية). نزّل المحركين مرة واحدة؛ بعد ذلك تُترجم العبارات والجمل محلياً دون إرسال النص إلى خدمات الترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل المحركين المحليين</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button><button id="offlineAssetsBtn" class="btn" onclick="prepareOfflineResources()">إكمال تجهيز ملفات القراءة دون اتصال</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل المحركين بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">اترك مساحة حرة لا تقل عن 600 ميغابايت قبل التنزيل، واستخدم Chrome أو Edge حديثاً واتصالاً مستقراً. قد يختلف حجم التنزيل الفعلي بحسب الملفات التي يحتفظ بها المتصفح. يتطلب تشغيل ONNX ذاكرة تشغيل كافية؛ يوصى بحاسوب بذاكرة RAM سعتها 8 غيغابايت. الأوزان مرخّصة بـ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. الإسناد المطلوب: <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-ar" target="_blank" rel="noopener noreferrer">Helsinki-NLP / OPUS-MT</a> و<a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT</a> (تصدير ONNX وتعديلات فك الترميز).</small><small style="display:block;margin-top:4px">النماذج: <a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT English → Arabic</a> · <a href="https://huggingface.co/OptimaMT/fr-ar" target="_blank" rel="noopener noreferrer">OptimaMT French → Arabic</a>.</small></div></div>
     <b style="color:var(--tx)">المحركات المحلية لا ترسل النصوص إلى أي خدمة. اختر أدناه بين الترجمة الشبكية عند الاتصال (أعلى مرونة) أو المحلية أولاً (أعلى خصوصية). قبل تنزيل المحركات، تُرسل الكلمة والعبارة والجملة المحددة إلى مزودي الترجمة الشبكيين. وعند تعذّر الترجمة المختارة يمكن استخدام المحرك البديل أثناء الاتصال.</b>
     <label style="display:grid;gap:6px"><b style="color:var(--tx)">طريقة اختيار محرك الترجمة</b><select id="translationModeSel" onchange="setTranslationMode(this.value)" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:10px"><option value="balanced">متوازن — استخدم الإنترنت عند الاتصال، والمحلي عند انقطاعه</option><option value="local">محلي أولاً — حافظ على خصوصية النصوص حتى أثناء الاتصال</option></select><small>إعداد «محلي أولاً» يتطلب تنزيل المحركين. إذا لم يكونا جاهزين، يستعمل التطبيق الترجمة الشبكية مؤقتاً عند الاتصال.</small></label>
 <span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
@@ -1038,18 +1038,8 @@ function localModelCacheStatus(cacheKeys,modelId){
 function localModelCacheReady(status){
  return !!(status&&status.encoder&&status.decoder&&status.tokenizer&&status.config&&status.generationConfig);
 }
-async function checkOfflineReadiness(){
- const checks=[];
- checks.push(['اتصال آمن',location.protocol==='https:'||location.hostname==='localhost']);
- checks.push(['Service Worker يتحكم بالصفحة',!!navigator.serviceWorker?.controller]);
- checks.push(['Cache API',!!window.caches]);
- checks.push(['IndexedDB',!!window.indexedDB]);
- checks.push(['WebAssembly',!!window.WebAssembly]);
-
- // Verify the actual application shell and the complete OCR runtime, not
- // merely that Cache Storage exists.
- const assetCacheName='readdy-offline-v10-assets';
- const requiredAssets=[
+const OFFLINE_ASSET_CACHE='readdy-offline-v10-assets';
+const REQUIRED_OFFLINE_ASSETS=[
   './index.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
@@ -1073,6 +1063,64 @@ async function checkOfflineReadiness(){
   'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block'
  ];
  let missingAssets=[];
+
+async function prepareOfflineResources(){
+ if(!navigator.onLine){toast('اتصل بالإنترنت أولاً لإكمال تنزيل موارد القراءة.');return}
+ const button=$('offlineAssetsBtn');if(button)button.disabled=true;
+ let cache;
+ try{cache=await caches.open(OFFLINE_ASSET_CACHE)}catch(error){
+  if(button)button.disabled=false;setLocalModelStatus('تعذر فتح ذاكرة ملفات Readdy في المتصفح.');toast('تعذر تجهيز موارد العمل دون اتصال.');return;
+ }
+ let cursor=0,completed=0;
+ const failed=[];
+ const update=()=>setLocalModelStatus('تجهيز موارد القراءة دون اتصال: '+completed+'/'+REQUIRED_OFFLINE_ASSETS.length,Math.round(completed/REQUIRED_OFFLINE_ASSETS.length*100));
+ const fetchTimed=async(url,mode)=>{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  try{return await fetch(url,{mode,cache:'reload',signal:controller.signal})}
+  finally{clearTimeout(timer)}
+ };
+ const worker=async()=>{
+  while(true){
+   const index=cursor++;if(index>=REQUIRED_OFFLINE_ASSETS.length)return;
+   const asset=REQUIRED_OFFLINE_ASSETS[index],url=new URL(asset,location.href).href;
+   try{
+    if(await cache.match(url)||await caches.match(url))continue;
+    let response;
+    try{
+     response=await fetchTimed(url,'cors');
+     if(!response.ok)throw new Error('HTTP '+response.status);
+    }catch(error){
+     if(url.includes('@huggingface/transformers'))throw error;
+     response=await fetchTimed(url,'no-cors');
+    }
+    if(!response||(!response.ok&&response.type!=='opaque'))throw new Error('Resource unavailable');
+    if(response.type==='opaque'&&url.includes('@huggingface/transformers'))throw new Error('Module requires a CORS-readable response');
+    await cache.put(url,response.clone());
+   }catch(error){failed.push(asset);console.warn('Offline resource could not be cached:',asset,error)}
+   finally{completed++;update()}
+  }
+ };
+ try{
+  await Promise.all([worker(),worker(),worker()]);
+  const ready=failed.length===0;
+  setLocalModelStatus(ready?'اكتمل تجهيز موارد القراءة وOCR دون اتصال. شغّل فحص الجاهزية للتحقق من كل شيء.':'اكتملت محاولة التجهيز مع تعذّر تنزيل '+failed.length+' مورداً. أعد المحاولة عند استقرار الاتصال.',ready?100:null);
+  toast(ready?'اكتمل تجهيز موارد القراءة دون اتصال.':'تعذّر تنزيل بعض الموارد ('+failed.length+'). أعد المحاولة.');
+  return {ready,failed};
+ }finally{if(button)button.disabled=false}
+}
+async function checkOfflineReadiness(){
+ const checks=[];
+ checks.push(['اتصال آمن',location.protocol==='https:'||location.hostname==='localhost']);
+ checks.push(['Service Worker يتحكم بالصفحة',!!navigator.serviceWorker?.controller]);
+ checks.push(['Cache API',!!window.caches]);
+ checks.push(['IndexedDB',!!window.indexedDB]);
+ checks.push(['WebAssembly',!!window.WebAssembly]);
+
+ // Verify the actual application shell and the complete OCR runtime, not
+ // merely that Cache Storage exists.
+ const assetCacheName=OFFLINE_ASSET_CACHE;
+ const requiredAssets=REQUIRED_OFFLINE_ASSETS;
+ 
  try{
   const shell=await caches.open(assetCacheName);
   for(const asset of requiredAssets){
