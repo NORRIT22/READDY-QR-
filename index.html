@@ -18,9 +18,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block" rel="stylesheet">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <style>
 :root{--bg:#fff;--cv:#f3f6fa;--sheet:#fff;--s1:#f8fafd;--s2:#f0f4f9;--bd:#dde3ea;--tx:#1f1f1f;--sub:#444746;--ac:#1a73e8;--ach:#1557b0;--acs:#d3e3fd;--onac:#fff;--onact:#041e49;--ok:#1e8e3e;--hl:#e8f0fe;--sh:0 12px 32px rgba(0,0,0,.18);--hh:56px;--th:46px;--df:'Literata',Georgia,serif;--fs:18px}
 html.dark{--bg:#131314;--cv:#131314;--sheet:#1e1f20;--s1:#1e1f20;--s2:#282a2c;--bd:#333537;--tx:#e3e3e3;--sub:#c4c7c5;--ac:#8ab4f8;--ach:#aecbfa;--acs:#004a77;--onac:#041e49;--onact:#d3e3fd;--ok:#81c995;--hl:#282a2c}
@@ -439,7 +436,27 @@ function verbatimLines(t){
  return rawLines.map(line=>line.trim().length===0?{type:'gap',text:''}:{type:'line',text:line,indent:0});
 }
 function progress(v,t='',p=0){$('prog').hidden=!v;if(!v)return;$('pgText').textContent=t;$('pgPct').textContent=Math.round(p)+'%';$('pgBar').style.width=Math.round(p)+'%'}
-const need=x=>{if(!x)throw new Error('lib')};
+const LIBRARY_CONFIG={
+ pdfjs:{src:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',ready:()=>!!window.pdfjsLib},
+ mammoth:{src:'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',ready:()=>!!window.mammoth},
+ tesseract:{src:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',ready:()=>!!window.Tesseract}
+};
+const libraryLoads=new Map();
+function loadLibrary(name){
+ const config=LIBRARY_CONFIG[name];
+ if(!config)return Promise.reject(new Error('lib'));
+ if(config.ready())return Promise.resolve();
+ if(libraryLoads.has(name))return libraryLoads.get(name);
+ const task=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src=config.src;script.async=true;
+  script.onload=()=>config.ready()?resolve():reject(new Error('lib'));
+  script.onerror=()=>reject(new Error('lib'));
+  document.head.append(script);
+ }).catch(error=>{libraryLoads.delete(name);throw error});
+ libraryLoads.set(name,task);
+ return task;
+}
 const MAX_FILE_BYTES=25*1024*1024;
 async function ingest(f){
  if(!f)return;
@@ -498,7 +515,7 @@ function pdfBlocks(items){
 }
 
 async function readPDF(f){
- need(window.pdfjsLib);pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ await loadLibrary('pdfjs');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
  progress(true,'جاري فتح ملف PDF...',5);
  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,pages=[];
  let worker=null,ocrDone=0,ocrSkipped=0;
@@ -510,6 +527,7 @@ async function readPDF(f){
    let blocks=items.length?pdfBlocks(items):[];
    const selectableChars=items.reduce((sum,item)=>sum+item.s.trim().length,0);
    if(selectableChars<15){
+    if(!window.Tesseract)await loadLibrary('tesseract').catch(()=>{});
     if(window.Tesseract){
      try{
       if(!worker)worker=await Tesseract.createWorker(['eng','fra'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}});
@@ -575,7 +593,7 @@ function docxHtmlBlocks(markup){
  return blocks;
 }
 async function readDOCX(f){
- need(window.mammoth);progress(true,'جاري تحليل مستند Word...',25);
+ await loadLibrary('mammoth');progress(true,'جاري تحليل مستند Word...',25);
  const arrayBuffer=await f.arrayBuffer();
  try{
   const converted=await mammoth.convertToHtml({arrayBuffer:arrayBuffer.slice(0)});
@@ -585,7 +603,7 @@ async function readDOCX(f){
  const r=await mammoth.extractRawText({arrayBuffer:arrayBuffer.slice(0)});
  openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(r.value||'')}]);
 }
-async function readImage(f){need(window.Tesseract);progress(true,'تهيئة محرك التعرف الضوئي (OCR)...',10);
+async function readImage(f){await loadLibrary('tesseract');progress(true,'تهيئة محرك التعرف الضوئي (OCR)...',10);
  const w=await Tesseract.createWorker(['eng','fra'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
  try{const{data:{text}}=await w.recognize(f);openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(text||'')}])}finally{await w.terminate()}}
 function readPasted(){const t=$('pasteInput').value;if(!t.trim())return;$('pasteInput').value='';show('pasteModal',0);openDoc('مستند نصي',[{pageNumber:1,blocks:verbatimLines(t)}])}
