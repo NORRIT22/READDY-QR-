@@ -5,8 +5,8 @@
   "categories": [
     {
       "id": "nature",
-      "title": "La nature",
-      "subtitle": "Les paysages, les plantes et les animaux",
+      "title": "الطبيعة والحياة البرية",
+      "subtitle": "المناظر الطبيعية والنباتات والحيوانات",
       "icon": "park",
       "texts": [
         {
@@ -139,8 +139,8 @@
     },
     {
       "id": "sport",
-      "title": "Le sport",
-      "subtitle": "L’entraînement, les équipes et la santé",
+      "title": "الرياضة واللياقة",
+      "subtitle": "التدريب والفرق والصحة",
       "icon": "sports_soccer",
       "texts": [
         {
@@ -273,8 +273,8 @@
     },
     {
       "id": "art",
-      "title": "L’art",
-      "subtitle": "La peinture, la musique et la création",
+      "title": "الفنون والإبداع",
+      "subtitle": "الرسم والموسيقى والتصميم",
       "icon": "palette",
       "texts": [
         {
@@ -407,8 +407,8 @@
     },
     {
       "id": "literature",
-      "title": "La littérature",
-      "subtitle": "Les livres, les histoires et les écrivains",
+      "title": "الأدب والقراءة",
+      "subtitle": "الكتب والروايات والكتّاب",
       "icon": "menu_book",
       "texts": [
         {
