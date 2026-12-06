@@ -320,4 +320,56 @@ assert.ok(html.includes("e.key==='Enter'||e.key===' '"), 'Keyboard activation mi
 assert.ok(html.includes("if(e.key==='ArrowRight')next="), 'Keyboard word navigation missing');
 assert.ok(html.includes('function setTranslationMode(value)'), 'Translation mode selector handler missing');
 
+
+/* Lazy-loaded document engines */
+for (const url of [
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'
+]) assert.ok(!html.includes('<script defer src="' + url + '"'), 'Document engines must not block initial page loading');
+assert.ok(html.includes('function loadLibrary(name)'), 'Shared lazy library loader missing');
+assert.ok(html.includes("await loadLibrary('pdfjs')"), 'PDF.js must load on first PDF import');
+assert.ok(html.includes("await loadLibrary('mammoth')"), 'Mammoth must load on first DOCX import');
+assert.ok(html.includes("await loadLibrary('tesseract')"), 'Tesseract must load only when OCR is needed');
+
+const loadLibrarySource = extractFunction(html, 'function loadLibrary(name)');
+let libraryReady = false, libraryAppendCount = 0;
+const testLibraryConfig = { pdfjs: { src: 'https://example.test/pdf.js', ready: () => libraryReady } };
+const testDocument = {
+  createElement: () => ({ src: '', async: false, onload: null, onerror: null }),
+  head: { append: script => { libraryAppendCount++; libraryReady = true; script.onload(); } }
+};
+const loadLibrary = new Function('LIBRARY_CONFIG', 'libraryLoads', 'document',
+  'return (' + loadLibrarySource + ');'
+)(testLibraryConfig, new Map(), testDocument);
+await Promise.all([loadLibrary('pdfjs'), loadLibrary('pdfjs')]);
+assert.equal(libraryAppendCount, 1, 'Concurrent imports must share one script download');
+await loadLibrary('pdfjs');
+assert.equal(libraryAppendCount, 1, 'Loaded libraries must not be injected twice');
+
+/* OCR pixel-budget and resource release */
+assert.ok(html.includes('MAX_OCR_PIXELS=12*1024*1024'), 'OCR pixel budget missing');
+assert.ok(html.includes('Math.sqrt(MAX_OCR_PIXELS/Math.max(1,width*height))'), 'Large image OCR must be downscaled before canvas allocation');
+assert.ok(html.includes('Math.sqrt(MAX_OCR_PIXELS/Math.max(1,baseViewport.width*baseViewport.height))'), 'Scanned PDF OCR must use bounded rendering dimensions');
+assert.ok(html.includes("finally{canvas.width=0;canvas.height=0}"), 'PDF OCR canvases must be released after each page');
+const prepareImageSource = extractFunction(html, 'async function prepareOCRImage(file)');
+const bitmap = { width: 12000, height: 8000, closed: false, close() { this.closed = true; } };
+let drawDimensions = null, canvasWidth = 0, canvasHeight = 0;
+const mockCanvas = {
+  width: 0, height: 0,
+  getContext: () => ({ drawImage: (_bitmap, _x, _y, width, height) => { drawDimensions = [width, height]; } })
+};
+const prepareImage = new Function('MAX_OCR_PIXELS', 'createImageBitmap', 'document',
+  'return (' + prepareImageSource + ');'
+)(
+  12 * 1024 * 1024,
+  async () => bitmap,
+  { createElement: () => mockCanvas }
+);
+const resized = await prepareImage({ name: 'large.png' });
+canvasWidth = resized.width; canvasHeight = resized.height;
+assert.ok(canvasWidth * canvasHeight <= 12 * 1024 * 1024, 'Prepared OCR image must stay within the pixel budget');
+assert.deepEqual(drawDimensions, [canvasWidth, canvasHeight], 'Bitmap must be drawn at the bounded canvas dimensions');
+assert.equal(bitmap.closed, true, 'Source ImageBitmap must be released after downscaling');
+
 console.log('Readdy validation passed: ' + scripts.length + ' inline scripts, ' + ids.length + ' unique element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' offline resources.');
