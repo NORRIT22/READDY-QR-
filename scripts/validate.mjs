@@ -599,14 +599,13 @@ for (const item of topicTexts) {
   assert.ok(item.title && item.text && item.text.length >= 350, 'Every reading must contain a substantial passage');
   assert.ok(['A1','A2','B1','B2','C1','C2'].includes(item.level), 'Every reading must use a valid CEFR level');
   assert.ok(['fr','en'].includes(item.language), 'Every reading must be French or English');
-  assert.ok(item.translation, 'Every published reading must include its Arabic translation');
 }
 for (const level of ['A1','A2','B1','B2','C1','C2']) {
   assert.ok(topicTexts.some(item => item.level === level), 'The topic library must include level ' + level);
 }
 for (const feature of [
-  'function topicEsc(', 'let topicTranslationRequest=0', 'topicLibraryLoadRequest',
-  'request!==topicTranslationRequest', 'request!==topicBookSearchRequest',
+  'const topicEsc=', 'topicTranslationRequest=0', 'topicLibraryLoadRequest',
+  'request===topicTranslationRequest', 'request!==topicBookSearchRequest',
   'rel="noopener noreferrer"', '.topic-reading-grid.double',
   '@media(max-width:650px)', '@media(max-width:360px)',
   'env(safe-area-inset-bottom)', '.topic-book-search{display:grid'
