@@ -12,7 +12,7 @@
         {
           "id": "nature-1",
           "title": "Une promenade dans la forêt",
-          "text": "Le dimanche, Lina se promène dans la forêt. Les grands arbres donnent de l’ombre. Elle entend les oiseaux et regarde les fleurs près du chemin. L’air est frais et le ciel est bleu. Elle aime marcher dans la nature parce que cela la calme.",
+          "text": "Le dimanche matin, Lina quitte la maison avec un petit sac et marche vers la forêt qui se trouve près de son village. Le chemin traverse un espace calme où de grands arbres protègent le sol du soleil. Elle avance lentement, écoute les oiseaux et observe les plantes qui poussent entre les pierres. Parfois, elle s’arrête pour regarder une fleur ou suivre un papillon. Elle ne laisse aucun déchet derrière elle et respecte les animaux. Après une heure de marche, elle revient plus calme et plus attentive à la beauté de la nature.",
           "vocabulary": [
             [
               "forêt",
@@ -47,14 +47,14 @@
               "يهدّئ"
             ]
           ],
-          "level": "A1",
+          "level": "A2",
           "language": "fr",
           "translation": ""
         },
         {
           "id": "nature-2",
           "title": "Au bord de la mer",
-          "text": "La mer est calme ce matin. De petites vagues arrivent sur la plage. Quelques enfants construisent un château de sable. Un pêcheur prépare son bateau. Les mouettes volent au-dessus de l’eau et le soleil brille doucement.",
+          "text": "Ce matin, la mer est tranquille et le ciel est presque sans nuages. Sur la plage, quelques familles marchent près de l’eau tandis que des enfants construisent un château avec du sable humide. Un pêcheur prépare son bateau et vérifie ses filets avant de partir. Au-dessus des vagues, les mouettes cherchent de petits poissons. Les visiteurs ramassent leurs affaires et mettent les déchets dans une poubelle. La plage reste ainsi propre pour les habitants et les animaux qui vivent près du littoral.",
           "vocabulary": [
             [
               "mer",
@@ -89,14 +89,14 @@
               "يلمع"
             ]
           ],
-          "level": "A1",
+          "level": "A2",
           "language": "fr",
           "translation": ""
         },
         {
           "id": "nature-3",
           "title": "Le jardin au printemps",
-          "text": "Au printemps, le jardin change de couleur. Les arbres portent de nouvelles feuilles et les roses commencent à fleurir. Les abeilles visitent les fleurs pour chercher du nectar. Chaque jour, Sami arrose les plantes et enlève les mauvaises herbes.",
+          "text": "Au printemps, le jardin de Sami devient un endroit plein de couleurs et de mouvements. Les arbres produisent de nouvelles feuilles, les roses s’ouvrent et les abeilles passent d’une fleur à l’autre pour chercher du nectar. Chaque matin, Sami observe les plantes avant de les arroser. Il enlève les mauvaises herbes, ajoute un peu de terre et vérifie que les jeunes pousses reçoivent assez de lumière. Il apprend ainsi que les plantes ont besoin d’eau, de soleil et de soins réguliers pour grandir.",
           "vocabulary": [
             [
               "printemps",
@@ -131,7 +131,7 @@
               "عشب"
             ]
           ],
-          "level": "A1",
+          "level": "A2",
           "language": "fr",
           "translation": ""
         }
@@ -146,7 +146,7 @@
         {
           "id": "sport-1",
           "title": "Une séance de football",
-          "text": "L’équipe arrive au stade à quatre heures. Les joueurs commencent par un échauffement. Ensuite, ils font des passes et travaillent leur vitesse. L’entraîneur explique une nouvelle stratégie. À la fin, tout le monde boit de l’eau et se repose.",
+          "text": "L’équipe arrive au stade avant le début de l’entraînement. Les joueurs déposent leurs sacs, mettent leurs chaussures et commencent par courir doucement autour du terrain. Après l’échauffement, ils travaillent les passes courtes, la vitesse et la précision des tirs. L’entraîneur divise ensuite le groupe en deux équipes pour appliquer une nouvelle stratégie. Il arrête parfois le jeu afin d’expliquer un mouvement ou de corriger une erreur. À la fin de la séance, les joueurs boivent de l’eau, s’étirent et discutent de leurs progrès.",
           "vocabulary": [
             [
               "équipe",
@@ -181,14 +181,14 @@
               "خطة"
             ]
           ],
-          "level": "A1",
+          "level": "A2",
           "language": "fr",
           "translation": ""
         },
         {
           "id": "sport-2",
           "title": "Courir pour être en forme",
-          "text": "Nadia court trois fois par semaine dans le parc. Elle commence lentement, puis augmente son rythme. Elle porte des chaussures confortables et garde une bouteille d’eau avec elle. Après la course, elle fait quelques étirements et prend un bon petit-déjeuner.",
+          "text": "Nadia court trois fois par semaine dans le parc de son quartier. Au début, elle marche quelques minutes pour préparer ses muscles, puis elle commence à courir à un rythme confortable. Elle porte des chaussures adaptées et emporte une bouteille d’eau. Certains jours, elle court plus longtemps ; d’autres jours, elle préfère une séance courte. Après l’effort, elle ralentit progressivement, fait des étirements et prend un petit-déjeuner équilibré. Elle ne cherche pas à battre les autres : elle veut surtout améliorer son endurance et se sentir en forme.",
           "vocabulary": [
             [
               "courir",
@@ -223,14 +223,14 @@
               "فطور"
             ]
           ],
-          "level": "A1",
+          "level": "A2",
           "language": "fr",
           "translation": ""
         },
         {
           "id": "sport-3",
           "title": "Le plaisir de nager",
-          "text": "La natation est un sport complet. À la piscine, Karim nage plusieurs longueurs. Il apprend à contrôler sa respiration et à garder une bonne position dans l’eau. Il ne cherche pas à gagner une compétition : il veut surtout progresser et rester en bonne santé.",
+          "text": "Karim va à la piscine deux fois par semaine pour pratiquer la natation. Avant d’entrer dans l’eau, il prend une douche et prépare ses lunettes. Il commence par quelques longueurs faciles, puis travaille sa respiration et la position de son corps. Son professeur lui montre comment bouger les bras et les jambes sans gaspiller trop d’énergie. Karim compte ses longueurs, mais il ne pense pas seulement à la compétition. Il aime ce sport parce qu’il renforce son corps, améliore sa concentration et lui donne une sensation de calme.",
           "vocabulary": [
             [
               "natation",
@@ -265,7 +265,7 @@
               "صحة"
             ]
           ],
-          "level": "A1",
+          "level": "A2",
           "language": "fr",
           "translation": ""
         }
@@ -280,7 +280,7 @@
         {
           "id": "art-1",
           "title": "Dans un musée",
-          "text": "Une classe visite un musée d’art. Les élèves observent des tableaux de différentes époques. Certains artistes utilisent des couleurs vives, tandis que d’autres préfèrent des tons sombres. Le guide raconte l’histoire des œuvres et explique les techniques des peintres.",
+          "text": "Une classe visite un musée pour découvrir des tableaux de plusieurs périodes. Dans la première salle, les élèves observent des portraits et remarquent les vêtements, les gestes et les expressions des personnages. Dans une autre salle, ils découvrent des paysages aux couleurs très différentes. Le guide explique comment les peintres choisissent la lumière, organisent l’espace et utilisent les couleurs pour créer une atmosphère. Les élèves posent des questions et prennent quelques notes. À la fin de la visite, chacun choisit une œuvre et explique ce qu’il a ressenti devant elle.",
           "vocabulary": [
             [
               "musée",
@@ -315,14 +315,14 @@
               "رسام"
             ]
           ],
-          "level": "A1",
+          "level": "A2",
           "language": "fr",
           "translation": ""
         },
         {
           "id": "art-2",
           "title": "La musique dans la ville",
-          "text": "Dans une petite salle, un groupe répète avant son concert. La chanteuse travaille sa voix et le pianiste joue une mélodie douce. Le batteur garde le rythme. Ils écoutent chaque détail pour créer une belle harmonie. Le concert aura lieu samedi soir.",
+          "text": "Dans une petite salle de répétition, un groupe prépare un concert pour le week-end. La chanteuse travaille sa respiration et répète plusieurs fois les passages difficiles. Le pianiste cherche un accord plus doux, tandis que le batteur garde le rythme. Les musiciens s’arrêtent souvent pour écouter les autres et corriger les détails. Ils savent qu’un concert réussi dépend non seulement du talent de chaque personne, mais aussi de leur capacité à jouer ensemble. Après la répétition, ils rangent les instruments et discutent de la prochaine séance.",
           "vocabulary": [
             [
               "salle",
@@ -357,14 +357,14 @@
               "انسجام"
             ]
           ],
-          "level": "A1",
+          "level": "A2",
           "language": "fr",
           "translation": ""
         },
         {
           "id": "art-3",
           "title": "Créer avec ses mains",
-          "text": "Yanis aime dessiner pendant son temps libre. Il choisit un crayon, ouvre son carnet et observe les objets autour de lui. Il commence par les formes simples, puis ajoute les détails et les ombres. Pour lui, l’art est une manière de montrer ce qu’il imagine.",
+          "text": "Yanis aime dessiner lorsqu’il a terminé ses devoirs. Il s’installe près de la fenêtre avec un crayon, un carnet et une gomme. Avant de commencer, il observe les objets qui se trouvent sur la table : une tasse, un livre et une petite plante. Il trace d’abord les formes principales, puis ajoute les détails et les ombres. Certains dessins lui semblent réussis, tandis que d’autres lui montrent ce qu’il doit encore apprendre. Il conserve ses travaux dans un dossier pour voir ses progrès au fil des mois.",
           "vocabulary": [
             [
               "dessiner",
@@ -399,7 +399,7 @@
               "يتخيّل"
             ]
           ],
-          "level": "A1",
+          "level": "A2",
           "language": "fr",
           "translation": ""
         }
@@ -414,7 +414,7 @@
         {
           "id": "literature-1",
           "title": "Une visite à la bibliothèque",
-          "text": "Après les cours, Amine va à la bibliothèque. Il cherche un roman d’aventure dans les rayons. La bibliothécaire lui conseille un livre court et facile à lire. Il emprunte le roman pour une semaine et note le titre dans son carnet.",
+          "text": "Après les cours, Amine se rend à la bibliothèque municipale. Il aime cet endroit calme où les lecteurs peuvent travailler, consulter des journaux et découvrir de nouveaux livres. Aujourd’hui, il cherche un roman d’aventure dont l’histoire se déroule dans un pays lointain. La bibliothécaire lui présente plusieurs titres et lui conseille un ouvrage adapté à son niveau de lecture. Amine lit le résumé, regarde quelques pages et choisit son livre. Avant de partir, il enregistre la date de retour et note le titre dans son carnet.",
           "vocabulary": [
             [
               "bibliothèque",
@@ -449,14 +449,14 @@
               "عنوان"
             ]
           ],
-          "level": "A1",
+          "level": "B1",
           "language": "fr",
           "translation": ""
         },
         {
           "id": "literature-2",
           "title": "Le plaisir de lire",
-          "text": "Lire permet de découvrir des idées et des mondes nouveaux. Dans un récit, les personnages vivent des expériences et rencontrent parfois des difficultés. Le lecteur suit leur histoire, imagine les lieux et comprend peu à peu leurs émotions. Chaque livre ouvre une porte différente.",
+          "text": "Lire permet de découvrir des lieux, des personnages et des façons de penser que l’on ne rencontre pas toujours dans la vie quotidienne. Dans un roman, le lecteur suit une histoire, observe les décisions des personnages et cherche à comprendre leurs émotions. Certains livres racontent des aventures rapides, tandis que d’autres prennent le temps de décrire une époque ou une société. On peut lire pour se divertir, apprendre une langue ou réfléchir à une question. Même quelques pages chaque jour peuvent enrichir le vocabulaire et développer l’imagination.",
           "vocabulary": [
             [
               "découvrir",
@@ -491,14 +491,14 @@
               "عاطفة"
             ]
           ],
-          "level": "A1",
+          "level": "B1",
           "language": "fr",
           "translation": ""
         },
         {
           "id": "literature-3",
           "title": "Le travail d’un écrivain",
-          "text": "Un écrivain observe le monde et rassemble des idées. Il prépare un plan, choisit ses mots et construit ses phrases. Parfois, il relit plusieurs fois le même paragraphe pour améliorer son style. Ensuite, il corrige le texte avant de le partager avec ses lecteurs.",
+          "text": "Avant d’écrire un livre, un écrivain rassemble des idées et réfléchit au sujet qu’il souhaite développer. Il peut observer les personnes, noter des conversations ou s’inspirer d’un événement historique. Ensuite, il prépare un plan et choisit la manière de raconter son histoire. Le premier texte n’est pas toujours satisfaisant : certains paragraphes doivent être déplacés, des phrases simplifiées et des mots remplacés. La relecture demande de la patience, mais elle permet de rendre le récit plus clair. Enfin, l’auteur corrige son manuscrit avant de le partager avec ses lecteurs.",
           "vocabulary": [
             [
               "écrivain",
@@ -533,7 +533,7 @@
               "أسلوب"
             ]
           ],
-          "level": "A1",
+          "level": "B1",
           "language": "fr",
           "translation": ""
         }
