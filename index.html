@@ -1065,6 +1065,7 @@ const REQUIRED_OFFLINE_ASSETS=[
  let missingAssets=[];
 
 async function prepareOfflineResources(){
+ if($('localModelBtn')?.disabled||$('offlineCheckBtn')?.disabled){toast('انتظر انتهاء تنزيل أو فحص المحركات قبل تجهيز موارد القراءة.');return}
  if(!navigator.onLine){toast('اتصل بالإنترنت أولاً لإكمال تنزيل موارد القراءة.');return}
  const button=$('offlineAssetsBtn');if(button)button.disabled=true;
  let cache;
@@ -1109,6 +1110,7 @@ async function prepareOfflineResources(){
  }finally{if(button)button.disabled=false}
 }
 async function checkOfflineReadiness(){
+ if($('localModelBtn')?.disabled||$('offlineAssetsBtn')?.disabled){toast('انتظر انتهاء عملية التنزيل قبل فحص الجاهزية.');return}
  const checks=[];
  checks.push(['اتصال آمن',location.protocol==='https:'||location.hostname==='localhost']);
  checks.push(['Service Worker يتحكم بالصفحة',!!navigator.serviceWorker?.controller]);
@@ -1212,6 +1214,7 @@ async function removeLocalEngines(){
  }
 }
 async function downloadLocalTranslator(){
+ if($('offlineAssetsBtn')?.disabled||$('offlineCheckBtn')?.disabled){toast('انتظر انتهاء تجهيز موارد القراءة قبل تنزيل المحركين.');return}
  if(!navigator.onLine){setLocalModelStatus('اتصل بالإنترنت أولاً لتنزيل المحركين.');return}
  const b=$('localModelBtn');if(b)b.disabled=true;
  setLocalModelStatus('التحقق من مساحة التخزين وتهيئة تنزيل المحركين...',0);
