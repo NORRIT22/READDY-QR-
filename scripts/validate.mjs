@@ -412,7 +412,7 @@ const mockFetch = async (url, options) => {
 let assetButton = { disabled: false };
 const prepareResources = new Function(
   'navigator', '$', 'caches', 'OFFLINE_ASSET_CACHE', 'REQUIRED_OFFLINE_ASSETS',
-  'setLocalModelStatus', 'toast', 'URL', 'fetch', 'AbortController', 'setTimeout', 'clearTimeout', 'console',
+  'setLocalModelStatus', 'toast', 'URL', 'location', 'fetch', 'AbortController', 'setTimeout', 'clearTimeout', 'console',
   'return (' + resourceSource + ');'
 )(
   { get onLine() { return mockOnline; } },
@@ -423,6 +423,7 @@ const prepareResources = new Function(
   message => { progressMessage = message; },
   message => { resourceToast = message; },
   URL,
+  { href: 'https://app.example/reeddy/' },
   mockFetch,
   AbortController,
   setTimeout,
@@ -441,12 +442,12 @@ assert.ok(resourceToast.includes('تعذّر تنزيل'), 'Partial failure must
 mockFetch = async (_url, options) => ({ ok: true, type: 'cors', clone() { return this; } });
 const retryResources = new Function(
   'navigator', '$', 'caches', 'OFFLINE_ASSET_CACHE', 'REQUIRED_OFFLINE_ASSETS',
-  'setLocalModelStatus', 'toast', 'URL', 'fetch', 'AbortController', 'setTimeout', 'clearTimeout', 'console',
+  'setLocalModelStatus', 'toast', 'URL', 'location', 'fetch', 'AbortController', 'setTimeout', 'clearTimeout', 'console',
   'return (' + resourceSource + ');'
 )(
   { get onLine() { return mockOnline; } }, () => assetButton, mockCaches, 'test-offline-assets', resourceList,
   message => { progressMessage = message; }, message => { resourceToast = message; },
-  URL, mockFetch, AbortController, setTimeout, clearTimeout, { warn() {} }
+  URL, { href: 'https://app.example/reeddy/' }, mockFetch, AbortController, setTimeout, clearTimeout, { warn() {} }
 );
 const secondResourceAttempt = await retryResources();
 assert.equal(secondResourceAttempt.ready, true, 'Retry should complete after the module CORS request succeeds');
