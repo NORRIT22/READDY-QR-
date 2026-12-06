@@ -397,7 +397,7 @@ const mockCaches = {
   async open(name) { assert.equal(name, 'test-offline-assets'); openCount++; return assetCache; },
   async match(url) { return assetCache.match(url); }
 };
-const mockFetch = async (url, options) => {
+let mockFetch = async (url, options) => {
   if (String(url).includes('@huggingface/transformers')) {
     if (options.mode === 'no-cors') noCorsModuleFetches++;
     throw new Error('CORS unavailable');
