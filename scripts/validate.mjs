@@ -378,6 +378,88 @@ assert.deepEqual(drawDimensions, [canvasWidth, canvasHeight], 'Bitmap must be dr
 assert.equal(bitmap.closed, true, 'Source ImageBitmap must be released after downscaling');
 
 
+
+/* Offline resource retry: CORS policy, opaque classic scripts and retry */
+const resourceSource = extractFunction(html, 'async function prepareOfflineResources()');
+const resourceList = [
+  './index.html',
+  'https://cdn.example.test/classic.js',
+  'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2'
+];
+class MockAssetCache {
+  constructor() { this.entries = new Map(); }
+  async match(url) { return this.entries.get(String(url)) || null; }
+  async put(url, response) { this.entries.set(String(url), response); }
+}
+const assetCache = new MockAssetCache();
+let mockOnline = true, openCount = 0, noCorsModuleFetches = 0, progressMessage = '', resourceToast = '';
+const mockCaches = {
+  async open(name) { assert.equal(name, 'test-offline-assets'); openCount++; return assetCache; },
+  async match(url) { return assetCache.match(url); }
+};
+const mockFetch = async (url, options) => {
+  if (String(url).includes('@huggingface/transformers')) {
+    if (options.mode === 'no-cors') noCorsModuleFetches++;
+    throw new Error('CORS unavailable');
+  }
+  if (String(url).includes('classic.js') && options.mode === 'cors') throw new Error('CORS unavailable');
+  return {
+    ok: options.mode === 'cors',
+    type: options.mode === 'no-cors' ? 'opaque' : 'cors',
+    clone() { return this; }
+  };
+};
+let assetButton = { disabled: false };
+const prepareResources = new Function(
+  'navigator', '$', 'caches', 'OFFLINE_ASSET_CACHE', 'REQUIRED_OFFLINE_ASSETS',
+  'setLocalModelStatus', 'toast', 'URL', 'fetch', 'AbortController', 'setTimeout', 'clearTimeout', 'console',
+  'return (' + resourceSource + ');'
+)(
+  { get onLine() { return mockOnline; } },
+  () => assetButton,
+  mockCaches,
+  'test-offline-assets',
+  resourceList,
+  message => { progressMessage = message; },
+  message => { resourceToast = message; },
+  URL,
+  mockFetch,
+  AbortController,
+  setTimeout,
+  clearTimeout,
+  { warn() {} }
+);
+const firstResourceAttempt = await prepareResources();
+assert.equal(firstResourceAttempt.ready, false, 'Resource retry must report failed CORS-only module fetches');
+assert.ok(firstResourceAttempt.failed.includes(resourceList[2]), 'The Transformers module should remain failed when CORS is unavailable');
+assert.ok(await assetCache.match(new URL(resourceList[0], 'https://app.example/reeddy/').href), 'App shell asset should be cached');
+assert.ok(await assetCache.match(resourceList[1]), 'An opaque classic script may be cached for ordinary script loading');
+assert.equal(noCorsModuleFetches, 0, 'Transformers.js must never be retried as opaque no-CORS module');
+assert.equal(assetButton.disabled, false, 'Retry button must be re-enabled after the run');
+assert.ok(resourceToast.includes('تعذّر تنزيل'), 'Partial failure must be reported to the user');
+
+mockFetch = async (_url, options) => ({ ok: true, type: 'cors', clone() { return this; } });
+const retryResources = new Function(
+  'navigator', '$', 'caches', 'OFFLINE_ASSET_CACHE', 'REQUIRED_OFFLINE_ASSETS',
+  'setLocalModelStatus', 'toast', 'URL', 'fetch', 'AbortController', 'setTimeout', 'clearTimeout', 'console',
+  'return (' + resourceSource + ');'
+)(
+  { get onLine() { return mockOnline; } }, () => assetButton, mockCaches, 'test-offline-assets', resourceList,
+  message => { progressMessage = message; }, message => { resourceToast = message; },
+  URL, mockFetch, AbortController, setTimeout, clearTimeout, { warn() {} }
+);
+const secondResourceAttempt = await retryResources();
+assert.equal(secondResourceAttempt.ready, true, 'Retry should complete after the module CORS request succeeds');
+assert.equal(secondResourceAttempt.failed.length, 0);
+assert.equal(assetButton.disabled, false);
+assert.ok(resourceToast.includes('اكتمل تجهيز'), 'Successful retry must be reported');
+
+mockOnline = false;
+const offlineAttempt = await retryResources();
+assert.equal(offlineAttempt, undefined, 'Resource retry should stop while offline');
+assert.ok(resourceToast.includes('اتصل بالإنترنت'), 'Offline retry should explain the connection requirement');
+mockOnline = true;
+
 /* Speech defaults and safe PWA update hand-off */
 assert.ok(html.includes("u.lang=l==='fr'?'fr-FR':'en-GB'"), 'English speech must default to British English');
 assert.ok(html.includes("if(p==='en'&&tag.startsWith('en-gb'))s+=35"), 'British English voices should be preferred');
