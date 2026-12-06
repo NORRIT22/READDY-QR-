@@ -130,7 +130,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
   <input id="docTitleInput" dir="ltr" type="text" aria-label="عنوان المستند">
   <div class="sp"></div>
   <label class="pill" title="لغة المستند"><i class="ms hide-sm" style="font-size:16px">language</i>
-    <select id="langSel" onchange="setLang(this.value)"><option value="auto">Auto</option><option value="en">English</option><option value="fr">Français</option></select></label>
+    <select id="langSel" aria-label="لغة المستند" onchange="setLang(this.value)"><option value="auto">Auto</option><option value="en">English</option><option value="fr">Français</option></select></label>
   <button class="btn pri" onclick="$('fileInput').click()" aria-label="رفع ملف"><i class="ms">upload_file</i><span class="lbl">رفع ملف</span></button>
   <button id="installBtn" class="btn" onclick="installApp()" aria-label="تثبيت Readdy" title="تثبيت التطبيق على جهازك" hidden><i class="ms">install_mobile</i><span class="install-label">تثبيت</span></button>
   <button class="ibtn" onclick="toggleTheme()" aria-label="تبديل الوضع"><i id="themeIcon" class="ms">dark_mode</i></button>
@@ -160,12 +160,12 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
     <button id="playBtn" class="btn pri" onclick="toggleDocAudio()"><i id="playIcon" class="ms fill">play_arrow</i><span id="playLbl">استماع للمستند</span></button>
     <button id="stopBtn" class="ibtn sm" onclick="Speech.stop()" aria-label="إيقاف" hidden><i class="ms">stop</i></button>
     <label class="pill"><span class="k">السرعة:</span><select onchange="Speech.setRate(parseFloat(this.value))"><option>0.7</option><option>0.85</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label>
-    <label class="pill hide-sm"><i class="ms k" style="font-size:15px">record_voice_over</i><select id="voiceSel" dir="ltr" onchange="Speech.uri=this.value"></select></label>
+    <label class="pill hide-sm"><i class="ms k" style="font-size:15px">record_voice_over</i><select id="voiceSel" aria-label="صوت القراءة" dir="ltr" onchange="Speech.uri=this.value"></select></label>
     <div id="wave" class="wave" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="sp"></div>
     <div class="seg"><button id="fSerif" class="on" onclick="setFont('serif')">Literata</button><button id="fSans" onclick="setFont('sans')">Inter</button></div>
     <div class="seg"><button onclick="setSize(-1)" aria-label="تصغير">A-</button><span id="fSize" class="v">18px</span><button onclick="setSize(1)" aria-label="تكبير">A+</button></div>
-    <label class="pill hide-sm"><span class="k">صفحة</span><input id="jump" type="number" min="1" value="1" onchange="jumpPage(this.value)"><span id="pgCount" class="k">/ 1</span></label>
+    <label class="pill hide-sm"><span class="k">صفحة</span><input id="jump" type="number" min="1" value="1" aria-label="الانتقال إلى رقم الصفحة" onchange="jumpPage(this.value)"><span id="pgCount" class="k">/ 1</span></label>
     <button class="btn" onclick="goHome()"><i class="ms" style="font-size:16px">add</i>جديد</button>
   </div>
   <div class="split">
@@ -199,12 +199,12 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 <aside id="drawer" class="drawer" inert aria-label="الكلمات المحفوظة">
   <div class="dh"><i class="ms" style="color:var(--ac)">bookmarks</i><span>الكلمات المحفوظة</span><span id="vCount" class="tag">0</span><span class="sp"></span>
     <button class="btn" style="color:var(--ac)" onclick="exportBackup()" title="نسخة احتياطية JSON"><i class="ms" style="font-size:16px">backup</i>نسخة</button><button class="btn" onclick="$('vocabImportInput').click()" title="استيراد نسخة احتياطية"><i class="ms" style="font-size:16px">upload</i>استيراد</button><button class="btn" onclick="exportCSV()" title="تصدير CSV"><i class="ms" style="font-size:16px">download</i>CSV</button><button class="ibtn sm" onclick="drawer(0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
-  <div class="dsr"><input id="vsearch" type="search" placeholder="بحث في المفردات..." oninput="renderVocab()"></div>
+  <div class="dsr"><input id="vsearch" type="search" aria-label="البحث في الكلمات المحفوظة" placeholder="بحث في المفردات..." oninput="renderVocab()"></div>
   <div id="vlist"></div>
 </aside>
 
-<div id="welcomeModal" class="modal" hidden><div class="mbox">
-  <div class="mh"><span>منصة القراءة الذكية • Readdy</span><button class="ibtn sm" onclick="closeWelcome()" aria-label="إغلاق"><i class="ms">close</i></button></div>
+<div id="welcomeModal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
+  <div class="mh"><span id="welcomeModalTitle">منصة القراءة الذكية • Readdy</span><button class="ibtn sm" onclick="closeWelcome()" aria-label="إغلاق"><i class="ms">close</i></button></div>
   <div class="mb">
     <div class="feat"><i class="ms">psychology</i><div><b>ترجمة سياقية دقيقة</b><small>تحليل معنى الكلمة داخل الجملة والعبارة المحيطة لتقديم ترجمة عربية طبيعية ودقيقة.</small></div></div>
     <div class="feat"><i class="ms">description</i><div><b>استخراج منظم للمستندات</b><small>قراءة PDF وDOCX وTXT والصور، مع الحفاظ على النص والفقرات وعلامات الترقيم قدر الإمكان. قد يختلف تنسيق بعض الملفات بحسب بنيتها وجودة المسح.</small></div></div>
@@ -214,19 +214,19 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
     <label style="display:flex;gap:8px;justify-content:center;align-items:center;cursor:pointer"><input id="noWelcome" type="checkbox">عدم إظهار هذه البطاقة مجدداً</label>
   </div></div></div>
 
-<div id="pasteModal" class="modal" hidden><div class="mbox w">
-  <div class="mh"><span>لصق نص للقراءة</span><button class="ibtn sm" onclick="show('pasteModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
-  <div class="mb"><textarea id="pasteInput" dir="auto" rows="8" placeholder="الصق النص الإنجليزي أو الفرنسي هنا..."></textarea></div>
+<div id="pasteModal" class="modal" hidden><div class="mbox w" role="dialog" aria-modal="true" aria-labelledby="pasteModalTitle">
+  <div class="mh"><span id="pasteModalTitle">لصق نص للقراءة</span><button class="ibtn sm" onclick="show('pasteModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
+  <div class="mb"><textarea id="pasteInput" dir="auto" aria-label="النص الإنجليزي أو الفرنسي" rows="8" placeholder="الصق النص الإنجليزي أو الفرنسي هنا..."></textarea></div>
   <div class="mf"><button class="btn" onclick="show('pasteModal',0)">إلغاء</button><button class="btn pri" onclick="readPasted()">فتح للقراءة</button></div></div></div>
 
-<div id="apiModal" class="modal" hidden><div class="mbox">
-  <div class="mh"><span>إعدادات محرك الترجمة</span><button class="ibtn sm" onclick="show('apiModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
+<div id="apiModal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+  <div class="mh"><span id="apiModalTitle">إعدادات محرك الترجمة</span><button class="ibtn sm" onclick="show('apiModal',0)" aria-label="إغلاق"><i class="ms">close</i></button></div>
   <div class="mb">
     <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محركان محليان متخصصان — الإنجليزية والفرنسية إلى العربية</b><small>تنزيل محركي OptimaMT/OPUS‑MT بصيغة ONNX: نحو 122 ميغابايت للإنجليزية و119 ميغابايت للفرنسية (نحو 241 ميغابايت إجمالاً بحسب أحجام الملفات الحالية). نزّل المحركين مرة واحدة؛ بعد ذلك تُترجم العبارات والجمل محلياً دون إرسال النص إلى خدمات الترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل المحركين المحليين</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button><button id="offlineAssetsBtn" class="btn" onclick="prepareOfflineResources()">إكمال تجهيز ملفات القراءة دون اتصال</button><button id="removeLocalEnginesBtn" class="btn" style="color:#d93025" onclick="removeLocalEngines()">حذف المحركين وتحرير المساحة</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل المحركين بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">اترك مساحة حرة لا تقل عن 600 ميغابايت قبل التنزيل، واستخدم Chrome أو Edge حديثاً واتصالاً مستقراً. قد يختلف حجم التنزيل الفعلي بحسب الملفات التي يحتفظ بها المتصفح. يتطلب تشغيل ONNX ذاكرة تشغيل كافية؛ يوصى بحاسوب بذاكرة RAM سعتها 8 غيغابايت. الأوزان مرخّصة بـ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. الإسناد المطلوب: <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-ar" target="_blank" rel="noopener noreferrer">Helsinki-NLP / OPUS-MT</a> و<a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT</a> (تصدير ONNX وتعديلات فك الترميز).</small><small style="display:block;margin-top:4px">النماذج: <a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT English → Arabic</a> · <a href="https://huggingface.co/OptimaMT/fr-ar" target="_blank" rel="noopener noreferrer">OptimaMT French → Arabic</a>.</small></div></div>
     <b style="color:var(--tx)">المحركات المحلية لا ترسل النصوص إلى أي خدمة. اختر أدناه بين الترجمة الشبكية عند الاتصال (أعلى مرونة) أو المحلية أولاً (أعلى خصوصية). قبل تنزيل المحركات، تُرسل الكلمة والعبارة والجملة المحددة إلى مزودي الترجمة الشبكيين. وعند تعذّر الترجمة المختارة يمكن استخدام المحرك البديل أثناء الاتصال.</b>
     <label style="display:grid;gap:6px"><b style="color:var(--tx)">طريقة اختيار محرك الترجمة</b><select id="translationModeSel" onchange="setTranslationMode(this.value)" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:10px"><option value="balanced">متوازن — استخدم الإنترنت عند الاتصال، والمحلي عند انقطاعه</option><option value="local">محلي أولاً — حافظ على خصوصية النصوص حتى أثناء الاتصال</option></select><small>إعداد «محلي أولاً» يتطلب تنزيل المحركين. إذا لم يكونا جاهزين، يستعمل التطبيق الترجمة الشبكية مؤقتاً عند الاتصال.</small></label>
 <span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
-    <input id="gemKey" type="password" dir="ltr" placeholder="مفتاح Gemini الشخصي" autocomplete="off">
+    <input id="gemKey" type="password" dir="ltr" aria-label="مفتاح Gemini API الشخصي" placeholder="مفتاح Gemini الشخصي" autocomplete="off">
     <small style="color:var(--sub)">تنبيه أمني: لأن Readdy يعمل حالياً من المتصفح دون خادم وسيط، يُرسل المفتاح من المتصفح مباشرة إلى Google. لا تضع مفتاحاً مشتركاً.</small>
   </div>
   <div class="mf" style="justify-content:space-between"><button class="btn" style="color:#d93025" onclick="clearCache()">مسح ذاكرة الترجمة</button><span style="display:flex;gap:8px"><button class="btn" onclick="show('apiModal',0)">إغلاق</button><button class="btn pri" onclick="saveKey()">حفظ</button></span></div></div></div>
