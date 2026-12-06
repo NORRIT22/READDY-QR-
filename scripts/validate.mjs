@@ -103,7 +103,7 @@ function extractFunction(source, signature) {
     const char = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === '\\\\') escaped = true;
+      else if (char === '\\') escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
@@ -173,7 +173,7 @@ assert.equal(await localTranslate('Bonjour.', 'fr'), 'fr:>>ara<< Bonjour.', 'OPU
 assert.equal(await localTranslate('', 'en'), '', 'Empty text should not run inference');
 
 /* Repeated-word context extraction */
-const WORD = /[\\p{L}\\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*/gu;
+const WORD = /[\p{L}\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*/gu;
 const localPhrase = new Function('WORD', 'return (' + extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)') + ');')(WORD);
 const repeatedSentence = 'She saw the dog, and she saw the cat.';
 const repeatedWords = [...repeatedSentence.matchAll(WORD)].map((m, i) => m[0].toLowerCase() === 'saw' ? i : -1).filter(i => i >= 0);
@@ -316,7 +316,7 @@ assert.equal(installButton.hidden, true);
 assert.ok(installToast.includes('بدأ تثبيت'));
 
 /* Final checks: translation fallback and accessibility */
-assert.ok(html.includes("if(localModelInstalled()){\\\\n   try{\\\\n    const localResult=await localHybrid"), 'Online failure should attempt a local fallback');
+assert.ok(html.includes("if(localModelInstalled()){\n   try{\n    const localResult=await localHybrid"), 'Online failure should attempt a local fallback');
 assert.ok(html.includes("e.key==='Enter'||e.key===' '"), 'Keyboard activation missing');
 assert.ok(html.includes("if(e.key==='ArrowRight')next="), 'Keyboard word navigation missing');
 assert.ok(html.includes('function setTranslationMode(value)'), 'Translation mode selector handler missing');
