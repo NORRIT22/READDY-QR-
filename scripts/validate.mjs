@@ -35,7 +35,7 @@ assert.ok(sw.includes('req.mode === "navigate"'), 'Navigation should refresh fro
 assert.ok(sw.includes('return cached || fresh || Response.error()'), 'Navigation errors should fall back to cached shell');
 assert.ok(sw.includes('"./icon-maskable.svg"'), 'Maskable icon must be cached');
 assert.ok(html.includes('new URL(asset,location.href).href'), 'Relative offline assets must be resolved to the app base URL');
-assert.equal(new URL('./index.html', 'https://example.github.io/reeddy/').href, 'https://example.github.io/reeddy/index.html');
+assert.equal(new URL('./index.html', 'https://example.github.io/READDY-QR-/').href, 'https://example.github.io/READDY-QR-/index.html');
 
 assert.ok(html.includes("addEventListener('beforeinstallprompt'"), 'PWA install prompt handler missing');
 assert.ok(html.includes("addEventListener('appinstalled'"), 'PWA installed handler missing');
