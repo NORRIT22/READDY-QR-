@@ -517,6 +517,17 @@ const cancelAction = new Function(
 await cancelAction();
 assert.equal(cancelDeleteCount, 0, 'Cancelling model removal must preserve the model cache');
 
+/* Accessible form controls and modal semantics */
+for (const id of ['langSel','voiceSel','jump','vsearch','pasteInput','gemKey']) {
+  const tag = html.match(new RegExp('<(?:input|select|textarea)[^>]*id="' + id + '"[^>]*>'))?.[0] || '';
+  assert.ok(tag.includes('aria-label='), 'Control needs an accessible name: ' + id);
+}
+for (const id of ['welcomeModal','pasteModal','apiModal']) {
+  const tag = html.match(new RegExp('<div id="' + id + '" class="modal" hidden><div[^>]*>'))?.[0] || '';
+  assert.ok(tag.includes('role="dialog"') && tag.includes('aria-modal="true"'), 'Modal must expose dialog semantics: ' + id);
+  assert.ok(tag.includes('aria-labelledby='), 'Modal must identify its title: ' + id);
+}
+
 /* Restore keyboard focus after closing overlays */
 assert.ok(html.includes("if(trigger?.isConnected)try{trigger.focus({preventScroll:true})}catch{trigger.focus()}"), 'Closing the translation panel must restore focus to the selected word');
 assert.ok(html.includes('let drawerReturnFocus=null'), 'Vocabulary drawer must remember its opener');
