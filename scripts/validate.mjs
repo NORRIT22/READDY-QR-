@@ -545,4 +545,16 @@ assert.ok(html.includes('let pendingControllerReload=false'), 'PWA update hand-o
 assert.ok(html.includes("if(document.body.classList.contains('has-doc'))"), 'PWA updates must not interrupt an open document');
 assert.ok(html.includes('if(pendingControllerReload)location.reload()'), 'A pending PWA update must apply when leaving the document');
 assert.ok(html.includes("registration.update().catch(()=>{})"), 'PWA registration must check for app updates');
+/* Motion system regression checks */
+for (const animation of ['headerEnter','heroEnter','ambientDrift','orbitDrift','bookFloat','playPulse','pageEnter','wordActivate','panelRise','panelSlide','panelContentIn','vocabIn','backdropEnter','modalEnter','equalizer','progressFlow','dropPulse']) {
+  assert.ok(html.includes('@keyframes ' + animation), 'Missing motion keyframes: ' + animation);
+}
+assert.ok(html.includes('--ease-spring:cubic-bezier(.2,.85,.25,1.16)'), 'Shared motion easing tokens missing');
+assert.ok(html.includes("animation:pageEnter .72s var(--ease-out) both"), 'Reader pages need a composed entrance animation');
+assert.ok(html.includes("animation:vocabIn .42s var(--ease-out) both"), 'Vocabulary rows need a composed entrance animation');
+assert.ok(html.includes("style.setProperty('--page-index',Math.min(i,5))"), 'Reader page motion staggering missing');
+assert.ok(html.includes('style="--item-index:${Math.min(i,8)}"'), 'Vocabulary motion staggering missing');
+assert.ok(html.includes('.wt{display:inline-block;vertical-align:baseline;'), 'Selected-word motion must work on an animatable inline box');
+assert.ok(html.includes('@media(prefers-reduced-motion:reduce)'), 'Reduced-motion override missing');
+assert.ok(html.includes("behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'"), 'Programmatic scrolling must respect reduced-motion preferences');
 console.log('Readdy validation passed: ' + scripts.length + ' inline scripts, ' + ids.length + ' unique element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' offline resources.');
