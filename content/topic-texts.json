@@ -46,7 +46,10 @@
               "calmer",
               "يهدّئ"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         },
         {
           "id": "nature-2",
@@ -85,7 +88,10 @@
               "briller",
               "يلمع"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         },
         {
           "id": "nature-3",
@@ -124,7 +130,10 @@
               "herbe",
               "عشب"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         }
       ]
     },
@@ -171,7 +180,10 @@
               "stratégie",
               "خطة"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         },
         {
           "id": "sport-2",
@@ -210,7 +222,10 @@
               "petit-déjeuner",
               "فطور"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         },
         {
           "id": "sport-3",
@@ -249,7 +264,10 @@
               "santé",
               "صحة"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         }
       ]
     },
@@ -296,7 +314,10 @@
               "peintre",
               "رسام"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         },
         {
           "id": "art-2",
@@ -335,7 +356,10 @@
               "harmonie",
               "انسجام"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         },
         {
           "id": "art-3",
@@ -374,7 +398,10 @@
               "imaginer",
               "يتخيّل"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         }
       ]
     },
@@ -421,7 +448,10 @@
               "titre",
               "عنوان"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         },
         {
           "id": "literature-2",
@@ -460,7 +490,10 @@
               "émotion",
               "عاطفة"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
         },
         {
           "id": "literature-3",
@@ -499,9 +532,384 @@
               "style",
               "أسلوب"
             ]
-          ]
+          ],
+          "level": "A1",
+          "language": "fr",
+          "translation": ""
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "title": "التربية والتعليم",
+      "subtitle": "التعلّم، المدرسة، طرق التدريس، والتقويم",
+      "icon": "school",
+      "texts": [
+        {
+          "id": "edu-1",
+          "level": "A2",
+          "language": "fr",
+          "title": "Apprendre à apprendre",
+          "text": "À l’école, apprendre ne signifie pas seulement mémoriser des informations. Un élève progresse lorsqu’il pose des questions, cherche des exemples et relie les nouvelles idées à ce qu’il connaît déjà. Il peut relire une leçon, expliquer son contenu avec ses propres mots, puis résoudre un exercice sans regarder la correction. Cette méthode demande du temps, mais elle aide à construire une compréhension durable. Le professeur accompagne ce travail en proposant des activités adaptées et en donnant des remarques précises. Peu à peu, l’élève devient plus autonome et prend confiance dans sa capacité à apprendre.",
+          "translation": "في المدرسة، لا يعني التعلّم مجرد حفظ المعلومات. يتقدم التلميذ عندما يطرح الأسئلة ويبحث عن أمثلة ويربط الأفكار الجديدة بما يعرفه مسبقاً. يمكنه إعادة قراءة الدرس وشرح مضمونه بكلماته ثم حل تمرين دون النظر إلى التصحيح. تتطلب هذه الطريقة وقتاً، لكنها تساعد على بناء فهم راسخ. ويرافق الأستاذ هذا العمل بأنشطة مناسبة وملاحظات دقيقة. ومع مرور الوقت، يصبح التلميذ أكثر استقلالية وثقة بقدرته على التعلّم.",
+          "vocabulary": []
+        },
+        {
+          "id": "edu-2",
+          "level": "B1",
+          "language": "en",
+          "title": "The classroom as a learning community",
+          "text": "A classroom is more than a room where a teacher explains a lesson and students take notes. It can become a small learning community in which everyone has a role. Students listen to one another, ask questions, compare ideas and learn to disagree respectfully. Group projects encourage them to share responsibility and solve problems together. The teacher does not disappear from this process; instead, the teacher plans meaningful tasks, supports students who need help and creates an atmosphere in which mistakes are treated as opportunities to improve. Such a classroom develops knowledge as well as cooperation, curiosity and confidence.",
+          "translation": "الفصل الدراسي أكثر من غرفة يشرح فيها الأستاذ الدرس ويدوّن فيها التلاميذ الملاحظات. يمكن أن يتحول إلى مجتمع تعلّم صغير يؤدي فيه الجميع دوراً. يستمع التلاميذ بعضهم إلى بعض، ويطرحون الأسئلة، ويقارنون الأفكار ويتعلمون الاختلاف باحترام. وتشجع المشاريع الجماعية على تقاسم المسؤولية وحل المشكلات معاً. ولا يختفي الأستاذ من هذه العملية؛ بل يخطط لمهام ذات معنى، ويدعم المحتاجين إلى المساعدة، ويهيئ مناخاً تُعامل فيه الأخطاء بوصفها فرصاً للتحسن. وينمّي هذا الفصل المعرفة والتعاون والفضول والثقة.",
+          "vocabulary": []
+        },
+        {
+          "id": "edu-3",
+          "level": "C1",
+          "language": "fr",
+          "title": "Évaluer pour faire progresser",
+          "text": "L’évaluation formative ne se réduit pas à attribuer une note à une production. Elle consiste à recueillir des indices sur les stratégies utilisées par les apprenants, les obstacles qu’ils rencontrent et les progrès qu’ils accomplissent. Un retour efficace indique ce qui est réussi, précise ce qui doit être retravaillé et propose une démarche concrète pour avancer. Il doit intervenir au moment où l’élève peut encore modifier son travail. Cette conception transforme l’évaluation en dialogue pédagogique : l’enseignant ajuste son enseignement, tandis que l’apprenant développe sa capacité à s’autoévaluer et à réguler ses propres apprentissages.",
+          "translation": "لا يقتصر التقويم التكويني على منح علامة لعمل ما، بل يقوم على جمع مؤشرات حول الاستراتيجيات التي يستخدمها المتعلمون والعقبات التي يواجهونها والتقدم الذي يحققونه. وتوضح التغذية الراجعة الفعالة جوانب النجاح، وتحدد ما ينبغي مراجعته، وتقترح خطوات عملية للتقدم. وينبغي أن تصل في الوقت الذي لا يزال فيه المتعلم قادراً على تعديل عمله. وبهذا التصور يتحول التقويم إلى حوار تربوي: يكيّف الأستاذ تدريسه، بينما يطور المتعلم قدرته على التقويم الذاتي وتنظيم تعلمه.",
+          "vocabulary": []
+        },
+        {
+          "id": "edu-4",
+          "level": "C2",
+          "language": "en",
+          "title": "Education and the ethics of intellectual autonomy",
+          "text": "The purpose of education cannot be exhausted by the transmission of established knowledge, however indispensable that transmission may be. A genuinely educational institution equips learners to examine the assumptions underlying what they are taught, distinguish evidence from assertion and revise their positions when confronted with compelling arguments. Intellectual autonomy is not a licence for arbitrary opinion; it is a disciplined capacity for judgement, cultivated through dialogue, methodological rigour and exposure to competing interpretations. The educator's task is therefore paradoxical: to provide sufficient guidance for intellectual development while gradually making dependence on that guidance unnecessary.",
+          "translation": "لا يمكن اختزال غاية التعليم في نقل المعارف الراسخة، مهما كانت أهمية هذا النقل. فالمؤسسة التعليمية الحقيقية تهيئ المتعلمين لفحص الافتراضات التي تقوم عليها المعارف المقدمة لهم، والتمييز بين الدليل والادعاء، ومراجعة مواقفهم عند مواجهة حجج مقنعة. والاستقلال الفكري ليس ترخيصاً لإبداء آراء اعتباطية، بل قدرة منضبطة على إصدار الأحكام، تنمو بالحوار والصرامة المنهجية والتعرض لتفسيرات متنافسة. لذلك تبدو مهمة المربي مفارِقة: تقديم ما يكفي من التوجيه للنمو الفكري، مع العمل تدريجياً على جعل الاعتماد على ذلك التوجيه غير ضروري.",
+          "vocabulary": []
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "title": "العلوم والاكتشاف",
+      "subtitle": "المنهج العلمي، الفيزياء، الأحياء والفضاء",
+      "icon": "science",
+      "texts": [
+        {
+          "id": "sci-1",
+          "level": "A2",
+          "language": "en",
+          "title": "A question becomes an experiment",
+          "text": "Science often begins with a simple question: why does ice melt faster in one place than another? A researcher first observes what happens and then suggests an explanation. This explanation is called a hypothesis. To test it, the researcher changes one condition while keeping the others as similar as possible. The results are recorded and compared. Sometimes the evidence supports the hypothesis; sometimes it shows that the idea was wrong. In both cases, the experiment is useful because it brings us closer to a reliable answer.",
+          "translation": "غالباً ما يبدأ العلم بسؤال بسيط: لماذا يذوب الجليد بسرعة أكبر في مكان دون آخر؟ يلاحظ الباحث ما يحدث أولاً، ثم يقترح تفسيراً يسمى الفرضية. ولاختبارها، يغيّر الباحث عاملاً واحداً مع إبقاء العوامل الأخرى متشابهة قدر الإمكان. ثم يسجل النتائج ويقارنها. وقد تدعم الأدلة الفرضية أو تكشف خطأ الفكرة. وفي الحالتين تكون التجربة مفيدة لأنها تقربنا من إجابة موثوقة.",
+          "vocabulary": []
+        },
+        {
+          "id": "sci-2",
+          "level": "B2",
+          "language": "fr",
+          "title": "La science et l'incertitude",
+          "text": "La recherche scientifique avance rarement en ligne droite. Une théorie peut expliquer de nombreux phénomènes tout en laissant certaines observations sans réponse. Les chercheurs ne considèrent pas ces difficultés comme des échecs définitifs : elles indiquent plutôt où les connaissances doivent être précisées. De nouvelles mesures, des instruments plus sensibles ou des méthodes différentes peuvent alors modifier l'interprétation initiale. La force de la science réside précisément dans cette possibilité de correction. Elle ne promet pas une certitude absolue, mais propose des explications provisoires, vérifiables et toujours ouvertes à la discussion.",
+          "translation": "نادراً ما يتقدم البحث العلمي في خط مستقيم. فقد تفسر نظرية ظواهر كثيرة، مع عجزها عن تفسير بعض الملاحظات. ولا يعد الباحثون هذه الصعوبات إخفاقات نهائية، بل مؤشرات إلى المواضع التي تحتاج فيها المعرفة إلى التدقيق. وقد تؤدي قياسات جديدة أو أدوات أكثر حساسية أو مناهج مختلفة إلى تعديل التفسير الأولي. وتكمن قوة العلم تحديداً في إمكانية التصحيح هذه؛ فهو لا يعد بيقين مطلق، بل يقدم تفسيرات مؤقتة قابلة للتحقق والنقاش.",
+          "vocabulary": []
+        },
+        {
+          "id": "sci-3",
+          "level": "C1",
+          "language": "en",
+          "title": "The limits of scientific models",
+          "text": "A scientific model is not a miniature copy of reality. It is a selective representation designed to make particular relationships intelligible. By excluding details judged irrelevant to a given question, a model can reveal patterns that would otherwise remain obscured by complexity. Yet the same simplification that makes it useful also establishes its limits. Difficulties arise when a model is applied beyond the conditions for which it was constructed, or when its assumptions are mistaken for facts about the world. Scientific literacy therefore requires not merely understanding models, but asking what they leave out and under which circumstances their conclusions remain valid.",
+          "translation": "النموذج العلمي ليس نسخة مصغرة من الواقع، بل تمثيل انتقائي صُمم لتوضيح علاقات معينة. ومن خلال استبعاد التفاصيل التي تعد غير ذات صلة بسؤال محدد، يستطيع النموذج كشف أنماط قد تحجبها التعقيدات. لكن التبسيط الذي يمنحه فائدته يحدد حدوده أيضاً. وتنشأ المشكلات عندما يطبق خارج الظروف التي صمم لها أو عندما تُعامل افتراضاته كأنها حقائق عن العالم. لذلك تتطلب الثقافة العلمية فهم النماذج والسؤال عما تستبعده والظروف التي تظل استنتاجاتها صالحة فيها.",
+          "vocabulary": []
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "التاريخ والحضارات",
+      "subtitle": "الحضارات، التحولات، الشخصيات والذاكرة",
+      "icon": "account_balance",
+      "texts": [
+        {
+          "id": "his-1",
+          "level": "A2",
+          "language": "fr",
+          "title": "La vie dans une ville ancienne",
+          "text": "Dans les villes anciennes, la place du marché était souvent un centre important de la vie quotidienne. Les habitants y achetaient des aliments, des tissus et des outils. Des artisans travaillaient dans de petites boutiques, tandis que des voyageurs apportaient des produits venus de régions lointaines. La ville n'était pas seulement un lieu de commerce : on y échangeait aussi des nouvelles, des histoires et des idées. Les rues, les bâtiments et les objets retrouvés par les archéologues nous aident aujourd'hui à comprendre cette société.",
+          "translation": "في المدن القديمة، كانت ساحة السوق غالباً مركزاً مهماً للحياة اليومية. كان السكان يشترون فيها الطعام والأقمشة والأدوات. ويعمل الحرفيون في متاجر صغيرة، بينما يجلب المسافرون منتجات من مناطق بعيدة. ولم تكن المدينة مكاناً للتجارة فقط؛ بل كان الناس يتبادلون الأخبار والقصص والأفكار أيضاً. وتساعدنا الشوارع والمباني والأشياء التي يعثر عليها علماء الآثار اليوم على فهم ذلك المجتمع.",
+          "vocabulary": []
+        },
+        {
+          "id": "his-2",
+          "level": "B1",
+          "language": "en",
+          "title": "Why historical sources matter",
+          "text": "When historians study an event, they rarely depend on a single account. A letter may reveal what one person believed, while a government record may show how an institution described the same situation. Archaeological objects can provide evidence that written documents do not mention. Each source has a context, a purpose and possible limitations. Historians compare them, examine who produced them and consider what may have been omitted. This careful process does not remove every uncertainty, but it helps create a more balanced interpretation of the past.",
+          "translation": "عندما يدرس المؤرخون حدثاً، نادراً ما يعتمدون على رواية واحدة. فقد تكشف رسالة ما اعتقده شخص، بينما يوضح سجل حكومي كيف وصفت مؤسسة الوضع نفسه. ويمكن للآثار أن تقدم أدلة لا تذكرها الوثائق المكتوبة. ولكل مصدر سياقه وغرضه وحدوده المحتملة. يقارن المؤرخون المصادر ويفحصون منتجيها وما قد يكون قد أُغفل منها. ولا يزيل هذا العمل كل الشكوك، لكنه يساعد على بناء تفسير أكثر توازناً للماضي.",
+          "vocabulary": []
+        },
+        {
+          "id": "his-3",
+          "level": "C1",
+          "language": "fr",
+          "title": "La mémoire collective et le récit national",
+          "text": "La mémoire collective n'est jamais un simple inventaire neutre des événements passés. Elle se construit à travers des commémorations, des programmes scolaires, des monuments, des archives et des récits transmis au sein des familles. Ces formes de transmission sélectionnent certains épisodes, leur donnent une signification et peuvent en reléguer d'autres à la marge. L'historien doit donc distinguer le travail critique sur les traces du passé des usages politiques ou identitaires de la mémoire. Cette distinction ne rend pas la mémoire inutile ; elle permet au contraire de comprendre pourquoi les sociétés se disputent parfois l'interprétation de leur histoire.",
+          "translation": "ليست الذاكرة الجماعية سجلاً محايداً للأحداث الماضية؛ فهي تتشكل عبر المناسبات التذكارية والمناهج الدراسية والنصب والأرشيف والروايات العائلية. وتنتقي هذه الوسائط أحداثاً معينة، وتمنحها دلالات، وقد تهمش أحداثاً أخرى. لذلك ينبغي للمؤرخ التمييز بين العمل النقدي على آثار الماضي والاستخدامات السياسية أو الهوياتية للذاكرة. ولا يجعل هذا التمييز الذاكرة عديمة الفائدة، بل يساعد على فهم أسباب اختلاف المجتمعات أحياناً حول تفسير تاريخها.",
+          "vocabulary": []
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "title": "التكنولوجيا والذكاء الاصطناعي",
+      "subtitle": "الابتكار، البيانات، الإنترنت والتحول الرقمي",
+      "icon": "memory",
+      "texts": [
+        {
+          "id": "tech-1",
+          "level": "A2",
+          "language": "en",
+          "title": "Technology in everyday life",
+          "text": "Technology is present in many ordinary activities. People use phones to communicate, maps to find places and online services to complete simple tasks. These tools can save time, but they also require attention. A person should protect private information, choose strong passwords and check whether a message comes from a reliable source. Technology is most useful when people understand both its advantages and its risks, rather than accepting every new tool without thinking.",
+          "translation": "توجد التكنولوجيا في كثير من الأنشطة اليومية. يستخدم الناس الهواتف للتواصل والخرائط للعثور على الأماكن والخدمات الإلكترونية لإنجاز مهام بسيطة. ويمكن لهذه الأدوات توفير الوقت، لكنها تتطلب الانتباه أيضاً. ينبغي للمرء حماية معلوماته الخاصة واختيار كلمات مرور قوية والتحقق من موثوقية مصدر الرسالة. وتكون التكنولوجيا أكثر فائدة عندما يفهم الناس مزاياها ومخاطرها معاً، بدلاً من قبول كل أداة جديدة دون تفكير.",
+          "vocabulary": []
+        },
+        {
+          "id": "tech-2",
+          "level": "B2",
+          "language": "fr",
+          "title": "L'intelligence artificielle au travail",
+          "text": "Les systèmes d'intelligence artificielle peuvent analyser de grandes quantités de données, repérer des régularités et assister certaines décisions. Dans les entreprises, ils servent notamment à organiser des informations, automatiser des tâches répétitives ou proposer des pistes d'analyse. Cependant, leur efficacité dépend de la qualité des données et des objectifs définis par les humains. Un résultat produit par un système automatisé n'est pas nécessairement juste ou pertinent. Il faut donc conserver une supervision humaine, expliquer les décisions importantes et prévoir des mécanismes de contestation.",
+          "translation": "يمكن لأنظمة الذكاء الاصطناعي تحليل كميات كبيرة من البيانات واكتشاف الأنماط والمساعدة في بعض القرارات. وتُستخدم في المؤسسات لتنظيم المعلومات وأتمتة المهام المتكررة واقتراح مسارات للتحليل. غير أن فعاليتها تعتمد على جودة البيانات والأهداف التي يحددها البشر. فالنتيجة التي ينتجها نظام آلي ليست بالضرورة صحيحة أو ملائمة. لذلك ينبغي الحفاظ على الإشراف البشري وتفسير القرارات المهمة ووضع آليات للاعتراض عليها.",
+          "vocabulary": []
+        },
+        {
+          "id": "tech-3",
+          "level": "C2",
+          "language": "en",
+          "title": "The politics of technological infrastructure",
+          "text": "Digital infrastructure is often presented as an invisible layer of convenience, yet it embodies choices about ownership, access and power. The architecture of a platform determines which interactions are possible, which data are collected and whose interests are prioritised. As essential services migrate online, exclusion may arise not only from the absence of connectivity but also from inaccessible design, opaque procedures or dependence on a small number of providers. A democratic approach to technology must therefore address governance and accountability alongside innovation, treating infrastructure as a matter of public consequence rather than a neutral technical substrate.",
+          "translation": "غالباً ما تُعرض البنية التحتية الرقمية كطبقة غير مرئية من التيسير، لكنها تجسد اختيارات تتعلق بالملكية والوصول والسلطة. فهندسة المنصة تحدد التفاعلات الممكنة والبيانات المجمعة والمصالح ذات الأولوية. ومع انتقال الخدمات الأساسية إلى الإنترنت، قد ينشأ الإقصاء لا بسبب غياب الاتصال فحسب، بل أيضاً بسبب التصميم غير الميسر أو الإجراءات الغامضة أو الاعتماد على عدد محدود من المزودين. لذلك ينبغي للمقاربة الديمقراطية للتكنولوجيا أن تعالج الحوكمة والمساءلة إلى جانب الابتكار، وأن تنظر إلى البنية التحتية باعتبارها شأناً عاماً لا مجرد أساس تقني محايد.",
+          "vocabulary": []
+        }
+      ]
+    },
+    {
+      "id": "society",
+      "title": "المجتمع والثقافة",
+      "subtitle": "العلاقات، الهوية، الإعلام والحياة العامة",
+      "icon": "groups",
+      "texts": [
+        {
+          "id": "soc-1",
+          "level": "A2",
+          "language": "fr",
+          "title": "Une journée dans le quartier",
+          "text": "Le quartier change au cours de la journée. Le matin, les commerçants ouvrent leurs magasins et les élèves se dirigent vers l'école. À midi, les cafés deviennent plus animés. Le soir, les voisins se rencontrent devant les immeubles et discutent de leurs activités. Ces petits échanges créent un sentiment d'appartenance. Un quartier agréable dépend des services disponibles, mais aussi du respect, de l'entraide et de la participation de ses habitants.",
+          "translation": "يتغير الحي خلال اليوم. ففي الصباح يفتح التجار متاجرهم ويتجه التلاميذ إلى المدرسة. وعند الظهيرة تزداد المقاهي نشاطاً. وفي المساء يلتقي الجيران أمام المباني ويتحدثون عن أنشطتهم. وتخلق هذه التبادلات الصغيرة شعوراً بالانتماء. ولا يعتمد الحي المريح على الخدمات المتاحة فحسب، بل أيضاً على الاحترام والتعاون ومشاركة سكانه.",
+          "vocabulary": []
+        },
+        {
+          "id": "soc-2",
+          "level": "B1",
+          "language": "en",
+          "title": "How public spaces shape social life",
+          "text": "Parks, libraries, squares and pedestrian streets give people opportunities to meet beyond the boundaries of home and work. A well-designed public space can welcome children, older people and visitors with different needs. It may encourage informal conversations, physical activity and cultural events. However, access is not always equal: poor transport, unsafe streets or a lack of facilities can prevent some residents from using these places. Planning public spaces therefore involves more than architecture; it requires listening to the people who live in the area.",
+          "translation": "تمنح الحدائق والمكتبات والساحات والشوارع المخصصة للمشاة الناس فرصاً للقاء خارج حدود المنزل والعمل. ويمكن للفضاء العام المصمم جيداً أن يستقبل الأطفال وكبار السن والزوار ذوي الاحتياجات المختلفة. وقد يشجع الأحاديث العفوية والنشاط البدني والفعاليات الثقافية. لكن الوصول إليه ليس متساوياً دائماً؛ فقد تمنع وسائل النقل الضعيفة أو الشوارع غير الآمنة أو نقص المرافق بعض السكان من استخدامه. لذلك يتطلب تخطيط الفضاءات العامة أكثر من الهندسة المعمارية؛ فهو يستلزم الإصغاء إلى سكان المنطقة.",
+          "vocabulary": []
+        },
+        {
+          "id": "soc-3",
+          "level": "C1",
+          "language": "fr",
+          "title": "La culture entre transmission et transformation",
+          "text": "La culture se transmet par la langue, les pratiques, les œuvres et les institutions, mais cette transmission n'implique jamais une répétition parfaitement identique. Chaque génération hérite de références qu'elle réinterprète à partir de ses propres expériences. Les échanges migratoires, les médias et les technologies accélèrent parfois ces transformations, sans pour autant effacer automatiquement les traditions locales. Il est donc réducteur d'opposer une culture authentique, supposée immobile, à une modernité nécessairement extérieure. Les cultures vivent précisément de négociations entre continuité, emprunt et invention.",
+          "translation": "تنتقل الثقافة عبر اللغة والممارسات والأعمال والمؤسسات، لكن هذا الانتقال لا يعني تكراراً مطابقاً تماماً. فكل جيل يرث مرجعيات يعيد تفسيرها انطلاقاً من تجاربه الخاصة. وقد تسرّع الهجرة والإعلام والتكنولوجيا هذه التحولات، دون أن تمحو التقاليد المحلية تلقائياً. لذلك من الاختزال وضع ثقافة أصيلة مفترضة الثبات في مواجهة حداثة يُزعم أنها خارجية بالضرورة. فالثقافات تعيش تحديداً من التفاوض بين الاستمرارية والاقتباس والابتكار.",
+          "vocabulary": []
+        }
+      ]
+    },
+    {
+      "id": "psychology",
+      "title": "علم النفس والسلوك",
+      "subtitle": "الذاكرة، العادات، الانتباه والدافعية",
+      "icon": "psychology",
+      "texts": [
+        {
+          "id": "psy-1",
+          "level": "A2",
+          "language": "en",
+          "title": "Building a useful habit",
+          "text": "A new habit becomes easier when it is connected to a clear situation. Someone who wants to read every day might place a book beside the bed and read two pages after breakfast. The first goal should be small enough to repeat, even on a busy day. After some time, the action becomes more familiar and requires less effort. Missing one day does not mean failure; returning to the routine is more important than trying to be perfect.",
+          "translation": "تصبح العادة الجديدة أسهل عندما ترتبط بموقف واضح. فمن يريد القراءة يومياً يمكنه وضع كتاب بجانب السرير وقراءة صفحتين بعد الإفطار. وينبغي أن يكون الهدف الأول صغيراً بما يكفي لتكراره حتى في الأيام المزدحمة. وبعد فترة يصبح الفعل مألوفاً ويتطلب جهداً أقل. ولا يعني تفويت يوم واحد الفشل؛ فالعودة إلى الروتين أهم من محاولة بلوغ الكمال.",
+          "vocabulary": []
+        },
+        {
+          "id": "psy-2",
+          "level": "B2",
+          "language": "fr",
+          "title": "L'attention dans un environnement numérique",
+          "text": "L'attention est une ressource limitée qui peut être sollicitée simultanément par plusieurs notifications, fenêtres et conversations. Le passage fréquent d'une tâche à une autre donne parfois l'impression d'être productif, alors qu'il impose un coût de réorientation mentale. Pour accomplir un travail exigeant, il est utile de définir une priorité, de réduire les interruptions et de prévoir des pauses. Il ne s'agit pas de rejeter les outils numériques, mais d'organiser leur usage afin qu'ils soutiennent l'activité au lieu de la fragmenter.",
+          "translation": "الانتباه مورد محدود قد تستنزفه في الوقت نفسه الإشعارات والنوافذ والمحادثات المتعددة. وقد يعطي الانتقال المتكرر بين المهام انطباعاً بالإنتاجية، لكنه يفرض كلفة ذهنية لإعادة توجيه التركيز. ولإنجاز عمل يتطلب جهداً، من المفيد تحديد أولوية وتقليل المقاطعات وتخصيص فترات راحة. ولا يتعلق الأمر برفض الأدوات الرقمية، بل بتنظيم استخدامها كي تدعم النشاط بدلاً من تفتيته.",
+          "vocabulary": []
+        },
+        {
+          "id": "psy-3",
+          "level": "C1",
+          "language": "en",
+          "title": "Memory is a process, not a recording",
+          "text": "Human memory does not preserve experience like a camera stores an image. Remembering involves reconstruction: present questions, later information and emotional states can influence what a person recalls. This does not make memory useless, but it means that confidence and accuracy are not always identical. In learning, repeated retrieval and meaningful connections generally support more durable knowledge than passive rereading alone. Understanding memory as an active process can therefore improve both study methods and the way people evaluate personal and collective recollections.",
+          "translation": "لا تحفظ الذاكرة البشرية التجربة كما تخزن الكاميرا صورة. فالتذكر عملية إعادة بناء تتأثر بالأسئلة الراهنة والمعلومات اللاحقة والحالات العاطفية. ولا يجعل ذلك الذاكرة عديمة الفائدة، لكنه يعني أن الثقة والدقة ليستا متطابقتين دائماً. وفي التعلم، يدعم الاسترجاع المتكرر والروابط ذات المعنى المعرفة الأكثر دواماً عادةً بدرجة أكبر من إعادة القراءة السلبية وحدها. ويمكن لفهم الذاكرة كعملية نشطة أن يحسن أساليب الدراسة وطريقة تقييم الذكريات الفردية والجماعية.",
+          "vocabulary": []
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "البيئة والمناخ",
+      "subtitle": "التنوع الحيوي، الموارد والاستدامة",
+      "icon": "eco",
+      "texts": [
+        {
+          "id": "env-1",
+          "level": "A2",
+          "language": "fr",
+          "title": "Protéger l'eau au quotidien",
+          "text": "L'eau est indispensable aux personnes, aux animaux et aux plantes. Pourtant, une partie de cette ressource est gaspillée chaque jour. À la maison, on peut fermer le robinet pendant le brossage des dents, réparer les fuites et utiliser seulement la quantité nécessaire. Dans les jardins, choisir des plantes adaptées au climat permet parfois de réduire l'arrosage. Ces gestes ne résolvent pas seuls les problèmes de l'eau, mais ils encouragent une utilisation plus responsable.",
+          "translation": "الماء ضروري للناس والحيوانات والنباتات. ومع ذلك، يُهدر جزء من هذا المورد كل يوم. في المنزل يمكن إغلاق الصنبور أثناء تنظيف الأسنان وإصلاح التسربات واستخدام الكمية اللازمة فقط. وفي الحدائق، يساعد اختيار نباتات ملائمة للمناخ أحياناً على تقليل الري. ولا تحل هذه التصرفات مشكلات المياه وحدها، لكنها تشجع على استخدام أكثر مسؤولية.",
+          "vocabulary": []
+        },
+        {
+          "id": "env-2",
+          "level": "B1",
+          "language": "en",
+          "title": "Biodiversity and healthy ecosystems",
+          "text": "Biodiversity refers to the variety of living organisms, from tiny microorganisms to large mammals and forests. Different species interact in complex ways: some pollinate plants, others control populations, and many help recycle nutrients. When habitats are destroyed or polluted, these relationships can become weaker. Protecting biodiversity therefore means conserving habitats, reducing harmful pollution and using natural resources carefully. Healthy ecosystems provide benefits that people often notice only when they begin to disappear.",
+          "translation": "يشير التنوع الحيوي إلى تنوع الكائنات الحية، من الكائنات المجهرية إلى الثدييات الكبيرة والغابات. وتتفاعل الأنواع بطرق معقدة؛ فبعضها يلقح النباتات، وبعضها يضبط أعداد الكائنات، ويساعد كثير منها على إعادة تدوير المغذيات. وعندما تُدمر المواطن الطبيعية أو تتلوث، قد تضعف هذه العلاقات. لذلك تعني حماية التنوع الحيوي صون المواطن وتقليل التلوث الضار واستخدام الموارد الطبيعية بحذر. وتوفر النظم البيئية السليمة منافع لا ينتبه الناس إليها غالباً إلا عندما تبدأ بالاختفاء.",
+          "vocabulary": []
+        },
+        {
+          "id": "env-3",
+          "level": "C1",
+          "language": "fr",
+          "title": "Le climat comme problème collectif",
+          "text": "Le changement climatique ne se manifeste pas de manière uniforme : ses effets dépendent des régions, des infrastructures et des capacités d'adaptation. Les politiques publiques doivent donc articuler la réduction des émissions avec la préparation aux risques déjà présents. Cette transition soulève également des questions de justice, car les populations qui ont le moins contribué au problème peuvent être parmi les plus exposées à ses conséquences. Une réponse durable exige des décisions scientifiques, économiques et sociales coordonnées, ainsi qu'une participation réelle des communautés concernées.",
+          "translation": "لا يظهر تغير المناخ بصورة موحدة؛ إذ تعتمد آثاره على المناطق والبنى التحتية وقدرات التكيف. لذلك ينبغي للسياسات العامة أن تجمع بين خفض الانبعاثات والاستعداد للمخاطر القائمة بالفعل. وتثير هذه المرحلة الانتقالية أيضاً أسئلة تتعلق بالعدالة، لأن السكان الأقل إسهاماً في المشكلة قد يكونون من أكثر الفئات تعرضاً لعواقبها. وتتطلب الاستجابة المستدامة قرارات علمية واقتصادية واجتماعية منسقة، إلى جانب مشاركة فعلية للمجتمعات المعنية.",
+          "vocabulary": []
+        }
+      ]
+    },
+    {
+      "id": "philosophy",
+      "title": "الفلسفة والأفكار",
+      "subtitle": "الحقيقة، الحرية، الأخلاق وطبيعة المعرفة",
+      "icon": "lightbulb",
+      "texts": [
+        {
+          "id": "phi-1",
+          "level": "B1",
+          "language": "fr",
+          "title": "Apprendre à questionner",
+          "text": "La philosophie commence souvent par une question que l'on croyait simple. Qu'est-ce qu'une décision libre ? Comment distinguer une opinion d'un savoir ? Pourquoi une action est-elle juste ou injuste ? Poser ces questions oblige à examiner les mots que nous utilisons et les raisons que nous avançons. Le but n'est pas toujours de trouver une réponse définitive, mais de construire un raisonnement plus clair et de reconnaître les limites de ses propres idées.",
+          "translation": "تبدأ الفلسفة غالباً بسؤال كنا نظنه بسيطاً. ما القرار الحر؟ وكيف نميز الرأي من المعرفة؟ ولماذا يكون الفعل عادلاً أو ظالماً؟ إن طرح هذه الأسئلة يجبرنا على فحص الكلمات التي نستخدمها والأسباب التي نقدمها. وليس الهدف دائماً العثور على إجابة نهائية، بل بناء تفكير أوضح والاعتراف بحدود أفكارنا.",
+          "vocabulary": []
+        },
+        {
+          "id": "phi-2",
+          "level": "C1",
+          "language": "en",
+          "title": "Freedom and responsibility",
+          "text": "Freedom is sometimes understood as the absence of external limits. Yet choices are also shaped by circumstances, social expectations and unequal access to opportunities. Recognising these influences does not necessarily eliminate personal responsibility; it makes the discussion more precise. A meaningful account of freedom must consider both the capacity to act and the conditions under which action becomes possible. This tension explains why debates about liberty often involve questions of education, justice and public institutions.",
+          "translation": "يُفهم مفهوم الحرية أحياناً على أنه غياب القيود الخارجية. غير أن الاختيارات تتشكل أيضاً بفعل الظروف والتوقعات الاجتماعية وعدم تكافؤ الفرص. ولا يؤدي الاعتراف بهذه التأثيرات بالضرورة إلى إلغاء المسؤولية الشخصية، بل يجعل النقاش أكثر دقة. وينبغي للتصور ذي المعنى للحرية أن يأخذ في الحسبان القدرة على الفعل والظروف التي تجعل الفعل ممكناً. وهذا التوتر يفسر ارتباط النقاشات حول الحرية بالتعليم والعدالة والمؤسسات العامة.",
+          "vocabulary": []
+        },
+        {
+          "id": "phi-3",
+          "level": "C2",
+          "language": "fr",
+          "title": "La vérité et la responsabilité du jugement",
+          "text": "Dans les sociétés traversées par une circulation accélérée de discours, la question de la vérité ne peut être réduite à une opposition entre certitude individuelle et relativisme généralisé. Juger exige de hiérarchiser les preuves, d'expliciter les critères retenus et de demeurer attentif à la possibilité de révision. La prudence intellectuelle n'est pas une hésitation permanente : elle consiste à proportionner le degré d'adhésion à la solidité des raisons disponibles. Elle engage ainsi une responsabilité envers autrui, puisque nos affirmations participent à la construction d'un espace commun de discussion.",
+          "translation": "في المجتمعات التي تتسارع فيها حركة الخطابات، لا يمكن اختزال مسألة الحقيقة في تعارض بين اليقين الفردي والنسبية الشاملة. فإصدار الحكم يتطلب ترتيب الأدلة بحسب قوتها، وتوضيح المعايير المعتمدة، والانتباه إلى إمكانية المراجعة. ولا يعني الحذر الفكري التردد الدائم، بل مواءمة درجة الاقتناع مع متانة الأسباب المتاحة. وهو ينطوي بذلك على مسؤولية تجاه الآخرين، لأن تأكيداتنا تسهم في بناء فضاء مشترك للنقاش.",
+          "vocabulary": []
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "title": "الجغرافيا والسفر",
+      "subtitle": "المدن، البلدان، السكان والرحلات",
+      "icon": "public",
+      "texts": [
+        {
+          "id": "geo-1",
+          "level": "A2",
+          "language": "en",
+          "title": "A city seen on foot",
+          "text": "Walking through a city allows visitors to notice details that may disappear when travelling by car. They can observe the shape of buildings, listen to different languages and discover small shops in side streets. A map is useful, but leaving room for unexpected turns can make a journey more memorable. Respecting local customs and public spaces also helps visitors become thoughtful guests rather than simple spectators.",
+          "translation": "يتيح التجول في مدينة سيراً على الأقدام للزوار ملاحظة تفاصيل قد تختفي عند التنقل بالسيارة. يمكنهم تأمل أشكال المباني وسماع لغات مختلفة واكتشاف متاجر صغيرة في الشوارع الجانبية. والخريطة مفيدة، لكن ترك مساحة للمنعطفات غير المتوقعة قد يجعل الرحلة أكثر رسوخاً في الذاكرة. كما أن احترام العادات المحلية والفضاءات العامة يساعد الزائر على أن يكون ضيفاً واعياً لا مجرد متفرج.",
+          "vocabulary": []
+        },
+        {
+          "id": "geo-2",
+          "level": "B2",
+          "language": "fr",
+          "title": "Les migrations et les territoires",
+          "text": "Les migrations transforment les territoires de départ comme ceux d'arrivée. Elles modifient les structures familiales, les marchés du travail, les pratiques linguistiques et les paysages culturels. Les trajectoires migratoires sont rarement expliquées par une seule cause : elles peuvent résulter de facteurs économiques, politiques, environnementaux ou personnels. Pour les étudier sérieusement, il faut dépasser les statistiques globales et prendre en compte les expériences concrètes des personnes, ainsi que les politiques qui organisent leur mobilité.",
+          "translation": "تغير الهجرة مناطق الانطلاق ومناطق الوصول على حد سواء. فهي تؤثر في البنى الأسرية وأسواق العمل والممارسات اللغوية والمشاهد الثقافية. ونادراً ما تفسر مسارات الهجرة بسبب واحد؛ فقد تنتج عن عوامل اقتصادية أو سياسية أو بيئية أو شخصية. ولدراستها بجدية، ينبغي تجاوز الإحصاءات العامة وأخذ التجارب الفعلية للأشخاص والسياسات التي تنظم تنقلهم في الحسبان.",
+          "vocabulary": []
+        },
+        {
+          "id": "geo-3",
+          "level": "C1",
+          "language": "en",
+          "title": "Cities and the geography of opportunity",
+          "text": "Economic opportunity is not distributed evenly within a city. Access to employment, education, healthcare and transport often depends on where people live and how easily they can move across urban space. These patterns are shaped by historical investment, housing policy and the location of public services. Understanding urban inequality therefore requires looking beyond neighbourhood reputations and examining the systems that connect or separate them. Planning can reduce these gaps when it treats mobility and access as central elements of social inclusion.",
+          "translation": "لا تتوزع الفرص الاقتصادية بالتساوي داخل المدينة. فكثيراً ما يعتمد الوصول إلى العمل والتعليم والرعاية الصحية والنقل على مكان سكن الناس ومدى سهولة تنقلهم عبر المجال الحضري. وتتأثر هذه الأنماط بالاستثمارات التاريخية وسياسات السكن ومواقع الخدمات العامة. لذلك يتطلب فهم التفاوت الحضري تجاوز السمعة المرتبطة بالأحياء وفحص الأنظمة التي تربط بينها أو تفصلها. ويمكن للتخطيط أن يقلص هذه الفجوات عندما يجعل التنقل وإمكانية الوصول عنصرين أساسيين للإدماج الاجتماعي.",
+          "vocabulary": []
+        }
+      ]
+    },
+    {
+      "id": "economics",
+      "title": "الاقتصاد والعمل",
+      "subtitle": "المال، الأسواق، ريادة الأعمال والمهن",
+      "icon": "trending_up",
+      "texts": [
+        {
+          "id": "eco-1",
+          "level": "A2",
+          "language": "fr",
+          "title": "Gérer un petit budget",
+          "text": "Un budget aide à comprendre comment l'argent est utilisé pendant le mois. On commence par noter les revenus, puis les dépenses nécessaires comme le logement, la nourriture et le transport. Il est également utile de prévoir une petite somme pour les imprévus. Comparer les prix et réfléchir avant un achat permettent parfois d'éviter des dépenses inutiles. Le but n'est pas de supprimer tous les plaisirs, mais de faire des choix adaptés à ses moyens.",
+          "translation": "تساعد الميزانية على فهم كيفية استخدام المال خلال الشهر. نبدأ بتسجيل المداخيل، ثم النفقات الضرورية مثل السكن والطعام والنقل. ومن المفيد أيضاً تخصيص مبلغ صغير للمصاريف غير المتوقعة. وتتيح مقارنة الأسعار والتفكير قبل الشراء تجنب بعض النفقات غير الضرورية. وليس الهدف إلغاء كل المتع، بل اتخاذ اختيارات تتناسب مع الإمكانات.",
+          "vocabulary": []
+        },
+        {
+          "id": "eco-2",
+          "level": "B1",
+          "language": "en",
+          "title": "Why small businesses matter",
+          "text": "Small businesses provide services, create jobs and give neighbourhoods their character. A local bakery, repair shop or design studio may employ only a few people, yet it can contribute to the wider economy through suppliers and customers. Running such a business requires planning, knowledge of costs and an understanding of what people need. Owners also face uncertainty, competition and changing prices. Supportive local policies and access to reliable information can help these businesses remain resilient.",
+          "translation": "توفر المؤسسات الصغيرة الخدمات وتخلق فرص العمل وتمنح الأحياء طابعها الخاص. وقد لا يشغّل مخبز محلي أو محل إصلاح أو استوديو تصميم سوى بضعة أشخاص، لكنه يستطيع الإسهام في الاقتصاد الأوسع عبر الموردين والزبائن. ويتطلب تسيير هذا النوع من الأعمال التخطيط ومعرفة التكاليف وفهم احتياجات الناس. كما يواجه أصحابها عدم اليقين والمنافسة وتغير الأسعار. ويمكن للسياسات المحلية الداعمة والوصول إلى معلومات موثوقة مساعدتها على الصمود.",
+          "vocabulary": []
+        },
+        {
+          "id": "eco-3",
+          "level": "C1",
+          "language": "fr",
+          "title": "La productivité et la qualité du travail",
+          "text": "La productivité est souvent mesurée par le volume de biens ou de services produits pendant une période donnée. Cet indicateur est utile, mais il ne suffit pas à décrire la qualité du travail ni ses effets sur les personnes. Une organisation peut accroître sa production tout en augmentant la fatigue, l'instabilité ou les inégalités. Une analyse plus complète examine donc les conditions de travail, la formation, l'autonomie et la répartition des gains de productivité. La performance économique ne devrait pas être dissociée de sa dimension humaine.",
+          "translation": "غالباً ما تقاس الإنتاجية بحجم السلع أو الخدمات المنتجة خلال فترة معينة. وهذا المؤشر مفيد، لكنه لا يكفي لوصف جودة العمل أو آثاره على الأفراد. فقد تزيد مؤسسة إنتاجها مع زيادة الإرهاق أو عدم الاستقرار أو التفاوت. لذلك يفحص التحليل الأكثر شمولاً ظروف العمل والتكوين والاستقلالية وتوزيع مكاسب الإنتاجية. ولا ينبغي فصل الأداء الاقتصادي عن بعده الإنساني.",
+          "vocabulary": []
         }
       ]
     }
-  ]
+  ],
+  "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "updatedAt": "2026-12-06"
 }
