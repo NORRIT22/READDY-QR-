@@ -12,6 +12,10 @@ Readdy's approved visual identity uses the dark navy `#080E21` with a lime-green
 
 Readdy is installable as a Progressive Web App on supported browsers. When the browser exposes an installation prompt, use the **تثبيت** button in the app header. On iPhone or iPad, open the browser Share menu and choose **Add to Home Screen**. The install experience depends on the browser and operating system; the app remains usable as a normal website when installation is unavailable.
 
+## Reading memory and resume
+
+Readdy automatically saves the extracted content of opened documents and the reading position in browser IndexedDB on the current device. It records the current page and relative position, and may also save the last selected word as a navigation anchor. Scroll checkpoints are written automatically; **حفظ المكان** saves immediately. The home screen lists the six most recent documents for resuming. Up to 15 documents are retained, and each can be deleted individually or the entire local history cleared. The original uploaded file is not retained; only extracted reading content is stored. This data stays in the current browser profile and is not synchronized or uploaded to a server. Clearing browser data, private browsing, or storage eviction may remove it.
+
 ## Offline setup
 
 1. Open the published site while connected to the internet.

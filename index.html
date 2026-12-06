@@ -103,6 +103,23 @@ body.panel-open .canvas{padding-bottom:62dvh}
 .vitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:16px;background:var(--s2);animation:rise .25s both}
 .vitem>div:first-child{min-width:0}.vw{display:flex;gap:6px;align-items:center;justify-content:flex-end}.vw b{font:600 14px Literata,serif;overflow:hidden;text-overflow:ellipsis}.vitem p{margin:2px 0 0;font-size:12px;color:var(--ac);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .none{padding:48px 0;text-align:center;font-size:12px;color:var(--sub)}
+#empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.memory-panel{width:100%;max-width:640px;background:var(--s1);border:1px solid var(--bd);border-radius:22px;padding:16px;box-shadow:0 8px 28px rgba(8,14,33,.035);animation:rise .45s both}
+.memory-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.memory-heading h2{margin:0;font-size:15px;font-weight:700;color:var(--tx)}
+.memory-heading p{margin:3px 0 0;font-size:11px;color:var(--sub)}
+.memory-list{display:grid;gap:8px;max-height:330px;overflow:auto}
+.memory-item{display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid var(--bd);border-radius:15px;background:var(--s2);animation:vocabIn .35s var(--ease-out) both}
+.memory-open{flex:1;min-width:0;display:grid;gap:5px;text-align:right;border:0;background:none;padding:0}
+.memory-title{font-size:13px;font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.memory-meta{font-size:10px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap}
+.memory-track{height:4px;border-radius:10px;background:var(--bd);overflow:hidden}
+.memory-track i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--ac),var(--ach));transition:width .35s ease}
+.memory-delete{width:30px;height:30px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--sub);display:grid;place-items:center}
+.memory-delete:hover{background:var(--acs);color:var(--tx)}
+.memory-privacy{display:flex;align-items:center;gap:5px;margin:11px 2px 0;color:var(--sub);font-size:10px}
+.memory-privacy .ms{font-size:14px;color:var(--ac)}
+@media(max-width:520px){#empty{justify-content:flex-start;padding-top:18px}.memory-panel{padding:12px;border-radius:18px}.memory-clear-label{display:none}.memory-heading .btn{padding:6px 9px}}
 .modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;animation:fade .2s}
 .mbox{background:var(--s1);border:1px solid var(--bd);border-radius:24px;width:100%;max-width:440px;max-height:calc(100dvh - 32px);overflow:auto;box-shadow:var(--sh);animation:modal .22s ease-out}.mbox.w{max-width:560px}
 .mh{padding:14px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px}.mb{padding:18px;font-size:12px;color:var(--sub);line-height:1.8;display:grid;gap:10px}.mf{padding:12px 18px;background:var(--s2);border-top:1px solid var(--bd);display:flex;gap:8px;align-items:center;justify-content:flex-end}
@@ -223,6 +240,14 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
       <div id="prog" class="prog" role="status" aria-live="polite" hidden><div><span id="pgText"></span><span id="pgPct">0%</span></div><div class="bar"><i id="pgBar"></i></div></div>
     </div>
   </div>
+  <section id="readingMemory" class="memory-panel" hidden aria-labelledby="readingMemoryTitle">
+    <div class="memory-heading">
+      <div><h2 id="readingMemoryTitle">ذاكرة القراءة</h2><p>تابع من الموضع الذي توقفت عنده، حتى بعد إغلاق التطبيق.</p></div>
+      <button class="btn" onclick="clearReadingMemory()" title="مسح سجل القراءة"><i class="ms">delete_sweep</i><span class="memory-clear-label">مسح</span></button>
+    </div>
+    <div id="memoryItems" class="memory-list" aria-live="polite"></div>
+    <p class="memory-privacy"><i class="ms">lock</i> يُحفظ النص المستخرج وموضع القراءة محلياً على هذا الجهاز فقط، ولا يُرفع إلى أي خادم.</p>
+  </section>
 </main>
 
 <section id="work" hidden>
@@ -236,7 +261,8 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
     <div class="seg"><button id="fSerif" class="on" onclick="setFont('serif')">Literata</button><button id="fSans" onclick="setFont('sans')">Inter</button></div>
     <div class="seg"><button onclick="setSize(-1)" aria-label="تصغير">A-</button><span id="fSize" class="v">18px</span><button onclick="setSize(1)" aria-label="تكبير">A+</button></div>
     <label class="pill hide-sm"><span class="k">صفحة</span><input id="jump" type="number" min="1" value="1" aria-label="الانتقال إلى رقم الصفحة" onchange="jumpPage(this.value)"><span id="pgCount" class="k">/ 1</span></label>
-    <button class="btn" onclick="goHome()"><i class="ms" style="font-size:16px">add</i>جديد</button>
+    <button id="savePlaceBtn" class="btn" onclick="saveReadingPlace(true)" title="حفظ موضع القراءة الحالي" aria-label="حفظ موضع القراءة" disabled><i class="ms">bookmark_add</i><span class="lbl">حفظ المكان</span></button>
+     <button class="btn" onclick="goHome()"><i class="ms" style="font-size:16px">add</i>جديد</button>
   </div>
   <div class="split">
     <div class="canvas"><div id="pages"></div></div>
@@ -323,7 +349,7 @@ function normalizeVocabulary(items){
  }
  return output;
 }
-const S={title:'',pages:[],recs:[],override:'auto',lang:'en',size:18,activeEl:null,toks:[],selIdx:-1,sel:null,req:0,cache:new Map(),saved:[],gem:loadSessionGemKey(),translationMode:store.get(K.mode,'balanced')==='local'?'local':'balanced',io:null};
+const S={title:'',pages:[],recs:[],override:'auto',lang:'en',size:18,activeEl:null,toks:[],selIdx:-1,sel:null,req:0,cache:new Map(),saved:[],gem:loadSessionGemKey(),translationMode:store.get(K.mode,'balanced')==='local'?'local':'balanced',io:null,memoryId:null,memoryReady:false,memoryProgress:null,memoryToken:0,memoryTimer:0,memoryWrite:Promise.resolve(),memoryRestoring:false,lastAnchor:null};
 try{S.saved=normalizeVocabulary(JSON.parse(store.get(K.vocab,'[]')))}catch{}
 try{
  const savedCache=JSON.parse(store.get(K.cache,'{}'));
@@ -1108,7 +1134,7 @@ function localModelCacheStatus(cacheKeys,modelId){
 function localModelCacheReady(status){
  return !!(status&&status.encoder&&status.decoder&&status.tokenizer&&status.config&&status.generationConfig);
 }
-const OFFLINE_ASSET_CACHE='readdy-offline-v11-assets';
+const OFFLINE_ASSET_CACHE='readdy-offline-v12-assets';
 const REQUIRED_OFFLINE_ASSETS=[
   './index.html','./manifest.webmanifest','./icon-192.webp','./icon-512.webp','./icon-maskable.svg',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
@@ -1583,6 +1609,244 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 addEventListener('offline',()=>toast('أنت الآن دون اتصال — القارئ والقاموس المحلي والنتائج المحفوظة متاحة.'));
 addEventListener('online',()=>toast('عاد الاتصال — يمكن حفظ ترجمات إضافية للاستخدام لاحقاً.'));
+
+</script>
+<script>
+
+/* ---------- Persistent local reading memory ---------- */
+const READER_MEMORY_DB='readdy_reader_memory_v1';
+const READER_MEMORY_LIMIT=15;
+let readerMemoryDBPromise=null;
+function openReaderMemoryDB(){
+ if(!('indexedDB' in window))return Promise.reject(new Error('IndexedDB unavailable'));
+ if(readerMemoryDBPromise)return readerMemoryDBPromise;
+ readerMemoryDBPromise=new Promise((resolve,reject)=>{
+  const request=indexedDB.open(READER_MEMORY_DB,1);
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+   if(!db.objectStoreNames.contains('documents'))db.createObjectStore('documents',{keyPath:'id'});
+   if(!db.objectStoreNames.contains('meta'))db.createObjectStore('meta',{keyPath:'id'});
+   if(!db.objectStoreNames.contains('progress'))db.createObjectStore('progress',{keyPath:'id'});
+  };
+  request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>db.close();resolve(db)};
+  request.onerror=()=>reject(request.error||new Error('IndexedDB open failed'));
+  request.onblocked=()=>reject(new Error('IndexedDB upgrade blocked'));
+ }).catch(error=>{readerMemoryDBPromise=null;throw error});
+ return readerMemoryDBPromise;
+}
+function readerMemoryBatch(names,mode,action){
+ return openReaderMemoryDB().then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction(names,mode);let result;
+  tx.oncomplete=()=>resolve(result);
+  tx.onerror=()=>reject(tx.error||new Error('IndexedDB transaction failed'));
+  tx.onabort=()=>reject(tx.error||new Error('IndexedDB transaction aborted'));
+  try{result=action(tx)}catch(error){try{tx.abort()}catch{}reject(error)}
+ }));
+}
+function readerMemoryGet(storeName,id){
+ return readerMemoryBatch([storeName],'readonly',tx=>{
+  const request=tx.objectStore(storeName).get(id),result={value:null};
+  request.onsuccess=()=>{result.value=request.result||null};return result;
+ }).then(result=>result.value);
+}
+function readerMemoryGetAll(storeName){
+ return readerMemoryBatch([storeName],'readonly',tx=>{
+  const request=tx.objectStore(storeName).getAll(),result={value:[]};
+  request.onsuccess=()=>{result.value=request.result||[]};return result;
+ }).then(result=>result.value);
+}
+function readerMemoryPut(storeName,value){
+ return readerMemoryBatch([storeName],'readwrite',tx=>tx.objectStore(storeName).put(value)).then(()=>true);
+}
+function readerMemoryPages(pages){
+ return pages.map(page=>({pageNumber:Number(page.pageNumber)||1,blocks:(Array.isArray(page.blocks)?page.blocks:[]).map(block=>({
+  type:['gap','line','h1','h2'].includes(block.type)?block.type:'line',
+  text:String(block.text??''),indent:Math.max(0,Math.min(320,Number(block.indent)||0))
+ }))}));
+}
+async function readerMemoryFingerprint(title,pages){
+ const payload=JSON.stringify({title:String(title||''),pages:readerMemoryPages(pages)});
+ if(window.crypto?.subtle){
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(payload));
+  return 'rmem-'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+ }
+ let a=2166136261,b=0x9e3779b9;
+ for(let i=0;i<payload.length;i++){const c=payload.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b+c,2246822519)}
+ return 'rmem-'+(a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')+'-'+payload.length.toString(36);
+}
+function readerMemoryClamp(value,min,max){return Math.max(min,Math.min(max,Number(value)||0))}
+async function trimReaderMemory(){
+ const metas=await readerMemoryGetAll('meta');
+ if(metas.length<=READER_MEMORY_LIMIT)return;
+ metas.sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
+ const remove=metas.slice(READER_MEMORY_LIMIT).map(item=>item.id);
+ if(remove.length)await readerMemoryBatch(['meta','documents','progress'],'readwrite',tx=>{
+  for(const id of remove){tx.objectStore('meta').delete(id);tx.objectStore('documents').delete(id);tx.objectStore('progress').delete(id)}
+ });
+}
+async function refreshReadingMemory(){
+ const panel=$('readingMemory'),list=$('memoryItems');if(!panel||!list)return;
+ try{
+  const [metas,progress]=await Promise.all([readerMemoryGetAll('meta'),readerMemoryGetAll('progress')]);
+  const byId=new Map(progress.map(item=>[item.id,item]));
+  const entries=metas.map(meta=>({meta,progress:byId.get(meta.id)||null}));
+  entries.sort((a,b)=>(b.progress?.updatedAt||b.meta.updatedAt||0)-(a.progress?.updatedAt||a.meta.updatedAt||0));
+  const recent=entries.slice(0,6);
+  if(!recent.length){panel.hidden=true;list.replaceChildren();return}
+  list.innerHTML=recent.map((entry,index)=>{
+   const m=entry.meta,p=entry.progress||{},pct=Math.round(readerMemoryClamp(p.progressPct,0,100));
+   const page=Math.max(1,Math.min(m.pageCount||1,p.pageNumber||1));
+   const stamp=p.updatedAt||m.updatedAt||m.createdAt;
+   const date=stamp?new Intl.DateTimeFormat('ar-DZ',{dateStyle:'medium',timeStyle:'short'}).format(new Date(stamp)):'';
+   return '<article class="memory-item" style="animation-delay:'+Math.min(index,5)*35+'ms">'+
+    '<button class="memory-open" onclick="resumeReading(\''+esc(m.id)+'\')" aria-label="متابعة '+esc(m.title)+'">'+
+     '<span class="memory-title">'+esc(m.title)+'</span>'+
+     '<span class="memory-meta"><span>الصفحة '+page+' / '+Math.max(1,m.pageCount||1)+'</span><span>'+pct+'%</span><span>'+esc(date)+'</span></span>'+
+     '<span class="memory-track"><i style="width:'+pct+'%"></i></span>'+
+    '</button>'+
+    '<button class="memory-delete" onclick="deleteReaderMemory(\''+esc(m.id)+'\')" aria-label="حذف '+esc(m.title)+' من الذاكرة" title="حذف من الذاكرة"><i class="ms">delete</i></button>'+
+   '</article>';
+  }).join('');
+  panel.hidden=false;
+ }catch(error){console.warn('Reader memory list unavailable:',error);panel.hidden=true}
+}
+async function initializeReaderMemory(token,title,pages,restore=null){
+ try{
+  const id=restore?.id||await readerMemoryFingerprint(title,pages);
+  if(token!==S.memoryToken)return;
+  let meta=restore?.meta||await readerMemoryGet('meta',id);
+  let progress=restore?.progress||await readerMemoryGet('progress',id);
+  let storedDoc=restore?.doc||await readerMemoryGet('documents',id);
+  if(!meta||!storedDoc){
+   const now=Date.now();
+   meta={id,title:String(title||'مستند'),pageCount:pages.length,createdAt:meta?.createdAt||now,updatedAt:now};
+   progress=progress||{id,pageIndex:0,pageNumber:1,pageOffset:0,progressPct:0,anchor:null,updatedAt:now};
+   const data=storedDoc||{id,pages:readerMemoryPages(pages)};
+   await readerMemoryBatch(['documents','meta','progress'],'readwrite',tx=>{
+    tx.objectStore('documents').put(data);tx.objectStore('meta').put(meta);tx.objectStore('progress').put(progress);
+   });
+  }else{
+   meta={...meta,title:String(title||meta.title),pageCount:pages.length,updatedAt:Date.now()};
+   await readerMemoryPut('meta',meta);
+   if(!progress){progress={id,pageIndex:0,pageNumber:1,pageOffset:0,progressPct:0,anchor:null,updatedAt:Date.now()};await readerMemoryPut('progress',progress)}
+  }
+  if(token!==S.memoryToken)return;
+  S.memoryId=id;S.memoryReady=true;S.memoryProgress=progress;
+  const button=$('savePlaceBtn');if(button)button.disabled=false;
+  await trimReaderMemory();await refreshReadingMemory();
+  if(progress&&(progress.pageIndex>0||progress.progressPct>0.4||progress.anchor))await restoreReaderPosition(progress,token);
+ }catch(error){
+  console.warn('Reader memory could not be initialized:',error);
+  if(token===S.memoryToken){S.memoryId=null;S.memoryReady=false;const button=$('savePlaceBtn');if(button)button.disabled=true;toast('تعذّر تفعيل ذاكرة القراءة؛ تحقق من مساحة المتصفح وإعداداته.')}
+ }
+}
+function readerNextFrame(){return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))}
+async function restoreReaderPosition(progress,token){
+ const index=readerMemoryClamp(progress.pageIndex,0,Math.max(0,S.pages.length-1));
+ const sheet=$('pages').children[index];if(!sheet)return;
+ S.memoryRestoring=true;renderPage(index);$('jump').value=progress.pageNumber||S.pages[index].pageNumber;
+ await readerNextFrame();
+ if(token!==S.memoryToken){S.memoryRestoring=false;return}
+ let word=null;
+ if(progress.anchor?.sentence&&progress.anchor?.word){
+  const recIndex=S.recs.findIndex(rec=>rec.page===index&&rec.text===progress.anchor.sentence);
+  if(recIndex>=0)word=[...sheet.querySelectorAll('.wt')].find(item=>+item.dataset.s===recIndex&&item.textContent.toLocaleLowerCase()===String(progress.anchor.word).toLocaleLowerCase());
+ }
+ if(word)word.scrollIntoView({behavior:'auto',block:'center',inline:'nearest'});
+ else{
+  const rect=sheet.getBoundingClientRect(),pointY=Math.min(Math.max(120,innerHeight*.36),innerHeight-80);
+  const desiredTop=pointY-readerMemoryClamp(progress.pageOffset,0,1)*rect.height;
+  window.scrollTo({top:Math.max(0,window.scrollY+rect.top-desiredTop),behavior:'auto'});
+ }
+ await readerNextFrame();S.memoryRestoring=false;S.memoryProgress=progress;
+ await saveReadingPlace(false);
+ toast('استعدت مكانك السابق — الصفحة '+(progress.pageNumber||index+1)+' من '+S.pages.length);
+}
+function captureReadingPosition(){
+ if(!S.pages.length)return null;
+ const sheets=[...$('pages').children];if(!sheets.length)return null;
+ const pointY=Math.min(Math.max(120,innerHeight*.36),innerHeight-80);
+ let chosen=sheets[0],best=Infinity,chosenRect=null;
+ for(const sheet of sheets){
+  const rect=sheet.getBoundingClientRect();
+  const distance=pointY<rect.top?rect.top-pointY:pointY>rect.bottom?pointY-rect.bottom:0;
+  if(distance<best){best=distance;chosen=sheet;chosenRect=rect}
+  if(distance===0)break;
+ }
+ const pageIndex=Math.max(0,Math.min(S.pages.length-1,+chosen.dataset.p||0));
+ const rect=chosenRect||chosen.getBoundingClientRect();
+ const pageOffset=readerMemoryClamp((pointY-rect.top)/Math.max(1,rect.height),0,1);
+ const progressPct=readerMemoryClamp(((pageIndex+pageOffset)/Math.max(1,S.pages.length))*100,0,100);
+ const anchor=S.lastAnchor&&S.lastAnchor.pageIndex===pageIndex?S.lastAnchor:null;
+ return {id:S.memoryId,pageIndex,pageNumber:S.pages[pageIndex]?.pageNumber||pageIndex+1,pageOffset,progressPct,anchor,updatedAt:Date.now()};
+}
+async function saveReadingPlace(showFeedback=true){
+ if(!S.memoryReady||!S.memoryId||!S.pages.length){if(showFeedback)toast('ذاكرة المستند قيد التجهيز؛ حاول بعد لحظة.');return false}
+ const id=S.memoryId,snapshot=captureReadingPosition();if(!snapshot)return false;
+ S.memoryWrite=S.memoryWrite.catch(()=>{}).then(()=>readerMemoryBatch(['progress','meta'],'readwrite',tx=>{
+  tx.objectStore('progress').put(snapshot);
+  const request=tx.objectStore('meta').get(id);
+  request.onsuccess=()=>{if(request.result){const meta=request.result;meta.updatedAt=snapshot.updatedAt;tx.objectStore('meta').put(meta)}};
+ })).then(async()=>{S.memoryProgress=snapshot;await refreshReadingMemory();return true}).catch(error=>{console.warn('Reader progress save failed:',error);if(showFeedback)toast('تعذّر حفظ مكان القراءة في ذاكرة المتصفح.');return false});
+ const ok=await S.memoryWrite;
+ if(ok&&showFeedback)toast('تم حفظ مكانك — الصفحة '+snapshot.pageNumber+' من '+S.pages.length);
+ const button=$('savePlaceBtn');if(ok&&button){button.classList.add('on');setTimeout(()=>button.classList.remove('on'),900)}
+ return ok;
+}
+function scheduleReadingMemorySave(){
+ if(!S.memoryReady||S.memoryRestoring)return;
+ clearTimeout(S.memoryTimer);S.memoryTimer=setTimeout(()=>saveReadingPlace(false),650);
+}
+async function resumeReading(id){
+ try{
+  const [meta,doc,progress]=await Promise.all([readerMemoryGet('meta',id),readerMemoryGet('documents',id),readerMemoryGet('progress',id)]);
+  if(!meta||!doc||!Array.isArray(doc.pages)){await deleteReaderMemory(id);toast('تعذّر العثور على محتوى هذا المستند في الذاكرة.');return}
+  openDoc(meta.title,doc.pages,{id,meta,progress,doc});
+ }catch(error){console.warn('Unable to resume document:',error);toast('تعذّرت استعادة المستند من ذاكرة الجهاز.')}
+}
+async function deleteReaderMemory(id){
+ if(S.memoryId===id){S.memoryId=null;S.memoryReady=false}
+ try{await readerMemoryBatch(['meta','documents','progress'],'readwrite',tx=>{tx.objectStore('meta').delete(id);tx.objectStore('documents').delete(id);tx.objectStore('progress').delete(id)});await refreshReadingMemory();toast('حُذف المستند من ذاكرة القراءة.')}
+ catch(error){console.warn('Reader memory delete failed:',error);toast('تعذّر حذف المستند من الذاكرة.')}
+}
+async function clearReadingMemory(){
+ if(!confirm('سيُحذف سجل القراءة والمستندات المحفوظة محلياً من هذا الجهاز. هل تريد المتابعة؟'))return;
+ try{await readerMemoryBatch(['meta','documents','progress'],'readwrite',tx=>{tx.objectStore('meta').clear();tx.objectStore('documents').clear();tx.objectStore('progress').clear()});S.memoryId=null;S.memoryReady=false;await refreshReadingMemory();toast('تم مسح ذاكرة القراءة من هذا الجهاز.')}
+ catch(error){console.warn('Reader memory clear failed:',error);toast('تعذّر مسح ذاكرة القراءة.')}
+}
+const readerOriginalOpenDoc=openDoc;
+openDoc=function(title,pages,memoryRestore=null){
+ if(S.memoryReady&&S.memoryId)saveReadingPlace(false);
+ const token=++S.memoryToken;S.memoryId=null;S.memoryReady=false;S.memoryProgress=null;S.lastAnchor=null;S.memoryRestoring=false;
+ const button=$('savePlaceBtn');if(button)button.disabled=true;
+ readerOriginalOpenDoc(title,pages);
+ initializeReaderMemory(token,title,pages,memoryRestore);
+};
+const readerOriginalActivateWordToken=activateWordToken;
+activateWordToken=function(token){
+ const id=Number(token?.dataset?.s),rec=S.recs[id];
+ if(rec)S.lastAnchor={pageIndex:rec.page,sentence:rec.text,word:token.textContent};
+ readerOriginalActivateWordToken(token);
+ scheduleReadingMemorySave();
+};
+const readerOriginalGoHome=goHome;
+goHome=async function(){
+ const saved=S.memoryReady?saveReadingPlace(false):Promise.resolve(false);
+ await saved;
+ S.memoryId=null;S.memoryReady=false;S.memoryProgress=null;S.lastAnchor=null;clearTimeout(S.memoryTimer);
+ readerOriginalGoHome();
+ await refreshReadingMemory();
+};
+function readerMemoryScrollCheckpoint(){
+ if(!S.pages.length||S.memoryRestoring)return;
+ S.lastAnchor=null;
+ if(!S.memoryReady)return;
+ clearTimeout(S.memoryTimer);S.memoryTimer=setTimeout(()=>saveReadingPlace(false),650);
+}
+addEventListener('scroll',readerMemoryScrollCheckpoint,{passive:true});
+addEventListener('pagehide',()=>{if(S.memoryReady)saveReadingPlace(false)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&S.memoryReady)saveReadingPlace(false)});
+refreshReadingMemory();
 
 </script>
 </body>

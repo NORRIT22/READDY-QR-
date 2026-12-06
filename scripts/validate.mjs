@@ -8,7 +8,7 @@ const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', impo
 
 const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1]).filter(source => source.trim());
-assert.equal(scripts.length, 2, 'Expected two application inline scripts');
+assert.equal(scripts.length, 3, 'Expected three application inline scripts including reader memory');
 scripts.forEach((source, i) => {
   try { new Function(source); }
   catch (error) { throw new Error('Inline script ' + (i + 1) + ' syntax error: ' + error.message); }
@@ -554,6 +554,24 @@ assert.ok(manifest.icons.some(icon => icon.src === './icon-512.webp' && icon.siz
 assert.ok(sw.includes('readdy-offline-v11') && sw.includes('./icon-192.webp') && sw.includes('./icon-512.webp'), 'Service worker must cache the new identity assets in the new shell version');
 assert.ok(sw.includes('./icon-maskable.svg') && manifest.icons.some(icon => icon.src === './icon-maskable.svg' && icon.purpose === 'maskable'), 'Maskable Readdy icon must be available and cached');
 assert.ok(html.includes("'./icon-maskable.svg'"), 'Maskable icon must be included in offline readiness assets');
+
+/* Persistent reader memory and resume checks */
+assert.ok(html.includes("const READER_MEMORY_DB='readdy_reader_memory_v1'"), 'Persistent reader memory database identifier missing');
+assert.ok(html.includes("indexedDB.open(READER_MEMORY_DB,1)"), 'Reader memory must use IndexedDB');
+for (const storeName of ['documents','meta','progress']) assert.ok(html.includes("createObjectStore('"+storeName+"'"), 'Reader memory store missing: '+storeName);
+assert.ok(html.includes('async function saveReadingPlace(showFeedback=true)'), 'Manual reading-position save action missing');
+assert.ok(html.includes('async function resumeReading(id)'), 'Resume-reading action missing');
+assert.ok(html.includes('function captureReadingPosition()'), 'Automatic reading-position capture missing');
+assert.ok(html.includes("addEventListener('pagehide'"), 'Reading position must flush when leaving the page');
+assert.ok(html.includes("document.addEventListener('visibilitychange'"), 'Reading position must flush when app is backgrounded');
+assert.ok(html.includes('function readerMemoryScrollCheckpoint()'), 'Scroll must schedule reading-position checkpoints');
+assert.ok(html.includes('restoreReaderPosition(progress,token)'), 'Reader must restore the previous page and position');
+assert.ok(html.includes('onclick="clearReadingMemory()"'), 'User must be able to clear local reader memory');
+assert.ok(html.includes('resumeReading(') && html.includes('deleteReaderMemory('), 'History must support resume and per-document deletion');
+assert.ok(html.includes('يُحفظ النص المستخرج وموضع القراءة محلياً على هذا الجهاز فقط'), 'Memory privacy disclosure missing');
+assert.ok(html.includes('READER_MEMORY_LIMIT=15'), 'Reader history must have bounded retention');
+assert.ok(html.includes("const OFFLINE_ASSET_CACHE='readdy-offline-v12-assets'"), 'Offline asset cache must follow the new app version');
+assert.ok(sw.includes('readdy-offline-v12'), 'Service worker cache version must be bumped');
 
 /* Motion system regression checks */
 for (const animation of ['headerEnter','heroEnter','ambientDrift','orbitDrift','bookFloat','playPulse','pageEnter','wordActivate','panelRise','panelSlide','panelContentIn','vocabIn','backdropEnter','modalEnter','equalizer','progressFlow','dropPulse']) {
