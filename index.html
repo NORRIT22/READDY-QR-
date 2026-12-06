@@ -248,6 +248,59 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
 .topic-footnote{font-size:11px;color:var(--sub);text-align:center;margin:0 0 12px}
 @media(min-width:900px){.topic-reading-grid.double{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.topic-controls{align-items:stretch}.topic-controls label{flex:1;justify-content:space-between}.topic-controls label select{max-width:58%}.topic-controls #topicDoubleBtn{width:100%;justify-content:center}.topic-reading-grid.double{grid-template-columns:1fr}.topic-book-search{flex-wrap:wrap}.topic-book-search input{flex:1 1 100%}.topic-book-search select{flex:1}.topic-books-heading{align-items:flex-start;flex-direction:column}}
+
+/* Mobile and interaction hardening */
+.topic-overlay{padding:calc(10px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.topic-shell{width:100%;gap:14px}
+.topic-top{display:flex;align-items:center;gap:10px;min-width:0}
+.topic-top>div{min-width:0;flex:1}
+.topic-top h2,.topic-top p{overflow-wrap:anywhere}
+.topic-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 0;border-block:1px solid var(--bd)}
+.topic-controls label{min-width:0;flex:1 1 190px}
+.topic-controls select{min-width:0;max-width:100%}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px}
+.topic-content{grid-template-columns:minmax(0,250px) minmax(0,1fr);min-width:0}
+.topic-list,.topic-reader,.topic-books,.topic-reading-pane{min-width:0}
+.topic-reading-pane p{overflow-wrap:anywhere;word-break:normal}
+.topic-reading-grid.double{align-items:start}
+.topic-book-results{display:grid;gap:8px;min-width:0}
+.topic-book{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;flex-wrap:wrap;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--s1)}
+.topic-book a{display:inline-flex;align-items:center;gap:5px;flex:none;color:var(--ach);font-size:12px;font-weight:700;text-decoration:none;padding:7px 10px;border-radius:9px;background:var(--acs)}
+.topic-book a:focus-visible,.topic-controls button:focus-visible,.topic-pick:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.topic-no-link{font-size:11px;color:var(--sub)}
+@media(max-width:650px){
+ .topic-overlay{padding-inline:10px}
+ .topic-top{align-items:flex-start}
+ .topic-top h2{font-size:17px;margin:2px 0 4px}
+ .topic-top p{font-size:11px;line-height:1.55;margin:0}
+ .topic-top>.topic-online{display:none}
+ .topic-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .topic-controls label{display:grid;gap:5px;align-content:start;font-size:11px}
+ .topic-controls label select{width:100%;max-width:none;min-height:42px}
+ .topic-controls #topicDoubleBtn{grid-column:1/-1;width:100%;min-height:42px}
+ .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .topic-category{min-width:0;padding:10px!important;gap:7px!important}
+ .topic-category span{min-width:0}
+ .topic-category b,.topic-category small{overflow-wrap:anywhere}
+ .topic-content{grid-template-columns:minmax(0,1fr);gap:10px}
+ .topic-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:190px;overflow:auto;overscroll-behavior:contain}
+ .topic-reader{padding:13px;border-radius:15px}
+ .topic-reader h3{font-size:18px;line-height:1.5}
+ .topic-reading-grid.double{grid-template-columns:minmax(0,1fr)}
+ .topic-reading-pane{padding:12px}
+ .topic-reader p{font-size:16px;line-height:1.9}
+ .topic-books{padding:13px}
+ .topic-books-heading{gap:7px}
+ .topic-books-heading h3{font-size:16px}
+ .topic-book-search{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.55fr);gap:7px}
+ .topic-book-search input{grid-column:1/-1;width:100%;min-width:0;min-height:42px}
+ .topic-book-search select,.topic-book-search button{width:100%;max-width:none;min-height:42px}
+ .topic-book{align-items:flex-start}
+ .topic-book>div{flex:1 1 100%}
+ .topic-book a{margin-inline-start:auto}
+}
+@media(max-width:360px){.topic-grid{grid-template-columns:1fr}.topic-list{grid-template-columns:1fr}.topic-controls{grid-template-columns:1fr}.topic-controls #topicDoubleBtn{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.topic-overlay *{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -1896,7 +1949,7 @@ refreshReadingMemory();
 
 
 /* ---------- online thematic multilingual reading library ---------- */
-let topicCatalogue=null,topicCategoryIndex=0,topicTextIndex=0,topicLevelFilter="all",topicLanguageFilter="all",topicDoublePage=false,topicTranslationCache=new Map();
+let topicCatalogue=null,topicCategoryIndex=0,topicTextIndex=0,topicLevelFilter="all",topicLanguageFilter="all",topicDoublePage=false,topicTranslationCache=new Map(),topicTranslationRequest=0,topicBookSearchRequest=0,topicLibraryLoadRequest=0;
 const topicEsc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const allTopicCategories=()=>topicCatalogue?.categories||[];
 function filteredTopicCategories(){return allTopicCategories().map((c,i)=>({c,i,texts:c.texts.filter(t=>(topicLevelFilter==="all"||t.level===topicLevelFilter)&&(topicLanguageFilter==="all"||(t.language||"fr")===topicLanguageFilter))})).filter(x=>x.texts.length)}
@@ -1906,9 +1959,10 @@ function openTopicLibrary(){
  $('topicLibrary').hidden=false;document.body.style.overflow='hidden';$('topicStatus').hidden=false;$('topicStatus').textContent='جارٍ تحميل المكتبة الموسّعة…';$('topicCategories').hidden=true;$('topicContent').hidden=true;
  if(topicCatalogue){renderTopicCategories();return}
  if(!navigator.onLine){$('topicStatus').textContent='هذه المكتبة تعمل بالإنترنت فقط. اتصل بالإنترنت ثم أعد المحاولة.';return}
- fetch('./content/topic-texts.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{if(!Array.isArray(d.categories)||!d.categories.length)throw Error('Invalid catalogue');topicCatalogue=d;renderTopicCategories()}).catch(e=>{console.warn(e);$('topicStatus').textContent='تعذّر تحميل المكتبة. تحقق من اتصال الإنترنت ثم أعد المحاولة.'});
+ const request=++topicLibraryLoadRequest;
+ fetch('./content/topic-texts.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{if(request!==topicLibraryLoadRequest||$('topicLibrary').hidden)return;if(!Array.isArray(d.categories)||!d.categories.length||d.categories.some(c=>!Array.isArray(c.texts)))throw Error('Invalid catalogue');topicCatalogue=d;renderTopicCategories()}).catch(e=>{if(request!==topicLibraryLoadRequest||$('topicLibrary').hidden)return;console.warn(e);$('topicStatus').textContent='تعذّر تحميل المكتبة. تحقق من اتصال الإنترنت ثم أعد المحاولة.'});
 }
-function closeTopicLibrary(){$('topicLibrary').hidden=true;document.body.style.overflow=''}
+function closeTopicLibrary(){topicLibraryLoadRequest++;topicTranslationRequest++;topicBookSearchRequest++;$('topicLibrary').hidden=true;document.body.style.overflow=''}
 function topicFilterChanged(){topicLevelFilter=$('topicLevelFilter').value;topicLanguageFilter=$('topicLanguageFilter').value;const a=filteredTopicCategories();if(!a.some(x=>x.i===topicCategoryIndex))topicCategoryIndex=a[0]?.i??0;renderTopicCategories()}
 function renderTopicCategories(){
  const a=filteredTopicCategories();$('topicCategories').innerHTML=a.map(({c,i,texts})=>'<button class="topic-category '+(i===topicCategoryIndex?'active':'')+'" onclick="selectTopicCategory('+i+')"><i class="ms">'+topicEsc(c.icon||'menu_book')+'</i><span><b>'+topicEsc(c.title)+'</b><small>'+topicEsc(c.subtitle||'')+' · '+texts.length+' نصوص</small></span></button>').join('');
@@ -1917,7 +1971,7 @@ function renderTopicCategories(){
 }
 function selectTopicCategory(i){topicCategoryIndex=i;topicTextIndex=0;$('topicCategories').querySelectorAll('.topic-category').forEach((e,n)=>e.classList.toggle('active',e.getAttribute('onclick')==='selectTopicCategory('+i+')'));$('topicContent').hidden=false;renderTopicTextList();renderTopicText()}
 function renderTopicTextList(){ $('topicTextList').innerHTML=currentTopicTexts().map((t,i)=>'<button class="topic-pick '+(i===topicTextIndex?'active':'')+'" onclick="selectTopicText('+i+')"><span>'+topicEsc(t.title)+'</span><small>'+topicEsc(t.level||'A1')+' · '+(t.language||'fr').toUpperCase()+'</small></button>').join('') }
-function selectTopicText(i){topicTextIndex=i;renderTopicTextList();renderTopicText()}
+function selectTopicText(i){topicTranslationRequest++;topicTextIndex=i;renderTopicTextList();renderTopicText()}
 function toggleTopicDoublePage(){topicDoublePage=!topicDoublePage;$('topicReadingGrid').classList.toggle('double',topicDoublePage);$('topicDoubleBtn').classList.toggle('active',topicDoublePage);$('topicDoubleBtn').setAttribute('aria-pressed',String(topicDoublePage));$('topicTranslationPane').hidden=!topicDoublePage;if(topicDoublePage)loadTopicTranslation()}
 function renderTopicText(){
  const t=currentTopicTexts()[topicTextIndex];if(!t)return;
@@ -1935,16 +1989,16 @@ async function loadTopicTranslation(){
 async function requestTopicTranslation(){
  const t=currentTopicTexts()[topicTextIndex];if(!t)return;if(t.translation){$('topicTranslationBody').textContent=t.translation;return}
  if(!navigator.onLine){$('topicTranslationBody').textContent='يلزم الاتصال بالإنترنت لترجمة هذا النص.';return}
- const key=t.id+'|'+(t.language||'fr');$('topicTranslateBtn').disabled=true;$('topicTranslationBody').textContent='جارٍ ترجمة النص…';
- try{const r=await translate(t.text,t.language||'fr','ar',12000);const v=r?.primary||r?.translation||r?.text;if(!v)throw Error('No translation');topicTranslationCache.set(key,v);$('topicTranslationBody').textContent=v}catch(_){$('topicTranslationBody').textContent='تعذرت الترجمة الآلية حالياً. حاول مرة أخرى لاحقاً.'}finally{$('topicTranslateBtn').disabled=false}
+ const key=t.id+'|'+(t.language||'fr'),request=++topicTranslationRequest;$('topicTranslateBtn').disabled=true;$('topicTranslationBody').textContent='جارٍ ترجمة النص…';
+ try{const r=await translate(t.text,t.language||'fr','ar',12000);const v=r?.primary||r?.translation||r?.text;if(!v)throw Error('No translation');topicTranslationCache.set(key,v);if(request===topicTranslationRequest&&currentTopicTexts()[topicTextIndex]?.id===t.id)$('topicTranslationBody').textContent=v}catch(_){if(request===topicTranslationRequest)$('topicTranslationBody').textContent='تعذرت الترجمة الآلية حالياً. حاول مرة أخرى لاحقاً.'}finally{if(request===topicTranslationRequest)$('topicTranslateBtn').disabled=false}
 }
 async function translateTopicWord(i){const t=currentTopicTexts()[topicTextIndex],v=t?.vocabulary?.[i];if(!v)return;const b=$('topicTranslation');b.hidden=false;b.textContent='جارٍ التحقق من معنى «'+v[0]+'»…';try{const r=await translate(v[0],t.language||'fr','ar',120);b.textContent=v[0]+' — '+(r.primary||v[1]||'')}catch(_){b.textContent=v[0]+' — '+(v[1]||'تعذرت الترجمة')}}
 async function searchFreeBooks(){
- const q=$('topicBookSearch').value.trim(),lang=$('topicBookLanguage').value,root=$('topicBookResults');root.innerHTML='<div class="topic-empty">جارٍ البحث في فهرس الكتب المجانية…</div>';
+ const q=$('topicBookSearch').value.trim(),lang=$('topicBookLanguage').value,root=$('topicBookResults'),request=++topicBookSearchRequest;root.innerHTML='<div class="topic-empty" role="status">جارٍ البحث في فهرس الكتب المجانية…</div>';
  if(!navigator.onLine){root.innerHTML='<div class="topic-empty">يلزم الاتصال بالإنترنت للبحث عن الكتب.</div>';return}
- try{const p=new URLSearchParams({page_size:'18'});if(q)p.set('search',q);if(lang!=='all')p.set('languages',lang);const r=await fetch('https://gutendex.com/books/?'+p,{cache:'no-store'});if(!r.ok)throw Error('Search failed');const d=await r.json();if(!d.results?.length){root.innerHTML='<div class="topic-empty">لم نعثر على كتب مطابقة. جرّب عنواناً آخر أو غيّر اللغة.</div>';return}
- root.innerHTML=d.results.map(b=>{const f=b.formats||{},u=f['text/html; charset=utf-8']||f['text/html']||f['application/epub+zip']||f['text/plain; charset=utf-8']||f['text/plain'],safe=typeof u==='string'&&u.startsWith('https://')?u:'';return '<article class="topic-book"><div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc((b.authors||[]).map(a=>a.name).join('، ')||'مؤلف غير محدد')+' · '+(b.languages||[]).join(', ')+'</small></div>'+(safe?'<a href="'+topicEsc(safe)+'" target="_blank" rel="noopener noreferrer">افتح الكتاب <i class="ms">open_in_new</i></a>':'<span class="topic-no-link">لا تتوفر صيغة مباشرة</span>')+'</article>'}).join('');
- }catch(e){console.warn(e);root.innerHTML='<div class="topic-empty">تعذّر الوصول إلى فهرس الكتب الآن. أعد المحاولة لاحقاً.</div>'}
+ try{const p=new URLSearchParams({page_size:'18'});if(q)p.set('search',q);if(lang!=='all')p.set('languages',lang);const r=await fetch('https://gutendex.com/books/?'+p,{cache:'no-store'});if(!r.ok)throw Error('Search failed');const d=await r.json();if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;if(!Array.isArray(d.results)||!d.results.length){root.innerHTML='<div class="topic-empty">لم نعثر على كتب مطابقة. جرّب عنواناً آخر أو غيّر اللغة.</div>';return}
+ root.innerHTML=d.results.map(b=>{const f=b.formats||{},u=f['text/html; charset=utf-8']||f['text/html']||f['application/epub+zip']||f['text/plain; charset=utf-8']||f['text/plain'];let safe='';try{const parsed=new URL(u);if(parsed.protocol==='https:')safe=parsed.href}catch(_){}return '<article class="topic-book"><div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc((b.authors||[]).map(a=>a.name).join('، ')||'مؤلف غير محدد')+' · '+topicEsc((b.languages||[]).join(', '))+'</small></div>'+(safe?'<a href="'+topicEsc(safe)+'" target="_blank" rel="noopener noreferrer">افتح الكتاب <i class="ms">open_in_new</i></a>':'<span class="topic-no-link">لا تتوفر صيغة مباشرة</span>')+'</article>'}).join('');
+ }catch(e){if(request!==topicBookSearchRequest)return;console.warn(e);root.innerHTML='<div class="topic-empty">تعذّر الوصول إلى فهرس الكتب الآن. أعد المحاولة لاحقاً.</div>'}
 }
 $('topicBookSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')searchFreeBooks()});
 
