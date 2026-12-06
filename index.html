@@ -692,7 +692,7 @@ function jumpPage(v){const n=Math.max(1,Math.min(S.pages.length,parseInt(v,10)||
 function setFont(m){document.documentElement.style.setProperty('--df',m==='serif'?"'Literata',Georgia,serif":"'Inter',system-ui,sans-serif");$('fSerif').classList.toggle('on',m==='serif');$('fSans').classList.toggle('on',m!=='serif')}
 function setSize(d){S.size=Math.min(24,Math.max(14,S.size+d));$('fSize').textContent=S.size+'px';document.documentElement.style.setProperty('--fs',S.size+'px')}
 function hl(t){S.toks.forEach(x=>x.classList.remove('sh'));t.forEach(x=>x.classList.add('sh'));S.toks=t}
-function goHome(){Speech.stop();S.io?.disconnect();S.pages=[];S.recs=[];S.sel=null;S.selIdx=-1;$('pages').replaceChildren();$('empty').hidden=false;$('work').hidden=true;document.body.classList.remove('has-doc');closePanel();scrollTo(0,0)}
+function goHome(){Speech.stop();S.io?.disconnect();S.pages=[];S.recs=[];S.sel=null;S.selIdx=-1;$('pages').replaceChildren();$('empty').hidden=false;$('work').hidden=true;document.body.classList.remove('has-doc');closePanel();scrollTo(0,0);if(pendingControllerReload)location.reload()}
 
 /* ---------- enhanced contextual translation engine ---------- */
 async function jfetch(url,ms=4200,opt={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
@@ -1407,9 +1407,26 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;let c=false;['welcomeM
  if($('drawer').classList.contains('open')){drawer(0);c=true}if(!c&&!$('panel').hidden)closePanel()});
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true}));
 
-/* Offline-first app shell registration */
+/* Offline-first app shell registration and safe update hand-off */
+let hadServiceWorkerController=!!navigator.serviceWorker?.controller;
+let pendingControllerReload=false;
+let controllerReloadStarted=false;
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(err => console.warn('Readdy offline worker registration failed:', err));
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!hadServiceWorkerController){hadServiceWorkerController=true;return}
+    if(pendingControllerReload)return;
+    pendingControllerReload=true;
+    if(document.body.classList.contains('has-doc')){
+      toast('تحديث جديد جاهز. احفظ عملك أو أنهِ قراءة المستند ثم اضغط «جديد» لتطبيقه.');
+      return;
+    }
+    if(controllerReloadStarted)return;
+    controllerReloadStarted=true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js', {scope:'./'})
+    .then(registration=>registration.update().catch(()=>{}))
+    .catch(err => console.warn('Readdy offline worker registration failed:', err));
 }
 addEventListener('offline',()=>toast('أنت الآن دون اتصال — القارئ والقاموس المحلي والنتائج المحفوظة متاحة.'));
 addEventListener('online',()=>toast('عاد الاتصال — يمكن حفظ ترجمات إضافية للاستخدام لاحقاً.'));
