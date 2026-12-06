@@ -1341,7 +1341,7 @@ async function onWord(el,word,sent,toks,sIdx){
 }
 function showSkel(v){$('skel').hidden=!v;$('pContent').hidden=v}
 function openPanel(){$('panel').hidden=false;document.body.classList.add('panel-open')}
-function closePanel(){S.req++;$('panel').hidden=true;document.body.classList.remove('panel-open');S.activeEl?.classList.remove('act');S.activeEl=null;hl([]);S.selIdx=-1}
+function closePanel(){const trigger=S.activeEl;S.req++;$('panel').hidden=true;document.body.classList.remove('panel-open');trigger?.classList.remove('act');S.activeEl=null;hl([]);S.selIdx=-1;if(trigger?.isConnected)try{trigger.focus({preventScroll:true})}catch{trigger.focus()}}
 function renderPanel(d){S.sel=d;showSkel(false);const c=$('pContent');c.style.animation='none';c.offsetWidth;c.style.animation='';
  $('engineTag').textContent=d.source_label||'Readdy';$('pTitle').textContent=d.word;$('pLang').textContent=d.lang.toUpperCase();$('pIpa').textContent=d.ipa||'';$('pIpa').hidden=$('pDot').hidden=!d.ipa;
  $('pPos').textContent=d.pos_ar||'';$('pTr').textContent=d.translation_ar;$('pLemma').textContent=d.lemma?`الأصل اللغوي: ${d.lemma}`:'';$('pExp').textContent=d.explanation_ar;
@@ -1376,7 +1376,18 @@ function toggleBookmark(){
  S.saved.unshift({word,lang:d.lang,ipa:String(d.ipa||'').slice(0,100),translation_ar:String(d.translation_ar||'').slice(0,2000),pos_ar:String(d.pos_ar||'').slice(0,160)});
  afterVocab('تم حفظ الكلمة في المفردات');
 }
-function drawer(o){$('drawer').classList.toggle('open',!!o);$('drawer').inert=!o;$('bdrop').classList.toggle('open',!!o);if(o)renderVocab()}
+let drawerReturnFocus=null;
+function drawer(o){
+ const panel=$('drawer'),opening=!!o;
+ if(opening){
+  if(!panel.classList.contains('open'))drawerReturnFocus=document.activeElement;
+  panel.classList.add('open');panel.inert=false;$('bdrop').classList.add('open');renderVocab();return;
+ }
+ const wasOpen=panel.classList.contains('open');
+ panel.classList.remove('open');panel.inert=true;$('bdrop').classList.remove('open');
+ if(wasOpen&&drawerReturnFocus?.isConnected)try{drawerReturnFocus.focus({preventScroll:true})}catch{drawerReturnFocus.focus()}
+ drawerReturnFocus=null;
+}
 function renderVocab(){const q=$('vsearch').value.trim().toLowerCase(),l=$('vlist'),it=S.saved.filter(x=>String(x.word||'').toLowerCase().includes(q)||String(x.translation_ar||'').includes(q));
  if(!it.length){l.innerHTML=`<div class="none"><i class="ms" style="font-size:30px;opacity:.5">bookmark_border</i><p>${S.saved.length?'لا توجد نتائج مطابقة':'لا توجد كلمات محفوظة'}</p></div>`;return}
  l.innerHTML=it.map(x=>`<div class="vitem"><div><div dir="ltr" class="vw"><span class="tag">${esc(x.lang)}</span><b>${esc(x.word)}</b></div><p>${esc(x.translation_ar)}</p></div>
