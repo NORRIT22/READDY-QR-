@@ -41,7 +41,7 @@ assert.ok(html.includes("addEventListener('beforeinstallprompt'"), 'PWA install 
 assert.ok(html.includes("addEventListener('appinstalled'"), 'PWA installed handler missing');
 assert.ok(html.includes('async function installApp()'), 'PWA install action missing');
 assert.ok(html.includes('install-label'), 'PWA install control must support small screens');
-assert.ok(html.includes('<link rel="icon" href="./icon.svg"'), 'Favicon must use Readdy icon');
+assert.ok(html.includes('<link rel="icon" href="./icon-512.webp"'), 'Favicon must use Readdy icon');
 assert.ok(manifest.name && manifest.start_url && manifest.scope && manifest.display, 'PWA manifest incomplete');
 assert.ok(manifest.icons.some(icon => icon.sizes === '192x192') && manifest.icons.some(icon => icon.sizes === '512x512'), 'PWA icon sizes missing');
 assert.ok(manifest.icons.some(icon => icon.src === './icon-maskable.svg' && icon.purpose === 'maskable'), 'Maskable icon missing from manifest');
@@ -552,6 +552,8 @@ assert.ok(html.includes('href="./icon-512.webp"') && html.includes('src="./icon-
 assert.ok(manifest.icons.some(icon => icon.src === './icon-192.webp' && icon.sizes === '192x192'), 'PWA must expose a 192px official icon');
 assert.ok(manifest.icons.some(icon => icon.src === './icon-512.webp' && icon.sizes === '512x512'), 'PWA must expose a 512px official icon');
 assert.ok(sw.includes('readdy-offline-v11') && sw.includes('./icon-192.webp') && sw.includes('./icon-512.webp'), 'Service worker must cache the new identity assets in the new shell version');
+assert.ok(sw.includes('./icon-maskable.svg') && manifest.icons.some(icon => icon.src === './icon-maskable.svg' && icon.purpose === 'maskable'), 'Maskable Readdy icon must be available and cached');
+assert.ok(html.includes("'./icon-maskable.svg'"), 'Maskable icon must be included in offline readiness assets');
 
 /* Motion system regression checks */
 for (const animation of ['headerEnter','heroEnter','ambientDrift','orbitDrift','bookFloat','playPulse','pageEnter','wordActivate','panelRise','panelSlide','panelContentIn','vocabIn','backdropEnter','modalEnter','equalizer','progressFlow','dropPulse']) {

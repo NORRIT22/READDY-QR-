@@ -6,7 +6,7 @@ Readdy is a browser-based reader for English and French documents with Arabic co
 
 ## Brand identity
 
-Readdy's approved visual identity uses the dark navy `#080E21` with a lime-green star mark. The official 192px and 512px WebP app icons are used consistently by the app header, home hero, favicon, PWA manifest and offline cache. Light and dark interface accents are derived from the same navy/lime palette.
+Readdy's approved visual identity uses the dark navy `#080E21` with a lime-green star mark. The official 192px and 512px WebP app icons are used consistently by the app header, home hero and favicon. A full-bleed maskable SVG wraps the official 512px icon for adaptive PWA installation; it is included in the offline cache. Light and dark interface accents are derived from the same navy/lime palette.
 
 ## Install the app
 

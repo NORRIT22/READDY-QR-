@@ -5,7 +5,8 @@ const SHELL = [
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.webp",
-  "./icon-512.webp"
+  "./icon-512.webp",
+  "./icon-maskable.svg"
 ];
 const REMOTE = [
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
