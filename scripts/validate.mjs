@@ -517,6 +517,11 @@ const cancelAction = new Function(
 await cancelAction();
 assert.equal(cancelDeleteCount, 0, 'Cancelling model removal must preserve the model cache');
 
+/* Restore keyboard focus after closing overlays */
+assert.ok(html.includes("if(trigger?.isConnected)try{trigger.focus({preventScroll:true})}catch{trigger.focus()}"), 'Closing the translation panel must restore focus to the selected word');
+assert.ok(html.includes('let drawerReturnFocus=null'), 'Vocabulary drawer must remember its opener');
+assert.ok(html.includes('if(wasOpen&&drawerReturnFocus?.isConnected)'), 'Closing the vocabulary drawer must restore focus to its opener');
+
 /* Speech defaults and safe PWA update hand-off */
 assert.ok(html.includes("u.lang=l==='fr'?'fr-FR':'en-GB'"), 'English speech must default to British English');
 assert.ok(html.includes("if(p==='en'&&tag.startsWith('en-gb'))s+=35"), 'British English voices should be preferred');
