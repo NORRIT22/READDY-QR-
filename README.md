@@ -14,7 +14,7 @@ Readdy is installable as a Progressive Web App on supported browsers. When the b
 2. Allow the service worker to install. If prompted by the app, reload once.
 3. Open **Translation settings** and choose **Download local engines**.
 4. Keep the page open while both language models download and their translation smoke tests finish.
-5. Run **Check offline readiness**. It verifies the shell, OCR/runtime resources, both model file sets, and actual English and French inference with remote model downloads disabled.
+5. In Translation settings, use **إكمال تجهيز ملفات القراءة دون اتصال** to retry missing reading/OCR resources, then run **Check offline readiness**. The check verifies the shell, OCR/runtime resources, both model file sets, and actual English and French inference with remote model downloads disabled.
 6. Switch the browser to offline mode and reopen the app to verify the local workflow.
 
 The app shell and reading/OCR resources are cached by the service worker. Translation models are cached separately by Transformers.js in the browser Cache API. Browser storage may be cleared or evicted, so rerun the readiness check after clearing site data or changing browsers.
