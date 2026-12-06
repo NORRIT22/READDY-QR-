@@ -585,4 +585,34 @@ assert.ok(html.includes('style="--item-index:${Math.min(i,8)}"'), 'Vocabulary mo
 assert.ok(html.includes('.wt{display:inline-block;vertical-align:baseline;'), 'Selected-word motion must work on an animatable inline box');
 assert.ok(html.includes('@media(prefers-reduced-motion:reduce)'), 'Reduced-motion override missing');
 assert.ok(html.includes("behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'"), 'Programmatic scrolling must respect reduced-motion preferences');
+/* Topic reading library: catalogue integrity, CEFR coverage, mobile layout and race guards */
+const topicCatalogue = JSON.parse(readFileSync(new URL('../content/topic-texts.json', import.meta.url), 'utf8'));
+assert.ok(Array.isArray(topicCatalogue.categories) && topicCatalogue.categories.length >= 10, 'Topic library must contain a broad set of subject categories');
+const topicTexts = topicCatalogue.categories.flatMap(category => {
+  assert.ok(category.id && category.title && Array.isArray(category.texts), 'Every topic category needs an id, title and text list');
+  return category.texts;
+});
+assert.ok(topicTexts.length >= 40, 'Topic library needs a substantial reading collection');
+const topicIds = topicTexts.map(item => item.id);
+assert.equal(new Set(topicIds).size, topicIds.length, 'Topic text IDs must be unique');
+for (const item of topicTexts) {
+  assert.ok(item.title && item.text && item.text.length >= 350, 'Every reading must contain a substantial passage');
+  assert.ok(['A1','A2','B1','B2','C1','C2'].includes(item.level), 'Every reading must use a valid CEFR level');
+  assert.ok(['fr','en'].includes(item.language), 'Every reading must be French or English');
+  assert.ok(item.translation, 'Every published reading must include its Arabic translation');
+}
+for (const level of ['A1','A2','B1','B2','C1','C2']) {
+  assert.ok(topicTexts.some(item => item.level === level), 'The topic library must include level ' + level);
+}
+for (const feature of [
+  'function topicEsc(', 'let topicTranslationRequest=0', 'topicLibraryLoadRequest',
+  'request!==topicTranslationRequest', 'request!==topicBookSearchRequest',
+  'rel="noopener noreferrer"', 'topicReadingGrid.double',
+  '@media(max-width:650px)', '@media(max-width:360px)',
+  'env(safe-area-inset-bottom)', '.topic-book-search{display:grid'
+]) assert.ok(html.includes(feature), 'Topic library regression guard missing: ' + feature);
+assert.ok(html.includes("replace(/[&<>\"']/g"), 'Dynamic topic content must be HTML-escaped');
+assert.ok(html.includes("if(request!==topicLibraryLoadRequest||$('topicLibrary').hidden)return"), 'Late catalogue responses must not update a closed library');
+assert.ok(html.includes("topicTranslationRequest++;topicTextIndex=i"), 'Changing texts must invalidate stale translation requests');
+
 console.log('Readdy validation passed: ' + scripts.length + ' inline scripts, ' + ids.length + ' unique element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' offline resources.');
