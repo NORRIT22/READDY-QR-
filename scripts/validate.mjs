@@ -460,6 +460,62 @@ assert.equal(offlineAttempt, undefined, 'Resource retry should stop while offlin
 assert.ok(resourceToast.includes('اتصل بالإنترنت'), 'Offline retry should explain the connection requirement');
 mockOnline = true;
 
+
+/* Remove local models safely to reclaim browser storage */
+assert.ok(html.includes('async function removeLocalEngines()'), 'Local model removal action missing');
+assert.ok(html.includes('onclick="removeLocalEngines()"'), 'Local model removal control missing');
+const removeSource = extractFunction(html, 'async function removeLocalEngines()');
+let cacheDeleted = false, reloadCount = 0, modelFlag = 'true', storedMode = 'local', removalToast = '';
+const modelButton = { disabled: false }, removeButton = { disabled: false };
+const removeElements = { localModelBtn: modelButton, removeLocalEnginesBtn: removeButton, translationModeSel: { value: 'local' } };
+const removeAction = new Function(
+  '$', 'confirm', 'toast', 'caches', 'store', 'S', 'K', 'localTranslators',
+  'localTranslatorPromises', 'setLocalModelStatus', 'setTimeout', 'location', 'console',
+  'LOCAL_MODEL_CACHE', 'LOCAL_MODEL_FLAG',
+  'return (' + removeSource + ');'
+)(
+  id => removeElements[id],
+  () => true,
+  message => { removalToast = message; },
+  { async delete(name) { assert.equal(name, 'test-model-cache'); cacheDeleted = true; return true; } },
+  { del(name) { if (name === 'test-model-flag') modelFlag = ''; }, set(name, value) { if (name === 'test-mode') storedMode = value; return true; } },
+  { translationMode: 'local' },
+  { mode: 'test-mode' },
+  { en: {}, fr: {} },
+  { en: {}, fr: {} },
+  () => {},
+  callback => { callback(); },
+  { reload() { reloadCount++; } },
+  { warn() {} },
+  'test-model-cache',
+  'test-model-flag'
+);
+await removeAction();
+assert.equal(cacheDeleted, true, 'Model cache should be deleted after user confirmation');
+assert.equal(modelFlag, '', 'Local-model readiness flag must be cleared');
+assert.equal(storedMode, 'balanced', 'Translation mode should revert to balanced');
+assert.equal(removeElements.translationModeSel.value, 'balanced');
+assert.equal(reloadCount, 1, 'Page should reload to release in-memory model weights');
+assert.equal(removeButton.disabled, true, 'Removed model control is not used after reload');
+
+let cancelDeleteCount = 0;
+const cancelAction = new Function(
+  '$', 'confirm', 'toast', 'caches', 'store', 'S', 'K', 'localTranslators',
+  'localTranslatorPromises', 'setLocalModelStatus', 'setTimeout', 'location', 'console',
+  'LOCAL_MODEL_CACHE', 'LOCAL_MODEL_FLAG',
+  'return (' + removeSource + ');'
+)(
+  id => ({ disabled: false, value: 'local' }),
+  () => false,
+  message => { removalToast = message; },
+  { async delete() { cancelDeleteCount++; return true; } },
+  { del() {}, set() { return true; } },
+  { translationMode: 'local' }, { mode: 'test-mode' }, { en: null, fr: null }, { en: null, fr: null },
+  () => {}, () => {}, { reload() {} }, { warn() {} }, 'cache', 'flag'
+);
+await cancelAction();
+assert.equal(cancelDeleteCount, 0, 'Cancelling model removal must preserve the model cache');
+
 /* Speech defaults and safe PWA update hand-off */
 assert.ok(html.includes("u.lang=l==='fr'?'fr-FR':'en-GB'"), 'English speech must default to British English');
 assert.ok(html.includes("if(p==='en'&&tag.startsWith('en-gb'))s+=35"), 'British English voices should be preferred');
