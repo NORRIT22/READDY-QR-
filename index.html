@@ -203,6 +203,27 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
 @media(max-width:640px){.lbl,.hide-sm{display:none}.btn.pri{padding:8px 10px}input,textarea{font-size:16px!important}}
 @media(max-width:520px){.brand span{display:none}.hdr{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;scroll-timeline:none!important}}
+
+/* ---------- online thematic reading library ---------- */
+.topic-overlay{position:fixed;inset:0;z-index:120;background:var(--bg);overflow:auto;padding:clamp(12px,3vw,28px)}
+.topic-shell{max-width:1040px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:18px}
+.topic-top{display:flex;align-items:center;gap:12px;position:sticky;top:-1px;z-index:2;background:var(--bg);padding:8px 0}
+.topic-top h2{font-size:20px;margin:0}.topic-top p{margin:3px 0 0;color:var(--sub);font-size:12px}
+.topic-online{margin-inline-start:auto;border:1px solid var(--bd);border-radius:30px;padding:6px 10px;font-size:11px;color:var(--sub);white-space:nowrap}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.topic-category{border:1px solid var(--bd);background:var(--sheet);border-radius:16px;padding:16px;text-align:start;display:flex;align-items:center;gap:12px;min-height:82px;transition:border-color .18s,transform .18s}
+.topic-category:hover{border-color:var(--ac);transform:translateY(-2px)}.topic-category.active{border-color:var(--ach);background:var(--acs)}
+.topic-category .ms{font-size:25px;color:var(--ach)}.topic-category b{display:block;font-size:14px}.topic-category small{display:block;color:var(--sub);font-size:11px;margin-top:3px}
+.topic-content{display:grid;grid-template-columns:minmax(190px,260px) minmax(0,1fr);gap:14px;align-items:start}
+.topic-list{display:flex;flex-direction:column;gap:7px}.topic-pick{border:1px solid var(--bd);background:var(--sheet);border-radius:12px;padding:12px;text-align:start;font-size:13px}.topic-pick.active{border-color:var(--ach);background:var(--acs);font-weight:700}
+.topic-reader{border:1px solid var(--bd);border-radius:18px;background:var(--sheet);padding:clamp(16px,3vw,28px);min-height:300px}
+.topic-reader h3{font-size:21px;margin:0 0 14px}.topic-reader p{font-family:'Literata',Georgia,serif;font-size:18px;line-height:2.05;margin:0;white-space:normal}
+.topic-vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--bd)}
+.topic-word{border:1px solid var(--bd);border-radius:30px;padding:7px 11px;background:var(--s1);font-size:12px}.topic-word b{font-weight:700}.topic-word small{color:var(--sub);margin-inline-start:5px}
+.topic-word:hover{border-color:var(--ach);background:var(--acs)}
+.topic-translation{margin-top:12px;padding:12px;border-radius:12px;background:var(--acs);font-size:14px;min-height:42px}
+.topic-empty{border:1px dashed var(--bd);border-radius:16px;padding:24px;text-align:center;color:var(--sub)}
+@media(max-width:650px){.topic-content{grid-template-columns:1fr}.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.topic-pick{font-size:12px}.topic-online{font-size:10px}.topic-reader p{font-size:17px}}
 </style>
 </head>
 <body>
@@ -223,6 +244,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   <button class="ibtn" onclick="toggleTheme()" aria-label="تبديل الوضع"><i id="themeIcon" class="ms">dark_mode</i></button>
   <button class="ibtn hide-sm" onclick="openWelcome(true)" aria-label="دليل المنصة"><i class="ms">info</i></button>
   <button class="ibtn" onclick="show('apiModal',1)" aria-label="إعدادات الترجمة"><i class="ms">tune</i></button>
+  <button class="ibtn" onclick="openTopicLibrary()" aria-label="النصوص الموضوعية" title="النصوص الموضوعية"><i class="ms">auto_stories</i></button>
   <button class="ibtn" onclick="drawer(1)" aria-label="الكلمات المحفوظة"><i class="ms">bookmarks</i><b id="badge" class="badge" hidden>0</b></button>
 </header>
 
@@ -1848,6 +1870,75 @@ addEventListener('pagehide',()=>{if(S.memoryReady)saveReadingPlace(false)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&S.memoryReady)saveReadingPlace(false)});
 refreshReadingMemory();
 
+
+/* ---------- online-only thematic French reading library ---------- */
+let topicCatalogue=null,topicCategoryIndex=0,topicTextIndex=0;
+const topicEsc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function openTopicLibrary(){
+ const panel=$('topicLibrary');panel.hidden=false;document.body.style.overflow='hidden';
+ const status=$('topicStatus');status.hidden=false;status.textContent='جارٍ تحميل مكتبة النصوص…';
+ $('topicCategories').hidden=true;$('topicContent').hidden=true;
+ if(topicCatalogue){renderTopicCategories();return}
+ if(!navigator.onLine){status.textContent='هذه المكتبة تعمل بالإنترنت فقط. اتصل بالإنترنت ثم أعد المحاولة.';return}
+ try{
+  const response=await fetch('./content/topic-texts.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.categories)||!data.categories.length)throw new Error('Invalid catalogue');
+  topicCatalogue=data;renderTopicCategories();
+ }catch(error){console.warn('Topic library unavailable:',error);status.textContent='تعذّر تحميل النصوص. تحقق من اتصال الإنترنت ثم أعد المحاولة.'}
+}
+function closeTopicLibrary(){$('topicLibrary').hidden=true;document.body.style.overflow=''}
+function renderTopicCategories(){
+ const root=$('topicCategories');root.innerHTML=topicCatalogue.categories.map((c,i)=>'<button class="topic-category '+(i===topicCategoryIndex?'active':'')+'" onclick="selectTopicCategory('+i+')"><i class="ms">'+topicEsc(c.icon||'menu_book')+'</i><span><b>'+topicEsc(c.title)+'</b><small>'+topicEsc(c.subtitle||'')+' · '+c.texts.length+' نصوص</small></span></button>').join('');
+ $('topicStatus').hidden=true;root.hidden=false;selectTopicCategory(Math.min(topicCategoryIndex,topicCatalogue.categories.length-1));
+}
+function selectTopicCategory(index){
+ topicCategoryIndex=index;topicTextIndex=0;const c=topicCatalogue.categories[index];
+ $('topicCategories').querySelectorAll('.topic-category').forEach((el,i)=>el.classList.toggle('active',i===index));
+ $('topicContent').hidden=false;
+ $('topicTextList').innerHTML=c.texts.map((t,i)=>'<button class="topic-pick '+(i===0?'active':'')+'" onclick="selectTopicText('+i+')">'+topicEsc(t.title)+'</button>').join('');
+ renderTopicText();
+}
+function selectTopicText(index){topicTextIndex=index;$('topicTextList').querySelectorAll('.topic-pick').forEach((el,i)=>el.classList.toggle('active',i===index));renderTopicText()}
+function renderTopicText(){
+ const c=topicCatalogue.categories[topicCategoryIndex],t=c.texts[topicTextIndex];
+ $('topicTextTitle').textContent=t.title;$('topicTextBody').textContent=t.text;
+ $('topicLevel').textContent=topicCatalogue.level||'A1–A2';$('topicCount').textContent=(topicTextIndex+1)+' / '+c.texts.length;
+ $('topicTranslation').hidden=true;
+ $('topicVocabulary').innerHTML=(t.vocabulary||[]).map((v,i)=>'<button class="topic-word" onclick="translateTopicWord('+i+')"><b>'+topicEsc(v[0])+'</b><small>'+topicEsc(v[1])+'</small></button>').join('');
+}
+async function translateTopicWord(index){
+ const c=topicCatalogue.categories[topicCategoryIndex],t=c.texts[topicTextIndex],v=t.vocabulary[index];if(!v)return;
+ const box=$('topicTranslation');box.hidden=false;box.textContent='جارٍ التحقق من معنى «'+v[0]+'»…';
+ try{const result=await translate(v[0],'fr','ar',120);box.textContent=v[0]+' — '+(result.primary||v[1])}
+ catch(_){box.textContent=v[0]+' — '+v[1]+' (معنى أساسي مرفق بالمكتبة)'}
+}
+
 </script>
+
+<section id="topicLibrary" class="topic-overlay" hidden aria-label="النصوص الموضوعية">
+ <div class="topic-shell">
+  <div class="topic-top">
+   <button class="ibtn" onclick="closeTopicLibrary()" aria-label="العودة"><i class="ms">arrow_forward</i></button>
+   <div><h2>النصوص الموضوعية</h2><p>اقرأ نصوصاً فرنسية قصيرة وتعلّم مفردات من الحقل نفسه.</p></div>
+   <span class="topic-online"><i class="ms" style="font-size:14px;vertical-align:middle">cloud</i> عبر الإنترنت</span>
+  </div>
+  <div id="topicStatus" class="topic-empty" role="status">جارٍ تحميل مكتبة النصوص…</div>
+  <div id="topicCategories" class="topic-grid" hidden></div>
+  <div id="topicContent" class="topic-content" hidden>
+   <div id="topicTextList" class="topic-list"></div>
+   <article class="topic-reader">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span id="topicLevel" class="topic-online">A1–A2</span><span id="topicCount" class="topic-online"></span></div>
+    <h3 id="topicTextTitle"></h3>
+    <p id="topicTextBody" lang="fr"></p>
+    <div class="topic-vocab" id="topicVocabulary" aria-label="مفردات النص"></div>
+    <div id="topicTranslation" class="topic-translation" hidden aria-live="polite"></div>
+   </article>
+  </div>
+  <p style="color:var(--sub);font-size:11px;text-align:center;margin-top:auto">تُحمّل النصوص عند فتح هذه المكتبة فقط، ولا تُحفظ ضمن ملفات التطبيق أو ذاكرة العمل دون اتصال.</p>
+ </div>
+</section>
+
 </body>
 </html>
