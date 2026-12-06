@@ -607,7 +607,7 @@ for (const level of ['A1','A2','B1','B2','C1','C2']) {
 for (const feature of [
   'function topicEsc(', 'let topicTranslationRequest=0', 'topicLibraryLoadRequest',
   'request!==topicTranslationRequest', 'request!==topicBookSearchRequest',
-  'rel="noopener noreferrer"', 'topicReadingGrid.double',
+  'rel="noopener noreferrer"', '.topic-reading-grid.double',
   '@media(max-width:650px)', '@media(max-width:360px)',
   'env(safe-area-inset-bottom)', '.topic-book-search{display:grid'
 ]) assert.ok(html.includes(feature), 'Topic library regression guard missing: ' + feature);
