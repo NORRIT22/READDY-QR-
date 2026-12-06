@@ -458,6 +458,23 @@ function loadLibrary(name){
  return task;
 }
 const MAX_FILE_BYTES=25*1024*1024;
+const MAX_OCR_PIXELS=12*1024*1024;
+async function prepareOCRImage(file){
+ if(typeof createImageBitmap!=='function')return file;
+ let bitmap;
+ try{bitmap=await createImageBitmap(file)}catch{return file}
+ const width=bitmap.width,height=bitmap.height;
+ const scale=Math.min(1,Math.sqrt(MAX_OCR_PIXELS/Math.max(1,width*height)));
+ if(scale>=1){bitmap.close?.();return file}
+ const canvas=document.createElement('canvas');
+ canvas.width=Math.max(1,Math.floor(width*scale));
+ canvas.height=Math.max(1,Math.floor(height*scale));
+ const context=canvas.getContext('2d',{willReadFrequently:true});
+ if(!context){bitmap.close?.();throw new Error('تعذر تهيئة الصورة للتعرّف الضوئي.')}
+ context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+ bitmap.close?.();
+ return canvas;
+}
 async function ingest(f){
  if(!f)return;
  if(f.size>MAX_FILE_BYTES){toast('حجم الملف أكبر من الحد المسموح (25 ميغابايت).');return}
@@ -531,12 +548,18 @@ async function readPDF(f){
     if(window.Tesseract){
      try{
       if(!worker)worker=await Tesseract.createWorker(['eng','fra'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}});
-      const viewport=pg.getViewport({scale:1.6}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+      const baseViewport=pg.getViewport({scale:1});
+      const scale=Math.min(1.6,Math.sqrt(MAX_OCR_PIXELS/Math.max(1,baseViewport.width*baseViewport.height)));
+      const viewport=pg.getViewport({scale}),canvas=document.createElement('canvas');
       canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
-      await pg.render({canvasContext:ctx,viewport}).promise;
-      const result=await worker.recognize(canvas),ocrText=result.data.text||'';
-      if(ocrText.trim().length>selectableChars)blocks=verbatimLines(ocrText);
-      canvas.width=0;canvas.height=0;ocrDone++;
+      try{
+       const ctx=canvas.getContext('2d',{willReadFrequently:true});
+       if(!ctx)throw new Error('تعذر إنشاء مساحة OCR للصفحة.');
+       await pg.render({canvasContext:ctx,viewport}).promise;
+       const result=await worker.recognize(canvas),ocrText=result.data.text||'';
+       if(ocrText.trim().length>selectableChars)blocks=verbatimLines(ocrText);
+       ocrDone++;
+      }finally{canvas.width=0;canvas.height=0}
      }catch(ocrError){console.warn(`OCR skipped on PDF page ${n}:`,ocrError);ocrSkipped++}
     }else ocrSkipped++;
    }
@@ -605,7 +628,9 @@ async function readDOCX(f){
 }
 async function readImage(f){await loadLibrary('tesseract');progress(true,'تهيئة محرك التعرف الضوئي (OCR)...',10);
  const w=await Tesseract.createWorker(['eng','fra'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
- try{const{data:{text}}=await w.recognize(f);openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(text||'')}])}finally{await w.terminate()}}
+ let source=f;
+ try{source=await prepareOCRImage(f);const{data:{text}}=await w.recognize(source);openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(text||'')}])}
+ finally{if(source&&source.tagName==='CANVAS'){source.width=0;source.height=0}await w.terminate()}}
 function readPasted(){const t=$('pasteInput').value;if(!t.trim())return;$('pasteInput').value='';show('pasteModal',0);openDoc('مستند نصي',[{pageNumber:1,blocks:verbatimLines(t)}])}
 
 /* ---------- document model & lazy rendering ---------- */
