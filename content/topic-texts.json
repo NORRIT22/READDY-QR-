@@ -12,7 +12,7 @@
         {
           "id": "nature-1",
           "title": "Une promenade dans la forêt",
-          "text": "Le dimanche matin, Lina quitte la maison avec un petit sac et marche vers la forêt qui se trouve près de son village. Le chemin traverse un espace calme où de grands arbres protègent le sol du soleil. Elle avance lentement, écoute les oiseaux et observe les plantes qui poussent entre les pierres. Parfois, elle s’arrête pour regarder une fleur ou suivre un papillon. Elle ne laisse aucun déchet derrière elle et respecte les animaux. Après une heure de marche, elle revient plus calme et plus attentive à la beauté de la nature.",
+          "text": "Le dimanche, Lina va dans la forêt avec son frère. Ils marchent sur un petit chemin entre les arbres. Le soleil passe à travers les feuilles et les oiseaux chantent. Lina voit des fleurs rouges et jaunes près d’un arbre. Elle écoute les sons de la nature et prend quelques photos. Son frère porte une bouteille d’eau et un petit sac. Ils ne laissent pas de papier ni de plastique dans la forêt. Après la promenade, ils rentrent à la maison. Lina est heureuse parce qu’elle aime les arbres, les animaux et l’air frais.",
           "vocabulary": [
             [
               "forêt",
@@ -47,14 +47,14 @@
               "يهدّئ"
             ]
           ],
-          "level": "A2",
+          "level": "A1",
           "language": "fr",
           "translation": ""
         },
         {
           "id": "nature-2",
           "title": "Au bord de la mer",
-          "text": "Ce matin, la mer est tranquille et le ciel est presque sans nuages. Sur la plage, quelques familles marchent près de l’eau tandis que des enfants construisent un château avec du sable humide. Un pêcheur prépare son bateau et vérifie ses filets avant de partir. Au-dessus des vagues, les mouettes cherchent de petits poissons. Les visiteurs ramassent leurs affaires et mettent les déchets dans une poubelle. La plage reste ainsi propre pour les habitants et les animaux qui vivent près du littoral.",
+          "text": "Ce matin, Sami va à la plage avec sa famille. Le ciel est bleu et le soleil brille. La mer est calme. Les enfants jouent dans le sable et construisent un château. Leur père marche près de l’eau et regarde les bateaux. Leur mère lit un livre sous un parasol. Il y a des oiseaux dans le ciel. À midi, la famille mange des sandwiches et boit de l’eau. Avant de partir, Sami ramasse ses affaires et met les papiers dans une poubelle. Il aime passer du temps près de la mer.",
           "vocabulary": [
             [
               "mer",
@@ -89,7 +89,7 @@
               "يلمع"
             ]
           ],
-          "level": "A2",
+          "level": "A1",
           "language": "fr",
           "translation": ""
         },
