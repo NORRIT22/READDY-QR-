@@ -533,6 +533,11 @@ assert.ok(html.includes("if(trigger?.isConnected)try{trigger.focus({preventScrol
 assert.ok(html.includes('let drawerReturnFocus=null'), 'Vocabulary drawer must remember its opener');
 assert.ok(html.includes('if(wasOpen&&drawerReturnFocus?.isConnected)'), 'Closing the vocabulary drawer must restore focus to its opener');
 
+/* Prevent overlapping storage/network-heavy preparation tasks */
+assert.ok(html.includes("if($('localModelBtn')?.disabled||$('offlineCheckBtn')?.disabled)"), 'Offline asset preparation must not race with model downloads or readiness checks');
+assert.ok(html.includes("if($('localModelBtn')?.disabled||$('offlineAssetsBtn')?.disabled)"), 'Offline readiness must not run during downloads');
+assert.ok(html.includes("if($('offlineAssetsBtn')?.disabled||$('offlineCheckBtn')?.disabled)"), 'Model downloads must not compete with offline asset preparation');
+
 /* Speech defaults and safe PWA update hand-off */
 assert.ok(html.includes("u.lang=l==='fr'?'fr-FR':'en-GB'"), 'English speech must default to British English');
 assert.ok(html.includes("if(p==='en'&&tag.startsWith('en-gb'))s+=35"), 'British English voices should be preferred');
