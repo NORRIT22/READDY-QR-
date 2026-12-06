@@ -109,13 +109,82 @@ body.panel-open .canvas{padding-bottom:62dvh}
 .feat{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:var(--s2);border:1px solid var(--bd);text-align:right}.feat .ms{color:var(--ac);background:var(--acs);border-radius:10px;padding:5px;box-sizing:content-box}.feat b{display:block;color:var(--tx);font-size:12px}.feat small{font-size:11px}
 .toast{position:fixed;top:calc(var(--hh) + 10px);left:50%;transform:translate(-50%,-16px);opacity:0;pointer-events:none;transition:.25s;background:#1f1f1f;color:#fff;font-size:12px;font-weight:500;padding:9px 18px;border-radius:99px;box-shadow:var(--sh);z-index:80;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}html.dark .toast{background:#e3e3e3;color:#131314}
 body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;border:2px dashed var(--ac);border-radius:24px;background:rgba(26,115,232,.08);display:grid;place-items:center;z-index:90;pointer-events:none;font-weight:700;color:var(--ac)}
-@keyframes pulse{50%{transform:scale(1.14)}}@keyframes float{50%{transform:translateY(-6px)}}@keyframes drift{to{transform:translate(6%,4%) rotate(8deg)}}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes fade{from{opacity:0}}@keyframes pop{50%{transform:scale(1.06)}}
-@keyframes modal{from{opacity:0;transform:translateY(10px) scale(.98)}}@keyframes sheet{from{transform:translateY(100%)}}@keyframes slide{from{opacity:0;transform:translateX(-24px)}}
-@keyframes sp{50%{height:14px}}@keyframes shim{to{background-position:600px 0}}
+/* Readdy motion system — restrained, tactile and performance-aware */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.2,.85,.25,1.16);--ease-soft:cubic-bezier(.22,.61,.36,1);--motion-fast:160ms;--motion-mid:360ms;--motion-slow:680ms}
+.hdr{animation:headerEnter .62s var(--ease-out) both;transition:background .28s ease,border-color .28s ease}
+.brand img{transition:transform .48s var(--ease-spring),filter .35s ease}
+.brand span{transition:letter-spacing .35s var(--ease-out),opacity .25s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.brand:hover img{transform:rotate(-7deg) scale(1.09);filter:drop-shadow(0 5px 9px rgba(26,115,232,.2))}.brand:hover span{letter-spacing:.25px}}
+.btn{transition:transform var(--motion-fast) var(--ease-out),box-shadow var(--motion-mid) var(--ease-out),background var(--motion-fast) ease,border-color var(--motion-fast) ease,color var(--motion-fast) ease}
+.btn .ms,.ibtn .ms,.mini .ms{transition:transform .28s var(--ease-spring)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(8,14,33,.09)}.btn:hover .ms{transform:translateY(-1px) scale(1.08)}.btn.pri:hover{filter:saturate(1.08)}.ibtn:hover{transform:translateY(-1px);box-shadow:0 5px 13px rgba(8,14,33,.08)}.ibtn:hover .ms{transform:rotate(-8deg) scale(1.08)}.mini:hover .ms{transform:scale(1.16)}}
+.btn:active{transform:translateY(0) scale(.97);box-shadow:none}.ibtn:active{transform:scale(.92)}
+.btn:focus-visible,.ibtn:focus-visible,.mini:focus-visible,.seg button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.hero{isolation:isolate;animation:heroEnter .78s var(--ease-out) both;box-shadow:0 18px 55px rgba(8,14,33,.045);transition:box-shadow .5s ease,border-color .35s ease}
+.hero::before{z-index:0;background:radial-gradient(ellipse at 22% 25%,rgba(26,115,232,.16),transparent 42%),radial-gradient(ellipse at 82% 78%,rgba(138,180,248,.19),transparent 45%),radial-gradient(ellipse at 50% 0%,rgba(26,115,232,.055),transparent 60%);animation:ambientDrift 18s ease-in-out infinite alternate}
+.hero::after{content:'';position:absolute;z-index:0;width:clamp(260px,45vw,460px);aspect-ratio:1;inset-block-start:-63%;inset-inline-start:-27%;border:1px solid rgba(138,180,248,.2);border-radius:50%;box-shadow:0 0 0 22px rgba(138,180,248,.035),0 0 0 46px rgba(138,180,248,.025),inset 0 0 38px rgba(26,115,232,.035);pointer-events:none;animation:orbitDrift 28s linear infinite}
+.hero>*{position:relative;z-index:1;animation:rise .72s var(--ease-out) both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}
+.hero .big svg{filter:drop-shadow(0 8px 13px rgba(26,115,232,.12));animation:bookFloat 5.6s ease-in-out infinite}
+.play{transform-origin:43px 32px;animation:playPulse 3.2s ease-in-out infinite}
+.chips span{transition:transform .35s var(--ease-spring),box-shadow .3s ease,border-color .3s ease;animation:chipFloat 5s ease-in-out infinite;animation-delay:var(--d)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.chips span:hover{transform:translateY(-5px) rotate(-2deg);box-shadow:0 7px 15px rgba(26,115,232,.1);border-color:var(--ac)}.fmts span:hover{transform:translateY(-3px);border-color:var(--ac);color:var(--ac)}}
+.bar i{background:linear-gradient(90deg,var(--ac),var(--ach),var(--ac));background-size:220% 100%;animation:progressFlow 2.8s linear infinite;transition:width .38s var(--ease-out)}
+.tb{transition:background .3s ease,border-color .3s ease}
+.seg button{transition:background .25s var(--ease-out),color .25s ease,box-shadow .25s var(--ease-out),transform .25s var(--ease-out)}
+.seg button.on{box-shadow:0 1px 5px rgba(8,14,33,.08)}
+.seg button:active{transform:scale(.95)}
+.wave{gap:3px}.wave i{width:3px;height:5px;border-radius:4px;transform-origin:center;animation:equalizer .92s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:-.58s}.wave i:nth-child(3){animation-delay:-.28s}
+.canvas{transition:padding .38s var(--ease-out),background .3s ease}
+.sheet{animation:pageEnter .72s var(--ease-out) both;animation-delay:calc(var(--page-index,0)*42ms);box-shadow:0 1px 3px rgba(0,0,0,.045);transition:box-shadow .35s ease,border-color .3s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.sheet:hover{box-shadow:0 10px 28px rgba(8,14,33,.055);border-color:color-mix(in srgb,var(--bd) 65%,var(--ac))}}
+.wt{transition:background .18s ease,color .18s ease,box-shadow .2s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.wt:hover{border-radius:4px;box-shadow:0 0 0 2px rgba(26,115,232,.07)}}
+.wt.act{animation:wordActivate .42s var(--ease-spring);box-shadow:0 0 0 3px rgba(26,115,232,.09)}
+#panel{animation:panelRise .5s var(--ease-spring) both;transform-origin:bottom center}
+@media(min-width:1024px){#panel{animation:panelSlide .48s var(--ease-out) both;transform-origin:right center}}
+.pc{animation:panelContentIn .42s var(--ease-out) both}
+#pContent>*{animation:panelContentIn .42s var(--ease-out) both}
+#pContent>*:nth-child(2){animation-delay:.035s}#pContent>*:nth-child(3){animation-delay:.07s}#pContent>*:nth-child(4){animation-delay:.105s}#pContent>*:nth-child(5){animation-delay:.14s}#pContent>*:nth-child(6){animation-delay:.175s}
+.card{transition:transform .28s var(--ease-out),border-color .28s ease,box-shadow .28s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.card:hover{border-color:color-mix(in srgb,var(--bd) 60%,var(--ac));box-shadow:0 5px 15px rgba(8,14,33,.04)}}
+.drawer{transition:transform .42s var(--ease-out);will-change:transform}
+.bdrop{transition:opacity .38s var(--ease-soft)}
+.vitem{animation:vocabIn .42s var(--ease-out) both;animation-delay:calc(var(--item-index,0)*34ms);transition:transform .25s var(--ease-out),border-color .25s ease,box-shadow .25s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.vitem:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 7px 18px rgba(8,14,33,.055)}}
+.modal{animation:backdropEnter .3s ease both;backdrop-filter:blur(5px)}
+.mbox{animation:modalEnter .48s var(--ease-spring) both}
+.feat{transition:transform .3s var(--ease-out),border-color .3s ease,box-shadow .3s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.feat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--bd) 55%,var(--ac));box-shadow:0 6px 17px rgba(8,14,33,.045)}}
+.toast{transition:opacity .28s ease,transform .48s var(--ease-spring),box-shadow .28s ease}
+.toast.show{box-shadow:0 10px 30px rgba(8,14,33,.16)}
+body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(26,115,232,.1);backdrop-filter:blur(3px)}
+@keyframes headerEnter{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroEnter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ambientDrift{0%{transform:translate3d(-2%,-1%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.06)}}
+@keyframes orbitDrift{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(360deg) translateX(12px)}}
+@keyframes bookFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1deg)}}
+@keyframes playPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.13);opacity:1}}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pageEnter{from{opacity:0;transform:translateY(18px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes wordActivate{0%{box-shadow:0 0 0 0 rgba(26,115,232,0);transform:scale(1)}45%{box-shadow:0 0 0 5px rgba(26,115,232,.12);transform:scale(1.045)}100%{box-shadow:0 0 0 3px rgba(26,115,232,.09);transform:scale(1)}}
+@keyframes panelRise{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes panelSlide{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes panelContentIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vocabIn{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes backdropEnter{from{opacity:0}to{opacity:1}}
+@keyframes modalEnter{from{opacity:0;transform:translateY(16px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes equalizer{0%,100%{transform:scaleY(.35);opacity:.7}50%{transform:scaleY(1.65);opacity:1}}
+@keyframes progressFlow{to{background-position:220% 0}}
+@keyframes dropPulse{0%,100%{box-shadow:inset 0 0 0 0 rgba(26,115,232,0)}50%{box-shadow:inset 0 0 0 8px rgba(26,115,232,.045)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shim{to{background-position:600px 0}}
 @media(max-width:640px){.lbl,.hide-sm{display:none}.btn.pri{padding:8px 10px}input,textarea{font-size:16px!important}}
 @media(max-width:520px){.brand span{display:none}.hdr{gap:6px}}
-@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;scroll-timeline:none!important}}
 </style>
 </head>
 <body>
@@ -651,7 +720,7 @@ function openDoc(title,pages){Speech.stop();progress(false);
 function buildSheets(){const c=$('pages');S.io?.disconnect();c.replaceChildren();
  S.io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){renderPage(+e.target.dataset.p);S.io.unobserve(e.target)}}),{rootMargin:'1500px 0px'}):null;
  const fr=document.createDocumentFragment();
- S.pages.forEach((pg,i)=>{const a=document.createElement('article');a.className='sheet pending';a.id='doc-page-'+pg.pageNumber;a.dataset.p=i;
+ S.pages.forEach((pg,i)=>{const a=document.createElement('article');a.className='sheet pending';a.style.setProperty('--page-index',Math.min(i,5));a.id='doc-page-'+pg.pageNumber;a.dataset.p=i;
   a.innerHTML=`<div class="body"></div><div class="sf"><b>Readdy</b><span>${pg.pageNumber} / ${S.pages.length}</span></div>`;fr.append(a)});
  c.append(fr);[...c.children].forEach(a=>S.io?S.io.observe(a):renderPage(+a.dataset.p))}
 const WORD=/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
@@ -1393,7 +1462,7 @@ function drawer(o){
 }
 function renderVocab(){const q=$('vsearch').value.trim().toLowerCase(),l=$('vlist'),it=S.saved.filter(x=>String(x.word||'').toLowerCase().includes(q)||String(x.translation_ar||'').includes(q));
  if(!it.length){l.innerHTML=`<div class="none"><i class="ms" style="font-size:30px;opacity:.5">bookmark_border</i><p>${S.saved.length?'لا توجد نتائج مطابقة':'لا توجد كلمات محفوظة'}</p></div>`;return}
- l.innerHTML=it.map(x=>`<div class="vitem"><div><div dir="ltr" class="vw"><span class="tag">${esc(x.lang)}</span><b>${esc(x.word)}</b></div><p>${esc(x.translation_ar)}</p></div>
+ l.innerHTML=it.map((x,i)=>`<div class="vitem" style="--item-index:${Math.min(i,8)}"><div><div dir="ltr" class="vw"><span class="tag">${esc(x.lang)}</span><b>${esc(x.word)}</b></div><p>${esc(x.translation_ar)}</p></div>
   <div style="display:flex;flex:none"><button class="ibtn sm" style="border:0;background:none;color:var(--ac)" data-a="say" data-w="${esc(x.word)}" data-l="${esc(x.lang)}" aria-label="نطق"><i class="ms">volume_up</i></button>
   <button class="ibtn sm" style="border:0;background:none;color:#d93025" data-a="del" data-w="${esc(x.word)}" data-l="${esc(x.lang)}" aria-label="حذف"><i class="ms">delete</i></button></div></div>`).join('')}
 
