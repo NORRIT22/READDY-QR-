@@ -133,7 +133,13 @@ assert.equal(cachedPolicy(localCache, true, 'balanced', true), false, 'Gemini pr
 assert.equal(cachedPolicy(geminiCache, true, 'balanced', true), true, 'Gemini preference may reuse cached Gemini results');
 
 assert.ok(html.includes('function setTranslationMode(value)'), 'Translation preference handler missing');
-const setMode = new Function('store', '
+const setMode = new Function('store', '$', 'S', 'toast', 'K', 'return (' + extractFunction(html, 'function setTranslationMode(value)') + ');')(
+  { set: (_key, value) => { globalThis.__savedMode = value; return true; } },
+  () => ({ value: 'balanced' }),
+  { translationMode: 'balanced' },
+  message => { globalThis.__modeToast = message; },
+  { mode: 'test-translation-mode' }
+);
 setMode('local');
 assert.equal(globalThis.__savedMode, 'local', 'Translation preference must persist');
 assert.equal(globalThis.__modeToast.includes('المحلي أولاً'), true, 'Local-first selection must be acknowledged');
