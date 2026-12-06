@@ -551,7 +551,7 @@ assert.ok(html.includes('--ac:#c5e371') && html.includes('html.dark{--bg:#080e21
 assert.ok(html.includes('href="./icon-512.webp"') && html.includes('src="./icon-192.webp"'), 'Favicon, app header and hero must use the official icon assets');
 assert.ok(manifest.icons.some(icon => icon.src === './icon-192.webp' && icon.sizes === '192x192'), 'PWA must expose a 192px official icon');
 assert.ok(manifest.icons.some(icon => icon.src === './icon-512.webp' && icon.sizes === '512x512'), 'PWA must expose a 512px official icon');
-assert.ok(sw.includes('readdy-offline-v11') && sw.includes('./icon-192.webp') && sw.includes('./icon-512.webp'), 'Service worker must cache the new identity assets in the new shell version');
+assert.ok(sw.includes('readdy-offline-v12') && sw.includes('./icon-192.webp') && sw.includes('./icon-512.webp'), 'Service worker must cache the new identity assets in the new shell version');
 assert.ok(sw.includes('./icon-maskable.svg') && manifest.icons.some(icon => icon.src === './icon-maskable.svg' && icon.purpose === 'maskable'), 'Maskable Readdy icon must be available and cached');
 assert.ok(html.includes("'./icon-maskable.svg'"), 'Maskable icon must be included in offline readiness assets');
 
