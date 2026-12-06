@@ -372,4 +372,12 @@ assert.ok(canvasWidth * canvasHeight <= 12 * 1024 * 1024, 'Prepared OCR image mu
 assert.deepEqual(drawDimensions, [canvasWidth, canvasHeight], 'Bitmap must be drawn at the bounded canvas dimensions');
 assert.equal(bitmap.closed, true, 'Source ImageBitmap must be released after downscaling');
 
+
+/* Speech defaults and safe PWA update hand-off */
+assert.ok(html.includes("u.lang=l==='fr'?'fr-FR':'en-GB'"), 'English speech must default to British English');
+assert.ok(html.includes("if(p==='en'&&tag.startsWith('en-gb'))s+=35"), 'British English voices should be preferred');
+assert.ok(html.includes('let pendingControllerReload=false'), 'PWA update hand-off state missing');
+assert.ok(html.includes("if(document.body.classList.contains('has-doc'))"), 'PWA updates must not interrupt an open document');
+assert.ok(html.includes('if(pendingControllerReload)location.reload()'), 'A pending PWA update must apply when leaving the document');
+assert.ok(html.includes("registration.update().catch(()=>{})"), 'PWA registration must check for app updates');
 console.log('Readdy validation passed: ' + scripts.length + ' inline scripts, ' + ids.length + ' unique element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' offline resources.');
