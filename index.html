@@ -2549,7 +2549,7 @@ function renderTopicText(){
  $('topicTextTitle').textContent=t.title;$('topicTextBody').innerHTML=String(t.text||'').trim().split(/\n\s*\n/).map(p=>'<p>'+topicEsc(p.trim())+'</p>').join('');$('topicTextBody').lang=t.language||'fr';$('topicTextBody').dir='ltr';
  $('topicLevel').textContent=t.level||'A1';$('topicLanguageBadge').textContent=(t.language||'fr').toUpperCase();$('topicCount').textContent=(topicTextIndex+1)+' / '+currentTopicTexts().length;
  $('topicVocabulary').innerHTML=(t.vocabulary||[]).map((v,i)=>'<button class="topic-word" onclick="translateTopicWord('+i+')"><b>'+topicEsc(v[0])+'</b><small>'+topicEsc(v[1])+'</small></button>').join('');
- const qs=Array.isArray(t.questions)?t.questions:[];$('topicQuestions').hidden=!qs.length;$('topicQuestionsList').innerHTML=qs.map(q=>'<li>'+topicEsc(q)+'</li>').join('');
+ const qs=Array.isArray(t.questions)?t.questions:[];$('topicQuestions').hidden=!qs.length;$('topicQuestionsList').dir=t.language||'fr';$('topicQuestionsList').innerHTML=qs.map(q=>'<li>'+topicEsc(q)+'</li>').join('');
  $('topicTranslationPane').hidden=!topicDoublePage;$('topicTranslationBody').textContent='اضغط «ترجمة النص» لإظهار النص المقابل هنا.';$('topicTranslateBtn').disabled=false;if(topicDoublePage)loadTopicTranslation();
 }
 async function loadTopicTranslation(){
