@@ -2609,6 +2609,8 @@ async function toggleLandscapeMode(){
  try{
   if(orientation&&/^landscape/.test(orientation.type)){
    if(typeof orientation.unlock==='function')orientation.unlock();
+   if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen().catch(()=>{});
+   button.classList.remove('on');
    toast('أُلغِي قفل الاتجاه. يمكنك تدوير الهاتف تلقائياً.');
    return;
   }
@@ -2616,16 +2618,24 @@ async function toggleLandscapeMode(){
    toast('دوّر الهاتف أفقياً وفعّل التدوير التلقائي من إعدادات الجهاز.');
    return;
   }
+  let enteredFullscreen=false;
   if(!document.fullscreenElement&&document.documentElement.requestFullscreen){
-   try{await document.documentElement.requestFullscreen()}catch(_){}
+   try{await document.documentElement.requestFullscreen();enteredFullscreen=!!document.fullscreenElement}catch(_){}
   }
   await orientation.lock('landscape');
   button.classList.add('on');
   toast('تم تفعيل وضع الشاشة الأفقية.');
  }catch(error){
+  if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen().catch(()=>{});
+  button.classList.remove('on');
   console.info('Landscape orientation lock is unavailable:',error);
   toast('لم يسمح المتصفح بقفل الاتجاه. فعّل التدوير التلقائي وأدر الهاتف أفقياً.');
  }
+}
+if(screen.orientation){
+ screen.orientation.addEventListener?.('change',()=>{
+  $('orientationBtn')?.classList.toggle('on',/^landscape/.test(screen.orientation.type));
+ });
 }
 </script>
 
