@@ -1,0 +1,224 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { dirname, extname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mkdir } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.css': 'text/css; charset=utf-8'
+};
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url || '/', 'http://127.0.0.1');
+    const pathname = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+    const target = resolve(ROOT, '.' + pathname);
+    if (target !== ROOT && !target.startsWith(ROOT + sep)) {
+      res.writeHead(403).end('Forbidden');
+      return;
+    }
+    const data = await readFile(target);
+    res.writeHead(200, {
+      'Content-Type': MIME[extname(target)] || 'application/octet-stream',
+      'Cache-Control': 'no-store'
+    });
+    res.end(data);
+  } catch {
+    res.writeHead(404).end('Not found');
+  }
+});
+
+await new Promise(resolveListen => server.listen(0, '127.0.0.1', resolveListen));
+const address = server.address();
+const origin = `http://127.0.0.1:${address.port}`;
+const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+const sizes = [
+  { width: 280, height: 720, label: '280x720' },
+  { width: 320, height: 720, label: '320x720' },
+  { width: 360, height: 800, label: '360x800' },
+  { width: 390, height: 844, label: '390x844' },
+  { width: 430, height: 932, label: '430x932' },
+  { width: 767, height: 1024, label: '767x1024' },
+  { width: 844, height: 390, label: '844x390-landscape' },
+  { width: 1024, height: 768, label: '1024x768-tablet' }
+];
+
+const results = [];
+const pageErrors = [];
+const failOnPageErrors = (page, label) => page.on('pageerror', error => pageErrors.push(label + ': ' + error.message));
+
+async function layout(page, width, state) {
+  const result = await page.evaluate(() => {
+    const rect = element => {
+      if (!element) return null;
+      const r = element.getBoundingClientRect();
+      return { left: r.left, right: r.right, width: r.width, top: r.top, bottom: r.bottom, height: r.height };
+    };
+    const header = document.querySelector('.hdr');
+    const hero = document.querySelector('.hero');
+    const actions = ['uploadBtn','themeBtn','helpBtn','settingsBtn','topicsBtn','vocabularyBtn','installBtn']
+      .map(id => document.getElementById(id))
+      .filter(el => el && el.getClientRects().length)
+      .map(el => ({ id: el.id, ...rect(el) }));
+    return {
+      innerWidth: window.innerWidth,
+      innerHeight: window.innerHeight,
+      documentWidth: document.documentElement.scrollWidth,
+      bodyWidth: document.body.scrollWidth,
+      header: { ...rect(header), clientWidth: header?.clientWidth, scrollWidth: header?.scrollWidth },
+      actions,
+      hero: rect(hero),
+      sheet: rect(document.querySelector('.sheet')),
+      topic: rect(document.querySelector('#topicLibrary')),
+      topicWidth: document.querySelector('#topicLibrary')?.scrollWidth,
+      topicClientWidth: document.querySelector('#topicLibrary')?.clientWidth,
+      sheetScrollWidth: document.querySelector('.sheet')?.scrollWidth,
+      sheetClientWidth: document.querySelector('.sheet')?.clientWidth
+    };
+  });
+  assert.ok(result.documentWidth <= width + 1, `${state}: document horizontal overflow at ${width}px: ${JSON.stringify(result)}`);
+  assert.ok(result.bodyWidth <= width + 1, `${state}: body horizontal overflow at ${width}px: ${JSON.stringify(result)}`);
+  if (result.header) {
+    assert.ok(result.header.right <= width + 1 && result.header.left >= -1,
+      `${state}: header outside viewport at ${width}px: ${JSON.stringify(result.header)}`);
+    assert.ok(result.header.scrollWidth <= result.header.clientWidth + 1,
+      `${state}: header children overflow at ${width}px: ${JSON.stringify(result.header)}`);
+    for (const action of result.actions) {
+      assert.ok(action.left >= -1 && action.right <= width + 1,
+        `${state}: header action ${action.id} outside viewport at ${width}px: ${JSON.stringify(action)}`);
+    }
+  }
+  if (state === 'home' && (width <= 767 || (width <= 960 && result.innerHeight <= 500)) && result.hero) {
+    const centerError = Math.abs((result.hero.left + result.hero.right) / 2 - width / 2);
+    assert.ok(centerError <= 2, `${state}: home card is not centered at ${width}px (error ${centerError}px)`);
+    assert.ok(result.hero.left >= -1 && result.hero.right <= width + 1,
+      `${state}: home card exceeds the viewport at ${width}px`);
+  }
+  if (state === 'reader' && result.sheet) {
+    assert.ok(result.sheet.left >= -1 && result.sheet.right <= width + 1,
+      `reader page exceeds the viewport at ${width}px: ${JSON.stringify(result.sheet)}`);
+    assert.ok(result.sheetScrollWidth <= result.sheetClientWidth + 1,
+      `reader page has internal horizontal overflow at ${width}px`);
+  }
+  if (state === 'library' && result.topic) {
+    assert.ok(result.topic.left >= -1 && result.topic.right <= width + 1,
+      `topic library exceeds the viewport at ${width}px: ${JSON.stringify(result.topic)}`);
+    assert.ok(result.topicWidth <= result.topicClientWidth + 1,
+      `topic library has internal horizontal overflow at ${width}px`);
+  }
+  return result;
+}
+
+try {
+  for (const size of sizes) {
+    const context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      deviceScaleFactor: 1,
+      isMobile: size.width <= 767,
+      hasTouch: size.width <= 767,
+      serviceWorkers: 'block'
+    });
+    const page = await context.newPage();
+    failOnPageErrors(page, size.label);
+    await page.route('https://**', route => route.abort());
+    await page.goto(origin, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof window.readPasted === 'function', null, { timeout: 10000 });
+    await page.waitForTimeout(250);
+
+    const home = await layout(page, size.width, 'home');
+    if (size.width <= 767 || (size.width <= 960 && size.height <= 500)) {
+      const headerDisplay = await page.locator('.hdr').evaluate(el => getComputedStyle(el).display);
+      assert.equal(headerDisplay, 'grid', `Phone header is not using the responsive grid at ${size.label}`);
+      const headerBrand = await page.locator('.hdr .brand span').evaluate(el => getComputedStyle(el).display);
+      assert.notEqual(headerBrand, 'none', `Readdy wordmark is hidden at ${size.width}px`);
+    }
+    await mkdir(resolve(ROOT, 'test-results'), { recursive: true });
+    await page.screenshot({ path: resolve(ROOT, 'test-results', `home-${size.label}.png`), fullPage: true });
+
+    const welcomeModal = page.locator('#welcomeModal');
+    if (await welcomeModal.isVisible()) {
+      const welcomeBox = await welcomeModal.locator('.mbox').boundingBox();
+      assert.ok(welcomeBox && welcomeBox.x >= -1 && welcomeBox.x + welcomeBox.width <= size.width + 1,
+        'welcome modal exceeds viewport at ' + size.width + ': ' + JSON.stringify(welcomeBox));
+      await welcomeModal.locator('button[aria-label="إغلاق"]').click();
+      await page.waitForTimeout(260);
+    }
+
+    // Open an actual document with a deliberately long token to exercise wrapping.
+    await page.evaluate(() => {
+      const input = document.getElementById('pasteInput');
+      input.value = 'Mobile reader layout check\nA very long unbroken token: ' + 'x'.repeat(180) +
+        '\nA second line verifies normal paragraph wrapping and punctuation.';
+      window.readPasted();
+    });
+    await page.locator('.sheet').first().waitFor({ timeout: 5000 });
+    await page.waitForTimeout(180);
+    const reader = await layout(page, size.width, 'reader');
+
+    if (size.width <= 767 || (size.width <= 960 && size.height <= 500)) {
+      const titleBox = await page.locator('#docTitleInput').boundingBox();
+      assert.ok(titleBox && titleBox.x >= -1 && titleBox.x + titleBox.width <= size.width + 1,
+        'document title field is missing or exceeds phone viewport at ' + size.label + ': ' + JSON.stringify(titleBox));
+    }
+    if (size.width <= 767) {
+      const wordWidth = await page.locator('.body').first().evaluate(el => ({
+        scroll: el.scrollWidth, client: el.clientWidth
+      }));
+      assert.ok(wordWidth.scroll <= wordWidth.client + 1,
+        `long reader token overflows at ${size.width}px: ${JSON.stringify(wordWidth)}`);
+    }
+
+    await page.locator('#vocabularyBtn').click();
+    await page.waitForFunction(() => { const el = document.getElementById('drawer'); return el?.classList.contains('open') && el.getBoundingClientRect().left >= -0.5; });
+    const drawer = await page.locator('#drawer').boundingBox();
+    assert.ok(drawer && drawer.x >= -1 && drawer.x + drawer.width <= size.width + 1,
+      'vocabulary drawer exceeds viewport at ' + size.width + ': ' + JSON.stringify(drawer));
+    await page.locator('#drawer .ibtn[aria-label="إغلاق"]').click();
+    await page.waitForFunction(() => { const el = document.getElementById('drawer'); return !el?.classList.contains('open') && el.getBoundingClientRect().right <= 0.5; });
+    await page.evaluate(() => window.show('apiModal', 1));
+    const modal = await page.locator('#apiModal .mbox').boundingBox();
+    assert.ok(modal && modal.x >= -1 && modal.x + modal.width <= size.width + 1,
+      `settings modal exceeds viewport at ${size.width}px: ${JSON.stringify(modal)}`);
+    await page.evaluate(() => window.show('apiModal', 0));
+
+    await page.evaluate(() => window.openTopicLibrary());
+    await page.waitForFunction(
+      () => document.querySelectorAll('#topicCategories .topic-category').length > 0,
+      null,
+      { timeout: 10000 }
+    );
+    await page.locator('#topicCategories .topic-category').first().click();
+    await page.waitForTimeout(150);
+    await page.evaluate(() => {
+      const button = document.getElementById('topicDoubleBtn');
+      if (button && !button.classList.contains('active')) button.click();
+    });
+    const library = await layout(page, size.width, 'library');
+    await page.screenshot({ path: resolve(ROOT, 'test-results', `library-${size.label}.png`), fullPage: true });
+
+    results.push({
+      viewport: size.label,
+      documentWidth: home.documentWidth,
+      headerHeight: Math.round(home.header?.height || 0),
+      readerPageWidth: Math.round(reader.sheet?.width || 0),
+      topicWidth: Math.round(library.topic?.width || 0)
+    });
+    await context.close();
+  }
+} finally {
+  await browser.close();
+  await new Promise(resolveClose => server.close(resolveClose));
+}
+
+assert.deepEqual(pageErrors, [], 'Browser runtime errors detected: ' + pageErrors.join(' | '));
+console.log('Phone layout browser checks passed:');
+for (const result of results) console.log(JSON.stringify(result));

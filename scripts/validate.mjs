@@ -614,4 +614,19 @@ assert.ok(html.includes("replace(/[&<>\"']/g"), 'Dynamic topic content must be H
 assert.ok(html.includes("if(request!==topicLibraryLoadRequest||$('topicLibrary').hidden)return"), 'Late catalogue responses must not update a closed library');
 assert.ok(html.includes("topicTranslationRequest++;topicTextIndex=i"), 'Changing texts must invalidate stale translation requests');
 
+
+/* Phone layout regression guards */
+const phoneCss = html.slice(html.lastIndexOf('/* Readdy QR — definitive phone layout pass'));
+assert.ok(phoneCss.length > 5000, 'Definitive mobile layout layer is missing');
+for (const id of ['uploadBtn','themeBtn','helpBtn','settingsBtn','topicsBtn','vocabularyBtn']) {
+  assert.ok(html.includes('id="' + id + '"'), 'Mobile header control ID missing: ' + id);
+}
+assert.ok(phoneCss.includes('grid-template-columns: repeat(6, minmax(0, 1fr))'), 'Phone header must use a bounded six-column grid');
+assert.ok(phoneCss.includes('.hdr #uploadBtn { grid-column: 1; grid-row: 2; }'), 'Upload control must have its own phone grid position');
+assert.ok(phoneCss.includes('.hdr #vocabularyBtn { grid-column: 6; grid-row: 2; }'), 'Vocabulary control must remain reachable on phones');
+assert.ok(phoneCss.includes('overflow-x: clip'), 'Phone page must clip accidental root-level horizontal overflow');
+assert.ok(phoneCss.includes('.topic-book-results { grid-template-columns: minmax(0, 1fr) !important; }'), 'Topic book cards must collapse to a single phone column');
+assert.ok(/\.topic-reading-grid,\s*\.topic-reading-grid\.double/.test(phoneCss), 'Optional parallel reading must remain within the phone viewport');
+assert.ok(phoneCss.includes('max(8px, env(safe-area-inset-top))'), 'Phone header must respect the top safe area');
+
 console.log('Readdy validation passed: ' + scripts.length + ' inline scripts, ' + ids.length + ' unique element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' offline resources.');
