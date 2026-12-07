@@ -65,7 +65,7 @@ async function layout(page, width, state) {
     };
     const header = document.querySelector('.hdr');
     const hero = document.querySelector('.hero');
-    const actions = ['uploadBtn','themeBtn','settingsBtn','topicsBtn','vocabularyBtn','installBtn']
+    const actions = ['uploadBtn','themeBtn','helpBtn','settingsBtn','topicsBtn','vocabularyBtn','installBtn']
       .map(id => document.getElementById(id))
       .filter(el => el && el.getClientRects().length)
       .map(el => ({ id: el.id, ...rect(el) }));
@@ -163,6 +163,12 @@ try {
     await page.locator('.sheet').first().waitFor({ timeout: 5000 });
     await page.waitForTimeout(180);
     const reader = await layout(page, size.width, 'reader');
+
+    if (size.width <= 767 || (size.width <= 960 && size.height <= 500)) {
+      const titleBox = await page.locator('#docTitleInput').boundingBox();
+      assert.ok(titleBox && titleBox.x >= -1 && titleBox.x + titleBox.width <= size.width + 1,
+        'document title field is missing or exceeds phone viewport at ' + size.label + ': ' + JSON.stringify(titleBox));
+    }
     if (size.width <= 767) {
       const wordWidth = await page.locator('.body').first().evaluate(el => ({
         scroll: el.scrollWidth, client: el.clientWidth
