@@ -488,6 +488,368 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   .hero { padding-inline: 12px; }
 }
 
+
+/* Readdy QR — definitive phone layout pass (kept isolated from desktop) */
+@media (max-width: 767px) {
+  :root {
+    --hh: calc(78px + max(8px, env(safe-area-inset-top)) + max(8px, env(safe-area-inset-bottom)));
+    --th: 48px;
+  }
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+  body { min-height: 100dvh; }
+
+  /* The previous one-row header could not fit its controls on narrow screens. */
+  .hdr {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 36px 36px;
+    gap: 6px 5px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    align-items: center;
+    padding-block: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom));
+    padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+  }
+  .hdr > .brand {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    justify-self: start;
+    align-self: center;
+    gap: 7px;
+  }
+  .hdr > .brand img { width: 27px; height: 27px; }
+  .hdr > .brand span {
+    display: inline !important;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 16px;
+  }
+  .hdr #docTitleInput,
+  .hdr > .sp { display: none !important; }
+
+  .hdr > label.pill {
+    grid-column: 4 / 7;
+    grid-row: 1;
+    display: flex;
+    justify-self: end;
+    align-items: center;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 3px 9px;
+  }
+  .hdr > label.pill .ms { display: none; }
+  .hdr > label.pill select {
+    width: 78px;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    padding: 2px 0;
+    font-size: 12px;
+  }
+
+  .hdr > button.btn:not([hidden]),
+  .hdr > button.ibtn:not([hidden]) {
+    display: grid !important;
+    place-items: center;
+    justify-self: center;
+    align-self: center;
+    width: 36px;
+    min-width: 36px;
+    max-width: 100%;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    border-radius: 50%;
+  }
+  .hdr #uploadBtn { grid-column: 1; grid-row: 2; }
+  .hdr #installBtn { grid-column: 2; grid-row: 2; }
+  .hdr #themeBtn { grid-column: 3; grid-row: 2; }
+  .hdr #settingsBtn { grid-column: 4; grid-row: 2; }
+  .hdr #topicsBtn { grid-column: 5; grid-row: 2; }
+  .hdr #vocabularyBtn { grid-column: 6; grid-row: 2; }
+  .hdr #helpBtn { display: none !important; }
+  .hdr #installBtn[hidden] { display: none !important; }
+  .hdr #uploadBtn .lbl,
+  .hdr #installBtn .install-label { display: none !important; }
+  .hdr #badge { top: -2px; right: -3px; }
+
+  /* The toolbar is the only intentionally horizontal-scrolling region. */
+  .tb {
+    position: sticky;
+    top: var(--hh);
+    z-index: 20;
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: var(--th);
+    min-height: var(--th);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    gap: 7px;
+    padding-inline: 9px;
+  }
+  .tb > * { flex: 0 0 auto; }
+  .tb > .sp { display: none; }
+  .tb .btn, .tb .ibtn, .tb .seg button { min-height: 38px; }
+  .tb .pill { min-height: 36px; }
+
+  #empty, #work, .split, .canvas, #pages, .sheet,
+  #panel, .drawer, .modal, .topic-overlay, .topic-shell,
+  .topic-content, .topic-reader, .topic-books, .memory-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #empty {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    width: 100%;
+    padding: 18px 10px calc(22px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    width: 100%;
+    max-width: 640px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+  .hero p { max-width: 100%; }
+  .chips { max-width: 100%; }
+  .row { min-width: 0; max-width: 100%; }
+
+  #work { width: 100%; flex: 1 1 auto; min-height: 0; }
+  .split {
+    display: block;
+    width: 100%;
+    flex: 1 1 auto;
+    overflow-x: clip;
+  }
+  .canvas {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 8px calc(28px + env(safe-area-inset-bottom));
+  }
+  #pages {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+  }
+  .sheet {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(14px, 4.2vw, 22px);
+    border-radius: 13px;
+    overflow-x: clip;
+    overflow-wrap: anywhere;
+    scroll-margin-top: calc(var(--hh) + var(--th) + 10px);
+  }
+  .body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: clamp(16px, 4.3vw, var(--fs));
+    line-height: 1.78;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .body img, .body video, .body canvas, .body svg,
+  .sheet img, .sheet video, .sheet canvas, .sheet svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .body pre, .body table, .sheet pre, .sheet table {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sf { margin-top: 22px; }
+
+  #panel {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: min(72dvh, 680px);
+    border-radius: 20px 20px 0 0;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+  }
+  body.panel-open .canvas {
+    padding-bottom: calc(min(72dvh, 680px) + 28px + env(safe-area-inset-bottom));
+  }
+  .ph { min-height: 48px; padding: 10px 13px; }
+  .pc { padding: 12px; gap: 10px; }
+  .card, .wh, .wr, .wm { min-width: 0; }
+  .wr h2 { font-size: clamp(19px, 5.8vw, 23px); overflow-wrap: anywhere; }
+
+  .drawer {
+    left: 0;
+    right: auto;
+    width: min(92vw, 400px);
+    max-width: 100%;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #vlist { min-width: 0; padding: 10px; }
+  .vitem, .vitem > div:first-child { min-width: 0; }
+  .vw b, .vitem p { overflow-wrap: anywhere; }
+
+  .modal {
+    align-items: flex-end;
+    width: 100%;
+    max-width: 100%;
+    padding: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .mbox, .mbox.w {
+    width: 100%;
+    max-width: 600px;
+    min-width: 0;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top));
+    border-radius: 20px 20px 12px 12px;
+    overflow: auto;
+  }
+  .mh { position: sticky; top: 0; z-index: 2; }
+  .mf { position: sticky; bottom: 0; }
+
+  .topic-overlay {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: max(8px, env(safe-area-inset-top)) 9px max(12px, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .topic-shell {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+    padding: 12px 10px calc(20px + env(safe-area-inset-bottom));
+  }
+  .topic-top, .topic-controls, .topic-grid, .topic-content,
+  .topic-list, .topic-reader, .topic-reading-grid,
+  .topic-reading-pane, .topic-books, .topic-book-search,
+  .topic-book-results, .topic-book {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topic-content { display: flex; flex-direction: column; gap: 10px; }
+  .topic-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 190px;
+    overflow: auto;
+  }
+  .topic-reader { padding: 13px; }
+  .topic-reading-grid,
+  .topic-reading-grid.double {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .topic-reading-pane { overflow-wrap: anywhere; }
+  .topic-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .topic-controls > *,
+  .topic-controls label,
+  .topic-controls select { min-width: 0; max-width: 100%; }
+  .topic-controls label { display: grid; gap: 5px; }
+  .topic-controls select { width: 100%; }
+  .topic-controls #topicDoubleBtn { grid-column: 1 / -1; width: 100%; }
+  .topic-book-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .7fr);
+    gap: 7px;
+  }
+  .topic-book-search input {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+  .topic-book-search select, .topic-book-search button { min-width: 0; width: 100%; }
+  .topic-book-results { grid-template-columns: minmax(0, 1fr) !important; }
+  .topic-book { align-items: flex-start; flex-wrap: wrap; }
+  .topic-book > div { flex: 1 1 100%; min-width: 0; }
+  .topic-book a { margin-inline-start: auto; white-space: normal; }
+
+  .memory-panel { width: 100%; max-width: 640px; }
+  .memory-list { max-height: min(38dvh, 300px); }
+  input, select, textarea { max-width: 100%; min-width: 0; }
+  input:not([type=checkbox]):not([type=radio]), select { min-height: 42px; }
+  textarea { font-size: 16px !important; }
+  button, .btn, .ibtn, select, input, textarea { touch-action: manipulation; }
+  .toast { max-width: calc(100vw - 24px); }
+}
+
+@media (max-width: 380px) {
+  .hdr { gap: 5px 3px; padding-inline: 7px; }
+  .hdr > .brand span { font-size: 15px; }
+  .hdr > label.pill { padding-inline: 6px; }
+  .hdr > label.pill select { width: 72px; }
+  .hdr > button.btn:not([hidden]), .hdr > button.ibtn:not([hidden]) {
+    width: 34px; min-width: 34px; height: 34px; min-height: 34px;
+  }
+  #empty { padding-inline: 8px; }
+  .hero { padding-inline: 12px; }
+  .sheet { padding-inline: 12px; }
+  .topic-shell { padding-inline: 8px; }
+  .topic-grid, .topic-list { grid-template-columns: minmax(0, 1fr); }
+  .topic-controls { grid-template-columns: minmax(0, 1fr); }
+  .topic-controls #topicDoubleBtn { grid-column: auto; }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+  #panel { max-height: 78dvh; }
+  body.panel-open .canvas { padding-bottom: 82dvh; }
+  .modal { align-items: center; }
+  .mbox, .mbox.w { max-height: calc(100dvh - 12px); border-radius: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @media (max-width: 767px) {
+    .hdr, .tb, .hero, .sheet, .topic-shell, .modal, .drawer {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
 </style>
 </head>
 <body>
@@ -503,13 +865,13 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   <div class="sp"></div>
   <label class="pill" title="لغة المستند"><i class="ms hide-sm" style="font-size:16px">language</i>
     <select id="langSel" aria-label="لغة المستند" onchange="setLang(this.value)"><option value="auto">Auto</option><option value="en">English</option><option value="fr">Français</option></select></label>
-  <button class="btn pri" onclick="$('fileInput').click()" aria-label="رفع ملف"><i class="ms">upload_file</i><span class="lbl">رفع ملف</span></button>
+  <button id="uploadBtn" class="btn pri" onclick="$('fileInput').click()" aria-label="رفع ملف"><i class="ms">upload_file</i><span class="lbl">رفع ملف</span></button>
   <button id="installBtn" class="btn" onclick="installApp()" aria-label="تثبيت Readdy" title="تثبيت التطبيق على جهازك" hidden><i class="ms">install_mobile</i><span class="install-label">تثبيت</span></button>
-  <button class="ibtn" onclick="toggleTheme()" aria-label="تبديل الوضع"><i id="themeIcon" class="ms">dark_mode</i></button>
-  <button class="ibtn hide-sm" onclick="openWelcome(true)" aria-label="دليل المنصة"><i class="ms">info</i></button>
-  <button class="ibtn" onclick="show('apiModal',1)" aria-label="إعدادات الترجمة"><i class="ms">tune</i></button>
-  <button class="ibtn" onclick="openTopicLibrary()" aria-label="النصوص الموضوعية" title="النصوص الموضوعية"><i class="ms">auto_stories</i></button>
-  <button class="ibtn" onclick="drawer(1)" aria-label="الكلمات المحفوظة"><i class="ms">bookmarks</i><b id="badge" class="badge" hidden>0</b></button>
+  <button id="themeBtn" class="ibtn" onclick="toggleTheme()" aria-label="تبديل الوضع"><i id="themeIcon" class="ms">dark_mode</i></button>
+  <button id="helpBtn" class="ibtn hide-sm" onclick="openWelcome(true)" aria-label="دليل المنصة"><i class="ms">info</i></button>
+  <button id="settingsBtn" class="ibtn" onclick="show('apiModal',1)" aria-label="إعدادات الترجمة"><i class="ms">tune</i></button>
+  <button id="topicsBtn" class="ibtn" onclick="openTopicLibrary()" aria-label="النصوص الموضوعية" title="النصوص الموضوعية"><i class="ms">auto_stories</i></button>
+  <button id="vocabularyBtn" class="ibtn" onclick="drawer(1)" aria-label="الكلمات المحفوظة"><i class="ms">bookmarks</i><b id="badge" class="badge" hidden>0</b></button>
 </header>
 
 <main id="empty">
