@@ -412,6 +412,82 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   }
 }
 
+
+/* Mobile viewport containment and true centering */
+@media (max-width: 767px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  #empty {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 12px;
+    justify-items: center;
+  }
+  .hero {
+    width: min(100%, 640px);
+    min-width: 0;
+    margin-inline: auto;
+  }
+  .hdr {
+    width: 100%;
+    min-width: 0;
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  .hdr .brand { flex: 0 0 auto; }
+  .hdr .brand span { font-size: 17px; }
+  .hdr .pill { padding-inline: 5px; gap: 2px; }
+  .hdr .pill select { width: 43px; max-width: 43px; font-size: 11px; }
+  .hdr .btn, .hdr .ibtn {
+    min-width: 32px;
+    min-height: 34px;
+    padding-inline: 6px;
+  }
+  .hdr .btn .lbl, .hdr .btn .install-label { display: none; }
+  .hdr .sp { flex: 1 1 0; min-width: 0; }
+  #work, .split, .canvas, #pages, .sheet,
+  #panel, .topic-shell, .topic-content, .topic-reader {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .split { width: 100%; }
+  .canvas { width: 100%; padding-inline: 8px; }
+  #pages { align-items: center; }
+  .sheet {
+    width: 100%;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+  }
+  .body {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .topic-overlay { width: 100%; max-width: 100%; }
+  .topic-shell { width: 100%; margin-inline: auto; }
+  .topic-top, .topic-controls, .topic-reading-grid,
+  .topic-book-search, .topic-book {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .topic-top > * { min-width: 0; }
+  .topic-top p, .topic-reader, .topic-reading-pane,
+  .topic-book small { overflow-wrap: anywhere; }
+}
+@media (max-width: 340px) {
+  .hdr { gap: 2px; padding-inline: 4px; }
+  .hdr .brand span { font-size: 15px; }
+  .hdr .brand img { width: 24px; height: 24px; }
+  .hdr .btn, .hdr .ibtn { min-width: 29px; padding-inline: 4px; }
+  .hdr .pill select { width: 39px; max-width: 39px; }
+  #empty { padding-inline: 8px; }
+  .hero { padding-inline: 12px; }
+}
+
 </style>
 </head>
 <body>
