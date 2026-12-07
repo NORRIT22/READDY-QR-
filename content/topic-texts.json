@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "language": "fr",
   "level": "A1-A2",
   "categories": [
@@ -133,6 +133,74 @@
           ],
           "level": "A2",
           "language": "fr",
+          "translation": ""
+        },
+        {
+          "id": "nature-long-1",
+          "title": "La forêt, un équilibre vivant",
+          "level": "B2",
+          "language": "fr",
+          "text": "Une forêt n’est pas simplement un ensemble d’arbres : c’est un milieu vivant où chaque espèce joue un rôle. Les racines retiennent une partie du sol et facilitent l’infiltration de l’eau, tandis que les feuilles mortes se décomposent et enrichissent la terre. Les insectes pollinisent certaines plantes, les oiseaux dispersent des graines et les champignons participent à la transformation de la matière organique. Cet équilibre reste pourtant fragile. Une route peut fragmenter un habitat, une coupe excessive réduire les abris disponibles et une période de sécheresse modifier la croissance des jeunes arbres. Protéger une forêt exige donc davantage que planter quelques arbres : il faut préserver les sols, limiter les perturbations, surveiller la biodiversité et associer les habitants aux décisions. Lorsqu’une communauté comprend les liens entre les espèces, elle peut mieux défendre ce patrimoine naturel. La forêt nous rappelle enfin que la richesse d’un écosystème dépend de relations souvent invisibles, mais indispensables à sa continuité.",
+          "vocabulary": [
+            [
+              "écosystème",
+              "نظام بيئي"
+            ],
+            [
+              "racine",
+              "جذر"
+            ],
+            [
+              "infiltration",
+              "تسرّب إلى التربة"
+            ],
+            [
+              "décomposer",
+              "يحلّل"
+            ],
+            [
+              "fragmenter",
+              "يُجزّئ"
+            ],
+            [
+              "biodiversité",
+              "تنوع بيولوجي"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "nature-long-2",
+          "title": "A day in a wildlife rescue centre",
+          "level": "B1",
+          "language": "en",
+          "text": "At a wildlife rescue centre, every animal arrives with a different story. Some birds have fallen from their nests, while others have been injured after hitting a window. The first task is to examine each animal carefully and decide what kind of help it needs. Volunteers prepare quiet spaces, clean the enclosures and record changes in behaviour. They do not feed every animal in the same way, because age, species and medical condition all matter. When an animal becomes stronger, the team gradually prepares it for life outside the centre. The final release is often the most emotional moment: the staff must step back and allow the animal to return to its natural environment. Rescue work cannot solve every problem facing wildlife, but it can reduce suffering and teach people to act responsibly. The centre also visits schools to explain why clean habitats, safe roads and respect for wild animals are essential. Protecting nature begins with small decisions made every day.",
+          "vocabulary": [
+            [
+              "wildlife",
+              "الحياة البرية"
+            ],
+            [
+              "enclosure",
+              "حظيرة"
+            ],
+            [
+              "behaviour",
+              "سلوك"
+            ],
+            [
+              "release",
+              "إطلاق"
+            ],
+            [
+              "habitat",
+              "موطن طبيعي"
+            ],
+            [
+              "suffering",
+              "معاناة"
+            ]
+          ],
           "translation": ""
         }
       ]
@@ -277,6 +345,74 @@
           "text": "Adam goes to the park every Saturday morning. He wears a blue shirt and comfortable shoes. First, he walks for five minutes. Then he runs slowly on the path near the trees. His friend joins him and they talk while they run. They stop to drink water and rest on a bench. Adam does not run very fast, but he feels happy and strong. After the lesson, he goes home, takes a shower and eats breakfast. He wants to run a little better every week.",
           "translation": "يذهب آدم إلى الحديقة كل صباح سبت. يرتدي قميصاً أزرق وحذاءً مريحاً. أولاً، يمشي خمس دقائق. ثم يركض ببطء في الطريق القريب من الأشجار. ينضم إليه صديقه ويتحدثان أثناء الركض. يتوقفان لشرب الماء والراحة على مقعد. لا يركض آدم بسرعة كبيرة، لكنه يشعر بالسعادة والقوة. بعد التدريب، يعود إلى المنزل ويستحم ويتناول الفطور. إنه يريد أن يتحسن قليلاً في الركض كل أسبوع.",
           "vocabulary": []
+        },
+        {
+          "id": "sport-long-1",
+          "title": "Construire une pratique sportive durable",
+          "level": "B1",
+          "language": "fr",
+          "text": "Commencer une activité sportive est souvent facile ; la poursuivre pendant plusieurs mois demande davantage d’organisation. Une pratique durable repose d’abord sur des objectifs réalistes. Une personne qui reprend le sport après une longue pause n’a pas besoin de s’entraîner comme un athlète confirmé. Elle peut commencer par des séances courtes, choisir une activité agréable et augmenter progressivement la durée ou l’intensité. Le repos fait également partie de l’entraînement : les muscles et le système nerveux ont besoin de temps pour récupérer. Il est utile de noter quelques indicateurs simples, comme la régularité, la qualité du sommeil et les sensations après l’effort, plutôt que de se concentrer uniquement sur les performances. Enfin, la souplesse du programme évite qu’un imprévu devienne une raison d’abandonner. Si une séance est manquée, il suffit de reprendre au prochain moment disponible. Le meilleur programme n’est pas nécessairement le plus exigeant, mais celui qui peut être suivi sans épuisement et qui s’adapte à la vie réelle.",
+          "vocabulary": [
+            [
+              "durable",
+              "مستدام"
+            ],
+            [
+              "reprendre",
+              "يستأنف"
+            ],
+            [
+              "intensité",
+              "شدة"
+            ],
+            [
+              "récupérer",
+              "يتعافى"
+            ],
+            [
+              "régularité",
+              "انتظام"
+            ],
+            [
+              "épuisement",
+              "إرهاق"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "sport-long-2",
+          "title": "The hidden work behind a team victory",
+          "level": "C1",
+          "language": "en",
+          "text": "A team victory is usually remembered through a final score, a decisive goal or a spectacular performance. Yet the result is often shaped by work that receives little public attention. Players spend hours studying opponents, practising basic movements and learning how to communicate under pressure. Coaches must balance individual ambition with collective responsibility, while medical and support staff monitor recovery and help prevent injuries. Trust is another essential element. A player may need to accept a less visible role because it gives the team greater stability. During difficult moments, successful groups do not simply rely on motivation; they use routines, clear information and shared standards to remain organised. Defeat can also become useful when the team examines its decisions without searching for someone to blame. This process requires honesty, patience and the willingness to change. In that sense, sport offers a practical lesson in cooperation: excellence is rarely the achievement of one person alone, but the outcome of many coordinated contributions.",
+          "vocabulary": [
+            [
+              "decisive",
+              "حاسم"
+            ],
+            [
+              "opponent",
+              "منافس"
+            ],
+            [
+              "collective",
+              "جماعي"
+            ],
+            [
+              "stability",
+              "استقرار"
+            ],
+            [
+              "routine",
+              "روتين"
+            ],
+            [
+              "contribution",
+              "مساهمة"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -410,6 +546,74 @@
           ],
           "level": "A2",
           "language": "fr",
+          "translation": ""
+        },
+        {
+          "id": "art-long-1",
+          "title": "L’art et le regard du spectateur",
+          "level": "C1",
+          "language": "fr",
+          "text": "Une œuvre d’art ne transmet pas toujours un message unique que le spectateur devrait découvrir comme une réponse cachée. Elle ouvre plutôt un espace d’interprétation. Devant un tableau, certains remarquent d’abord les couleurs, d’autres la composition, la matière ou le contexte historique. Ces réactions ne s’excluent pas nécessairement : elles révèlent des expériences et des connaissances différentes. Le musée joue alors un rôle important, non pas en imposant une lecture définitive, mais en donnant des repères qui permettent d’observer plus attentivement. Une notice peut éclairer une technique, une époque ou une intention, tandis que le silence devant l’œuvre laisse place à une réaction personnelle. L’éducation artistique devrait donc apprendre à regarder, à décrire et à argumenter, plutôt qu’à mémoriser une interprétation considérée comme correcte. Cette approche développe également l’écoute : expliquer pourquoi une œuvre nous touche ne signifie pas que les autres doivent ressentir la même chose. L’art devient ainsi un dialogue entre l’objet, son histoire et ceux qui le rencontrent.",
+          "vocabulary": [
+            [
+              "spectateur",
+              "متفرج"
+            ],
+            [
+              "interprétation",
+              "تأويل"
+            ],
+            [
+              "composition",
+              "تكوين فني"
+            ],
+            [
+              "repère",
+              "مرجع"
+            ],
+            [
+              "notice",
+              "بطاقة تعريفية"
+            ],
+            [
+              "argumenter",
+              "يبرّر بالحجج"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "art-long-2",
+          "title": "How a photograph tells a story",
+          "level": "B2",
+          "language": "en",
+          "text": "A photograph may capture a fraction of a second, but the choices behind it can shape a much larger story. The photographer decides where to stand, what to include and what must remain outside the frame. Light changes the atmosphere: a bright morning can suggest openness, while a narrow beam in a dark room may create tension. Distance matters too. A close portrait invites attention to expression, whereas a wide image can show how a person relates to a place. Editing is another stage, and it requires responsibility. Adjusting contrast may clarify details, but changing important elements can mislead the audience. When photographs document public events, accuracy becomes especially important because viewers may treat the image as evidence. Looking carefully at a photograph therefore means asking not only what it shows, but also how it was made and what context is missing. The camera records light; the photographer constructs a point of view.",
+          "vocabulary": [
+            [
+              "frame",
+              "إطار الصورة"
+            ],
+            [
+              "atmosphere",
+              "أجواء"
+            ],
+            [
+              "portrait",
+              "صورة شخصية"
+            ],
+            [
+              "contrast",
+              "تباين"
+            ],
+            [
+              "mislead",
+              "يضلّل"
+            ],
+            [
+              "evidence",
+              "دليل"
+            ]
+          ],
           "translation": ""
         }
       ]
@@ -545,6 +749,74 @@
           "level": "B1",
           "language": "fr",
           "translation": ""
+        },
+        {
+          "id": "literature-long-1",
+          "title": "Pourquoi relire un roman ?",
+          "level": "B2",
+          "language": "fr",
+          "text": "Relire un roman plusieurs années après sa première découverte peut transformer profondément l’expérience de lecture. L’histoire reste parfois la même, mais le lecteur a changé : il possède d’autres connaissances, a traversé de nouvelles situations et comprend différemment les choix des personnages. Un passage autrefois jugé secondaire peut soudain prendre une importance particulière. La relecture permet aussi de remarquer la construction du récit, les indices placés au début et les motifs qui reviennent discrètement. Elle révèle le travail de l’écrivain, qui organise les voix, les silences et les descriptions pour orienter notre attention. Cela ne signifie pas qu’il existe une interprétation définitive. Au contraire, un grand livre peut accueillir plusieurs lectures sans perdre sa cohérence. Tenir un carnet de lecture aide à comparer ses impressions et à formuler des questions plus précises. Relire n’est donc pas répéter une expérience : c’est rencontrer une œuvre avec un regard renouvelé et mesurer, parfois avec surprise, le chemin parcouru par soi-même.",
+          "vocabulary": [
+            [
+              "relecture",
+              "إعادة القراءة"
+            ],
+            [
+              "secondaire",
+              "ثانوي"
+            ],
+            [
+              "indice",
+              "قرينة"
+            ],
+            [
+              "motif",
+              "عنصر متكرر"
+            ],
+            [
+              "cohérence",
+              "انسجام"
+            ],
+            [
+              "renouvelé",
+              "متجدد"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "literature-long-2",
+          "title": "The library as a public space",
+          "level": "B1",
+          "language": "en",
+          "text": "A public library is more than a place where books are stored. It offers a quiet environment for study, access to information and opportunities to meet people with different interests. Students may use computers to prepare assignments, job seekers can learn how to write a CV, and children can discover stories during reading sessions. Many libraries also organise language clubs, exhibitions and workshops. These activities make knowledge more accessible to people who cannot afford private courses or expensive materials. A good library must therefore consider the needs of its community. Opening hours, accessible entrances, helpful staff and a useful collection all influence whether people feel welcome. Digital resources are important, but they should support rather than replace human contact. A librarian can guide a reader towards a reliable source or help someone develop a research question. In a world full of information, the library remains valuable because it combines resources with guidance and a shared space for learning.",
+          "vocabulary": [
+            [
+              "public space",
+              "فضاء عمومي"
+            ],
+            [
+              "job seeker",
+              "باحث عن عمل"
+            ],
+            [
+              "assignment",
+              "واجب"
+            ],
+            [
+              "accessible",
+              "متاح"
+            ],
+            [
+              "collection",
+              "مجموعة"
+            ],
+            [
+              "reliable source",
+              "مصدر موثوق"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -598,6 +870,74 @@
           "text": "Je me lève tôt et je prends mon petit-déjeuner. Ensuite, je prépare mon sac et je vais à l'école. Dans la classe, le professeur écrit la date au tableau. Nous lisons un texte, nous apprenons des mots et nous faisons des exercices. À la pause, je parle avec mes amis dans la cour. Après les cours, je rentre à la maison et je fais mes devoirs. J'aime apprendre de nouvelles choses parce que chaque journée m'aide à mieux comprendre le monde.",
           "translation": "أستيقظ مبكراً وأتناول فطوري. بعد ذلك أجهز حقيبتي وأذهب إلى المدرسة. في القسم يكتب الأستاذ التاريخ على السبورة. نقرأ نصاً ونتعلم كلمات وننجز تمارين. أثناء الاستراحة أتحدث مع أصدقائي في الساحة. وبعد الدروس أعود إلى المنزل وأنجز واجباتي. أحب تعلم أشياء جديدة لأن كل يوم يساعدني على فهم العالم بصورة أفضل.",
           "vocabulary": []
+        },
+        {
+          "id": "education-long-1",
+          "title": "Apprendre à apprendre : une compétence essentielle",
+          "level": "B2",
+          "language": "fr",
+          "text": "L’apprentissage ne consiste pas uniquement à recevoir des informations et à les retenir jusqu’au prochain examen. Il implique de savoir organiser son travail, vérifier sa compréhension et choisir des stratégies adaptées à une tâche. Lorsqu’un étudiant relit plusieurs fois un cours sans se poser de questions, il peut avoir l’impression de maîtriser le contenu alors que ses connaissances restent fragiles. À l’inverse, essayer de reformuler une idée, résoudre un problème sans regarder la correction ou expliquer une notion à quelqu’un oblige le cerveau à retrouver activement l’information. L’espacement des révisions permet ensuite de consolider cette mémoire. Il est également important d’identifier ses erreurs sans les considérer comme une preuve d’incapacité : elles indiquent souvent quelle partie doit être retravaillée. L’enseignant peut accompagner cette démarche en proposant des objectifs clairs, des retours précis et des occasions de réfléchir aux méthodes utilisées. Apprendre à apprendre rend l’élève progressivement plus autonome et lui donne des outils qui restent utiles bien après la fin de sa scolarité.",
+          "vocabulary": [
+            [
+              "maîtriser",
+              "يتقن"
+            ],
+            [
+              "reformuler",
+              "يعيد الصياغة"
+            ],
+            [
+              "espacement",
+              "تباعد زمني"
+            ],
+            [
+              "consolider",
+              "يرسّخ"
+            ],
+            [
+              "autonome",
+              "مستقل"
+            ],
+            [
+              "retour précis",
+              "تغذية راجعة دقيقة"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "education-long-2",
+          "title": "Rethinking the role of the teacher",
+          "level": "C1",
+          "language": "en",
+          "text": "The role of a teacher has expanded considerably as access to information has become easier. Explaining subject knowledge remains important, but students also need support in evaluating sources, asking meaningful questions and applying ideas in unfamiliar situations. A teacher therefore designs conditions in which learning can take place: selecting appropriate materials, identifying misconceptions, setting a purposeful pace and providing feedback that students can use. This does not mean turning every lesson into entertainment. Productive learning often requires sustained attention, intellectual effort and the willingness to revise an initial answer. At the same time, a classroom must be sufficiently inclusive for learners with different backgrounds and levels of confidence to participate. Clear expectations and consistent routines can create that security. Assessment is most useful when it informs the next stage of teaching rather than merely ranking students. Ultimately, effective teaching combines expertise with judgement: the teacher knows the subject, but also observes how particular learners respond and adjusts instruction without lowering meaningful standards.",
+          "vocabulary": [
+            [
+              "evaluate",
+              "يقيّم"
+            ],
+            [
+              "misconception",
+              "تصور خاطئ"
+            ],
+            [
+              "feedback",
+              "تغذية راجعة"
+            ],
+            [
+              "sustained",
+              "متواصل"
+            ],
+            [
+              "inclusive",
+              "دامج"
+            ],
+            [
+              "assessment",
+              "تقييم"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -633,6 +973,74 @@
           "text": "A scientific model is not a miniature copy of reality. It is a selective representation designed to make particular relationships intelligible. By excluding details judged irrelevant to a given question, a model can reveal patterns that would otherwise remain obscured by complexity. Yet the same simplification that makes it useful also establishes its limits. Difficulties arise when a model is applied beyond the conditions for which it was constructed, or when its assumptions are mistaken for facts about the world. Scientific literacy therefore requires not merely understanding models, but asking what they leave out and under which circumstances their conclusions remain valid.",
           "translation": "النموذج العلمي ليس نسخة مصغرة من الواقع، بل تمثيل انتقائي صُمم لتوضيح علاقات معينة. ومن خلال استبعاد التفاصيل التي تعد غير ذات صلة بسؤال محدد، يستطيع النموذج كشف أنماط قد تحجبها التعقيدات. لكن التبسيط الذي يمنحه فائدته يحدد حدوده أيضاً. وتنشأ المشكلات عندما يطبق خارج الظروف التي صمم لها أو عندما تُعامل افتراضاته كأنها حقائق عن العالم. لذلك تتطلب الثقافة العلمية فهم النماذج والسؤال عما تستبعده والظروف التي تظل استنتاجاتها صالحة فيها.",
           "vocabulary": []
+        },
+        {
+          "id": "science-long-1",
+          "title": "La méthode scientifique au quotidien",
+          "level": "B1",
+          "language": "fr",
+          "text": "La méthode scientifique n’appartient pas uniquement aux laboratoires. Elle commence souvent par une question simple : pourquoi une plante pousse-t-elle mieux près d’une fenêtre ? Pour y répondre sérieusement, il faut distinguer une observation d’une explication. On peut formuler une hypothèse, puis imaginer une expérience qui permet de la mettre à l’épreuve. Si l’on change plusieurs facteurs en même temps, il devient difficile de savoir lequel a produit le résultat. Il faut donc contrôler autant que possible les conditions et noter les observations avec précision. Une expérience ne confirme pas automatiquement une idée ; elle peut aussi montrer que l’hypothèse était incomplète. Les résultats doivent être comparés, discutés et, si nécessaire, reproduits par d’autres personnes. Cette démarche demande de la patience, car une conclusion fiable se construit rarement à partir d’un seul essai. Elle apprend surtout à accepter l’incertitude et à modifier son opinion lorsque les preuves l’exigent.",
+          "vocabulary": [
+            [
+              "hypothèse",
+              "فرضية"
+            ],
+            [
+              "observation",
+              "ملاحظة"
+            ],
+            [
+              "mettre à l’épreuve",
+              "يختبر"
+            ],
+            [
+              "facteur",
+              "عامل"
+            ],
+            [
+              "reproduire",
+              "يعيد التجربة"
+            ],
+            [
+              "preuve",
+              "دليل"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "science-long-2",
+          "title": "Why scientific uncertainty matters",
+          "level": "C2",
+          "language": "en",
+          "text": "Public discussions sometimes treat uncertainty as evidence that scientists do not know what they are doing. In research, however, uncertainty is not a defect to be concealed; it is a feature to be measured, described and reduced where possible. A climate model, a medical study or an estimate of biodiversity relies on assumptions and observations that have limits. Responsible researchers explain those limits so that readers can judge how strongly the evidence supports a conclusion. This distinction is crucial: uncertainty about the precise size of an effect does not necessarily mean uncertainty about its direction or existence. Nor does every claim deserve equal weight simply because absolute certainty is unavailable. Evidence accumulates through independent studies, improved instruments, transparent methods and critical review. Scientific confidence becomes stronger when different approaches lead to compatible results. Understanding uncertainty therefore requires more than memorising a number; it means asking what was measured, how the estimate was produced and which alternative explanations remain plausible.",
+          "vocabulary": [
+            [
+              "conceal",
+              "يخفي"
+            ],
+            [
+              "assumption",
+              "افتراض"
+            ],
+            [
+              "biodiversity",
+              "التنوع البيولوجي"
+            ],
+            [
+              "accumulate",
+              "يتراكم"
+            ],
+            [
+              "transparent",
+              "شفاف"
+            ],
+            [
+              "plausible",
+              "معقول"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -668,6 +1076,74 @@
           "text": "La mémoire collective n'est jamais un simple inventaire neutre des événements passés. Elle se construit à travers des commémorations, des programmes scolaires, des monuments, des archives et des récits transmis au sein des familles. Ces formes de transmission sélectionnent certains épisodes, leur donnent une signification et peuvent en reléguer d'autres à la marge. L'historien doit donc distinguer le travail critique sur les traces du passé des usages politiques ou identitaires de la mémoire. Cette distinction ne rend pas la mémoire inutile ; elle permet au contraire de comprendre pourquoi les sociétés se disputent parfois l'interprétation de leur histoire.",
           "translation": "ليست الذاكرة الجماعية سجلاً محايداً للأحداث الماضية؛ فهي تتشكل عبر المناسبات التذكارية والمناهج الدراسية والنصب والأرشيف والروايات العائلية. وتنتقي هذه الوسائط أحداثاً معينة، وتمنحها دلالات، وقد تهمش أحداثاً أخرى. لذلك ينبغي للمؤرخ التمييز بين العمل النقدي على آثار الماضي والاستخدامات السياسية أو الهوياتية للذاكرة. ولا يجعل هذا التمييز الذاكرة عديمة الفائدة، بل يساعد على فهم أسباب اختلاف المجتمعات أحياناً حول تفسير تاريخها.",
           "vocabulary": []
+        },
+        {
+          "id": "history-long-1",
+          "title": "Comprendre une époque à travers ses sources",
+          "level": "B2",
+          "language": "fr",
+          "text": "Étudier une période historique exige de comparer des sources qui ne racontent pas toujours les mêmes événements de la même manière. Une lettre privée peut révéler les inquiétudes d’une personne, tandis qu’un document officiel cherche souvent à justifier une décision. Une photographie montre un instant, mais ne fournit pas nécessairement toutes les informations sur ce qui s’est passé avant ou après. L’historien examine donc l’origine du document, son auteur, sa date, son destinataire et les circonstances de sa production. Il cherche également à savoir ce qui manque : quelles voix n’ont pas été conservées, quels groupes sont peu représentés et quels intérêts ont pu influencer le récit ? Cette méthode ne consiste pas à rejeter toutes les sources comme subjectives. Elle permet plutôt de les utiliser avec prudence et de confronter leurs informations. L’histoire devient alors une enquête argumentée, fondée sur des traces, des comparaisons et la reconnaissance des limites de notre connaissance.",
+          "vocabulary": [
+            [
+              "source",
+              "مصدر تاريخي"
+            ],
+            [
+              "destinataire",
+              "مُرسَل إليه"
+            ],
+            [
+              "circonstance",
+              "ظرف"
+            ],
+            [
+              "confronter",
+              "يقارن"
+            ],
+            [
+              "trace",
+              "أثر"
+            ],
+            [
+              "subjectif",
+              "ذاتي"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "history-long-2",
+          "title": "How cities preserve their memory",
+          "level": "B1",
+          "language": "en",
+          "text": "A city carries its history in buildings, street names, public squares and everyday traditions. An old railway station may remind residents of a period when industry connected the town to distant markets. A market can preserve ways of speaking, cooking and trading that have changed elsewhere. Yet urban memory is not automatic. Buildings may disappear, neighbourhoods can be redesigned and historical objects may be moved into museums. Preservation therefore involves choices about what a community considers valuable. Some projects restore monuments, while others collect oral histories from people whose experiences were rarely written down. These memories can reveal how ordinary families lived through major events. At the same time, preserving the past should not prevent a city from meeting present needs. Safe housing, transport and public services remain essential. The challenge is to develop a city without erasing the evidence of the lives that shaped it. When residents take part in these decisions, heritage becomes a shared responsibility rather than a decorative attraction.",
+          "vocabulary": [
+            [
+              "railway station",
+              "محطة قطار"
+            ],
+            [
+              "resident",
+              "مقيم"
+            ],
+            [
+              "preservation",
+              "حفظ"
+            ],
+            [
+              "oral history",
+              "تاريخ شفهي"
+            ],
+            [
+              "heritage",
+              "تراث"
+            ],
+            [
+              "erase",
+              "يمحو"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -703,6 +1179,74 @@
           "text": "Digital infrastructure is often presented as an invisible layer of convenience, yet it embodies choices about ownership, access and power. The architecture of a platform determines which interactions are possible, which data are collected and whose interests are prioritised. As essential services migrate online, exclusion may arise not only from the absence of connectivity but also from inaccessible design, opaque procedures or dependence on a small number of providers. A democratic approach to technology must therefore address governance and accountability alongside innovation, treating infrastructure as a matter of public consequence rather than a neutral technical substrate.",
           "translation": "غالباً ما تُعرض البنية التحتية الرقمية كطبقة غير مرئية من التيسير، لكنها تجسد اختيارات تتعلق بالملكية والوصول والسلطة. فهندسة المنصة تحدد التفاعلات الممكنة والبيانات المجمعة والمصالح ذات الأولوية. ومع انتقال الخدمات الأساسية إلى الإنترنت، قد ينشأ الإقصاء لا بسبب غياب الاتصال فحسب، بل أيضاً بسبب التصميم غير الميسر أو الإجراءات الغامضة أو الاعتماد على عدد محدود من المزودين. لذلك ينبغي للمقاربة الديمقراطية للتكنولوجيا أن تعالج الحوكمة والمساءلة إلى جانب الابتكار، وأن تنظر إلى البنية التحتية باعتبارها شأناً عاماً لا مجرد أساس تقني محايد.",
           "vocabulary": []
+        },
+        {
+          "id": "technology-long-1",
+          "title": "L’intelligence artificielle et le jugement humain",
+          "level": "C1",
+          "language": "fr",
+          "text": "Les systèmes d’intelligence artificielle peuvent analyser de grandes quantités de données, repérer des régularités et produire des réponses en quelques secondes. Ces capacités sont utiles dans de nombreux domaines, mais elles ne suppriment pas la nécessité du jugement humain. Un résultat peut sembler convaincant tout en reposant sur des données incomplètes, des hypothèses discutables ou des associations statistiques qui ne correspondent pas à une relation de cause à effet. Il faut donc examiner la provenance des informations, vérifier les résultats importants et comprendre les limites de l’outil utilisé. La question de la responsabilité est tout aussi centrale : lorsqu’une décision automatisée affecte l’accès à un emploi, à un service ou à un crédit, les personnes concernées doivent pouvoir comprendre et contester cette décision. Une utilisation responsable de l’IA suppose ainsi de la transparence, une protection des données et un contrôle adapté aux risques. La technologie peut assister la réflexion, mais elle ne doit pas devenir une excuse pour abandonner toute responsabilité.",
+          "vocabulary": [
+            [
+              "régularité",
+              "انتظام"
+            ],
+            [
+              "convaincant",
+              "مقنع"
+            ],
+            [
+              "provenance",
+              "مصدر المنشأ"
+            ],
+            [
+              "cause à effet",
+              "سبب ونتيجة"
+            ],
+            [
+              "contester",
+              "يطعن في"
+            ],
+            [
+              "transparence",
+              "شفافية"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "technology-long-2",
+          "title": "Designing technology for everyone",
+          "level": "B2",
+          "language": "en",
+          "text": "A digital product may look modern and still be difficult for many people to use. Small text, confusing navigation, low colour contrast or buttons that are hard to reach can create barriers that are invisible to the design team. Accessibility begins by recognising that users have different abilities, devices, languages and environments. A person may be using a phone in bright sunlight, navigating with a keyboard or relying on a screen reader. Good design considers these situations from the beginning instead of treating them as rare exceptions. Testing with real users is essential because assumptions made in an office do not always match everyday experience. Clear labels, predictable layouts and meaningful feedback help everyone, not only people with disabilities. Performance matters as well: a page that loads slowly on a weak connection can exclude users even if its visual design is excellent. Inclusive technology is therefore not an optional decoration. It is a measure of whether a product genuinely serves the people it claims to support.",
+          "vocabulary": [
+            [
+              "barrier",
+              "عائق"
+            ],
+            [
+              "accessibility",
+              "إمكانية الوصول"
+            ],
+            [
+              "screen reader",
+              "قارئ الشاشة"
+            ],
+            [
+              "assumption",
+              "افتراض"
+            ],
+            [
+              "predictable",
+              "متوقع"
+            ],
+            [
+              "inclusive",
+              "شامل"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -738,6 +1282,74 @@
           "text": "La culture se transmet par la langue, les pratiques, les œuvres et les institutions, mais cette transmission n'implique jamais une répétition parfaitement identique. Chaque génération hérite de références qu'elle réinterprète à partir de ses propres expériences. Les échanges migratoires, les médias et les technologies accélèrent parfois ces transformations, sans pour autant effacer automatiquement les traditions locales. Il est donc réducteur d'opposer une culture authentique, supposée immobile, à une modernité nécessairement extérieure. Les cultures vivent précisément de négociations entre continuité, emprunt et invention.",
           "translation": "تنتقل الثقافة عبر اللغة والممارسات والأعمال والمؤسسات، لكن هذا الانتقال لا يعني تكراراً مطابقاً تماماً. فكل جيل يرث مرجعيات يعيد تفسيرها انطلاقاً من تجاربه الخاصة. وقد تسرّع الهجرة والإعلام والتكنولوجيا هذه التحولات، دون أن تمحو التقاليد المحلية تلقائياً. لذلك من الاختزال وضع ثقافة أصيلة مفترضة الثبات في مواجهة حداثة يُزعم أنها خارجية بالضرورة. فالثقافات تعيش تحديداً من التفاوض بين الاستمرارية والاقتباس والابتكار.",
           "vocabulary": []
+        },
+        {
+          "id": "society-long-1",
+          "title": "Le dialogue entre les générations",
+          "level": "B2",
+          "language": "fr",
+          "text": "Les différences entre générations sont souvent présentées comme une opposition entre des personnes qui ne se comprennent plus. Pourtant, le dialogue devient possible lorsque chacun accepte de décrire son expérience sans la transformer en règle universelle. Les personnes âgées peuvent transmettre des souvenirs, des savoir-faire et une connaissance des changements sociaux. Les plus jeunes apportent parfois d’autres habitudes numériques, de nouvelles références culturelles et des questions qui remettent en cause certaines pratiques. Aucun groupe ne possède à lui seul toute la vérité sur la société. Les échanges familiaux, les projets associatifs et les activités culturelles peuvent créer des occasions de coopération. Il faut cependant éviter de réduire les individus à leur âge : les parcours, les ressources et les opinions varient considérablement au sein d’une même génération. Écouter réellement signifie poser des questions, vérifier ce que l’on a compris et accepter qu’un désaccord puisse demeurer. Le respect ne demande pas une adhésion totale, mais la reconnaissance de la dignité et de l’expérience de l’autre.",
+          "vocabulary": [
+            [
+              "génération",
+              "جيل"
+            ],
+            [
+              "savoir-faire",
+              "مهارة عملية"
+            ],
+            [
+              "remettre en cause",
+              "يشكك في"
+            ],
+            [
+              "parcours",
+              "مسار"
+            ],
+            [
+              "adhésion",
+              "موافقة"
+            ],
+            [
+              "dignité",
+              "كرامة"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "society-long-2",
+          "title": "Community volunteering and social trust",
+          "level": "B1",
+          "language": "en",
+          "text": "Volunteering can strengthen a community because it brings people together around a shared task. Some volunteers help children with homework, others organise local clean-up days or visit people who feel isolated. These activities may appear small, but they create regular contact between neighbours who might otherwise remain strangers. Trust grows when people keep their promises, communicate clearly and see that their contribution makes a difference. Good volunteer projects also need organisation. Roles should be explained, safety should be considered and people should not be expected to replace essential professional services without support. It is important to listen to the community before deciding what help is needed. A project designed from outside may solve the wrong problem or disappear when its organisers leave. Sustainable volunteering respects local knowledge and shares responsibility. It can also help volunteers develop practical skills, confidence and a stronger understanding of social challenges. The value of volunteering lies not only in the service provided, but also in the relationships built along the way.",
+          "vocabulary": [
+            [
+              "volunteering",
+              "تطوع"
+            ],
+            [
+              "isolated",
+              "معزول"
+            ],
+            [
+              "contribution",
+              "مساهمة"
+            ],
+            [
+              "sustainable",
+              "مستدام"
+            ],
+            [
+              "local knowledge",
+              "معرفة محلية"
+            ],
+            [
+              "relationship",
+              "علاقة"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -773,6 +1385,74 @@
           "text": "Human memory does not preserve experience like a camera stores an image. Remembering involves reconstruction: present questions, later information and emotional states can influence what a person recalls. This does not make memory useless, but it means that confidence and accuracy are not always identical. In learning, repeated retrieval and meaningful connections generally support more durable knowledge than passive rereading alone. Understanding memory as an active process can therefore improve both study methods and the way people evaluate personal and collective recollections.",
           "translation": "لا تحفظ الذاكرة البشرية التجربة كما تخزن الكاميرا صورة. فالتذكر عملية إعادة بناء تتأثر بالأسئلة الراهنة والمعلومات اللاحقة والحالات العاطفية. ولا يجعل ذلك الذاكرة عديمة الفائدة، لكنه يعني أن الثقة والدقة ليستا متطابقتين دائماً. وفي التعلم، يدعم الاسترجاع المتكرر والروابط ذات المعنى المعرفة الأكثر دواماً عادةً بدرجة أكبر من إعادة القراءة السلبية وحدها. ويمكن لفهم الذاكرة كعملية نشطة أن يحسن أساليب الدراسة وطريقة تقييم الذكريات الفردية والجماعية.",
           "vocabulary": []
+        },
+        {
+          "id": "psychology-long-1",
+          "title": "La mémoire : pourquoi oublier est normal",
+          "level": "C1",
+          "language": "fr",
+          "text": "On imagine parfois que la mémoire fonctionne comme un enregistrement fidèle de tout ce que nous avons vécu. En réalité, elle est sélective et reconstructive. Nous retenons plus facilement certaines informations parce qu’elles sont liées à une émotion, à un objectif ou à des connaissances déjà présentes. D’autres détails s’affaiblissent avec le temps, surtout lorsqu’ils ne sont jamais réutilisés. L’oubli n’est donc pas nécessairement un échec : il permet aussi de limiter la quantité d’informations disponibles et de privilégier ce qui semble utile. Lorsqu’un souvenir revient, il peut être influencé par le contexte actuel, par des récits entendus ensuite ou par des attentes personnelles. C’est pourquoi deux témoins sincères peuvent décrire différemment une même scène. Pour apprendre durablement, il est utile de retrouver activement une information, de l’espacer dans le temps et de la relier à des exemples. Comprendre la mémoire aide ainsi à étudier plus efficacement, mais aussi à rester prudent face à la certitude de ses propres souvenirs.",
+          "vocabulary": [
+            [
+              "sélectif",
+              "انتقائي"
+            ],
+            [
+              "reconstructif",
+              "إعادة بنائه"
+            ],
+            [
+              "s’affaiblir",
+              "يضعف"
+            ],
+            [
+              "témoin",
+              "شاهد"
+            ],
+            [
+              "retrouver activement",
+              "يسترجع بنشاط"
+            ],
+            [
+              "certitude",
+              "يقين"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "psychology-long-2",
+          "title": "The difference between confidence and competence",
+          "level": "B2",
+          "language": "en",
+          "text": "Confidence and competence are related, but they are not the same thing. Confidence describes how strongly a person believes they can perform a task, while competence refers to the knowledge and skills needed to perform it effectively. Someone may feel confident because a task is familiar, even if their understanding is incomplete. Another person may have strong skills but hesitate because they are afraid of making a mistake. Useful feedback can help bring these two dimensions closer together. Instead of offering general praise, a teacher or manager can identify what was done well, explain what needs improvement and suggest a realistic next step. Practice also matters: repeated experience gives people evidence about their abilities and helps them recognise the limits of what they know. Healthy confidence does not mean believing that failure is impossible. It means being willing to attempt a challenge, respond to information and improve after setbacks. In this way, confidence becomes grounded in experience rather than appearance.",
+          "vocabulary": [
+            [
+              "competence",
+              "كفاءة"
+            ],
+            [
+              "familiar",
+              "مألوف"
+            ],
+            [
+              "hesitate",
+              "يتردد"
+            ],
+            [
+              "feedback",
+              "تغذية راجعة"
+            ],
+            [
+              "setback",
+              "انتكاسة"
+            ],
+            [
+              "grounded",
+              "مبني على أساس"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -808,6 +1488,74 @@
           "text": "Le changement climatique ne se manifeste pas de manière uniforme : ses effets dépendent des régions, des infrastructures et des capacités d'adaptation. Les politiques publiques doivent donc articuler la réduction des émissions avec la préparation aux risques déjà présents. Cette transition soulève également des questions de justice, car les populations qui ont le moins contribué au problème peuvent être parmi les plus exposées à ses conséquences. Une réponse durable exige des décisions scientifiques, économiques et sociales coordonnées, ainsi qu'une participation réelle des communautés concernées.",
           "translation": "لا يظهر تغير المناخ بصورة موحدة؛ إذ تعتمد آثاره على المناطق والبنى التحتية وقدرات التكيف. لذلك ينبغي للسياسات العامة أن تجمع بين خفض الانبعاثات والاستعداد للمخاطر القائمة بالفعل. وتثير هذه المرحلة الانتقالية أيضاً أسئلة تتعلق بالعدالة، لأن السكان الأقل إسهاماً في المشكلة قد يكونون من أكثر الفئات تعرضاً لعواقبها. وتتطلب الاستجابة المستدامة قرارات علمية واقتصادية واجتماعية منسقة، إلى جانب مشاركة فعلية للمجتمعات المعنية.",
           "vocabulary": []
+        },
+        {
+          "id": "environment-long-1",
+          "title": "La ville face aux fortes chaleurs",
+          "level": "B2",
+          "language": "fr",
+          "text": "Les vagues de chaleur représentent un défi particulier dans les villes, où le béton, l’asphalte et la circulation peuvent accentuer les températures. Les quartiers qui possèdent peu d’arbres et d’espaces ombragés deviennent souvent plus difficiles à vivre, notamment pour les personnes âgées, les enfants et les travailleurs qui passent du temps dehors. Les réponses doivent combiner plusieurs mesures. Planter des arbres adaptés au climat local peut offrir de l’ombre, mais ces plantations nécessitent de l’eau et un entretien régulier. Les bâtiments peuvent être mieux isolés, les toitures réfléchissantes limiter l’absorption de chaleur et les espaces publics aménagés pour permettre le repos. Les autorités doivent également communiquer clairement sur les risques et prévoir des lieux frais accessibles. Une politique efficace ne peut pas se limiter au centre-ville : les quartiers les moins équipés ont souvent besoin d’investissements prioritaires. Adapter la ville aux fortes chaleurs relève donc à la fois de l’urbanisme, de la santé publique et de la justice sociale.",
+          "vocabulary": [
+            [
+              "vague de chaleur",
+              "موجة حر"
+            ],
+            [
+              "asphalte",
+              "إسفلت"
+            ],
+            [
+              "ombragé",
+              "مظلل"
+            ],
+            [
+              "isoler",
+              "يعزل"
+            ],
+            [
+              "toiture",
+              "سطح المبنى"
+            ],
+            [
+              "justice sociale",
+              "عدالة اجتماعية"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "environment-long-2",
+          "title": "What happens to waste after collection?",
+          "level": "B1",
+          "language": "en",
+          "text": "When a rubbish truck collects household waste, the material does not simply disappear. Depending on the local system, it may be taken to a sorting facility, a recycling plant, a composting site or a landfill. At a sorting centre, workers and machines separate materials such as paper, metal, glass and certain plastics. The quality of recycling depends partly on how clean and correctly sorted the items are. Food left inside packaging can contaminate other materials and make processing more difficult. Organic waste can sometimes be composted and turned into a useful soil product, while some materials cannot be recycled economically with existing technology. This is why reducing unnecessary packaging and reusing objects are often better than relying on recycling alone. People also need clear local instructions because collection rules differ from one place to another. Understanding the journey of waste helps households see that responsible disposal is a shared system, not a single action at the rubbish bin.",
+          "vocabulary": [
+            [
+              "sorting facility",
+              "مركز فرز"
+            ],
+            [
+              "landfill",
+              "مكب نفايات"
+            ],
+            [
+              "contaminate",
+              "يلوّث"
+            ],
+            [
+              "organic waste",
+              "نفايات عضوية"
+            ],
+            [
+              "packaging",
+              "تغليف"
+            ],
+            [
+              "disposal",
+              "تخلّص من النفايات"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -843,6 +1591,74 @@
           "text": "Dans les sociétés traversées par une circulation accélérée de discours, la question de la vérité ne peut être réduite à une opposition entre certitude individuelle et relativisme généralisé. Juger exige de hiérarchiser les preuves, d'expliciter les critères retenus et de demeurer attentif à la possibilité de révision. La prudence intellectuelle n'est pas une hésitation permanente : elle consiste à proportionner le degré d'adhésion à la solidité des raisons disponibles. Elle engage ainsi une responsabilité envers autrui, puisque nos affirmations participent à la construction d'un espace commun de discussion.",
           "translation": "في المجتمعات التي تتسارع فيها حركة الخطابات، لا يمكن اختزال مسألة الحقيقة في تعارض بين اليقين الفردي والنسبية الشاملة. فإصدار الحكم يتطلب ترتيب الأدلة بحسب قوتها، وتوضيح المعايير المعتمدة، والانتباه إلى إمكانية المراجعة. ولا يعني الحذر الفكري التردد الدائم، بل مواءمة درجة الاقتناع مع متانة الأسباب المتاحة. وهو ينطوي بذلك على مسؤولية تجاه الآخرين، لأن تأكيداتنا تسهم في بناء فضاء مشترك للنقاش.",
           "vocabulary": []
+        },
+        {
+          "id": "philosophy-long-1",
+          "title": "La liberté et la responsabilité",
+          "level": "C2",
+          "language": "fr",
+          "text": "La liberté est parfois comprise comme la simple absence d’obstacles : être libre signifierait pouvoir agir sans intervention extérieure. Cette définition reste pourtant insuffisante, car nos choix s’inscrivent dans un monde partagé avec d’autres personnes. Une décision peut accroître notre autonomie tout en limitant celle d’autrui. La réflexion philosophique invite donc à distinguer la possibilité d’agir, la capacité réelle de choisir et la responsabilité qui accompagne les conséquences de nos actes. Nos préférences elles-mêmes ne naissent pas dans le vide : elles sont influencées par l’éducation, les institutions, les conditions matérielles et les représentations collectives. Reconnaître ces influences ne revient pas à nier toute liberté, mais à comprendre les conditions qui la rendent possible ou la restreignent. Une société libre doit ainsi protéger les droits individuels tout en organisant des règles justifiables à ceux qui y sont soumis. La liberté n’est pas seulement un pouvoir personnel ; elle implique une réflexion sur la coexistence et sur les limites que nous acceptons de nous imposer mutuellement.",
+          "vocabulary": [
+            [
+              "obstacle",
+              "عائق"
+            ],
+            [
+              "autrui",
+              "الآخر"
+            ],
+            [
+              "autonomie",
+              "استقلالية"
+            ],
+            [
+              "conséquence",
+              "نتيجة"
+            ],
+            [
+              "représentation",
+              "تصور"
+            ],
+            [
+              "coexistence",
+              "تعايش"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "philosophy-long-2",
+          "title": "Can doubt be a form of wisdom?",
+          "level": "C1",
+          "language": "en",
+          "text": "Doubt is often treated as the opposite of knowledge, as though a thoughtful person should always speak with certainty. Yet intellectual doubt can protect us from accepting claims too quickly. It encourages us to ask what supports an argument, whether the evidence is sufficient and which assumptions have been left unexplored. This attitude is not the same as refusing to believe anything. Endless hesitation can prevent action just as surely as blind certainty can produce mistakes. The challenge is to calibrate confidence to the strength of the available reasons. In everyday life, this may mean changing an opinion when new information appears, distinguishing a fact from an interpretation or admitting that a question remains unresolved. Such honesty can be uncomfortable because people often associate certainty with authority. Nevertheless, a willingness to revise one's position is a sign of intellectual responsibility. Doubt becomes wise when it leads to better questions and more careful decisions, not when it becomes an excuse to avoid judgement altogether.",
+          "vocabulary": [
+            [
+              "claim",
+              "ادعاء"
+            ],
+            [
+              "assumption",
+              "افتراض"
+            ],
+            [
+              "sufficient",
+              "كافٍ"
+            ],
+            [
+              "hesitation",
+              "تردد"
+            ],
+            [
+              "calibrate",
+              "يضبط"
+            ],
+            [
+              "revise",
+              "يراجع"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -878,6 +1694,74 @@
           "text": "Economic opportunity is not distributed evenly within a city. Access to employment, education, healthcare and transport often depends on where people live and how easily they can move across urban space. These patterns are shaped by historical investment, housing policy and the location of public services. Understanding urban inequality therefore requires looking beyond neighbourhood reputations and examining the systems that connect or separate them. Planning can reduce these gaps when it treats mobility and access as central elements of social inclusion.",
           "translation": "لا تتوزع الفرص الاقتصادية بالتساوي داخل المدينة. فكثيراً ما يعتمد الوصول إلى العمل والتعليم والرعاية الصحية والنقل على مكان سكن الناس ومدى سهولة تنقلهم عبر المجال الحضري. وتتأثر هذه الأنماط بالاستثمارات التاريخية وسياسات السكن ومواقع الخدمات العامة. لذلك يتطلب فهم التفاوت الحضري تجاوز السمعة المرتبطة بالأحياء وفحص الأنظمة التي تربط بينها أو تفصلها. ويمكن للتخطيط أن يقلص هذه الفجوات عندما يجعل التنقل وإمكانية الوصول عنصرين أساسيين للإدماج الاجتماعي.",
           "vocabulary": []
+        },
+        {
+          "id": "geography-long-1",
+          "title": "Le tourisme et la vie des habitants",
+          "level": "B2",
+          "language": "fr",
+          "text": "Le tourisme peut créer des emplois, soutenir les commerces et financer la restauration du patrimoine. Dans certaines régions, il permet aussi de maintenir des activités artisanales qui auraient autrement disparu. Cependant, une fréquentation trop importante peut augmenter le prix des logements, exercer une pression sur les ressources en eau et transformer les quartiers en espaces destinés presque exclusivement aux visiteurs. Les habitants risquent alors de perdre l’accès à certains lieux ou de ne plus reconnaître leur environnement quotidien. Un tourisme mieux organisé cherche à répartir les visites dans le temps et dans l’espace, à encourager les transports moins polluants et à associer les communautés locales aux décisions. Les voyageurs ont également un rôle à jouer : respecter les règles, soutenir les entreprises locales et s’informer sur les coutumes avant leur arrivée. Il ne s’agit pas d’opposer visiteurs et résidents, mais de construire un équilibre dans lequel l’activité économique améliore réellement la qualité de vie du territoire.",
+          "vocabulary": [
+            [
+              "fréquentation",
+              "affluence"
+            ],
+            [
+              "artisanat",
+              "حرف يدوية"
+            ],
+            [
+              "pression",
+              "ضغط"
+            ],
+            [
+              "ressource",
+              "مورد"
+            ],
+            [
+              "résident",
+              "ساكن"
+            ],
+            [
+              "territoire",
+              "إقليم"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "geography-long-2",
+          "title": "Reading a landscape",
+          "level": "B1",
+          "language": "en",
+          "text": "A landscape can tell us a great deal about the relationship between people and their environment. A valley with terraced fields may show how farmers adapted cultivation to steep slopes. A coastal town with a large harbour may reveal the importance of fishing or trade. Roads, bridges and railway lines indicate how communities connect with one another, while the location of factories can reflect access to energy and transport. Natural features matter too: rivers influence settlement patterns, mountains can create barriers and fertile plains often attract agriculture. However, a landscape is never fixed. Climate, technology, migration and economic change continually reshape it. Geographers study maps, photographs, statistics and local observations to understand these processes. Comparing an old map with a recent one can reveal where a city has expanded or where farmland has disappeared. Learning to read landscapes helps us understand not only what a place looks like, but why it has developed in a particular way.",
+          "vocabulary": [
+            [
+              "landscape",
+              "منظر طبيعي"
+            ],
+            [
+              "valley",
+              "وادٍ"
+            ],
+            [
+              "terraced field",
+              "حقل مدرّج"
+            ],
+            [
+              "harbour",
+              "ميناء"
+            ],
+            [
+              "settlement",
+              "تجمع سكاني"
+            ],
+            [
+              "expand",
+              "يتوسع"
+            ]
+          ],
+          "translation": ""
         }
       ]
     },
@@ -913,6 +1797,74 @@
           "text": "La productivité est souvent mesurée par le volume de biens ou de services produits pendant une période donnée. Cet indicateur est utile, mais il ne suffit pas à décrire la qualité du travail ni ses effets sur les personnes. Une organisation peut accroître sa production tout en augmentant la fatigue, l'instabilité ou les inégalités. Une analyse plus complète examine donc les conditions de travail, la formation, l'autonomie et la répartition des gains de productivité. La performance économique ne devrait pas être dissociée de sa dimension humaine.",
           "translation": "غالباً ما تقاس الإنتاجية بحجم السلع أو الخدمات المنتجة خلال فترة معينة. وهذا المؤشر مفيد، لكنه لا يكفي لوصف جودة العمل أو آثاره على الأفراد. فقد تزيد مؤسسة إنتاجها مع زيادة الإرهاق أو عدم الاستقرار أو التفاوت. لذلك يفحص التحليل الأكثر شمولاً ظروف العمل والتكوين والاستقلالية وتوزيع مكاسب الإنتاجية. ولا ينبغي فصل الأداء الاقتصادي عن بعده الإنساني.",
           "vocabulary": []
+        },
+        {
+          "id": "economics-long-1",
+          "title": "Comprendre un budget personnel",
+          "level": "A2",
+          "language": "fr",
+          "text": "Gérer un budget personnel consiste à organiser l’argent que l’on reçoit et celui que l’on dépense. La première étape est de noter les revenus : salaire, bourse ou autre aide régulière. Ensuite, il faut distinguer les dépenses fixes, comme le loyer et les factures, des dépenses variables, comme les repas à l’extérieur ou les achats occasionnels. Cette distinction aide à voir où va l’argent chaque mois. Il est utile de prévoir une petite somme pour les imprévus, même si le montant est modeste. Avant un achat important, on peut comparer les prix, vérifier la qualité et se demander si l’objet est vraiment nécessaire. Un budget n’a pas pour objectif d’interdire tous les plaisirs. Il sert plutôt à faire des choix conscients et à éviter les dépenses qui créent des difficultés plus tard. En suivant régulièrement ses dépenses, chacun peut mieux comprendre ses habitudes et préparer ses projets.",
+          "vocabulary": [
+            [
+              "budget",
+              "ميزانية"
+            ],
+            [
+              "revenu",
+              "دخل"
+            ],
+            [
+              "dépense fixe",
+              "نفقة ثابتة"
+            ],
+            [
+              "facture",
+              "فاتورة"
+            ],
+            [
+              "imprévu",
+              "طارئ"
+            ],
+            [
+              "habitude",
+              "عادة"
+            ]
+          ],
+          "translation": ""
+        },
+        {
+          "id": "economics-long-2",
+          "title": "Remote work: freedom and new responsibilities",
+          "level": "C1",
+          "language": "en",
+          "text": "Remote work is often described as a straightforward improvement because it removes the daily commute and gives employees greater control over their schedules. For many people, these benefits are real. They may save time, organise focused work more easily and live farther from expensive city centres. However, working outside an office also changes how teams communicate and how professional boundaries are maintained. Messages can arrive at any hour, informal conversations become less frequent and new employees may find it harder to learn through observation. Managers must therefore judge performance by clear outcomes rather than by constant online visibility. Employees, in turn, need routines that protect concentration and personal time. Remote work is not equally suitable for every occupation or household: reliable internet, a quiet space and appropriate equipment are not universally available. Its success depends less on location alone than on thoughtful management, fair expectations and deliberate opportunities for collaboration.",
+          "vocabulary": [
+            [
+              "commute",
+              "تنقل يومي"
+            ],
+            [
+              "schedule",
+              "جدول"
+            ],
+            [
+              "boundary",
+              "حد فاصل"
+            ],
+            [
+              "visibility",
+              "ظهور"
+            ],
+            [
+              "outcome",
+              "نتيجة"
+            ],
+            [
+              "collaboration",
+              "تعاون"
+            ]
+          ],
+          "translation": ""
         }
       ]
     }
@@ -929,5 +1881,6 @@
     "fr",
     "en"
   ],
-  "updatedAt": "2026-12-06"
+  "updatedAt": "2026-12-06",
+  "description": "Expanded multilingual graded reading catalogue. Includes original short readings and new extended articles across A1-C2."
 }
