@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 4,
   "language": "fr",
   "level": "A1-A2",
   "categories": [
@@ -140,7 +140,7 @@
           "title": "La forêt, un équilibre vivant",
           "level": "B2",
           "language": "fr",
-          "text": "Une forêt n’est pas simplement un ensemble d’arbres : c’est un milieu vivant où chaque espèce joue un rôle. Les racines retiennent une partie du sol et facilitent l’infiltration de l’eau, tandis que les feuilles mortes se décomposent et enrichissent la terre. Les insectes pollinisent certaines plantes, les oiseaux dispersent des graines et les champignons participent à la transformation de la matière organique. Cet équilibre reste pourtant fragile. Une route peut fragmenter un habitat, une coupe excessive réduire les abris disponibles et une période de sécheresse modifier la croissance des jeunes arbres. Protéger une forêt exige donc davantage que planter quelques arbres : il faut préserver les sols, limiter les perturbations, surveiller la biodiversité et associer les habitants aux décisions. Lorsqu’une communauté comprend les liens entre les espèces, elle peut mieux défendre ce patrimoine naturel. La forêt nous rappelle enfin que la richesse d’un écosystème dépend de relations souvent invisibles, mais indispensables à sa continuité.",
+          "text": "Une forêt fonctionne comme un réseau plutôt que comme une simple collection d’arbres. Sous la surface, les racines stabilisent le sol et absorbent l’eau ; à la surface, les feuilles captent la lumière et nourrissent les organismes qui vivent dans le sous-bois. Les insectes pollinisent les fleurs, les oiseaux transportent des graines et les champignons décomposent le bois mort. Chaque élément contribue ainsi à des processus dont dépend l’ensemble de l’écosystème.\n\nCette interdépendance explique pourquoi une forêt peut sembler intacte tout en étant profondément fragilisée. Une route qui la traverse sépare les populations animales ; une monoculture remplace des habitats variés par un milieu uniforme ; une sécheresse prolongée ralentit la régénération des arbres. Planter rapidement des milliers de jeunes plants ne suffit donc pas toujours à restaurer un milieu détruit. Il faut aussi protéger les sols, conserver les espèces locales et laisser le temps aux relations écologiques de se reconstruire.\n\nLa gestion forestière pose enfin une question collective : comment permettre aux habitants de tirer des ressources de la forêt sans compromettre son avenir ? Les réponses les plus solides associent les connaissances scientifiques à l’expérience des communautés locales. Protéger une forêt ne consiste pas à la mettre sous cloche, mais à maintenir les conditions qui lui permettent de se renouveler.",
           "vocabulary": [
             [
               "écosystème",
@@ -165,16 +165,45 @@
             [
               "biodiversité",
               "تنوع بيولوجي"
+            ],
+            [
+              "interdépendance",
+              "ترابط متبادل"
+            ],
+            [
+              "sous-bois",
+              "أرضية الغابة"
+            ],
+            [
+              "monoculture",
+              "زراعة أحادية"
+            ],
+            [
+              "régénération",
+              "تجدّد"
+            ],
+            [
+              "restaurer",
+              "يرمّم / يستعيد"
+            ],
+            [
+              "compromettre",
+              "يعرّض للخطر"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Pourquoi la forêt est-elle décrite comme un réseau plutôt que comme un ensemble d’arbres ?",
+            "Donnez deux exemples de perturbations qui fragilisent un écosystème forestier.",
+            "Quelle différence le texte établit-il entre planter des arbres et restaurer une forêt ?"
+          ]
         },
         {
           "id": "nature-long-2",
           "title": "A day in a wildlife rescue centre",
           "level": "B1",
           "language": "en",
-          "text": "At a wildlife rescue centre, every animal arrives with a different story. Some birds have fallen from their nests, while others have been injured after hitting a window. The first task is to examine each animal carefully and decide what kind of help it needs. Volunteers prepare quiet spaces, clean the enclosures and record changes in behaviour. They do not feed every animal in the same way, because age, species and medical condition all matter. When an animal becomes stronger, the team gradually prepares it for life outside the centre. The final release is often the most emotional moment: the staff must step back and allow the animal to return to its natural environment. Rescue work cannot solve every problem facing wildlife, but it can reduce suffering and teach people to act responsibly. The centre also visits schools to explain why clean habitats, safe roads and respect for wild animals are essential. Protecting nature begins with small decisions made every day.",
+          "text": "At a wildlife rescue centre, treatment begins with a question: what does this particular animal need in order to recover? A young bird that has fallen from a nest, a hedgehog injured on a road and a fox found in a garden cannot be cared for in the same way. Staff members identify the species, assess visible injuries and record the animal’s condition before deciding on food, shelter and medical attention.\n\nThe work is deliberately quiet. Many wild animals become stressed by noise and repeated contact, so volunteers clean enclosures, prepare food and observe behaviour while keeping unnecessary disturbance to a minimum. Recovery is measured through small changes: an animal begins to eat, moves with greater confidence or responds to its environment. These signs do not automatically mean that it is ready to return to the wild.\n\nRelease requires careful judgement. The animal must be able to find food, avoid danger and behave in ways appropriate to its species. Some individuals cannot be released and need long-term care. Rescue centres therefore do more than treat injured animals: they collect information about threats such as road traffic, pollution and habitat loss. Their work is most effective when emergency care is combined with prevention and public education.",
           "vocabulary": [
             [
               "wildlife",
@@ -201,7 +230,12 @@
               "معاناة"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Why can different wild animals not be treated according to one identical routine?",
+            "What signs may indicate that an animal is recovering?",
+            "Why is public education an important part of wildlife rescue?"
+          ]
         }
       ]
     },
@@ -351,7 +385,7 @@
           "title": "Construire une pratique sportive durable",
           "level": "B1",
           "language": "fr",
-          "text": "Commencer une activité sportive est souvent facile ; la poursuivre pendant plusieurs mois demande davantage d’organisation. Une pratique durable repose d’abord sur des objectifs réalistes. Une personne qui reprend le sport après une longue pause n’a pas besoin de s’entraîner comme un athlète confirmé. Elle peut commencer par des séances courtes, choisir une activité agréable et augmenter progressivement la durée ou l’intensité. Le repos fait également partie de l’entraînement : les muscles et le système nerveux ont besoin de temps pour récupérer. Il est utile de noter quelques indicateurs simples, comme la régularité, la qualité du sommeil et les sensations après l’effort, plutôt que de se concentrer uniquement sur les performances. Enfin, la souplesse du programme évite qu’un imprévu devienne une raison d’abandonner. Si une séance est manquée, il suffit de reprendre au prochain moment disponible. Le meilleur programme n’est pas nécessairement le plus exigeant, mais celui qui peut être suivi sans épuisement et qui s’adapte à la vie réelle.",
+          "text": "Construire une pratique sportive durable ne consiste pas à accumuler les séances les plus difficiles. Il s’agit plutôt de créer une relation régulière avec l’effort, compatible avec le travail, les études, le sommeil et la vie sociale. Une personne qui reprend l’activité après plusieurs mois d’arrêt a intérêt à commencer par un volume modeste. Elle peut ensuite augmenter une seule variable à la fois — la durée, la fréquence ou l’intensité — afin d’observer comment son corps réagit.\n\nLa progression n’est pas parfaitement linéaire. Certaines semaines sont plus fatigantes que d’autres ; une maladie, un examen ou une contrainte familiale peut interrompre le programme. Considérer ces pauses comme des échecs conduit souvent à abandonner. Un plan réaliste prévoit au contraire des séances de remplacement, des journées de récupération et des objectifs minimaux pour les périodes chargées. Le repos n’est pas une récompense accordée après l’entraînement : il participe à l’adaptation de l’organisme.\n\nIl est également utile de mesurer autre chose que la vitesse ou le poids. La facilité à monter des escaliers, la qualité du sommeil, la régularité et le plaisir ressenti donnent des informations précieuses. Une pratique réussie est celle que l’on peut maintenir sans épuisement et modifier lorsque les circonstances changent.",
           "vocabulary": [
             [
               "durable",
@@ -376,16 +410,41 @@
             [
               "épuisement",
               "إرهاق"
+            ],
+            [
+              "volume d’entraînement",
+              "حجم التدريب"
+            ],
+            [
+              "fréquence",
+              "وتيرة / تكرار"
+            ],
+            [
+              "récupération",
+              "استشفاء"
+            ],
+            [
+              "adaptation",
+              "تكيّف"
+            ],
+            [
+              "linéaire",
+              "خطي"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Pourquoi faut-il augmenter une seule variable d’entraînement à la fois ?",
+            "Comment le texte propose-t-il de gérer les interruptions du programme ?",
+            "Quels indicateurs peuvent compléter les mesures de performance ?"
+          ]
         },
         {
           "id": "sport-long-2",
           "title": "The hidden work behind a team victory",
           "level": "C1",
           "language": "en",
-          "text": "A team victory is usually remembered through a final score, a decisive goal or a spectacular performance. Yet the result is often shaped by work that receives little public attention. Players spend hours studying opponents, practising basic movements and learning how to communicate under pressure. Coaches must balance individual ambition with collective responsibility, while medical and support staff monitor recovery and help prevent injuries. Trust is another essential element. A player may need to accept a less visible role because it gives the team greater stability. During difficult moments, successful groups do not simply rely on motivation; they use routines, clear information and shared standards to remain organised. Defeat can also become useful when the team examines its decisions without searching for someone to blame. This process requires honesty, patience and the willingness to change. In that sense, sport offers a practical lesson in cooperation: excellence is rarely the achievement of one person alone, but the outcome of many coordinated contributions.",
+          "text": "A team victory is often reduced to a score, a decisive goal or the performance of one celebrated player. That summary hides the system of preparation behind the result. Players study opponents, repeat basic movements and practise communicating when fatigue makes concentration difficult. Coaches plan tactics, but they must also understand how individual strengths can serve a shared objective.\n\nCooperation does not mean that every member has the same role. A substitute may provide energy late in a match; a defender may protect a narrow lead without receiving public attention; a captain may help the group remain organised after a mistake. These contributions are difficult to measure with a single statistic, yet they can determine whether a team functions under pressure.\n\nThe same principle applies after defeat. A useful review examines decisions, positioning and preparation without turning analysis into a search for a scapegoat. Players need honest feedback, but they also need a clear route from criticism to improvement. Trust grows when responsibilities are understood and standards apply consistently. In this sense, a strong team is not one in which conflict never occurs. It is one that can discuss disagreement, learn from evidence and return to a common purpose.",
           "vocabulary": [
             [
               "decisive",
@@ -412,7 +471,12 @@
               "مساهمة"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Why does a final score fail to describe all the work behind a victory?",
+            "Give two examples of contributions that may receive little public attention.",
+            "How should a team analyse defeat without looking for a scapegoat?"
+          ]
         }
       ]
     },
@@ -553,7 +617,7 @@
           "title": "L’art et le regard du spectateur",
           "level": "C1",
           "language": "fr",
-          "text": "Une œuvre d’art ne transmet pas toujours un message unique que le spectateur devrait découvrir comme une réponse cachée. Elle ouvre plutôt un espace d’interprétation. Devant un tableau, certains remarquent d’abord les couleurs, d’autres la composition, la matière ou le contexte historique. Ces réactions ne s’excluent pas nécessairement : elles révèlent des expériences et des connaissances différentes. Le musée joue alors un rôle important, non pas en imposant une lecture définitive, mais en donnant des repères qui permettent d’observer plus attentivement. Une notice peut éclairer une technique, une époque ou une intention, tandis que le silence devant l’œuvre laisse place à une réaction personnelle. L’éducation artistique devrait donc apprendre à regarder, à décrire et à argumenter, plutôt qu’à mémoriser une interprétation considérée comme correcte. Cette approche développe également l’écoute : expliquer pourquoi une œuvre nous touche ne signifie pas que les autres doivent ressentir la même chose. L’art devient ainsi un dialogue entre l’objet, son histoire et ceux qui le rencontrent.",
+          "text": "Une œuvre d’art ne transmet pas un message de manière aussi directe qu’un panneau indicateur. Elle organise des formes, des couleurs, des sons ou des mots qui invitent le spectateur à construire du sens. Deux personnes peuvent donc regarder le même tableau et remarquer des éléments différents : l’une sera attentive à la composition, l’autre à la scène représentée, tandis qu’une troisième associera l’image à un souvenir personnel. Ces lectures ne sont pas nécessairement incompatibles.\n\nCela ne signifie pas que toutes les interprétations se valent. Une lecture convaincante doit pouvoir s’appuyer sur des indices présents dans l’œuvre : le choix des couleurs, la position des personnages, les contrastes, le contexte historique ou les matériaux utilisés. Le regard personnel devient plus riche lorsqu’il dialogue avec ces éléments au lieu de les ignorer. Connaître le contexte d’une œuvre peut modifier notre perception, mais ne doit pas empêcher une rencontre sensible avec elle.\n\nL’éducation artistique devrait ainsi apprendre à observer avant de juger. Décrire précisément ce que l’on voit, formuler une hypothèse puis la confronter à d’autres interprétations développe une compétence utile bien au-delà des musées : celle de distinguer ce que l’on constate de ce que l’on suppose.",
           "vocabulary": [
             [
               "spectateur",
@@ -578,16 +642,37 @@
             [
               "argumenter",
               "يبرّر بالحجج"
+            ],
+            [
+              "indice",
+              "قرينة"
+            ],
+            [
+              "contraste",
+              "تباين"
+            ],
+            [
+              "contexte historique",
+              "سياق تاريخي"
+            ],
+            [
+              "hypothèse",
+              "فرضية"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Pourquoi deux spectateurs peuvent-ils proposer des lectures différentes d’une même œuvre ?",
+            "Quels indices permettent de défendre une interprétation ?",
+            "Quelle compétence générale l’observation artistique peut-elle développer ?"
+          ]
         },
         {
           "id": "art-long-2",
           "title": "How a photograph tells a story",
           "level": "B2",
           "language": "en",
-          "text": "A photograph may capture a fraction of a second, but the choices behind it can shape a much larger story. The photographer decides where to stand, what to include and what must remain outside the frame. Light changes the atmosphere: a bright morning can suggest openness, while a narrow beam in a dark room may create tension. Distance matters too. A close portrait invites attention to expression, whereas a wide image can show how a person relates to a place. Editing is another stage, and it requires responsibility. Adjusting contrast may clarify details, but changing important elements can mislead the audience. When photographs document public events, accuracy becomes especially important because viewers may treat the image as evidence. Looking carefully at a photograph therefore means asking not only what it shows, but also how it was made and what context is missing. The camera records light; the photographer constructs a point of view.",
+          "text": "A photograph may appear to capture a moment exactly as it happened, but every image is shaped by decisions. The photographer chooses where to stand, what to include, when to press the shutter and how much of the surrounding scene to exclude. A narrow frame can make a crowded street look empty; a low angle can make a building seem imposing; the timing of a photograph can turn an ordinary gesture into a dramatic event.\n\nLight also changes the meaning of an image. Strong contrast may create tension, while soft light can suggest calm or intimacy. Editing introduces further choices: adjusting brightness may clarify details, but removing objects can alter the evidence the photograph offers. Viewers therefore need to ask not only what an image shows, but how it was constructed and what remains outside the frame.\n\nThis does not make photography dishonest. It makes visual literacy necessary. Comparing several images of the same event, checking their dates and sources, and reading captions critically can prevent a single photograph from becoming the whole story. A careful viewer recognises that an image is both a record of something real and an interpretation shaped by a particular point of view.",
           "vocabulary": [
             [
               "frame",
@@ -614,7 +699,12 @@
               "دليل"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Which decisions made by a photographer influence the meaning of an image?",
+            "How can editing change the evidence presented by a photograph?",
+            "What steps can viewers take before accepting an image as a complete account?"
+          ]
         }
       ]
     },
@@ -755,7 +845,7 @@
           "title": "Pourquoi relire un roman ?",
           "level": "B2",
           "language": "fr",
-          "text": "Relire un roman plusieurs années après sa première découverte peut transformer profondément l’expérience de lecture. L’histoire reste parfois la même, mais le lecteur a changé : il possède d’autres connaissances, a traversé de nouvelles situations et comprend différemment les choix des personnages. Un passage autrefois jugé secondaire peut soudain prendre une importance particulière. La relecture permet aussi de remarquer la construction du récit, les indices placés au début et les motifs qui reviennent discrètement. Elle révèle le travail de l’écrivain, qui organise les voix, les silences et les descriptions pour orienter notre attention. Cela ne signifie pas qu’il existe une interprétation définitive. Au contraire, un grand livre peut accueillir plusieurs lectures sans perdre sa cohérence. Tenir un carnet de lecture aide à comparer ses impressions et à formuler des questions plus précises. Relire n’est donc pas répéter une expérience : c’est rencontrer une œuvre avec un regard renouvelé et mesurer, parfois avec surprise, le chemin parcouru par soi-même.",
+          "text": "Relire un roman, c’est retrouver une histoire tout en découvrant que notre manière de la comprendre a changé. À la première lecture, nous suivons souvent l’intrigue : nous voulons savoir ce qui va arriver aux personnages. Lorsqu’on revient au livre, l’incertitude diminue et l’attention se déplace vers d’autres dimensions : la construction du récit, les silences, les symboles ou les contradictions d’un personnage.\n\nCette seconde lecture révèle parfois des indices que nous avions négligés. Une phrase apparemment anodine peut annoncer un événement ; un détail du décor peut refléter un conflit intérieur ; un narrateur peut orienter notre jugement sans nous donner toutes les informations. Le lecteur devient alors plus actif : il compare les passages, vérifie ses premières impressions et accepte de réviser son interprétation.\n\nRelire ne signifie pas chercher une réponse définitive. Un roman peut conserver plusieurs significations parce que ses thèmes entrent en résonance avec des expériences différentes. L’âge, les rencontres et les changements sociaux transforment notre horizon de lecture. C’est pourquoi certains livres semblent nous accompagner : ils restent les mêmes sur la page, mais le lecteur qui les ouvre n’est plus exactement la même personne.",
           "vocabulary": [
             [
               "relecture",
@@ -780,16 +870,45 @@
             [
               "renouvelé",
               "متجدد"
+            ],
+            [
+              "intrigue",
+              "حبكة"
+            ],
+            [
+              "silence narratif",
+              "صمت سردي"
+            ],
+            [
+              "anodin",
+              "عادي / يبدو غير مهم"
+            ],
+            [
+              "réviser",
+              "يراجع"
+            ],
+            [
+              "résonance",
+              "صدى / تفاعل"
+            ],
+            [
+              "horizon de lecture",
+              "أفق القراءة"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Comment l’objectif du lecteur évolue-t-il entre la première et la deuxième lecture ?",
+            "Donnez deux exemples d’indices que l’on peut remarquer en relisant un roman.",
+            "Pourquoi un même livre peut-il prendre un sens différent au fil du temps ?"
+          ]
         },
         {
           "id": "literature-long-2",
           "title": "The library as a public space",
           "level": "B1",
           "language": "en",
-          "text": "A public library is more than a place where books are stored. It offers a quiet environment for study, access to information and opportunities to meet people with different interests. Students may use computers to prepare assignments, job seekers can learn how to write a CV, and children can discover stories during reading sessions. Many libraries also organise language clubs, exhibitions and workshops. These activities make knowledge more accessible to people who cannot afford private courses or expensive materials. A good library must therefore consider the needs of its community. Opening hours, accessible entrances, helpful staff and a useful collection all influence whether people feel welcome. Digital resources are important, but they should support rather than replace human contact. A librarian can guide a reader towards a reliable source or help someone develop a research question. In a world full of information, the library remains valuable because it combines resources with guidance and a shared space for learning.",
+          "text": "A public library is more than a building where books are stored. It offers a place in which people can read, study, use digital resources and encounter ideas beyond their usual surroundings. Unlike many commercial spaces, a library does not require visitors to buy something in order to remain there. This makes it an important part of a community’s educational and cultural infrastructure.\n\nIts role has changed as information has moved online. Libraries now help visitors use catalogues, access electronic collections and evaluate sources. A librarian may guide a student towards reliable research, help an older visitor use a digital service or introduce children to stories through reading activities. The collection remains important, but the human support around it is equally valuable.\n\nA library must also respond to unequal access. Not everyone has a quiet room, a stable internet connection or money to purchase books. Opening hours, accessible design and relevant collections influence who can benefit. A successful library therefore listens to its community rather than assuming that one service suits everyone. Its value cannot be measured only by the number of books borrowed; it also lies in the opportunities it makes possible.",
           "vocabulary": [
             [
               "public space",
@@ -816,7 +935,12 @@
               "مصدر موثوق"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Why is a public library different from a commercial space?",
+            "How has the role of librarians changed with digital information?",
+            "Which barriers can prevent people from benefiting from a library?"
+          ]
         }
       ]
     },
@@ -876,7 +1000,7 @@
           "title": "Apprendre à apprendre : une compétence essentielle",
           "level": "B2",
           "language": "fr",
-          "text": "L’apprentissage ne consiste pas uniquement à recevoir des informations et à les retenir jusqu’au prochain examen. Il implique de savoir organiser son travail, vérifier sa compréhension et choisir des stratégies adaptées à une tâche. Lorsqu’un étudiant relit plusieurs fois un cours sans se poser de questions, il peut avoir l’impression de maîtriser le contenu alors que ses connaissances restent fragiles. À l’inverse, essayer de reformuler une idée, résoudre un problème sans regarder la correction ou expliquer une notion à quelqu’un oblige le cerveau à retrouver activement l’information. L’espacement des révisions permet ensuite de consolider cette mémoire. Il est également important d’identifier ses erreurs sans les considérer comme une preuve d’incapacité : elles indiquent souvent quelle partie doit être retravaillée. L’enseignant peut accompagner cette démarche en proposant des objectifs clairs, des retours précis et des occasions de réfléchir aux méthodes utilisées. Apprendre à apprendre rend l’élève progressivement plus autonome et lui donne des outils qui restent utiles bien après la fin de sa scolarité.",
+          "text": "Apprendre efficacement ne dépend pas uniquement du temps passé devant un cours. La qualité de l’attention, la manière de récupérer les informations et la possibilité de les réutiliser jouent un rôle essentiel. Relire plusieurs fois une page donne parfois une impression de familiarité, mais cette impression ne garantit pas que l’on saura expliquer l’idée sans regarder le document. Pour vérifier un apprentissage, il est plus utile de fermer le cours et de reformuler ce que l’on a compris.\n\nLa mémoire se renforce aussi lorsque les révisions sont espacées. Revenir sur une notion après un délai oblige le cerveau à la retrouver ; cet effort, lorsqu’il reste raisonnable, consolide l’accès à l’information. Mélanger des exercices de types différents aide par ailleurs à reconnaître quand appliquer une méthode, au lieu de répéter mécaniquement une seule procédure.\n\nEnfin, l’erreur doit être analysée plutôt que simplement corrigée. Il faut identifier si elle vient d’une incompréhension, d’un manque de vocabulaire, d’une stratégie inadaptée ou d’une distraction. Cette analyse transforme l’évaluation en outil de progression. Apprendre à apprendre, c’est donc construire une méthode que l’on peut ajuster selon la matière, l’objectif et les difficultés rencontrées.",
           "vocabulary": [
             [
               "maîtriser",
@@ -901,16 +1025,37 @@
             [
               "retour précis",
               "تغذية راجعة دقيقة"
+            ],
+            [
+              "familiarité",
+              "ألفة"
+            ],
+            [
+              "révision espacée",
+              "مراجعة متباعدة"
+            ],
+            [
+              "mécaniquement",
+              "بشكل آلي"
+            ],
+            [
+              "évaluation",
+              "تقييم"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Pourquoi la relecture répétée peut-elle donner une fausse impression de maîtrise ?",
+            "Quel est l’intérêt des révisions espacées ?",
+            "Comment une erreur peut-elle devenir un outil d’apprentissage ?"
+          ]
         },
         {
           "id": "education-long-2",
           "title": "Rethinking the role of the teacher",
           "level": "C1",
           "language": "en",
-          "text": "The role of a teacher has expanded considerably as access to information has become easier. Explaining subject knowledge remains important, but students also need support in evaluating sources, asking meaningful questions and applying ideas in unfamiliar situations. A teacher therefore designs conditions in which learning can take place: selecting appropriate materials, identifying misconceptions, setting a purposeful pace and providing feedback that students can use. This does not mean turning every lesson into entertainment. Productive learning often requires sustained attention, intellectual effort and the willingness to revise an initial answer. At the same time, a classroom must be sufficiently inclusive for learners with different backgrounds and levels of confidence to participate. Clear expectations and consistent routines can create that security. Assessment is most useful when it informs the next stage of teaching rather than merely ranking students. Ultimately, effective teaching combines expertise with judgement: the teacher knows the subject, but also observes how particular learners respond and adjusts instruction without lowering meaningful standards.",
+          "text": "The teacher’s role is sometimes described as the transmission of knowledge from an expert to a group of learners. Clear explanation remains essential, but this description leaves out much of the work involved in helping students understand and use what they learn. A teacher must identify prior knowledge, notice misconceptions and choose activities that make difficult ideas accessible without reducing them to oversimplified rules.\n\nGood teaching also involves designing opportunities for students to think. A carefully chosen question can reveal whether learners understand a concept or have merely memorised its wording. Discussion, guided practice and feedback allow the teacher to adjust the lesson in response to evidence. This requires preparation, subject knowledge and an awareness of the different ways students participate.\n\nTechnology can support this work, but it cannot replace professional judgement. A digital platform may provide exercises and immediate scores; it cannot always recognise why a learner is confused or whether a quiet student needs another way to contribute. The teacher is therefore neither simply a lecturer nor a passive facilitator. The role combines explanation, diagnosis, organisation and encouragement, with the aim of helping learners become increasingly independent.",
           "vocabulary": [
             [
               "evaluate",
@@ -937,7 +1082,12 @@
               "تقييم"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Why is transmitting information not a complete description of teaching?",
+            "How can questions and feedback reveal students’ understanding?",
+            "Which aspects of teaching still require professional judgement when technology is used?"
+          ]
         }
       ]
     },
@@ -979,7 +1129,7 @@
           "title": "La méthode scientifique au quotidien",
           "level": "B1",
           "language": "fr",
-          "text": "La méthode scientifique n’appartient pas uniquement aux laboratoires. Elle commence souvent par une question simple : pourquoi une plante pousse-t-elle mieux près d’une fenêtre ? Pour y répondre sérieusement, il faut distinguer une observation d’une explication. On peut formuler une hypothèse, puis imaginer une expérience qui permet de la mettre à l’épreuve. Si l’on change plusieurs facteurs en même temps, il devient difficile de savoir lequel a produit le résultat. Il faut donc contrôler autant que possible les conditions et noter les observations avec précision. Une expérience ne confirme pas automatiquement une idée ; elle peut aussi montrer que l’hypothèse était incomplète. Les résultats doivent être comparés, discutés et, si nécessaire, reproduits par d’autres personnes. Cette démarche demande de la patience, car une conclusion fiable se construit rarement à partir d’un seul essai. Elle apprend surtout à accepter l’incertitude et à modifier son opinion lorsque les preuves l’exigent.",
+          "text": "La méthode scientifique commence souvent par une question très simple : comment savoir si une explication correspond réellement aux faits ? Une observation peut faire naître une hypothèse, mais elle ne suffit pas à la confirmer. Il faut préciser ce que l’on s’attend à observer si cette hypothèse est correcte, puis chercher des données capables de la mettre à l’épreuve.\n\nDans une expérience, les chercheurs tentent de distinguer l’effet étudié des autres facteurs. Ils définissent des conditions, répètent les mesures et décrivent leurs procédures afin que d’autres équipes puissent examiner les résultats. Dans certains domaines, une expérience contrôlée est possible ; dans d’autres, les scientifiques doivent travailler avec des observations, des comparaisons ou des modèles. La rigueur consiste aussi à reconnaître les limites de chaque méthode.\n\nUne conclusion scientifique n’est donc pas une certitude éternelle. Elle représente l’explication la mieux soutenue par les données disponibles à un moment donné. De nouvelles observations peuvent la renforcer, la préciser ou conduire à l’abandonner. Cette capacité de correction n’est pas une faiblesse : elle distingue une démarche fondée sur des preuves d’une opinion qui refuse d’être examinée.",
           "vocabulary": [
             [
               "hypothèse",
@@ -1004,16 +1154,33 @@
             [
               "preuve",
               "دليل"
+            ],
+            [
+              "données",
+              "معطيات"
+            ],
+            [
+              "procédure",
+              "إجراء"
+            ],
+            [
+              "rigueur",
+              "صرامة منهجية"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Quelles étapes relient une observation à une conclusion scientifique ?",
+            "Pourquoi les procédures doivent-elles être décrites avec précision ?",
+            "En quoi la possibilité de corriger une conclusion est-elle une force de la science ?"
+          ]
         },
         {
           "id": "science-long-2",
           "title": "Why scientific uncertainty matters",
           "level": "C2",
           "language": "en",
-          "text": "Public discussions sometimes treat uncertainty as evidence that scientists do not know what they are doing. In research, however, uncertainty is not a defect to be concealed; it is a feature to be measured, described and reduced where possible. A climate model, a medical study or an estimate of biodiversity relies on assumptions and observations that have limits. Responsible researchers explain those limits so that readers can judge how strongly the evidence supports a conclusion. This distinction is crucial: uncertainty about the precise size of an effect does not necessarily mean uncertainty about its direction or existence. Nor does every claim deserve equal weight simply because absolute certainty is unavailable. Evidence accumulates through independent studies, improved instruments, transparent methods and critical review. Scientific confidence becomes stronger when different approaches lead to compatible results. Understanding uncertainty therefore requires more than memorising a number; it means asking what was measured, how the estimate was produced and which alternative explanations remain plausible.",
+          "text": "Scientific uncertainty is often misunderstood as evidence that researchers do not know anything. In reality, uncertainty describes the limits of a measurement, model or explanation. A climate projection, for example, may offer a range of possible outcomes because future emissions, natural variation and the behaviour of complex systems cannot be known with perfect precision.\n\nResponsible science makes these limits visible. Researchers explain the assumptions behind a model, describe the quality of their data and distinguish strong conclusions from tentative ones. Other teams can then test the methods, compare results and identify where further evidence is needed. A range of estimates is not necessarily a failure; it may be a more honest representation of what the evidence supports.\n\nPublic communication becomes difficult when uncertainty is presented as if it meant that every explanation is equally likely. It does not. Evidence can strongly support one conclusion while leaving some details unresolved. Decision-makers must often act before every question has been answered. The sensible response is to consider the strength of the evidence, the possible consequences of delay and the costs of different choices. Scientific uncertainty should encourage careful judgement, not automatic disbelief or false certainty.",
           "vocabulary": [
             [
               "conceal",
@@ -1040,7 +1207,12 @@
               "معقول"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "What does scientific uncertainty describe?",
+            "Why is a range of estimates sometimes more honest than a single number?",
+            "Why does uncertainty not mean that all explanations are equally likely?"
+          ]
         }
       ]
     },
@@ -1082,7 +1254,7 @@
           "title": "Comprendre une époque à travers ses sources",
           "level": "B2",
           "language": "fr",
-          "text": "Étudier une période historique exige de comparer des sources qui ne racontent pas toujours les mêmes événements de la même manière. Une lettre privée peut révéler les inquiétudes d’une personne, tandis qu’un document officiel cherche souvent à justifier une décision. Une photographie montre un instant, mais ne fournit pas nécessairement toutes les informations sur ce qui s’est passé avant ou après. L’historien examine donc l’origine du document, son auteur, sa date, son destinataire et les circonstances de sa production. Il cherche également à savoir ce qui manque : quelles voix n’ont pas été conservées, quels groupes sont peu représentés et quels intérêts ont pu influencer le récit ? Cette méthode ne consiste pas à rejeter toutes les sources comme subjectives. Elle permet plutôt de les utiliser avec prudence et de confronter leurs informations. L’histoire devient alors une enquête argumentée, fondée sur des traces, des comparaisons et la reconnaissance des limites de notre connaissance.",
+          "text": "Étudier une époque à travers ses sources exige de résister à une tentation : croire qu’un document raconte spontanément toute la vérité. Une lettre, un registre administratif, une photographie ou un journal intime a été produit par une personne située dans un contexte précis. Son auteur avait un objectif, un public et un point de vue. Le document renseigne donc autant sur ce qu’il décrit que sur les conditions dans lesquelles il a été créé.\n\nL’historien commence par établir la provenance de la source, sa date, son auteur et sa fonction. Il examine ensuite ce qu’elle affirme, mais aussi ce qu’elle laisse dans l’ombre. Une archive officielle peut détailler les décisions d’un gouvernement sans faire entendre les habitants concernés. Un témoignage personnel peut révéler une expérience vécue tout en restant limité par la mémoire ou par les informations accessibles à son auteur.\n\nLa comparaison est alors indispensable. Plusieurs sources indépendantes, confrontées à leur contexte matériel et politique, permettent de construire une interprétation plus solide. L’histoire n’est ni une simple collection d’anecdotes ni la répétition d’un récit unique : c’est une enquête argumentée, toujours susceptible d’être enrichie par de nouvelles archives et de nouvelles questions.",
           "vocabulary": [
             [
               "source",
@@ -1107,16 +1279,45 @@
             [
               "subjectif",
               "ذاتي"
+            ],
+            [
+              "provenance",
+              "مصدر / منشأ"
+            ],
+            [
+              "registre administratif",
+              "سجل إداري"
+            ],
+            [
+              "point de vue",
+              "وجهة نظر"
+            ],
+            [
+              "archive",
+              "أرشيف"
+            ],
+            [
+              "témoignage",
+              "شهادة"
+            ],
+            [
+              "interprétation",
+              "تفسير"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Pourquoi un document historique ne peut-il pas être considéré comme un récit complet et neutre ?",
+            "Quelles informations l’historien cherche-t-il avant d’interpréter une source ?",
+            "Pourquoi la comparaison de sources différentes est-elle indispensable ?"
+          ]
         },
         {
           "id": "history-long-2",
           "title": "How cities preserve their memory",
           "level": "B1",
           "language": "en",
-          "text": "A city carries its history in buildings, street names, public squares and everyday traditions. An old railway station may remind residents of a period when industry connected the town to distant markets. A market can preserve ways of speaking, cooking and trading that have changed elsewhere. Yet urban memory is not automatic. Buildings may disappear, neighbourhoods can be redesigned and historical objects may be moved into museums. Preservation therefore involves choices about what a community considers valuable. Some projects restore monuments, while others collect oral histories from people whose experiences were rarely written down. These memories can reveal how ordinary families lived through major events. At the same time, preserving the past should not prevent a city from meeting present needs. Safe housing, transport and public services remain essential. The challenge is to develop a city without erasing the evidence of the lives that shaped it. When residents take part in these decisions, heritage becomes a shared responsibility rather than a decorative attraction.",
+          "text": "Cities preserve their memory through more than monuments. Street names, markets, railway stations, industrial buildings and ordinary houses all record how a place has changed. Some traces are deliberately protected because they are considered historically important; others survive simply because people continue to use them. Together, they create a physical archive of work, migration, trade and everyday life.\n\nPreservation is not always straightforward. A building may be valuable to historians but expensive to maintain. A neighbourhood may attract visitors after restoration, while the people who gave it its character can no longer afford to live there. There is also a question of whose history is represented. Official monuments often celebrate political leaders, whereas workers, migrants and marginalised groups may leave fewer visible records.\n\nUrban memory therefore requires choices. Conservation projects can include oral histories, photographs, maps and community archives alongside architectural restoration. Residents should have a voice in deciding which places matter and how they are used. A living city cannot preserve every structure unchanged, but it can make development more thoughtful by understanding what would be lost. Memory becomes meaningful when it remains connected to the people who inhabit a place.",
           "vocabulary": [
             [
               "railway station",
@@ -1143,7 +1344,12 @@
               "يمحو"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "How can ordinary buildings and street names act as historical records?",
+            "What tension can arise when a historic neighbourhood is restored?",
+            "Whose experiences may be missing from official monuments?"
+          ]
         }
       ]
     },
@@ -1185,7 +1391,7 @@
           "title": "L’intelligence artificielle et le jugement humain",
           "level": "C1",
           "language": "fr",
-          "text": "Les systèmes d’intelligence artificielle peuvent analyser de grandes quantités de données, repérer des régularités et produire des réponses en quelques secondes. Ces capacités sont utiles dans de nombreux domaines, mais elles ne suppriment pas la nécessité du jugement humain. Un résultat peut sembler convaincant tout en reposant sur des données incomplètes, des hypothèses discutables ou des associations statistiques qui ne correspondent pas à une relation de cause à effet. Il faut donc examiner la provenance des informations, vérifier les résultats importants et comprendre les limites de l’outil utilisé. La question de la responsabilité est tout aussi centrale : lorsqu’une décision automatisée affecte l’accès à un emploi, à un service ou à un crédit, les personnes concernées doivent pouvoir comprendre et contester cette décision. Une utilisation responsable de l’IA suppose ainsi de la transparence, une protection des données et un contrôle adapté aux risques. La technologie peut assister la réflexion, mais elle ne doit pas devenir une excuse pour abandonner toute responsabilité.",
+          "text": "L’intelligence artificielle peut classer des images, résumer des documents ou proposer des réponses en quelques secondes. Cette rapidité donne parfois l’impression que le système comprend une situation comme le ferait une personne. Pourtant, un modèle produit des résultats à partir de régularités apprises dans des données ; il ne garantit ni la vérité d’une réponse ni la pertinence d’une décision dans un contexte particulier.\n\nLa question essentielle n’est donc pas seulement de savoir ce que l’outil peut accomplir, mais dans quelles conditions son usage est justifié. Une erreur dans une suggestion musicale n’a pas les mêmes conséquences qu’une erreur dans un dossier médical ou une décision de recrutement. Plus l’impact potentiel est important, plus il faut prévoir une vérification humaine, documenter les critères utilisés et offrir une possibilité de contestation.\n\nLe jugement humain n’est pas infaillible pour autant. Il peut être influencé par des préjugés, la fatigue ou un excès de confiance. L’objectif n’est donc pas d’opposer deux formes d’intelligence, mais de répartir clairement les responsabilités : laisser à l’outil les tâches où il apporte un avantage mesurable, contrôler ses limites et maintenir une personne responsable des décisions qui affectent les droits et les possibilités d’autrui.",
           "vocabulary": [
             [
               "régularité",
@@ -1210,16 +1416,41 @@
             [
               "transparence",
               "شفافية"
+            ],
+            [
+              "pertinence",
+              "ملاءمة"
+            ],
+            [
+              "recrutement",
+              "توظيف"
+            ],
+            [
+              "contestation",
+              "اعتراض"
+            ],
+            [
+              "préjugé",
+              "حكم مسبق"
+            ],
+            [
+              "responsabilité",
+              "مسؤولية"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Pourquoi la rapidité d’un système d’IA ne garantit-elle pas la fiabilité de ses réponses ?",
+            "Comment le niveau de contrôle doit-il varier selon les conséquences d’une erreur ?",
+            "Quelle répartition des rôles le texte propose-t-il entre l’outil et la personne ?"
+          ]
         },
         {
           "id": "technology-long-2",
           "title": "Designing technology for everyone",
           "level": "B2",
           "language": "en",
-          "text": "A digital product may look modern and still be difficult for many people to use. Small text, confusing navigation, low colour contrast or buttons that are hard to reach can create barriers that are invisible to the design team. Accessibility begins by recognising that users have different abilities, devices, languages and environments. A person may be using a phone in bright sunlight, navigating with a keyboard or relying on a screen reader. Good design considers these situations from the beginning instead of treating them as rare exceptions. Testing with real users is essential because assumptions made in an office do not always match everyday experience. Clear labels, predictable layouts and meaningful feedback help everyone, not only people with disabilities. Performance matters as well: a page that loads slowly on a weak connection can exclude users even if its visual design is excellent. Inclusive technology is therefore not an optional decoration. It is a measure of whether a product genuinely serves the people it claims to support.",
+          "text": "Designing technology for everyone begins by questioning the idea of a typical user. People interact with digital products in different languages, with different levels of experience and through devices that vary in size, speed and accessibility. A feature that seems obvious to a designer may be confusing to a first-time user or impossible to operate with a screen reader.\n\nInclusive design treats these differences as part of the design problem from the beginning. Clear language, readable contrast, keyboard navigation, captions and predictable controls benefit people with specific access needs, but they also make products easier for many other users. Testing with a diverse group can reveal obstacles that an internal team would never notice.\n\nAccessibility should not be added only at the end as a decorative option. When it is considered early, it can influence the structure of information, the choice of interaction and the way errors are explained. Designers still face practical constraints, including time and budget, but these should lead to transparent priorities rather than the exclusion of entire groups. Technology is genuinely useful when people can understand it, control it and recover when something goes wrong.",
           "vocabulary": [
             [
               "barrier",
@@ -1246,7 +1477,12 @@
               "شامل"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Why is the idea of a typical user misleading?",
+            "Which design features can benefit both disabled and non-disabled users?",
+            "Why should accessibility be considered early in product development?"
+          ]
         }
       ]
     },
@@ -1288,7 +1524,7 @@
           "title": "Le dialogue entre les générations",
           "level": "B2",
           "language": "fr",
-          "text": "Les différences entre générations sont souvent présentées comme une opposition entre des personnes qui ne se comprennent plus. Pourtant, le dialogue devient possible lorsque chacun accepte de décrire son expérience sans la transformer en règle universelle. Les personnes âgées peuvent transmettre des souvenirs, des savoir-faire et une connaissance des changements sociaux. Les plus jeunes apportent parfois d’autres habitudes numériques, de nouvelles références culturelles et des questions qui remettent en cause certaines pratiques. Aucun groupe ne possède à lui seul toute la vérité sur la société. Les échanges familiaux, les projets associatifs et les activités culturelles peuvent créer des occasions de coopération. Il faut cependant éviter de réduire les individus à leur âge : les parcours, les ressources et les opinions varient considérablement au sein d’une même génération. Écouter réellement signifie poser des questions, vérifier ce que l’on a compris et accepter qu’un désaccord puisse demeurer. Le respect ne demande pas une adhésion totale, mais la reconnaissance de la dignité et de l’expérience de l’autre.",
+          "text": "Le dialogue entre les générations est souvent présenté comme une solution évidente aux tensions familiales ou sociales. Pourtant, réunir des personnes d’âges différents ne suffit pas à produire une compréhension mutuelle. Chacune arrive avec des expériences, des références culturelles et des contraintes qui ne sont pas toujours visibles pour les autres. Un jeune adulte peut interpréter une règle comme une restriction, tandis qu’une personne plus âgée y voit une protection construite à partir d’une expérience passée.\n\nLe dialogue devient utile lorsque les participants peuvent expliquer les raisons de leurs positions sans être immédiatement réduits à des stéréotypes. Écouter ne signifie pas accepter toutes les idées ; cela consiste d’abord à comprendre ce qui les rend cohérentes pour celui qui les défend. Il faut ensuite distinguer les valeurs partagées des habitudes qui peuvent évoluer. Le respect, par exemple, peut rester une valeur commune alors que ses formes concrètes changent.\n\nLes lieux de rencontre jouent un rôle important : projets associatifs, ateliers, activités culturelles ou décisions locales. Une coopération autour d’un objectif précis permet parfois davantage qu’un débat abstrait. La transmission ne va d’ailleurs pas dans un seul sens : les aînés partagent une mémoire et des savoir-faire, tandis que les plus jeunes apportent d’autres usages et de nouvelles questions.",
           "vocabulary": [
             [
               "génération",
@@ -1313,16 +1549,41 @@
             [
               "dignité",
               "كرامة"
+            ],
+            [
+              "compréhension mutuelle",
+              "تفاهم متبادل"
+            ],
+            [
+              "stéréotype",
+              "صورة نمطية"
+            ],
+            [
+              "restriction",
+              "قيد"
+            ],
+            [
+              "transmission",
+              "نقل / توريث"
+            ],
+            [
+              "coopération",
+              "تعاون"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Pourquoi la simple rencontre entre générations ne garantit-elle pas le dialogue ?",
+            "Quelle différence le texte fait-il entre une valeur et une habitude ?",
+            "Pourquoi les projets communs peuvent-ils faciliter la compréhension mutuelle ?"
+          ]
         },
         {
           "id": "society-long-2",
           "title": "Community volunteering and social trust",
           "level": "B1",
           "language": "en",
-          "text": "Volunteering can strengthen a community because it brings people together around a shared task. Some volunteers help children with homework, others organise local clean-up days or visit people who feel isolated. These activities may appear small, but they create regular contact between neighbours who might otherwise remain strangers. Trust grows when people keep their promises, communicate clearly and see that their contribution makes a difference. Good volunteer projects also need organisation. Roles should be explained, safety should be considered and people should not be expected to replace essential professional services without support. It is important to listen to the community before deciding what help is needed. A project designed from outside may solve the wrong problem or disappear when its organisers leave. Sustainable volunteering respects local knowledge and shares responsibility. It can also help volunteers develop practical skills, confidence and a stronger understanding of social challenges. The value of volunteering lies not only in the service provided, but also in the relationships built along the way.",
+          "text": "Community volunteering is often described as an act of generosity, but its value extends beyond the immediate service provided. When residents organise a reading club, support older neighbours or clean a shared public space, they create repeated opportunities to cooperate. People who may rarely meet begin to recognise one another, exchange information and develop a sense of responsibility for a common environment.\n\nTrust does not appear automatically. Projects need clear goals, reliable organisation and fair distribution of tasks. If a small group makes every decision, others may feel that participation is symbolic. If responsibilities are unclear, committed volunteers can become exhausted. Successful initiatives therefore make room for new participants, communicate how resources are used and acknowledge the limits of unpaid work.\n\nVolunteering cannot replace public services or excuse institutions from their responsibilities. A neighbourhood should not have to depend entirely on charity to obtain safe streets, education or healthcare. Its strongest contribution is complementary: local knowledge can reveal needs, social relationships can reduce isolation and collective action can help residents express priorities. Community work builds trust most effectively when it strengthens people’s ability to participate in decisions, rather than simply asking them to fill gaps left by others.",
           "vocabulary": [
             [
               "volunteering",
@@ -1349,7 +1610,12 @@
               "علاقة"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "How can volunteering build relationships between people who rarely meet?",
+            "What organisational problems can weaken a volunteer initiative?",
+            "Why should volunteering complement rather than replace public services?"
+          ]
         }
       ]
     },
@@ -1391,7 +1657,7 @@
           "title": "La mémoire : pourquoi oublier est normal",
           "level": "C1",
           "language": "fr",
-          "text": "On imagine parfois que la mémoire fonctionne comme un enregistrement fidèle de tout ce que nous avons vécu. En réalité, elle est sélective et reconstructive. Nous retenons plus facilement certaines informations parce qu’elles sont liées à une émotion, à un objectif ou à des connaissances déjà présentes. D’autres détails s’affaiblissent avec le temps, surtout lorsqu’ils ne sont jamais réutilisés. L’oubli n’est donc pas nécessairement un échec : il permet aussi de limiter la quantité d’informations disponibles et de privilégier ce qui semble utile. Lorsqu’un souvenir revient, il peut être influencé par le contexte actuel, par des récits entendus ensuite ou par des attentes personnelles. C’est pourquoi deux témoins sincères peuvent décrire différemment une même scène. Pour apprendre durablement, il est utile de retrouver activement une information, de l’espacer dans le temps et de la relier à des exemples. Comprendre la mémoire aide ainsi à étudier plus efficacement, mais aussi à rester prudent face à la certitude de ses propres souvenirs.",
+          "text": "Oublier n’est pas nécessairement le signe d’une mémoire défaillante. Le cerveau reçoit une quantité d’informations bien supérieure à ce qu’il peut conserver de manière détaillée. Il doit donc sélectionner, organiser et parfois laisser disparaître des éléments devenus peu utiles. Cette sélection permet de privilégier ce qui aide à comprendre une situation présente, à prendre une décision ou à anticiper un événement.\n\nLa mémoire n’est pas non plus un enregistrement fidèle que l’on pourrait consulter à volonté. Chaque rappel reconstruit le souvenir à partir de traces conservées, du contexte actuel et des connaissances acquises depuis. C’est pourquoi deux personnes peuvent se souvenir différemment d’un même événement sans chercher délibérément à tromper. La confiance ressentie dans un souvenir ne garantit pas toujours son exactitude.\n\nPour mieux retenir une information, il est utile de lui donner du sens, de la relier à des connaissances existantes et de la retrouver à plusieurs reprises dans des contextes variés. Le sommeil et l’attention jouent également un rôle dans la consolidation. Comprendre le fonctionnement de la mémoire permet ainsi de remplacer l’inquiétude devant chaque oubli par des stratégies adaptées et une évaluation plus réaliste de ce que l’on sait.",
           "vocabulary": [
             [
               "sélectif",
@@ -1416,16 +1682,45 @@
             [
               "certitude",
               "يقين"
+            ],
+            [
+              "défaillant",
+              "مختل / ضعيف الأداء"
+            ],
+            [
+              "sélectionner",
+              "ينتقي"
+            ],
+            [
+              "anticiper",
+              "يستبق"
+            ],
+            [
+              "rappel",
+              "استرجاع"
+            ],
+            [
+              "exactitude",
+              "دقة"
+            ],
+            [
+              "consolidation",
+              "ترسيخ"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Pourquoi l’oubli peut-il être utile au fonctionnement de la mémoire ?",
+            "En quel sens un souvenir est-il reconstruit plutôt que simplement enregistré ?",
+            "Quelles stratégies le texte recommande-t-il pour mieux retenir une information ?"
+          ]
         },
         {
           "id": "psychology-long-2",
           "title": "The difference between confidence and competence",
           "level": "B2",
           "language": "en",
-          "text": "Confidence and competence are related, but they are not the same thing. Confidence describes how strongly a person believes they can perform a task, while competence refers to the knowledge and skills needed to perform it effectively. Someone may feel confident because a task is familiar, even if their understanding is incomplete. Another person may have strong skills but hesitate because they are afraid of making a mistake. Useful feedback can help bring these two dimensions closer together. Instead of offering general praise, a teacher or manager can identify what was done well, explain what needs improvement and suggest a realistic next step. Practice also matters: repeated experience gives people evidence about their abilities and helps them recognise the limits of what they know. Healthy confidence does not mean believing that failure is impossible. It means being willing to attempt a challenge, respond to information and improve after setbacks. In this way, confidence becomes grounded in experience rather than appearance.",
+          "text": "Confidence and competence are related, but they are not the same. Confidence describes how strongly a person believes in their ability to perform a task; competence refers to the knowledge and skills they can actually demonstrate. Someone may be highly confident because a task feels familiar, even though their understanding is incomplete. Another person may have strong skills but hesitate because they underestimate their preparation.\n\nThe difference matters in education and professional life. Confidence can encourage people to attempt difficult tasks, ask questions and persist after setbacks. However, confidence without feedback may lead to careless decisions. Competence develops through practice, useful instruction and opportunities to test performance against clear standards. Honest feedback helps people compare what they believe they can do with what they can currently demonstrate.\n\nThe goal is not to eliminate doubt. A realistic awareness of limitations can make a person more willing to prepare and seek advice. Nor should one mistake be treated as proof of permanent inability. Skills change with experience. Healthy confidence grows when evidence of progress accumulates, while competence becomes more reliable when people remain open to correction.",
           "vocabulary": [
             [
               "competence",
@@ -1452,7 +1747,12 @@
               "مبني على أساس"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "How does the text distinguish confidence from competence?",
+            "Why can confidence without feedback become risky?",
+            "What helps confidence become more realistic?"
+          ]
         }
       ]
     },
@@ -1494,7 +1794,7 @@
           "title": "La ville face aux fortes chaleurs",
           "level": "B2",
           "language": "fr",
-          "text": "Les vagues de chaleur représentent un défi particulier dans les villes, où le béton, l’asphalte et la circulation peuvent accentuer les températures. Les quartiers qui possèdent peu d’arbres et d’espaces ombragés deviennent souvent plus difficiles à vivre, notamment pour les personnes âgées, les enfants et les travailleurs qui passent du temps dehors. Les réponses doivent combiner plusieurs mesures. Planter des arbres adaptés au climat local peut offrir de l’ombre, mais ces plantations nécessitent de l’eau et un entretien régulier. Les bâtiments peuvent être mieux isolés, les toitures réfléchissantes limiter l’absorption de chaleur et les espaces publics aménagés pour permettre le repos. Les autorités doivent également communiquer clairement sur les risques et prévoir des lieux frais accessibles. Une politique efficace ne peut pas se limiter au centre-ville : les quartiers les moins équipés ont souvent besoin d’investissements prioritaires. Adapter la ville aux fortes chaleurs relève donc à la fois de l’urbanisme, de la santé publique et de la justice sociale.",
+          "text": "Lors d’une vague de chaleur, la température affichée par une station météorologique ne décrit pas toujours ce que ressentent les habitants. Les quartiers densément bâtis, peu végétalisés et couverts de surfaces sombres retiennent la chaleur plus longtemps que les zones entourées d’arbres ou proches de l’eau. Ce phénomène, appelé îlot de chaleur urbain, peut rendre les nuits particulièrement difficiles, car les bâtiments restituent l’énergie accumulée pendant la journée.\n\nLes effets ne sont pas répartis de manière égale. Les personnes âgées, les travailleurs exposés à l’extérieur, les habitants de logements mal isolés et ceux qui disposent de peu d’espaces frais sont souvent plus vulnérables. Une politique d’adaptation doit donc dépasser les conseils individuels et agir sur l’organisation de la ville : arbres adaptés au climat, ombrage des arrêts de transport, matériaux moins absorbants, accès à des lieux rafraîchis et information ciblée.\n\nChaque solution comporte toutefois des contraintes. Planter des arbres exige de l’eau et un entretien ; installer des fontaines ne remplace pas une rénovation des logements ; créer des espaces verts peut même augmenter les prix si les habitants ne sont pas protégés contre l’éviction. Une ville résiliente combine donc des mesures environnementales, sociales et urbaines, en donnant la priorité aux quartiers les plus exposés.",
           "vocabulary": [
             [
               "vague de chaleur",
@@ -1519,16 +1819,41 @@
             [
               "justice sociale",
               "عدالة اجتماعية"
+            ],
+            [
+              "îlot de chaleur",
+              "جزيرة حرارية"
+            ],
+            [
+              "végétalisé",
+              "مغطى بالنباتات"
+            ],
+            [
+              "vulnérable",
+              "مُعرّض للخطر"
+            ],
+            [
+              "éviction",
+              "إقصاء سكني"
+            ],
+            [
+              "résilient",
+              "قادر على الصمود"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Qu’est-ce qu’un îlot de chaleur urbain et pourquoi les nuits peuvent-elles rester chaudes ?",
+            "Quels groupes sont particulièrement vulnérables pendant une vague de chaleur ?",
+            "Pourquoi une politique d’adaptation doit-elle intégrer des mesures sociales ?"
+          ]
         },
         {
           "id": "environment-long-2",
           "title": "What happens to waste after collection?",
           "level": "B1",
           "language": "en",
-          "text": "When a rubbish truck collects household waste, the material does not simply disappear. Depending on the local system, it may be taken to a sorting facility, a recycling plant, a composting site or a landfill. At a sorting centre, workers and machines separate materials such as paper, metal, glass and certain plastics. The quality of recycling depends partly on how clean and correctly sorted the items are. Food left inside packaging can contaminate other materials and make processing more difficult. Organic waste can sometimes be composted and turned into a useful soil product, while some materials cannot be recycled economically with existing technology. This is why reducing unnecessary packaging and reusing objects are often better than relying on recycling alone. People also need clear local instructions because collection rules differ from one place to another. Understanding the journey of waste helps households see that responsible disposal is a shared system, not a single action at the rubbish bin.",
+          "text": "When a rubbish collection vehicle leaves a neighbourhood, the waste has not disappeared. It enters a system in which materials may be sorted, recycled, composted, burned for energy or sent to landfill. The route depends on local infrastructure, the type of material and the quality of sorting. A plastic container contaminated with food, for example, may be harder to recycle than a clean one.\n\nRecycling is only one part of waste management. Some materials lose quality each time they are processed, and certain products are difficult to separate into reusable components. Collection systems also require transport, energy and trained workers. This is why reducing unnecessary packaging and repairing products can prevent environmental costs before waste is created.\n\nHouseholds have a role, but responsibility is shared with manufacturers, retailers and public authorities. Clear labels, convenient collection points and reliable information make correct sorting easier. Producers can reduce mixed materials and design goods that last longer. Authorities need to monitor what happens after collection rather than measuring success only by the amount picked up. A responsible waste system is judged by the materials actually recovered, the pollution avoided and the waste prevented in the first place.",
           "vocabulary": [
             [
               "sorting facility",
@@ -1555,7 +1880,12 @@
               "تخلّص من النفايات"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "What factors determine whether collected waste can be recycled?",
+            "Why is reducing waste often preferable to relying only on recycling?",
+            "How is responsibility for waste shared across society?"
+          ]
         }
       ]
     },
@@ -1597,7 +1927,7 @@
           "title": "La liberté et la responsabilité",
           "level": "C2",
           "language": "fr",
-          "text": "La liberté est parfois comprise comme la simple absence d’obstacles : être libre signifierait pouvoir agir sans intervention extérieure. Cette définition reste pourtant insuffisante, car nos choix s’inscrivent dans un monde partagé avec d’autres personnes. Une décision peut accroître notre autonomie tout en limitant celle d’autrui. La réflexion philosophique invite donc à distinguer la possibilité d’agir, la capacité réelle de choisir et la responsabilité qui accompagne les conséquences de nos actes. Nos préférences elles-mêmes ne naissent pas dans le vide : elles sont influencées par l’éducation, les institutions, les conditions matérielles et les représentations collectives. Reconnaître ces influences ne revient pas à nier toute liberté, mais à comprendre les conditions qui la rendent possible ou la restreignent. Une société libre doit ainsi protéger les droits individuels tout en organisant des règles justifiables à ceux qui y sont soumis. La liberté n’est pas seulement un pouvoir personnel ; elle implique une réflexion sur la coexistence et sur les limites que nous acceptons de nous imposer mutuellement.",
+          "text": "La liberté est souvent définie comme la possibilité de choisir et d’agir sans contrainte extérieure. Cette définition est utile, mais elle devient insuffisante dès que l’on examine les conditions réelles dans lesquelles les choix sont effectués. Une personne peut disposer juridiquement du droit de poursuivre des études sans avoir les moyens matériels, le temps ou l’accès aux institutions nécessaires pour le faire. La liberté formelle ne garantit donc pas toujours une capacité effective d’agir.\n\nIl faut également considérer que nos décisions ont des conséquences sur autrui. La liberté d’expression, par exemple, protège la possibilité de critiquer le pouvoir, mais elle ne supprime pas la responsabilité liée à la diffusion de menaces ou de fausses accusations. La question n’est pas de supprimer les limites, mais de déterminer lesquelles peuvent être justifiées publiquement et appliquées sans arbitraire.\n\nEnfin, nos préférences ne sont pas entièrement indépendantes du monde social. L’éducation, les habitudes, les ressources et les normes influencent ce que nous imaginons possible. Reconnaître ces influences ne revient pas à nier toute autonomie ; cela permet plutôt de demander quelles institutions élargissent réellement les choix. La liberté apparaît alors moins comme une absence totale de limites que comme une capacité à participer, à raisonner et à agir dans des conditions équitables.",
           "vocabulary": [
             [
               "obstacle",
@@ -1622,16 +1952,41 @@
             [
               "coexistence",
               "تعايش"
+            ],
+            [
+              "contrainte",
+              "إكراه / قيد"
+            ],
+            [
+              "capacité effective",
+              "قدرة فعلية"
+            ],
+            [
+              "arbitraire",
+              "تعسّف"
+            ],
+            [
+              "norme",
+              "قاعدة اجتماعية"
+            ],
+            [
+              "équitable",
+              "منصف"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Quelle différence le texte établit-il entre liberté formelle et capacité effective ?",
+            "Pourquoi la liberté d’expression peut-elle s’accompagner de responsabilités ?",
+            "Comment les institutions peuvent-elles élargir l’autonomie des individus ?"
+          ]
         },
         {
           "id": "philosophy-long-2",
           "title": "Can doubt be a form of wisdom?",
           "level": "C1",
           "language": "en",
-          "text": "Doubt is often treated as the opposite of knowledge, as though a thoughtful person should always speak with certainty. Yet intellectual doubt can protect us from accepting claims too quickly. It encourages us to ask what supports an argument, whether the evidence is sufficient and which assumptions have been left unexplored. This attitude is not the same as refusing to believe anything. Endless hesitation can prevent action just as surely as blind certainty can produce mistakes. The challenge is to calibrate confidence to the strength of the available reasons. In everyday life, this may mean changing an opinion when new information appears, distinguishing a fact from an interpretation or admitting that a question remains unresolved. Such honesty can be uncomfortable because people often associate certainty with authority. Nevertheless, a willingness to revise one's position is a sign of intellectual responsibility. Doubt becomes wise when it leads to better questions and more careful decisions, not when it becomes an excuse to avoid judgement altogether.",
+          "text": "Doubt can be a form of wisdom when it helps us examine the reasons behind a belief. A person who asks where information came from, what evidence supports it and which assumptions remain hidden is less likely to accept a claim simply because it sounds convincing. In this sense, doubt protects intellectual independence.\n\nYet doubt can also become unproductive. If every source is rejected and no amount of evidence is considered sufficient, investigation turns into permanent hesitation. Decisions must sometimes be made with incomplete information. The important skill is therefore not to doubt everything equally, but to match confidence to the quality of the available evidence and remain willing to revise a conclusion.\n\nThis balance is difficult because certainty can feel socially powerful. People may defend an opinion to protect their identity or reputation, even after stronger evidence appears. Changing one’s mind can then seem like weakness. A more demanding view treats revision as a sign of responsibility: a belief should be maintained because its reasons remain persuasive, not because it was expressed publicly. Doubt becomes wise when it improves judgement and makes action more accountable.",
           "vocabulary": [
             [
               "claim",
@@ -1658,7 +2013,12 @@
               "يراجع"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "How can doubt protect intellectual independence?",
+            "When does doubt become an obstacle to sound decision-making?",
+            "Why can changing one’s mind require intellectual courage?"
+          ]
         }
       ]
     },
@@ -1700,7 +2060,7 @@
           "title": "Le tourisme et la vie des habitants",
           "level": "B2",
           "language": "fr",
-          "text": "Le tourisme peut créer des emplois, soutenir les commerces et financer la restauration du patrimoine. Dans certaines régions, il permet aussi de maintenir des activités artisanales qui auraient autrement disparu. Cependant, une fréquentation trop importante peut augmenter le prix des logements, exercer une pression sur les ressources en eau et transformer les quartiers en espaces destinés presque exclusivement aux visiteurs. Les habitants risquent alors de perdre l’accès à certains lieux ou de ne plus reconnaître leur environnement quotidien. Un tourisme mieux organisé cherche à répartir les visites dans le temps et dans l’espace, à encourager les transports moins polluants et à associer les communautés locales aux décisions. Les voyageurs ont également un rôle à jouer : respecter les règles, soutenir les entreprises locales et s’informer sur les coutumes avant leur arrivée. Il ne s’agit pas d’opposer visiteurs et résidents, mais de construire un équilibre dans lequel l’activité économique améliore réellement la qualité de vie du territoire.",
+          "text": "Le tourisme transforme un territoire bien au-delà des lieux visités. Il crée des emplois dans l’hébergement, la restauration et les transports, mais il modifie aussi les loyers, les usages de l’espace public et la demande en eau ou en énergie. Dans une ville très fréquentée, un commerce destiné aux habitants peut être remplacé par une boutique saisonnière ; un logement peut devenir une location de courte durée ; une rue peut perdre une partie de sa fonction quotidienne.\n\nCes changements ne sont pas automatiquement négatifs. Les revenus touristiques peuvent financer la restauration de bâtiments, soutenir des artisans et maintenir des lignes de transport. La difficulté consiste à répartir les bénéfices et les coûts. Si les profits quittent le territoire tandis que les habitants supportent la hausse des prix et la pression sur les services, la croissance du nombre de visiteurs ne signifie pas nécessairement une amélioration de la vie locale.\n\nUn tourisme mieux organisé repose donc sur des données fiables, une consultation des résidents et des règles adaptées à la capacité des lieux. Répartir les visites dans l’année, protéger les logements permanents et soutenir les entreprises locales sont quelques pistes possibles. Le succès d’une destination ne devrait pas se mesurer uniquement au nombre d’arrivées, mais aussi à la qualité de vie de ceux qui y vivent toute l’année.",
           "vocabulary": [
             [
               "fréquentation",
@@ -1725,16 +2085,41 @@
             [
               "territoire",
               "إقليم"
+            ],
+            [
+              "hébergement",
+              "إيواء"
+            ],
+            [
+              "location de courte durée",
+              "إيجار قصير الأمد"
+            ],
+            [
+              "répartir",
+              "يوزّع"
+            ],
+            [
+              "capacité d’accueil",
+              "القدرة الاستيعابية"
+            ],
+            [
+              "destination",
+              "وجهة"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Quels changements le tourisme peut-il provoquer dans la vie quotidienne des habitants ?",
+            "Pourquoi une hausse du nombre de visiteurs ne garantit-elle pas des bénéfices locaux ?",
+            "Quels indicateurs pourraient compléter le nombre d’arrivées touristiques ?"
+          ]
         },
         {
           "id": "geography-long-2",
           "title": "Reading a landscape",
           "level": "B1",
           "language": "en",
-          "text": "A landscape can tell us a great deal about the relationship between people and their environment. A valley with terraced fields may show how farmers adapted cultivation to steep slopes. A coastal town with a large harbour may reveal the importance of fishing or trade. Roads, bridges and railway lines indicate how communities connect with one another, while the location of factories can reflect access to energy and transport. Natural features matter too: rivers influence settlement patterns, mountains can create barriers and fertile plains often attract agriculture. However, a landscape is never fixed. Climate, technology, migration and economic change continually reshape it. Geographers study maps, photographs, statistics and local observations to understand these processes. Comparing an old map with a recent one can reveal where a city has expanded or where farmland has disappeared. Learning to read landscapes helps us understand not only what a place looks like, but why it has developed in a particular way.",
+          "text": "A landscape is not merely a view to be admired; it is evidence of relationships between people, resources and physical conditions. Terraced fields may show how farmers adapted cultivation to steep slopes. A harbour can reveal the importance of fishing and trade, while a railway junction may explain why a settlement grew into a regional centre. The visible form of a place often records decisions made over many generations.\n\nNatural features influence these decisions, but they do not determine them completely. Rivers can provide water and transport while also creating flood risks. Mountains may restrict movement, yet tunnels and roads can connect communities across them. Technology, public investment and political priorities change how people respond to the same geographical conditions.\n\nGeographers combine maps, photographs, field observations and statistics to interpret these patterns. Comparing images from different periods can show urban expansion, the disappearance of farmland or changes in a coastline. Local knowledge is also important because residents understand seasonal changes and everyday routes that may not appear in official data. Reading a landscape means asking not only what is visible, but which processes produced it and whose interests shaped its development.",
           "vocabulary": [
             [
               "landscape",
@@ -1761,7 +2146,12 @@
               "يتوسع"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "What can terraces, harbours and railway junctions reveal about a place?",
+            "Why do natural features influence but not completely determine human activity?",
+            "Which sources can geographers combine to interpret a landscape?"
+          ]
         }
       ]
     },
@@ -1803,7 +2193,7 @@
           "title": "Comprendre un budget personnel",
           "level": "A2",
           "language": "fr",
-          "text": "Gérer un budget personnel consiste à organiser l’argent que l’on reçoit et celui que l’on dépense. La première étape est de noter les revenus : salaire, bourse ou autre aide régulière. Ensuite, il faut distinguer les dépenses fixes, comme le loyer et les factures, des dépenses variables, comme les repas à l’extérieur ou les achats occasionnels. Cette distinction aide à voir où va l’argent chaque mois. Il est utile de prévoir une petite somme pour les imprévus, même si le montant est modeste. Avant un achat important, on peut comparer les prix, vérifier la qualité et se demander si l’objet est vraiment nécessaire. Un budget n’a pas pour objectif d’interdire tous les plaisirs. Il sert plutôt à faire des choix conscients et à éviter les dépenses qui créent des difficultés plus tard. En suivant régulièrement ses dépenses, chacun peut mieux comprendre ses habitudes et préparer ses projets.",
+          "text": "Un budget personnel n’est pas seulement une liste de dépenses : c’est un outil qui permet de relier les ressources disponibles aux priorités de la vie quotidienne. La première étape consiste à distinguer les revenus réguliers des revenus occasionnels, puis à identifier les dépenses fixes — logement, factures ou transport — et les dépenses variables, comme les achats alimentaires ou les sorties. Cette classification révèle les engagements qui laissent peu de marge de manœuvre.\n\nIl est ensuite utile de comparer les dépenses prévues aux dépenses réelles. L’objectif n’est pas de contrôler chaque petite somme avec anxiété, mais de repérer les tendances : un abonnement oublié, des frais de transport sous-estimés ou des achats répétés qui finissent par peser sur le mois. Prévoir une réserve, même modeste, permet aussi d’absorber une réparation ou une dépense médicale sans déséquilibrer immédiatement tout le budget.\n\nUn budget doit rester révisable. Les prix changent, les revenus évoluent et les priorités personnelles ne sont pas immuables. Une méthode trop rigide devient vite inutilisable ; une méthode simple, revue régulièrement, aide à décider avec davantage de lucidité. Bien gérer son argent ne signifie pas renoncer à tout plaisir, mais comprendre les conséquences d’un choix avant de le faire.",
           "vocabulary": [
             [
               "budget",
@@ -1828,16 +2218,41 @@
             [
               "habitude",
               "عادة"
+            ],
+            [
+              "revenu occasionnel",
+              "دخل غير منتظم"
+            ],
+            [
+              "marge de manœuvre",
+              "هامش تصرف"
+            ],
+            [
+              "sous-estimer",
+              "يقلّل من تقدير"
+            ],
+            [
+              "réserve",
+              "احتياطي"
+            ],
+            [
+              "rigide",
+              "جامد"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Pourquoi faut-il distinguer les dépenses fixes des dépenses variables ?",
+            "Comment une réserve financière peut-elle protéger l’équilibre du budget ?",
+            "Pourquoi un budget doit-il être révisé régulièrement ?"
+          ]
         },
         {
           "id": "economics-long-2",
           "title": "Remote work: freedom and new responsibilities",
           "level": "C1",
           "language": "en",
-          "text": "Remote work is often described as a straightforward improvement because it removes the daily commute and gives employees greater control over their schedules. For many people, these benefits are real. They may save time, organise focused work more easily and live farther from expensive city centres. However, working outside an office also changes how teams communicate and how professional boundaries are maintained. Messages can arrive at any hour, informal conversations become less frequent and new employees may find it harder to learn through observation. Managers must therefore judge performance by clear outcomes rather than by constant online visibility. Employees, in turn, need routines that protect concentration and personal time. Remote work is not equally suitable for every occupation or household: reliable internet, a quiet space and appropriate equipment are not universally available. Its success depends less on location alone than on thoughtful management, fair expectations and deliberate opportunities for collaboration.",
+          "text": "Remote work is often presented as a simple exchange: employees avoid commuting and gain control over their schedules, while organisations reduce the need for office space. For some workers, these benefits are substantial. Time saved on travel can be used for family responsibilities, study or rest, and employers may recruit people who live far from major cities.\n\nHowever, flexibility can become permanent availability if expectations are unclear. Messages sent late in the evening, meetings across time zones and the absence of a clear end to the working day can extend work into private life. New employees may also lose informal opportunities to observe colleagues, ask quick questions and understand how decisions are made. These costs are not shared equally: a quiet room and reliable internet are easier to obtain in some households than in others.\n\nEffective remote work therefore depends on management practices rather than location alone. Teams need agreed response times, purposeful meetings, documented decisions and regular opportunities for informal contact. Performance should be assessed through the quality of outcomes, not constant online visibility. Remote work can widen access to employment, but only when organisations recognise its limits and design fair conditions for people with different circumstances.",
           "vocabulary": [
             [
               "commute",
@@ -1864,7 +2279,12 @@
               "تعاون"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Which benefits can remote work offer to employees and organisations?",
+            "How can flexibility turn into permanent availability?",
+            "What management practices can make remote work fairer and more effective?"
+          ]
         }
       ]
     }
@@ -1881,6 +2301,6 @@
     "fr",
     "en"
   ],
-  "updatedAt": "2026-12-06",
-  "description": "Expanded multilingual graded reading catalogue. Includes original short readings and new extended articles across A1-C2."
+  "updatedAt": "2026-12-07",
+  "description": "Editorially curated multilingual reading catalogue with paragraph-structured long-form articles, comprehension questions and vocabulary across 14 themes."
 }
