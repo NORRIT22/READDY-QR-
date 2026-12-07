@@ -172,12 +172,12 @@ try {
     }
 
     await page.locator('#vocabularyBtn').click();
-    await page.waitForTimeout(320);
+    await page.waitForFunction(() => { const el = document.getElementById('drawer'); return el?.classList.contains('open') && el.getBoundingClientRect().left >= -0.5; });
     const drawer = await page.locator('#drawer').boundingBox();
     assert.ok(drawer && drawer.x >= -1 && drawer.x + drawer.width <= size.width + 1,
       'vocabulary drawer exceeds viewport at ' + size.width + ': ' + JSON.stringify(drawer));
     await page.locator('#drawer .ibtn[aria-label="إغلاق"]').click();
-    await page.waitForTimeout(320);
+    await page.waitForFunction(() => { const el = document.getElementById('drawer'); return !el?.classList.contains('open') && el.getBoundingClientRect().right <= 0.5; });
     await page.evaluate(() => window.show('apiModal', 1));
     const modal = await page.locator('#apiModal .mbox').boundingBox();
     assert.ok(modal && modal.x >= -1 && modal.x + modal.width <= size.width + 1,
