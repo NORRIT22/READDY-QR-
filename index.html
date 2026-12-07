@@ -405,6 +405,32 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   .modal { align-items:center; }
   .mbox, .mbox.w { max-height:calc(100dvh - 12px); border-radius:18px; }
 }
+/* Landscape workspace: keep the reader and tools aligned like a compact desktop */
+.orientation-btn { display:none; }
+@media (max-width: 767px) {
+  .orientation-btn { display:inline-grid; }
+}
+@media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .split { flex-direction:row; align-items:stretch; min-height:calc(100dvh - var(--hh) - var(--th)); }
+  #panel {
+    position:sticky; inset:auto; top:calc(var(--hh) + var(--th));
+    width:min(34vw,320px); min-width:250px; flex:0 0 min(34vw,320px);
+    height:calc(100dvh - var(--hh) - var(--th)); max-height:none;
+    border-radius:0; border-top:0; border-inline-start:1px solid var(--bd);
+    box-shadow:none; padding-bottom:env(safe-area-inset-bottom); animation:slide .24s var(--ease-out);
+  }
+  body.panel-open .canvas { padding-bottom:24px; }
+  .canvas { padding:14px clamp(10px,2vw,20px) 28px; }
+  #pages { gap:12px; }
+  .sheet { max-width:100%; padding:clamp(16px,3vw,30px); min-height:0; }
+  .tb { gap:6px; padding-inline:10px; }
+  .tb .btn { padding:6px 10px; }
+  .hdr { padding-inline:10px; }
+  .topic-shell { width:min(100%,1100px); }
+}
+@media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) and (max-width: 600px) {
+  #panel { width:280px; min-width:230px; flex-basis:280px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hdr, .hero, .hero > *, .sheet, .pc, #panel, .drawer, .memory-item,
   .brand img, .brand span, .btn, .ibtn, .wt, .chips span {
@@ -890,6 +916,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   <button id="uploadBtn" class="btn pri" onclick="$('fileInput').click()" aria-label="رفع ملف"><i class="ms">upload_file</i><span class="lbl">رفع ملف</span></button>
   <button id="installBtn" class="btn" onclick="installApp()" aria-label="تثبيت Readdy" title="تثبيت التطبيق على جهازك" hidden><i class="ms">install_mobile</i><span class="install-label">تثبيت</span></button>
   <button id="themeBtn" class="ibtn" onclick="toggleTheme()" aria-label="تبديل الوضع"><i id="themeIcon" class="ms">dark_mode</i></button>
+  <button id="orientationBtn" class="ibtn orientation-btn" onclick="toggleLandscapeMode()" aria-label="تدوير الشاشة أفقياً" title="استخدام Readdy بوضع الشاشة الأفقية"><i class="ms">screen_rotation</i></button>
   <button id="helpBtn" class="ibtn hide-sm" onclick="openWelcome(true)" aria-label="دليل المنصة"><i class="ms">info</i></button>
   <button id="settingsBtn" class="ibtn" onclick="show('apiModal',1)" aria-label="إعدادات الترجمة"><i class="ms">tune</i></button>
   <button id="topicsBtn" class="ibtn" onclick="openTopicLibrary()" aria-label="النصوص الموضوعية" title="النصوص الموضوعية"><i class="ms">auto_stories</i></button>
@@ -2573,6 +2600,33 @@ async function searchFreeBooks(){
 }
 $('topicBookSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')searchFreeBooks()});
 
+
+/* Optional landscape workspace for phones. Orientation locking is browser-controlled. */
+async function toggleLandscapeMode(){
+ const button=$('orientationBtn');
+ if(!button)return;
+ const orientation=screen.orientation;
+ try{
+  if(orientation&&/^landscape/.test(orientation.type)){
+   if(typeof orientation.unlock==='function')orientation.unlock();
+   toast('أُلغِي قفل الاتجاه. يمكنك تدوير الهاتف تلقائياً.');
+   return;
+  }
+  if(!orientation||typeof orientation.lock!=='function'){
+   toast('دوّر الهاتف أفقياً وفعّل التدوير التلقائي من إعدادات الجهاز.');
+   return;
+  }
+  if(!document.fullscreenElement&&document.documentElement.requestFullscreen){
+   try{await document.documentElement.requestFullscreen()}catch(_){}
+  }
+  await orientation.lock('landscape');
+  button.classList.add('on');
+  toast('تم تفعيل وضع الشاشة الأفقية.');
+ }catch(error){
+  console.info('Landscape orientation lock is unavailable:',error);
+  toast('لم يسمح المتصفح بقفل الاتجاه. فعّل التدوير التلقائي وأدر الهاتف أفقياً.');
+ }
+}
 </script>
 
 <section id="topicLibrary" class="topic-overlay" hidden aria-label="المكتبة الموضوعية"><div class="topic-shell">
