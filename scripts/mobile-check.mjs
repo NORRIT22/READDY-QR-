@@ -70,7 +70,8 @@ async function layout(page, width, state) {
       .filter(el => el && el.getClientRects().length)
       .map(el => ({ id: el.id, ...rect(el) }));
     return {
-      innerWidth: window.innerWidth,\n      innerHeight: window.innerHeight,
+      innerWidth: window.innerWidth,
+      innerHeight: window.innerHeight,
       documentWidth: document.documentElement.scrollWidth,
       bodyWidth: document.body.scrollWidth,
       header: { ...rect(header), clientWidth: header?.clientWidth, scrollWidth: header?.scrollWidth },
@@ -134,7 +135,9 @@ try {
     await page.waitForTimeout(250);
 
     const home = await layout(page, size.width, 'home');
-    if (size.width <= 767) {
+    if (size.width <= 767 || (size.width <= 960 && size.height <= 500)) {
+      const headerDisplay = await page.locator('.hdr').evaluate(el => getComputedStyle(el).display);
+      assert.equal(headerDisplay, 'grid', `Phone header is not using the responsive grid at ${size.label}`);
       const headerBrand = await page.locator('.hdr .brand span').evaluate(el => getComputedStyle(el).display);
       assert.notEqual(headerBrand, 'none', `Readdy wordmark is hidden at ${size.width}px`);
     }
@@ -144,8 +147,10 @@ try {
     // Open an actual document with a deliberately long token to exercise wrapping.
     await page.evaluate(() => {
       const input = document.getElementById('pasteInput');
-      input.value = 'Mobile reader layout check\\nA very long unbroken token: ' + 'x'.repeat(180) +
-        '\\nA second line verifies normal paragraph wrapping and punctuation.';
+      input.value = 'Mobile reader layout check\
+A very long unbroken token: ' + 'x'.repeat(180) +
+        '\
+A second line verifies normal paragraph wrapping and punctuation.';
       window.readPasted();
     });
     await page.locator('.sheet').first().waitFor({ timeout: 5000 });
