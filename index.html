@@ -490,7 +490,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
 
 
 /* Readdy QR — definitive phone layout pass (kept isolated from desktop) */
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   :root {
     --hh: calc(79px + max(8px, env(safe-area-inset-top)) + max(8px, env(safe-area-inset-bottom)));
     --th: 48px;
@@ -833,14 +833,14 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   .topic-controls #topicDoubleBtn { grid-column: auto; }
 }
 
-@media (max-width: 767px) and (orientation: landscape) {
+@media (max-width: 767px) and (orientation: landscape), (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   #panel { max-height: 78dvh; }
   body.panel-open .canvas { padding-bottom: 82dvh; }
   .modal { align-items: center; }
   .mbox, .mbox.w { max-height: calc(100dvh - 12px); border-radius: 18px; }
 }
 
-@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+@media (prefers-reduced-motion: reduce) and (max-width: 767px), (prefers-reduced-motion: reduce) and (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   .hdr, .tb, .hero, .sheet, .topic-shell, .modal, .drawer {
     animation: none !important;
     transition: none !important;
