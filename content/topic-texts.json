@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "language": "fr",
   "level": "A1-A2",
   "categories": [
@@ -203,7 +203,7 @@
           "title": "A day in a wildlife rescue centre",
           "level": "B1",
           "language": "en",
-          "text": "At a wildlife rescue centre, every animal arrives with a different story. Some birds have fallen from their nests, while others have been injured after hitting a window. The first task is to examine each animal carefully and decide what kind of help it needs. Volunteers prepare quiet spaces, clean the enclosures and record changes in behaviour. They do not feed every animal in the same way, because age, species and medical condition all matter. When an animal becomes stronger, the team gradually prepares it for life outside the centre. The final release is often the most emotional moment: the staff must step back and allow the animal to return to its natural environment. Rescue work cannot solve every problem facing wildlife, but it can reduce suffering and teach people to act responsibly. The centre also visits schools to explain why clean habitats, safe roads and respect for wild animals are essential. Protecting nature begins with small decisions made every day.",
+          "text": "At a wildlife rescue centre, treatment begins with a question: what does this particular animal need in order to recover? A young bird that has fallen from a nest, a hedgehog injured on a road and a fox found in a garden cannot be cared for in the same way. Staff members identify the species, assess visible injuries and record the animal’s condition before deciding on food, shelter and medical attention.\n\nThe work is deliberately quiet. Many wild animals become stressed by noise and repeated contact, so volunteers clean enclosures, prepare food and observe behaviour while keeping unnecessary disturbance to a minimum. Recovery is measured through small changes: an animal begins to eat, moves with greater confidence or responds to its environment. These signs do not automatically mean that it is ready to return to the wild.\n\nRelease requires careful judgement. The animal must be able to find food, avoid danger and behave in ways appropriate to its species. Some individuals cannot be released and need long-term care. Rescue centres therefore do more than treat injured animals: they collect information about threats such as road traffic, pollution and habitat loss. Their work is most effective when emergency care is combined with prevention and public education.",
           "vocabulary": [
             [
               "wildlife",
@@ -230,7 +230,12 @@
               "معاناة"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Why can different wild animals not be treated according to one identical routine?",
+            "What signs may indicate that an animal is recovering?",
+            "Why is public education an important part of wildlife rescue?"
+          ]
         }
       ]
     },
@@ -439,7 +444,7 @@
           "title": "The hidden work behind a team victory",
           "level": "C1",
           "language": "en",
-          "text": "A team victory is usually remembered through a final score, a decisive goal or a spectacular performance. Yet the result is often shaped by work that receives little public attention. Players spend hours studying opponents, practising basic movements and learning how to communicate under pressure. Coaches must balance individual ambition with collective responsibility, while medical and support staff monitor recovery and help prevent injuries. Trust is another essential element. A player may need to accept a less visible role because it gives the team greater stability. During difficult moments, successful groups do not simply rely on motivation; they use routines, clear information and shared standards to remain organised. Defeat can also become useful when the team examines its decisions without searching for someone to blame. This process requires honesty, patience and the willingness to change. In that sense, sport offers a practical lesson in cooperation: excellence is rarely the achievement of one person alone, but the outcome of many coordinated contributions.",
+          "text": "A team victory is often reduced to a score, a decisive goal or the performance of one celebrated player. That summary hides the system of preparation behind the result. Players study opponents, repeat basic movements and practise communicating when fatigue makes concentration difficult. Coaches plan tactics, but they must also understand how individual strengths can serve a shared objective.\n\nCooperation does not mean that every member has the same role. A substitute may provide energy late in a match; a defender may protect a narrow lead without receiving public attention; a captain may help the group remain organised after a mistake. These contributions are difficult to measure with a single statistic, yet they can determine whether a team functions under pressure.\n\nThe same principle applies after defeat. A useful review examines decisions, positioning and preparation without turning analysis into a search for a scapegoat. Players need honest feedback, but they also need a clear route from criticism to improvement. Trust grows when responsibilities are understood and standards apply consistently. In this sense, a strong team is not one in which conflict never occurs. It is one that can discuss disagreement, learn from evidence and return to a common purpose.",
           "vocabulary": [
             [
               "decisive",
@@ -466,7 +471,12 @@
               "مساهمة"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Why does a final score fail to describe all the work behind a victory?",
+            "Give two examples of contributions that may receive little public attention.",
+            "How should a team analyse defeat without looking for a scapegoat?"
+          ]
         }
       ]
     },
@@ -662,7 +672,7 @@
           "title": "How a photograph tells a story",
           "level": "B2",
           "language": "en",
-          "text": "A photograph may capture a fraction of a second, but the choices behind it can shape a much larger story. The photographer decides where to stand, what to include and what must remain outside the frame. Light changes the atmosphere: a bright morning can suggest openness, while a narrow beam in a dark room may create tension. Distance matters too. A close portrait invites attention to expression, whereas a wide image can show how a person relates to a place. Editing is another stage, and it requires responsibility. Adjusting contrast may clarify details, but changing important elements can mislead the audience. When photographs document public events, accuracy becomes especially important because viewers may treat the image as evidence. Looking carefully at a photograph therefore means asking not only what it shows, but also how it was made and what context is missing. The camera records light; the photographer constructs a point of view.",
+          "text": "A photograph may appear to capture a moment exactly as it happened, but every image is shaped by decisions. The photographer chooses where to stand, what to include, when to press the shutter and how much of the surrounding scene to exclude. A narrow frame can make a crowded street look empty; a low angle can make a building seem imposing; the timing of a photograph can turn an ordinary gesture into a dramatic event.\n\nLight also changes the meaning of an image. Strong contrast may create tension, while soft light can suggest calm or intimacy. Editing introduces further choices: adjusting brightness may clarify details, but removing objects can alter the evidence the photograph offers. Viewers therefore need to ask not only what an image shows, but how it was constructed and what remains outside the frame.\n\nThis does not make photography dishonest. It makes visual literacy necessary. Comparing several images of the same event, checking their dates and sources, and reading captions critically can prevent a single photograph from becoming the whole story. A careful viewer recognises that an image is both a record of something real and an interpretation shaped by a particular point of view.",
           "vocabulary": [
             [
               "frame",
@@ -689,7 +699,12 @@
               "دليل"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Which decisions made by a photographer influence the meaning of an image?",
+            "How can editing change the evidence presented by a photograph?",
+            "What steps can viewers take before accepting an image as a complete account?"
+          ]
         }
       ]
     },
@@ -893,7 +908,7 @@
           "title": "The library as a public space",
           "level": "B1",
           "language": "en",
-          "text": "A public library is more than a place where books are stored. It offers a quiet environment for study, access to information and opportunities to meet people with different interests. Students may use computers to prepare assignments, job seekers can learn how to write a CV, and children can discover stories during reading sessions. Many libraries also organise language clubs, exhibitions and workshops. These activities make knowledge more accessible to people who cannot afford private courses or expensive materials. A good library must therefore consider the needs of its community. Opening hours, accessible entrances, helpful staff and a useful collection all influence whether people feel welcome. Digital resources are important, but they should support rather than replace human contact. A librarian can guide a reader towards a reliable source or help someone develop a research question. In a world full of information, the library remains valuable because it combines resources with guidance and a shared space for learning.",
+          "text": "A public library is more than a building where books are stored. It offers a place in which people can read, study, use digital resources and encounter ideas beyond their usual surroundings. Unlike many commercial spaces, a library does not require visitors to buy something in order to remain there. This makes it an important part of a community’s educational and cultural infrastructure.\n\nIts role has changed as information has moved online. Libraries now help visitors use catalogues, access electronic collections and evaluate sources. A librarian may guide a student towards reliable research, help an older visitor use a digital service or introduce children to stories through reading activities. The collection remains important, but the human support around it is equally valuable.\n\nA library must also respond to unequal access. Not everyone has a quiet room, a stable internet connection or money to purchase books. Opening hours, accessible design and relevant collections influence who can benefit. A successful library therefore listens to its community rather than assuming that one service suits everyone. Its value cannot be measured only by the number of books borrowed; it also lies in the opportunities it makes possible.",
           "vocabulary": [
             [
               "public space",
@@ -920,7 +935,12 @@
               "مصدر موثوق"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Why is a public library different from a commercial space?",
+            "How has the role of librarians changed with digital information?",
+            "Which barriers can prevent people from benefiting from a library?"
+          ]
         }
       ]
     },
@@ -1035,7 +1055,7 @@
           "title": "Rethinking the role of the teacher",
           "level": "C1",
           "language": "en",
-          "text": "The role of a teacher has expanded considerably as access to information has become easier. Explaining subject knowledge remains important, but students also need support in evaluating sources, asking meaningful questions and applying ideas in unfamiliar situations. A teacher therefore designs conditions in which learning can take place: selecting appropriate materials, identifying misconceptions, setting a purposeful pace and providing feedback that students can use. This does not mean turning every lesson into entertainment. Productive learning often requires sustained attention, intellectual effort and the willingness to revise an initial answer. At the same time, a classroom must be sufficiently inclusive for learners with different backgrounds and levels of confidence to participate. Clear expectations and consistent routines can create that security. Assessment is most useful when it informs the next stage of teaching rather than merely ranking students. Ultimately, effective teaching combines expertise with judgement: the teacher knows the subject, but also observes how particular learners respond and adjusts instruction without lowering meaningful standards.",
+          "text": "The teacher’s role is sometimes described as the transmission of knowledge from an expert to a group of learners. Clear explanation remains essential, but this description leaves out much of the work involved in helping students understand and use what they learn. A teacher must identify prior knowledge, notice misconceptions and choose activities that make difficult ideas accessible without reducing them to oversimplified rules.\n\nGood teaching also involves designing opportunities for students to think. A carefully chosen question can reveal whether learners understand a concept or have merely memorised its wording. Discussion, guided practice and feedback allow the teacher to adjust the lesson in response to evidence. This requires preparation, subject knowledge and an awareness of the different ways students participate.\n\nTechnology can support this work, but it cannot replace professional judgement. A digital platform may provide exercises and immediate scores; it cannot always recognise why a learner is confused or whether a quiet student needs another way to contribute. The teacher is therefore neither simply a lecturer nor a passive facilitator. The role combines explanation, diagnosis, organisation and encouragement, with the aim of helping learners become increasingly independent.",
           "vocabulary": [
             [
               "evaluate",
@@ -1062,7 +1082,12 @@
               "تقييم"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Why is transmitting information not a complete description of teaching?",
+            "How can questions and feedback reveal students’ understanding?",
+            "Which aspects of teaching still require professional judgement when technology is used?"
+          ]
         }
       ]
     },
@@ -1155,7 +1180,7 @@
           "title": "Why scientific uncertainty matters",
           "level": "C2",
           "language": "en",
-          "text": "Public discussions sometimes treat uncertainty as evidence that scientists do not know what they are doing. In research, however, uncertainty is not a defect to be concealed; it is a feature to be measured, described and reduced where possible. A climate model, a medical study or an estimate of biodiversity relies on assumptions and observations that have limits. Responsible researchers explain those limits so that readers can judge how strongly the evidence supports a conclusion. This distinction is crucial: uncertainty about the precise size of an effect does not necessarily mean uncertainty about its direction or existence. Nor does every claim deserve equal weight simply because absolute certainty is unavailable. Evidence accumulates through independent studies, improved instruments, transparent methods and critical review. Scientific confidence becomes stronger when different approaches lead to compatible results. Understanding uncertainty therefore requires more than memorising a number; it means asking what was measured, how the estimate was produced and which alternative explanations remain plausible.",
+          "text": "Scientific uncertainty is often misunderstood as evidence that researchers do not know anything. In reality, uncertainty describes the limits of a measurement, model or explanation. A climate projection, for example, may offer a range of possible outcomes because future emissions, natural variation and the behaviour of complex systems cannot be known with perfect precision.\n\nResponsible science makes these limits visible. Researchers explain the assumptions behind a model, describe the quality of their data and distinguish strong conclusions from tentative ones. Other teams can then test the methods, compare results and identify where further evidence is needed. A range of estimates is not necessarily a failure; it may be a more honest representation of what the evidence supports.\n\nPublic communication becomes difficult when uncertainty is presented as if it meant that every explanation is equally likely. It does not. Evidence can strongly support one conclusion while leaving some details unresolved. Decision-makers must often act before every question has been answered. The sensible response is to consider the strength of the evidence, the possible consequences of delay and the costs of different choices. Scientific uncertainty should encourage careful judgement, not automatic disbelief or false certainty.",
           "vocabulary": [
             [
               "conceal",
@@ -1182,7 +1207,12 @@
               "معقول"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "What does scientific uncertainty describe?",
+            "Why is a range of estimates sometimes more honest than a single number?",
+            "Why does uncertainty not mean that all explanations are equally likely?"
+          ]
         }
       ]
     },
@@ -1287,7 +1317,7 @@
           "title": "How cities preserve their memory",
           "level": "B1",
           "language": "en",
-          "text": "A city carries its history in buildings, street names, public squares and everyday traditions. An old railway station may remind residents of a period when industry connected the town to distant markets. A market can preserve ways of speaking, cooking and trading that have changed elsewhere. Yet urban memory is not automatic. Buildings may disappear, neighbourhoods can be redesigned and historical objects may be moved into museums. Preservation therefore involves choices about what a community considers valuable. Some projects restore monuments, while others collect oral histories from people whose experiences were rarely written down. These memories can reveal how ordinary families lived through major events. At the same time, preserving the past should not prevent a city from meeting present needs. Safe housing, transport and public services remain essential. The challenge is to develop a city without erasing the evidence of the lives that shaped it. When residents take part in these decisions, heritage becomes a shared responsibility rather than a decorative attraction.",
+          "text": "Cities preserve their memory through more than monuments. Street names, markets, railway stations, industrial buildings and ordinary houses all record how a place has changed. Some traces are deliberately protected because they are considered historically important; others survive simply because people continue to use them. Together, they create a physical archive of work, migration, trade and everyday life.\n\nPreservation is not always straightforward. A building may be valuable to historians but expensive to maintain. A neighbourhood may attract visitors after restoration, while the people who gave it its character can no longer afford to live there. There is also a question of whose history is represented. Official monuments often celebrate political leaders, whereas workers, migrants and marginalised groups may leave fewer visible records.\n\nUrban memory therefore requires choices. Conservation projects can include oral histories, photographs, maps and community archives alongside architectural restoration. Residents should have a voice in deciding which places matter and how they are used. A living city cannot preserve every structure unchanged, but it can make development more thoughtful by understanding what would be lost. Memory becomes meaningful when it remains connected to the people who inhabit a place.",
           "vocabulary": [
             [
               "railway station",
@@ -1314,7 +1344,12 @@
               "يمحو"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "How can ordinary buildings and street names act as historical records?",
+            "What tension can arise when a historic neighbourhood is restored?",
+            "Whose experiences may be missing from official monuments?"
+          ]
         }
       ]
     },
@@ -1415,7 +1450,7 @@
           "title": "Designing technology for everyone",
           "level": "B2",
           "language": "en",
-          "text": "A digital product may look modern and still be difficult for many people to use. Small text, confusing navigation, low colour contrast or buttons that are hard to reach can create barriers that are invisible to the design team. Accessibility begins by recognising that users have different abilities, devices, languages and environments. A person may be using a phone in bright sunlight, navigating with a keyboard or relying on a screen reader. Good design considers these situations from the beginning instead of treating them as rare exceptions. Testing with real users is essential because assumptions made in an office do not always match everyday experience. Clear labels, predictable layouts and meaningful feedback help everyone, not only people with disabilities. Performance matters as well: a page that loads slowly on a weak connection can exclude users even if its visual design is excellent. Inclusive technology is therefore not an optional decoration. It is a measure of whether a product genuinely serves the people it claims to support.",
+          "text": "Designing technology for everyone begins by questioning the idea of a typical user. People interact with digital products in different languages, with different levels of experience and through devices that vary in size, speed and accessibility. A feature that seems obvious to a designer may be confusing to a first-time user or impossible to operate with a screen reader.\n\nInclusive design treats these differences as part of the design problem from the beginning. Clear language, readable contrast, keyboard navigation, captions and predictable controls benefit people with specific access needs, but they also make products easier for many other users. Testing with a diverse group can reveal obstacles that an internal team would never notice.\n\nAccessibility should not be added only at the end as a decorative option. When it is considered early, it can influence the structure of information, the choice of interaction and the way errors are explained. Designers still face practical constraints, including time and budget, but these should lead to transparent priorities rather than the exclusion of entire groups. Technology is genuinely useful when people can understand it, control it and recover when something goes wrong.",
           "vocabulary": [
             [
               "barrier",
@@ -1442,7 +1477,12 @@
               "شامل"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Why is the idea of a typical user misleading?",
+            "Which design features can benefit both disabled and non-disabled users?",
+            "Why should accessibility be considered early in product development?"
+          ]
         }
       ]
     },
@@ -1543,7 +1583,7 @@
           "title": "Community volunteering and social trust",
           "level": "B1",
           "language": "en",
-          "text": "Volunteering can strengthen a community because it brings people together around a shared task. Some volunteers help children with homework, others organise local clean-up days or visit people who feel isolated. These activities may appear small, but they create regular contact between neighbours who might otherwise remain strangers. Trust grows when people keep their promises, communicate clearly and see that their contribution makes a difference. Good volunteer projects also need organisation. Roles should be explained, safety should be considered and people should not be expected to replace essential professional services without support. It is important to listen to the community before deciding what help is needed. A project designed from outside may solve the wrong problem or disappear when its organisers leave. Sustainable volunteering respects local knowledge and shares responsibility. It can also help volunteers develop practical skills, confidence and a stronger understanding of social challenges. The value of volunteering lies not only in the service provided, but also in the relationships built along the way.",
+          "text": "Community volunteering is often described as an act of generosity, but its value extends beyond the immediate service provided. When residents organise a reading club, support older neighbours or clean a shared public space, they create repeated opportunities to cooperate. People who may rarely meet begin to recognise one another, exchange information and develop a sense of responsibility for a common environment.\n\nTrust does not appear automatically. Projects need clear goals, reliable organisation and fair distribution of tasks. If a small group makes every decision, others may feel that participation is symbolic. If responsibilities are unclear, committed volunteers can become exhausted. Successful initiatives therefore make room for new participants, communicate how resources are used and acknowledge the limits of unpaid work.\n\nVolunteering cannot replace public services or excuse institutions from their responsibilities. A neighbourhood should not have to depend entirely on charity to obtain safe streets, education or healthcare. Its strongest contribution is complementary: local knowledge can reveal needs, social relationships can reduce isolation and collective action can help residents express priorities. Community work builds trust most effectively when it strengthens people’s ability to participate in decisions, rather than simply asking them to fill gaps left by others.",
           "vocabulary": [
             [
               "volunteering",
@@ -1570,7 +1610,12 @@
               "علاقة"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "How can volunteering build relationships between people who rarely meet?",
+            "What organisational problems can weaken a volunteer initiative?",
+            "Why should volunteering complement rather than replace public services?"
+          ]
         }
       ]
     },
@@ -1675,7 +1720,7 @@
           "title": "The difference between confidence and competence",
           "level": "B2",
           "language": "en",
-          "text": "Confidence and competence are related, but they are not the same thing. Confidence describes how strongly a person believes they can perform a task, while competence refers to the knowledge and skills needed to perform it effectively. Someone may feel confident because a task is familiar, even if their understanding is incomplete. Another person may have strong skills but hesitate because they are afraid of making a mistake. Useful feedback can help bring these two dimensions closer together. Instead of offering general praise, a teacher or manager can identify what was done well, explain what needs improvement and suggest a realistic next step. Practice also matters: repeated experience gives people evidence about their abilities and helps them recognise the limits of what they know. Healthy confidence does not mean believing that failure is impossible. It means being willing to attempt a challenge, respond to information and improve after setbacks. In this way, confidence becomes grounded in experience rather than appearance.",
+          "text": "Confidence and competence are related, but they are not the same. Confidence describes how strongly a person believes in their ability to perform a task; competence refers to the knowledge and skills they can actually demonstrate. Someone may be highly confident because a task feels familiar, even though their understanding is incomplete. Another person may have strong skills but hesitate because they underestimate their preparation.\n\nThe difference matters in education and professional life. Confidence can encourage people to attempt difficult tasks, ask questions and persist after setbacks. However, confidence without feedback may lead to careless decisions. Competence develops through practice, useful instruction and opportunities to test performance against clear standards. Honest feedback helps people compare what they believe they can do with what they can currently demonstrate.\n\nThe goal is not to eliminate doubt. A realistic awareness of limitations can make a person more willing to prepare and seek advice. Nor should one mistake be treated as proof of permanent inability. Skills change with experience. Healthy confidence grows when evidence of progress accumulates, while competence becomes more reliable when people remain open to correction.",
           "vocabulary": [
             [
               "competence",
@@ -1702,7 +1747,12 @@
               "مبني على أساس"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "How does the text distinguish confidence from competence?",
+            "Why can confidence without feedback become risky?",
+            "What helps confidence become more realistic?"
+          ]
         }
       ]
     },
@@ -1803,7 +1853,7 @@
           "title": "What happens to waste after collection?",
           "level": "B1",
           "language": "en",
-          "text": "When a rubbish truck collects household waste, the material does not simply disappear. Depending on the local system, it may be taken to a sorting facility, a recycling plant, a composting site or a landfill. At a sorting centre, workers and machines separate materials such as paper, metal, glass and certain plastics. The quality of recycling depends partly on how clean and correctly sorted the items are. Food left inside packaging can contaminate other materials and make processing more difficult. Organic waste can sometimes be composted and turned into a useful soil product, while some materials cannot be recycled economically with existing technology. This is why reducing unnecessary packaging and reusing objects are often better than relying on recycling alone. People also need clear local instructions because collection rules differ from one place to another. Understanding the journey of waste helps households see that responsible disposal is a shared system, not a single action at the rubbish bin.",
+          "text": "When a rubbish collection vehicle leaves a neighbourhood, the waste has not disappeared. It enters a system in which materials may be sorted, recycled, composted, burned for energy or sent to landfill. The route depends on local infrastructure, the type of material and the quality of sorting. A plastic container contaminated with food, for example, may be harder to recycle than a clean one.\n\nRecycling is only one part of waste management. Some materials lose quality each time they are processed, and certain products are difficult to separate into reusable components. Collection systems also require transport, energy and trained workers. This is why reducing unnecessary packaging and repairing products can prevent environmental costs before waste is created.\n\nHouseholds have a role, but responsibility is shared with manufacturers, retailers and public authorities. Clear labels, convenient collection points and reliable information make correct sorting easier. Producers can reduce mixed materials and design goods that last longer. Authorities need to monitor what happens after collection rather than measuring success only by the amount picked up. A responsible waste system is judged by the materials actually recovered, the pollution avoided and the waste prevented in the first place.",
           "vocabulary": [
             [
               "sorting facility",
@@ -1830,7 +1880,12 @@
               "تخلّص من النفايات"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "What factors determine whether collected waste can be recycled?",
+            "Why is reducing waste often preferable to relying only on recycling?",
+            "How is responsibility for waste shared across society?"
+          ]
         }
       ]
     },
@@ -1931,7 +1986,7 @@
           "title": "Can doubt be a form of wisdom?",
           "level": "C1",
           "language": "en",
-          "text": "Doubt is often treated as the opposite of knowledge, as though a thoughtful person should always speak with certainty. Yet intellectual doubt can protect us from accepting claims too quickly. It encourages us to ask what supports an argument, whether the evidence is sufficient and which assumptions have been left unexplored. This attitude is not the same as refusing to believe anything. Endless hesitation can prevent action just as surely as blind certainty can produce mistakes. The challenge is to calibrate confidence to the strength of the available reasons. In everyday life, this may mean changing an opinion when new information appears, distinguishing a fact from an interpretation or admitting that a question remains unresolved. Such honesty can be uncomfortable because people often associate certainty with authority. Nevertheless, a willingness to revise one's position is a sign of intellectual responsibility. Doubt becomes wise when it leads to better questions and more careful decisions, not when it becomes an excuse to avoid judgement altogether.",
+          "text": "Doubt can be a form of wisdom when it helps us examine the reasons behind a belief. A person who asks where information came from, what evidence supports it and which assumptions remain hidden is less likely to accept a claim simply because it sounds convincing. In this sense, doubt protects intellectual independence.\n\nYet doubt can also become unproductive. If every source is rejected and no amount of evidence is considered sufficient, investigation turns into permanent hesitation. Decisions must sometimes be made with incomplete information. The important skill is therefore not to doubt everything equally, but to match confidence to the quality of the available evidence and remain willing to revise a conclusion.\n\nThis balance is difficult because certainty can feel socially powerful. People may defend an opinion to protect their identity or reputation, even after stronger evidence appears. Changing one’s mind can then seem like weakness. A more demanding view treats revision as a sign of responsibility: a belief should be maintained because its reasons remain persuasive, not because it was expressed publicly. Doubt becomes wise when it improves judgement and makes action more accountable.",
           "vocabulary": [
             [
               "claim",
@@ -1958,7 +2013,12 @@
               "يراجع"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "How can doubt protect intellectual independence?",
+            "When does doubt become an obstacle to sound decision-making?",
+            "Why can changing one’s mind require intellectual courage?"
+          ]
         }
       ]
     },
@@ -2059,7 +2119,7 @@
           "title": "Reading a landscape",
           "level": "B1",
           "language": "en",
-          "text": "A landscape can tell us a great deal about the relationship between people and their environment. A valley with terraced fields may show how farmers adapted cultivation to steep slopes. A coastal town with a large harbour may reveal the importance of fishing or trade. Roads, bridges and railway lines indicate how communities connect with one another, while the location of factories can reflect access to energy and transport. Natural features matter too: rivers influence settlement patterns, mountains can create barriers and fertile plains often attract agriculture. However, a landscape is never fixed. Climate, technology, migration and economic change continually reshape it. Geographers study maps, photographs, statistics and local observations to understand these processes. Comparing an old map with a recent one can reveal where a city has expanded or where farmland has disappeared. Learning to read landscapes helps us understand not only what a place looks like, but why it has developed in a particular way.",
+          "text": "A landscape is not merely a view to be admired; it is evidence of relationships between people, resources and physical conditions. Terraced fields may show how farmers adapted cultivation to steep slopes. A harbour can reveal the importance of fishing and trade, while a railway junction may explain why a settlement grew into a regional centre. The visible form of a place often records decisions made over many generations.\n\nNatural features influence these decisions, but they do not determine them completely. Rivers can provide water and transport while also creating flood risks. Mountains may restrict movement, yet tunnels and roads can connect communities across them. Technology, public investment and political priorities change how people respond to the same geographical conditions.\n\nGeographers combine maps, photographs, field observations and statistics to interpret these patterns. Comparing images from different periods can show urban expansion, the disappearance of farmland or changes in a coastline. Local knowledge is also important because residents understand seasonal changes and everyday routes that may not appear in official data. Reading a landscape means asking not only what is visible, but which processes produced it and whose interests shaped its development.",
           "vocabulary": [
             [
               "landscape",
@@ -2086,7 +2146,12 @@
               "يتوسع"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "What can terraces, harbours and railway junctions reveal about a place?",
+            "Why do natural features influence but not completely determine human activity?",
+            "Which sources can geographers combine to interpret a landscape?"
+          ]
         }
       ]
     },
@@ -2187,7 +2252,7 @@
           "title": "Remote work: freedom and new responsibilities",
           "level": "C1",
           "language": "en",
-          "text": "Remote work is often described as a straightforward improvement because it removes the daily commute and gives employees greater control over their schedules. For many people, these benefits are real. They may save time, organise focused work more easily and live farther from expensive city centres. However, working outside an office also changes how teams communicate and how professional boundaries are maintained. Messages can arrive at any hour, informal conversations become less frequent and new employees may find it harder to learn through observation. Managers must therefore judge performance by clear outcomes rather than by constant online visibility. Employees, in turn, need routines that protect concentration and personal time. Remote work is not equally suitable for every occupation or household: reliable internet, a quiet space and appropriate equipment are not universally available. Its success depends less on location alone than on thoughtful management, fair expectations and deliberate opportunities for collaboration.",
+          "text": "Remote work is often presented as a simple exchange: employees avoid commuting and gain control over their schedules, while organisations reduce the need for office space. For some workers, these benefits are substantial. Time saved on travel can be used for family responsibilities, study or rest, and employers may recruit people who live far from major cities.\n\nHowever, flexibility can become permanent availability if expectations are unclear. Messages sent late in the evening, meetings across time zones and the absence of a clear end to the working day can extend work into private life. New employees may also lose informal opportunities to observe colleagues, ask quick questions and understand how decisions are made. These costs are not shared equally: a quiet room and reliable internet are easier to obtain in some households than in others.\n\nEffective remote work therefore depends on management practices rather than location alone. Teams need agreed response times, purposeful meetings, documented decisions and regular opportunities for informal contact. Performance should be assessed through the quality of outcomes, not constant online visibility. Remote work can widen access to employment, but only when organisations recognise its limits and design fair conditions for people with different circumstances.",
           "vocabulary": [
             [
               "commute",
@@ -2214,7 +2279,12 @@
               "تعاون"
             ]
           ],
-          "translation": ""
+          "translation": "",
+          "questions": [
+            "Which benefits can remote work offer to employees and organisations?",
+            "How can flexibility turn into permanent availability?",
+            "What management practices can make remote work fairer and more effective?"
+          ]
         }
       ]
     }
@@ -2232,5 +2302,5 @@
     "en"
   ],
   "updatedAt": "2026-12-07",
-  "description": "Curated multilingual reading catalogue with extended, paragraph-structured articles and comprehension questions across 14 themes."
+  "description": "Editorially curated multilingual reading catalogue with paragraph-structured long-form articles, comprehension questions and vocabulary across 14 themes."
 }
