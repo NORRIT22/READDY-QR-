@@ -147,10 +147,8 @@ try {
     // Open an actual document with a deliberately long token to exercise wrapping.
     await page.evaluate(() => {
       const input = document.getElementById('pasteInput');
-      input.value = 'Mobile reader layout check\
-A very long unbroken token: ' + 'x'.repeat(180) +
-        '\
-A second line verifies normal paragraph wrapping and punctuation.';
+      input.value = 'Mobile reader layout check\nA very long unbroken token: ' + 'x'.repeat(180) +
+        '\nA second line verifies normal paragraph wrapping and punctuation.';
       window.readPasted();
     });
     await page.locator('.sheet').first().waitFor({ timeout: 5000 });
