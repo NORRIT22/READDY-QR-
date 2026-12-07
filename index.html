@@ -492,7 +492,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
 /* Readdy QR — definitive phone layout pass (kept isolated from desktop) */
 @media (max-width: 767px), (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   :root {
-    --hh: calc(79px + max(8px, env(safe-area-inset-top)) + max(8px, env(safe-area-inset-bottom)));
+    --hh: calc(83px + max(8px, env(safe-area-inset-top)) + max(8px, env(safe-area-inset-bottom)));
     --th: 48px;
   }
 
@@ -507,8 +507,8 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   /* The previous one-row header could not fit its controls on narrow screens. */
   .hdr {
     display: grid !important;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    grid-template-rows: 36px 36px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 36px 40px;
     gap: 6px 5px;
     width: 100%;
     min-width: 0;
@@ -541,7 +541,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   .hdr > .sp { display: none !important; }
 
   .hdr > label.pill {
-    grid-column: 4 / 8;
+    grid-column: 5 / 7;
     grid-row: 1;
     display: flex;
     justify-self: end;
@@ -568,11 +568,11 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
     place-items: center;
     justify-self: center;
     align-self: center;
-    width: 34px;
-    min-width: 34px;
+    width: 40px;
+    min-width: 40px;
     max-width: 100%;
-    height: 34px;
-    min-height: 34px;
+    height: 40px;
+    min-height: 40px;
     padding: 0;
     margin: 0;
     gap: 0;
@@ -581,14 +581,14 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   .hdr #uploadBtn { grid-column: 1; grid-row: 2; }
   .hdr #installBtn { grid-column: 2; grid-row: 2; }
   .hdr #themeBtn { grid-column: 3; grid-row: 2; }
-  .hdr #helpBtn { grid-column: 4; grid-row: 2; }
-  .hdr #settingsBtn { grid-column: 5; grid-row: 2; }
-  .hdr #topicsBtn { grid-column: 6; grid-row: 2; }
-  .hdr #vocabularyBtn { grid-column: 7; grid-row: 2; }
-  body.has-doc .hdr { grid-template-rows: 36px 34px 36px; }
+  .hdr #helpBtn { grid-column: 4; grid-row: 1; }
+  .hdr #settingsBtn { grid-column: 4; grid-row: 2; }
+  .hdr #topicsBtn { grid-column: 5; grid-row: 2; }
+  .hdr #vocabularyBtn { grid-column: 6; grid-row: 2; }
+  body.has-doc .hdr { grid-template-rows: 36px 34px 40px; }
   body.has-doc .hdr #docTitleInput {
     display: block !important;
-    grid-column: 1 / 8;
+    grid-column: 1 / 7;
     grid-row: 2;
     width: 100%;
     max-width: 100%;
@@ -608,7 +608,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   body.has-doc .hdr #settingsBtn,
   body.has-doc .hdr #topicsBtn,
   body.has-doc .hdr #vocabularyBtn { grid-row: 3; }
-  body.has-doc { --hh: calc(119px + max(8px, env(safe-area-inset-top)) + max(8px, env(safe-area-inset-bottom))); }
+  body.has-doc { --hh: calc(122px + max(8px, env(safe-area-inset-top)) + max(8px, env(safe-area-inset-bottom))); }
   .hdr #installBtn[hidden] { display: none !important; }
   .hdr #uploadBtn .lbl,
   .hdr #installBtn .install-label { display: none !important; }
@@ -846,7 +846,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   .hdr > label.pill { padding-inline: 6px; }
   .hdr > label.pill select { width: 72px; }
   .hdr > button.btn:not([hidden]), .hdr > button.ibtn:not([hidden]) {
-    width: 34px; min-width: 34px; height: 34px; min-height: 34px;
+    width: 38px; min-width: 38px; height: 38px; min-height: 38px;
   }
   #empty { padding-inline: 8px; }
   .hero { padding-inline: 12px; }
