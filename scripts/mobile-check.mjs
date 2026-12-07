@@ -162,11 +162,13 @@ try {
         `long reader token overflows at ${size.width}px: ${JSON.stringify(wordWidth)}`);
     }
 
-    await page.evaluate(() => window.drawer(1));
+    await page.locator('#vocabularyBtn').click();
+    await page.waitForTimeout(320);
     const drawer = await page.locator('#drawer').boundingBox();
     assert.ok(drawer && drawer.x >= -1 && drawer.x + drawer.width <= size.width + 1,
-      `vocabulary drawer exceeds viewport at ${size.width}px: ${JSON.stringify(drawer)}`);
-    await page.locator('#drawer .ibtn[aria-label="إغلاق"]').click();\n    await page.waitForTimeout(320);
+      \`vocabulary drawer exceeds viewport at \${size.width}px: \${JSON.stringify(drawer)}\`);
+    await page.locator('#drawer .ibtn[aria-label="إغلاق"]').click();
+    await page.waitForTimeout(320);
     await page.evaluate(() => window.show('apiModal', 1));
     const modal = await page.locator('#apiModal .mbox').boundingBox();
     assert.ok(modal && modal.x >= -1 && modal.x + modal.width <= size.width + 1,
