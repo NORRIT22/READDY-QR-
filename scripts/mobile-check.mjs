@@ -70,7 +70,7 @@ async function layout(page, width, state) {
       .filter(el => el && el.getClientRects().length)
       .map(el => ({ id: el.id, ...rect(el) }));
     return {
-      innerWidth: window.innerWidth,
+      innerWidth: window.innerWidth,\n      innerHeight: window.innerHeight,
       documentWidth: document.documentElement.scrollWidth,
       bodyWidth: document.body.scrollWidth,
       header: { ...rect(header), clientWidth: header?.clientWidth, scrollWidth: header?.scrollWidth },
@@ -96,7 +96,7 @@ async function layout(page, width, state) {
         `${state}: header action ${action.id} outside viewport at ${width}px: ${JSON.stringify(action)}`);
     }
   }
-  if (state === 'home' && width <= 767 && result.hero) {
+  if (state === 'home' && (width <= 767 || (width <= 960 && result.innerHeight <= 500)) && result.hero) {
     const centerError = Math.abs((result.hero.left + result.hero.right) / 2 - width / 2);
     assert.ok(centerError <= 2, `${state}: home card is not centered at ${width}px (error ${centerError}px)`);
     assert.ok(result.hero.left >= -1 && result.hero.right <= width + 1,
