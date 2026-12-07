@@ -144,6 +144,15 @@ try {
     await mkdir(resolve(ROOT, 'test-results'), { recursive: true });
     await page.screenshot({ path: resolve(ROOT, 'test-results', `home-${size.label}.png`), fullPage: true });
 
+    const welcomeModal = page.locator('#welcomeModal');
+    if (await welcomeModal.isVisible()) {
+      const welcomeBox = await welcomeModal.locator('.mbox').boundingBox();
+      assert.ok(welcomeBox && welcomeBox.x >= -1 && welcomeBox.x + welcomeBox.width <= size.width + 1,
+        'welcome modal exceeds viewport at ' + size.width + ': ' + JSON.stringify(welcomeBox));
+      await welcomeModal.locator('button[aria-label="إغلاق"]').click();
+      await page.waitForTimeout(260);
+    }
+
     // Open an actual document with a deliberately long token to exercise wrapping.
     await page.evaluate(() => {
       const input = document.getElementById('pasteInput');
