@@ -166,7 +166,7 @@ try {
     await page.waitForTimeout(320);
     const drawer = await page.locator('#drawer').boundingBox();
     assert.ok(drawer && drawer.x >= -1 && drawer.x + drawer.width <= size.width + 1,
-      \`vocabulary drawer exceeds viewport at \${size.width}px: \${JSON.stringify(drawer)}\`);
+      'vocabulary drawer exceeds viewport at ' + size.width + ': ' + JSON.stringify(drawer));
     await page.locator('#drawer .ibtn[aria-label="إغلاق"]').click();
     await page.waitForTimeout(320);
     await page.evaluate(() => window.show('apiModal', 1));
