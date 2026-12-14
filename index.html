@@ -1121,39 +1121,56 @@ html.dark .toast{background:#e9eddf;color:#111a2e}
 
 
 <style id="readdy-warm-ivory-light-theme">
-/* Warm Ivory light theme — scoped to light mode; dark theme remains unchanged */
-:root:not(.dark){
- --bg:#F5F1E8;
- --cv:#EDE8DE;
- --sheet:#FFFCF5;
- --s1:#F8F4EB;
- --s2:#F1EBDD;
- --bd:#E3DACA;
- --tx:#172238;
- --sub:#777164;
- --ac:#C5E371;
- --act:#586C35;
- --ach:#D5E99A;
- --acs:#EAF0D9;
- --onac:#172238;
- --onact:#293719;
- --ok:#687F43;
- --hl:#F3EEDC;
- --navy:#080E21;
- --sh:0 18px 52px rgba(47,39,25,.09);
+/* Warm sand light theme. Deliberately visible beige, isolated from dark mode. */
+html:not(.dark){
+ --bg:#EEE6D8!important;
+ --cv:#E6DCCB!important;
+ --sheet:#F8F1E4!important;
+ --s1:#F3EBDD!important;
+ --s2:#EAE0D0!important;
+ --bd:#D8CCB9!important;
+ --tx:#172238!important;
+ --sub:#71695D!important;
+ --ac:#C5E371!important;
+ --act:#586C35!important;
+ --ach:#D5E99A!important;
+ --acs:#E7EED5!important;
+ --onac:#172238!important;
+ --onact:#293719!important;
+ --ok:#687F43!important;
+ --hl:#F1E7D5!important;
+ --navy:#080E21!important;
+ --sh:0 18px 52px rgba(47,39,25,.09)!important;
  color-scheme:light;
 }
-:root:not(.dark) body,
-:root:not(.dark) .topic-overlay{background:var(--bg);color:var(--tx)}
-:root:not(.dark) .sheet,
-:root:not(.dark) .topic-reader{background:var(--sheet)}
-:root:not(.dark) .hero{box-shadow:0 18px 48px rgba(23,34,56,.09)}
-:root:not(.dark) .sheet{box-shadow:0 2px 12px rgba(68,55,32,.045)}
-:root:not(.dark) input,
-:root:not(.dark) textarea,
-:root:not(.dark) select{color:var(--tx)}
-:root:not(.dark) ::placeholder{color:#918979}
-:root:not(.dark) .toast{background:#172238;color:#FFFCF5}
+html:not(.dark) body,
+html:not(.dark) .topic-overlay{background:#EEE6D8!important;color:#172238}
+html:not(.dark) .hdr{background:#EEE6D8!important}
+html:not(.dark) .tb,
+html:not(.dark) .ph,
+html:not(.dark) .dh,
+html:not(.dark) .mh,
+html:not(.dark) #panel,
+html:not(.dark) .drawer,
+html:not(.dark) .memory-panel,
+html:not(.dark) .mbox{background:#F3EBDD!important}
+html:not(.dark) .sheet,
+html:not(.dark) .topic-reader,
+html:not(.dark) .topic-books{background:#F8F1E4!important}
+html:not(.dark) .card,
+html:not(.dark) .vitem,
+html:not(.dark) .feat,
+html:not(.dark) .topic-controls,
+html:not(.dark) .topic-reading-pane,
+html:not(.dark) .topic-category,
+html:not(.dark) .topic-pick,
+html:not(.dark) .topic-book{background:#EAE0D0!important}
+html:not(.dark) input,
+html:not(.dark) textarea,
+html:not(.dark) select{background:#F8F1E4!important;color:#172238!important;border-color:#D8CCB9!important}
+html:not(.dark) .hero{box-shadow:0 18px 48px rgba(23,34,56,.09)}
+html:not(.dark) .sheet{box-shadow:0 2px 12px rgba(68,55,32,.055)}
+html:not(.dark) .toast{background:#172238;color:#F8F1E4}
 </style>
 
 </head>
