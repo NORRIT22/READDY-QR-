@@ -1,5 +1,5 @@
 /* Readdy offline-first service worker */
-const VERSION = "readdy-offline-v19";
+const VERSION = "readdy-offline-v20";
 const SHELL = [
   "./",
   "./index.html",
@@ -32,6 +32,9 @@ const REMOTE = [
 ];
 const CACHE = VERSION + "-assets";
 const RUNTIME = VERSION + "-runtime";
+// This cache is populated by the app's explicit offline-resource installer.
+// Preserve it when the service-worker shell version changes.
+const PRESERVED_APP_CACHES = new Set(["readdy-offline-v13-assets"]);
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -70,7 +73,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith("readdy-offline-") && k !== CACHE && k !== RUNTIME).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k.startsWith("readdy-offline-") && k !== CACHE && k !== RUNTIME && !PRESERVED_APP_CACHES.has(k)).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
