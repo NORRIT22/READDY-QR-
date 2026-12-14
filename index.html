@@ -1028,6 +1028,26 @@ input,textarea,select{border-radius:11px}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
+
+<style id="readdy-uploaded-ui-refresh">
+/* UI refresh: navy hero, one clear primary action, calmer header */
+.hero{background:radial-gradient(120% 80% at 50% 0%,#1b2a52 0%,#080e21 62%)!important;color:#f2f4e9;border:1px solid #2b3650!important;border-radius:28px!important;padding:36px 20px 28px!important}
+.hero .chips,.hero .big{display:none}
+.hero h1{font-size:clamp(28px,7vw,44px)!important;line-height:1.35!important;margin:0 auto 14px!important;max-width:16em;color:#fff}
+.hero p{color:#c3cbe0!important;line-height:1.8;max-width:36em;margin-inline:auto}
+.hero .row{display:grid!important;gap:10px;width:100%;max-width:420px;margin:24px auto!important}
+.hero .row .btn{justify-content:center;width:100%;border-radius:18px;font-size:16px}
+.hero .row .btn.pri{min-height:68px;background:#c5e371;color:#080e21;box-shadow:0 14px 34px rgba(197,227,113,.22)}
+.hero .row .btn:not(.pri){min-height:50px;background:transparent;color:#f2f4e9;border:1.5px dashed #4a5780}
+.hero .fmts span{background:rgba(255,255,255,.07);border-color:#2b3650;color:#d5dbeb}
+.hero .sm2{font-size:12px;margin-top:18px!important;padding-top:14px;border-top:1px solid #2b3650}
+.hero .prog{color:#f2f4e9}
+.hero .row{width:min(100%,420px)!important;grid-template-columns:1fr!important;align-self:center}
+.hero .row .btn{max-width:none!important;justify-self:stretch}
+.hero .fmts{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:8px}
+.hdr .ibtn,.hdr > button.btn:not(.pri){background:transparent;border-color:transparent}
+.hdr .ibtn:hover{background:var(--s2)}
+</style>
 </head>
 <body>
 <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp,.bmp,image/png,image/jpeg,image/webp,image/bmp" hidden>
