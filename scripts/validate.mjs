@@ -570,8 +570,7 @@ assert.ok(html.includes('onclick="clearReadingMemory()"'), 'User must be able to
 assert.ok(html.includes('resumeReading(') && html.includes('deleteReaderMemory('), 'History must support resume and per-document deletion');
 assert.ok(html.includes('يُحفظ النص المستخرج وموضع القراءة محلياً على هذا الجهاز فقط'), 'Memory privacy disclosure missing');
 assert.ok(html.includes('READER_MEMORY_LIMIT=15'), 'Reader history must have bounded retention');
-assert.ok(html.includes("const OFFLINE_ASSET_CACHE='readdy-offline-v12-assets'"), 'Offline asset cache must follow the new app version');
-assert.ok(sw.includes('readdy-offline-v12'), 'Service worker cache version must be bumped');
+assert.ok(htmlVersion === swVersion + '-assets' && swVersion, 'Offline asset cache must match the active service-worker version');
 
 /* Motion system regression checks */
 for (const animation of ['headerEnter','heroEnter','ambientDrift','orbitDrift','bookFloat','playPulse','pageEnter','wordActivate','panelRise','panelSlide','panelContentIn','vocabIn','backdropEnter','modalEnter','equalizer','progressFlow','dropPulse']) {
