@@ -2999,7 +2999,7 @@ async function searchFreeBooks(){
   if(request===topicBookSearchRequest){root.setAttribute('aria-busy','false');if(searchButton)searchButton.disabled=false}
  }
 }
-$('topicBookSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')searchFreeBooks()});
+document.addEventListener('DOMContentLoaded',()=>{$('topicBookSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchFreeBooks()}})});
 
 </script>
 
