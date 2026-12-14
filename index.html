@@ -1171,6 +1171,35 @@ html:not(.dark) select{background:#F8F1E4!important;color:#172238!important;bord
 html:not(.dark) .hero{box-shadow:0 18px 48px rgba(23,34,56,.09)}
 html:not(.dark) .sheet{box-shadow:0 2px 12px rgba(68,55,32,.055)}
 html:not(.dark) .toast{background:#172238;color:#F8F1E4}
+
+/* Light mode correction: remove dark-only hero styling so the entire page uses one coherent light palette. */
+html:not(.dark) .hero{
+ background:linear-gradient(145deg,#F8F1E4 0%,#EFE5D5 100%)!important;
+ color:#172238!important;
+ border:1px solid #D8CCB9!important;
+ box-shadow:0 18px 48px rgba(72,56,32,.09)!important;
+}
+html:not(.dark) .hero::before{
+ background:radial-gradient(ellipse at 18% 18%,rgba(197,227,113,.18),transparent 44%),radial-gradient(ellipse at 82% 82%,rgba(176,153,111,.12),transparent 46%)!important;
+}
+html:not(.dark) .hero h1{color:#172238!important}
+html:not(.dark) .hero p{color:#71695D!important}
+html:not(.dark) .hero .row .btn:not(.pri){
+ background:#F8F1E4!important;color:#293719!important;border:1px solid #D1C5B1!important;
+}
+html:not(.dark) .hero .row .btn.pri{
+ background:#C5E371!important;color:#172238!important;border-color:#B6D15F!important;
+ box-shadow:0 8px 22px rgba(105,128,55,.13)!important;
+}
+html:not(.dark) .hero .fmts span{
+ background:#EAE0D0!important;border:1px solid #D8CCB9!important;color:#586C35!important;
+}
+html:not(.dark) .hero .sm2{color:#71695D!important;border-color:#D8CCB9!important}
+html:not(.dark) .hero .prog{color:#172238!important}
+html:not(.dark) .hero .prog div:first-child{color:#586C35!important}
+html:not(.dark) .hero .bar{background:#D8CCB9!important}
+html:not(.dark) .hero .bar i{background:#8FAE45!important}
+
 </style>
 
 </head>
