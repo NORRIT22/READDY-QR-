@@ -72,3 +72,7 @@ Local OptimaMT inference runs in the browser after both models are downloaded. I
 This is a static web app. Serve it over HTTPS or localhost; opening `index.html` directly as a `file://` URL does not support service workers.
 
 Built by [NORRIT22](https://github.com/NORRIT22).
+
+## Icons
+
+`icons.woff2` is a subset of Google Material Symbols Outlined (Apache License 2.0), self-hosted so icons do not depend on Google Fonts. A new icon name must be added to the subset before use.

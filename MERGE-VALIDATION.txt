@@ -1,0 +1,13 @@
+READDY QR — Merge validation
+
+The full project archive contains the UX update files together with the existing project assets and data.
+
+Passed:
+- node scripts/validate.mjs
+  Result: 3 inline scripts, 103 unique element IDs, cache readdy-offline-v13, 19 offline resources.
+
+Not run:
+- scripts/ux-check.mjs (requires Playwright, not installed in this runtime)
+- scripts/mobile-check.mjs (requires Playwright, not installed in this runtime)
+
+No existing project files were removed. This archive is a validated project package; it has not been pushed to GitHub.
