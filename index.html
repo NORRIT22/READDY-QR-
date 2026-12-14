@@ -1202,6 +1202,48 @@ html:not(.dark) .hero .bar i{background:#8FAE45!important}
 
 </style>
 
+
+<style id="readdy-rtl-polish">
+/* Arabic RTL foundation — logical properties keep the layout correct in both directions. */
+html[dir="rtl"]{direction:rtl}
+html[dir="rtl"] body{direction:rtl;text-align:start}
+html[dir="rtl"] :where(button,input,select,textarea){font-family:inherit}
+html[dir="rtl"] :where(h1,h2,h3,h4,h5,h6,p,label,li,summary,figcaption){text-align:start}
+html[dir="rtl"] :where(input:not([type="checkbox"]):not([type="radio"]),textarea,select){text-align:start}
+html[dir="rtl"] :where(input[type="checkbox"],input[type="radio"]){accent-color:var(--act)}
+/* Preserve natural reading direction for English/French content and mixed-language strings. */
+:where([lang="en"],[lang^="en-"],[lang="fr"],[lang^="fr-"],[dir="ltr"]){direction:ltr;text-align:left;unicode-bidi:isolate}
+:where([dir="auto"],[dir="auto"] *){unicode-bidi:plaintext}
+.topic-reading-text:lang(en),.topic-reading-text:lang(fr){direction:ltr;text-align:left}
+#topicTranslationBody,[lang="ar"]{direction:rtl;text-align:right;unicode-bidi:plaintext}
+.ms{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .hdr{direction:rtl}
+html[dir="rtl"] .brand{direction:ltr}
+html[dir="rtl"] .chips{direction:ltr}
+html[dir="rtl"] :where(.topic-top,.topic-controls,.topic-books-heading,.topic-book-search){direction:rtl}
+html[dir="rtl"] .topic-reading-grid{direction:rtl}
+html[dir="rtl"] .topic-reading-pane{min-width:0}
+html[dir="rtl"] :where(.topic-list,.topic-questions ol){padding-inline-start:1.25rem;padding-inline-end:0}
+html[dir="rtl"] :where(.modal,.dialog,.drawer,.popover){text-align:start}
+html[dir="rtl"] :where(.toast,.status,.error,.notice){direction:rtl;text-align:start}
+html[dir="rtl"] :where(code,pre,kbd,samp){direction:ltr;unicode-bidi:isolate;text-align:left}
+html[dir="rtl"] table{direction:rtl}
+html[dir="rtl"] :where(th,td){text-align:start}
+html[dir="rtl"] :where(.reader,.reader-content,.page-content,.document-text){unicode-bidi:plaintext}
+html[dir="rtl"] :where(img,svg,video,canvas){unicode-bidi:isolate}
+html[dir="rtl"] :where(.btn,.ibtn,.pill,.tag){flex-shrink:0}
+html[dir="rtl"] :where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){outline:2px solid var(--act);outline-offset:2px}
+@media(max-width:640px){
+ html[dir="rtl"] body{overflow-x:hidden}
+ html[dir="rtl"] :where(.topic-shell,.topic-content,.topic-reader,.topic-reading-grid){max-width:100%;min-width:0}
+ html[dir="rtl"] .topic-reading-grid{grid-template-columns:minmax(0,1fr)}
+ html[dir="rtl"] :where(.topic-controls,.topic-book-search){flex-wrap:wrap;gap:8px}
+ html[dir="rtl"] :where(.topic-controls>*,.topic-book-search>*){min-width:0;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ #readdy-rtl-polish~*{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
 <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp,.bmp,image/png,image/jpeg,image/webp,image/bmp" hidden>
