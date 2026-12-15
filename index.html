@@ -2056,7 +2056,7 @@ html body #empty > #readingMemory{
   <div class="hero">
     <div class="chips" aria-hidden="true"><span style="--d:0s">Bonjour</span><span style="--d:.5s">Hello</span><span style="--d:1s">Lecture</span><span style="--d:1.5s">Words</span></div>
     <div class="big"><img src="./icon-192.webp" alt="" aria-hidden="true"><span dir="ltr">Readdy</span></div>
-    <div><h1>اقرأ المستندات الإنجليزية والفرنسية بذكاء</h1><p>ارفع ملف PDF أو مستند Word أو صورة نصية، ليُستخرج النص مع الحفاظ على ترتيب فقراته قدر الإمكان، وانقر على أي كلمة للحصول على ترجمتها وشرحها داخل السياق مع النطق الصوتي.</p></div>
+    <div><h1>اقرأ المستندات الإنجليزية والفرنسية والإسبانية بذكاء</h1><p>ارفع ملف PDF أو مستند Word أو صورة نصية، ليُستخرج النص مع الحفاظ على ترتيب فقراته قدر الإمكان، وانقر على أي كلمة للحصول على ترجمتها وشرحها داخل السياق مع النطق الصوتي.</p></div>
     <div class="row">
       <button class="btn pri lg" onclick="$('fileInput').click()"><i class="ms">folder_open</i>اختيار ملف من الجهاز</button>
       <button class="btn lg" onclick="show('pasteModal',1)"><i class="ms">content_paste</i>لصق نص مباشرة</button>
@@ -2163,7 +2163,7 @@ const UI_LANG_KEY='readdy_ui_language_v1';
 const UI_TEXT={
 'رفع ملف':['Upload file','Importer un fichier'],
 'تثبيت':['Install','Installer'],
-'اقرأ المستندات الإنجليزية والفرنسية بذكاء':['Read English and French documents intelligently','Lisez intelligemment les documents anglais et français'],
+'اقرأ المستندات الإنجليزية والفرنسية والإسبانية بذكاء':['Read English, French and Spanish documents intelligently','Lisez intelligemment les documents anglais, français et espagnols'],
 'اختيار ملف من الجهاز':['Choose a file','Choisir un fichier'],
 'لصق نص مباشرة':['Paste text','Coller du texte'],
 'ذاكرة القراءة':['Reading memory','Mémoire de lecture'],
@@ -2229,7 +2229,7 @@ Object.assign(UI_TEXT,{"العربية":["Arabic","Arabe"],"Français":["French"
 const uiOriginalNodes=new WeakMap();
 let uiLang=(()=>{try{return localStorage.getItem(UI_LANG_KEY)||'ar'}catch{return'ar'}})();
 const UI_TEXT_ES={
-'رفع ملف':'Subir archivo','تثبيت':'Instalar','اقرأ المستندات الإنجليزية والفرنسية بذكاء':'Lee documentos en inglés, francés y español',
+'رفع ملف':'Subir archivo','تثبيت':'Instalar','اقرأ المستندات الإنجليزية والفرنسية والإسبانية بذكاء':'Lee documentos en inglés, francés y español',
 'اختيار ملف من الجهاز':'Elegir archivo','لصق نص مباشرة':'Pegar texto','ذاكرة القراءة':'Memoria de lectura',
 'تابع من الموضع الذي توقفت عنده، حتى بعد إغلاق التطبيق.':'Continúa donde lo dejaste, incluso después de cerrar la aplicación.',
 'مسح':'Borrar','استماع للمستند':'Escuchar documento','السرعة:':'Velocidad:','صفحة':'Página','حفظ المكان':'Guardar posición','جديد':'Nuevo',
