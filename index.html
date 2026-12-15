@@ -1776,6 +1776,33 @@ body.app-splash-open{overflow:hidden}
   #topicTextBody, #topicTranslationBody { overflow-wrap:anywhere; word-break:normal; white-space:normal; }
   #topicTextTitle { max-width:100%; overflow-wrap:anywhere; }
 }
+
+/* Landing screen: keep the upload experience precisely centred in the available viewport. */
+#empty{
+ width:100%!important;
+ min-height:100svh!important;
+ box-sizing:border-box!important;
+ display:grid!important;
+ place-items:center!important;
+ align-content:center!important;
+ justify-items:center!important;
+ padding:clamp(20px,5vh,52px) clamp(12px,3vw,24px)!important;
+ gap:18px!important;
+}
+#empty>.hero{
+ width:min(100%,640px)!important;
+ margin:0 auto!important;
+ justify-self:center!important;
+ align-self:center!important;
+}
+#empty>#readingMemory{
+ width:min(100%,920px)!important;
+ justify-self:center!important;
+}
+@media(max-width:520px){
+ #empty{min-height:100svh!important;padding:22px 12px!important;gap:14px!important}
+ #empty>.hero{width:100%!important}
+}
 </style>
 </head>
 <body>
