@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "language": "fr",
   "level": "A1-A2",
   "categories": [
@@ -241,6 +241,54 @@
             "Why is public education an important part of wildlife rescue?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "nature-6",
+          "title": "La ville qui laisse une place au vivant",
+          "text": "Dans une ville très construite, la nature ne disparaît pas nécessairement. Elle change de forme et trouve parfois de nouveaux espaces. Des arbres plantés le long des rues réduisent la chaleur, offrent de l’ombre et accueillent des oiseaux. Les jardins partagés transforment des terrains inutilisés en lieux de rencontre où les habitants cultivent des légumes, échangent des graines et apprennent à mieux connaître les saisons.\n\nCes espaces verts ne sont pas seulement décoratifs. Ils absorbent une partie de l’eau de pluie, rendent certains quartiers plus agréables et peuvent contribuer à limiter les effets des fortes températures. Pourtant, leur répartition est souvent inégale. Les quartiers les plus riches disposent parfois de grands parcs, tandis que d’autres habitants vivent au milieu du béton et de la circulation.\n\nCréer une ville plus vivante demande donc une véritable politique d’aménagement. Il faut protéger les arbres déjà présents, relier les espaces naturels et consulter les habitants avant de transformer un terrain. Les écoles, les associations et les collectivités peuvent aussi participer à l’entretien des jardins et à l’observation de la biodiversité.\n\nLa nature urbaine ne remplace pas les grands espaces sauvages, mais elle rappelle que la qualité d’une ville se mesure aussi à la place qu’elle accorde au vivant. Une rue ombragée, une cour plantée ou un petit jardin peuvent modifier profondément l’expérience quotidienne d’un quartier.",
+          "vocabulary": [
+            [
+              "vivant",
+              "كائن حي"
+            ],
+            [
+              "ombragé",
+              "مظلّل"
+            ],
+            [
+              "biodiversité",
+              "التنوع البيولوجي"
+            ],
+            [
+              "répartition",
+              "توزيع"
+            ],
+            [
+              "aménagement",
+              "تهيئة عمرانية"
+            ],
+            [
+              "collectivité",
+              "هيئة محلية"
+            ],
+            [
+              "entretenir",
+              "يعتني بـ"
+            ],
+            [
+              "sauvage",
+              "بري"
+            ]
+          ],
+          "level": "B1",
+          "language": "fr",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Quelle idée principale l’auteur défend-il ?",
+            "Relevez deux arguments qui soutiennent cette idée.",
+            "Expliquez le sens d’un terme important dans son contexte."
+          ]
         }
       ]
     },
@@ -488,6 +536,54 @@
             "How should a team analyse defeat without looking for a scapegoat?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "sport-7",
+          "title": "Why recovery is part of training",
+          "text": "People often imagine that athletic progress comes only from harder sessions, longer distances, or heavier weights. In reality, training is only one part of physical development. The body also needs time to repair small amounts of tissue damage, restore energy, and adapt to the demands placed on it. Without sufficient recovery, effort can gradually produce fatigue rather than improvement.\n\nSleep is one of the most important elements of this process. During sleep, the body regulates several systems involved in repair, memory, and hormonal balance. Nutrition matters as well: regular meals provide the energy and nutrients required to support activity. Rest days do not necessarily mean complete inactivity. Gentle walking, mobility exercises, or easy cycling may help someone remain active without repeating the same intense effort.\n\nLearning to recover also requires attention to warning signs. Persistent tiredness, declining performance, unusual irritability, and repeated minor injuries can indicate that a training plan is too demanding. These signs should not be treated as a lack of discipline. They are information that can help an athlete adjust volume and intensity.\n\nA sustainable programme alternates challenge with recovery. Progress is rarely a straight line, and the most effective routine is not always the most exhausting one. Understanding this balance allows people to train consistently, protect their health, and enjoy physical activity for many years.",
+          "vocabulary": [
+            [
+              "recovery",
+              "التعافي"
+            ],
+            [
+              "tissue",
+              "نسيج"
+            ],
+            [
+              "fatigue",
+              "إرهاق"
+            ],
+            [
+              "sufficient",
+              "كافٍ"
+            ],
+            [
+              "mobility",
+              "مرونة الحركة"
+            ],
+            [
+              "persistent",
+              "مستمر"
+            ],
+            [
+              "declining",
+              "متراجع"
+            ],
+            [
+              "sustainable",
+              "مستدام"
+            ]
+          ],
+          "level": "B2",
+          "language": "en",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Comment l’auteur organise-t-il son argumentation ?",
+            "Quels facteurs ou conséquences sont mis en relation ?",
+            "Résumez la conclusion avec vos propres mots."
+          ]
         }
       ]
     },
@@ -721,6 +817,54 @@
             "What steps can viewers take before accepting an image as a complete account?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "art-6",
+          "title": "L’art de raconter sans paroles",
+          "text": "Une œuvre visuelle peut raconter une histoire sans utiliser une seule phrase. Dans une photographie, la position d’un personnage, la lumière, la distance et les objets présents dans le cadre orientent déjà notre interprétation. Un visage tourné vers une fenêtre peut suggérer l’attente, tandis qu’une rue vide peut évoquer le départ ou la solitude. Pourtant, aucune de ces significations n’est automatique.\n\nLe spectateur participe à la construction du récit. Il apporte ses souvenirs, ses références culturelles et ses émotions. Deux personnes peuvent donc regarder la même image et remarquer des détails différents. L’une s’intéressera à la composition, l’autre à l’expression d’un visage ou à ce qui semble manquer dans la scène.\n\nLes artistes jouent précisément avec cette liberté. Ils peuvent montrer un événement clairement ou, au contraire, laisser des éléments hors champ. Ce silence visuel invite le public à imaginer ce qui s’est passé avant l’instant représenté et ce qui pourrait arriver ensuite. Une image devient alors moins une réponse qu’une question ouverte.\n\nApprendre à regarder demande du temps. Il faut parfois observer plusieurs fois, comparer les détails et distinguer ce que l’on voit réellement de ce que l’on suppose. Cette attention ne concerne pas seulement les musées : elle nous aide aussi à lire les images qui circulent chaque jour dans les médias et sur les réseaux sociaux.",
+          "vocabulary": [
+            [
+              "hors champ",
+              "خارج إطار الصورة"
+            ],
+            [
+              "spectateur",
+              "مشاهد"
+            ],
+            [
+              "composition",
+              "تكوين"
+            ],
+            [
+              "évoquer",
+              "يوحي بـ"
+            ],
+            [
+              "interprétation",
+              "تأويل"
+            ],
+            [
+              "référence",
+              "مرجع"
+            ],
+            [
+              "supposer",
+              "يفترض"
+            ],
+            [
+              "attention",
+              "انتباه"
+            ]
+          ],
+          "level": "B2",
+          "language": "fr",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Comment l’auteur organise-t-il son argumentation ?",
+            "Quels facteurs ou conséquences sont mis en relation ?",
+            "Résumez la conclusion avec vos propres mots."
+          ]
         }
       ]
     },
@@ -962,6 +1106,54 @@
             "Which barriers can prevent people from benefiting from a library?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "literature-6",
+          "title": "The novel as a map of another life",
+          "text": "Reading a novel is a particular way of entering a life that is not our own. A reader may follow a character through an unfamiliar city, a difficult family relationship, or a period of history that would otherwise remain distant. The experience is imaginary, but the questions it raises can be real: What makes a person act against their interests? How does memory shape identity? Why do people misunderstand one another?\n\nA strong novel rarely offers a simple moral lesson. Instead, it places characters in situations where motives conflict and choices have consequences. Readers are invited to understand a character without necessarily approving of that character. This distinction can make literature a valuable exercise in intellectual and emotional perspective.\n\nThe form of a story matters too. A narrator may be reliable or deceptive; events may be presented in chronological order or through fragments of memory. These decisions influence what readers know and when they know it. Paying attention to narrative technique reveals how meaning is constructed rather than simply delivered.\n\nReading widely also introduces us to different voices and social experiences. It cannot replace direct contact with other people, but it can challenge assumptions and make unfamiliar perspectives easier to consider. A novel becomes a map, not because it shows every detail of the world, but because it helps us notice paths we had never imagined.",
+          "vocabulary": [
+            [
+              "unfamiliar",
+              "غير مألوف"
+            ],
+            [
+              "motive",
+              "دافع"
+            ],
+            [
+              "consequence",
+              "نتيجة"
+            ],
+            [
+              "perspective",
+              "منظور"
+            ],
+            [
+              "reliable",
+              "موثوق"
+            ],
+            [
+              "deceptive",
+              "مضلّل"
+            ],
+            [
+              "chronological",
+              "زمني"
+            ],
+            [
+              "assumption",
+              "افتراض"
+            ]
+          ],
+          "level": "B2",
+          "language": "en",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Comment l’auteur organise-t-il son argumentation ?",
+            "Quels facteurs ou conséquences sont mis en relation ?",
+            "Résumez la conclusion avec vos propres mots."
+          ]
         }
       ]
     },
@@ -1116,6 +1308,54 @@
             "Which aspects of teaching still require professional judgement when technology is used?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "education-8",
+          "title": "L’erreur comme outil d’apprentissage",
+          "text": "Dans de nombreuses classes, les élèves cherchent avant tout à éviter les erreurs. Ils peuvent alors hésiter à répondre, même lorsqu’ils ont une idée intéressante. Pourtant, une erreur bien analysée fournit des informations précieuses : elle montre ce qui a été compris, ce qui reste confus et quelle stratégie mérite d’être modifiée.\n\nPour devenir utile, l’erreur doit être accompagnée d’un retour précis. Dire simplement qu’une réponse est fausse ne suffit pas. L’enseignant peut demander à l’élève d’expliquer son raisonnement, puis l’aider à repérer l’étape où la difficulté apparaît. L’élève apprend ainsi à corriger une démarche plutôt qu’à mémoriser uniquement la bonne réponse.\n\nLe climat de la classe joue également un rôle essentiel. Si chaque erreur provoque des moqueries ou une humiliation, les élèves prennent moins de risques intellectuels. À l’inverse, un environnement exigeant mais respectueux encourage les questions et la participation. Cela ne signifie pas que toutes les réponses se valent : les connaissances doivent être vérifiées et les progrès évalués.\n\nApprendre à utiliser ses erreurs demande donc une responsabilité partagée. L’élève doit accepter de revoir son travail, tandis que l’enseignant doit proposer des explications et des exercices adaptés. Peu à peu, l’erreur cesse d’être une preuve d’incapacité et devient une étape normale dans la construction du savoir.",
+          "vocabulary": [
+            [
+              "hésiter",
+              "يتردد"
+            ],
+            [
+              "précieux",
+              "قيّم"
+            ],
+            [
+              "raisonnement",
+              "استدلال"
+            ],
+            [
+              "repérer",
+              "يحدّد"
+            ],
+            [
+              "démarche",
+              "منهجية"
+            ],
+            [
+              "humiliation",
+              "إهانة"
+            ],
+            [
+              "exigeant",
+              "يتطلب الجهد"
+            ],
+            [
+              "savoir",
+              "معرفة"
+            ]
+          ],
+          "level": "B1",
+          "language": "fr",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Quelle idée principale l’auteur défend-il ?",
+            "Relevez deux arguments qui soutiennent cette idée.",
+            "Expliquez le sens d’un terme important dans son contexte."
+          ]
         }
       ]
     },
@@ -1246,6 +1486,54 @@
             "Why does uncertainty not mean that all explanations are equally likely?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "science-6",
+          "title": "How scientists distinguish evidence from opinion",
+          "text": "Scientific discussion depends on a distinction that is easy to state but difficult to maintain: evidence is not the same thing as opinion. An opinion expresses a judgement or belief. Evidence consists of observations, measurements, records, or results that can be examined by other people. Evidence does not interpret itself, however. Researchers must decide how it was collected, whether the method was appropriate, and what conclusions it can reasonably support.\n\nA single observation may be interesting without being decisive. For example, noticing that two events occur together does not prove that one causes the other. Researchers therefore compare explanations, look for alternative causes, and attempt to reproduce results. Independent replication is valuable because it tests whether a finding depends on one laboratory, one instrument, or one unusual group of participants.\n\nScientific claims also have different levels of confidence. Some conclusions are supported by many studies and several independent methods; others remain provisional because the available data are limited. Changing a conclusion when stronger evidence appears is not a failure of science. It is part of the process that makes scientific knowledge corrigible.\n\nPublic communication should preserve these distinctions. Simplified explanations can make research accessible, but they become misleading when uncertainty disappears or preliminary findings are presented as settled facts. A scientifically informed reader asks not only what a study claims, but also how the claim was tested, what its limitations are, and whether other evidence points in the same direction.",
+          "vocabulary": [
+            [
+              "evidence",
+              "دليل"
+            ],
+            [
+              "decisive",
+              "حاسم"
+            ],
+            [
+              "replicate",
+              "يعيد التجربة"
+            ],
+            [
+              "provisional",
+              "مؤقت"
+            ],
+            [
+              "corrigible",
+              "قابل للتصحيح"
+            ],
+            [
+              "preliminary",
+              "أولي"
+            ],
+            [
+              "limitation",
+              "قيد"
+            ],
+            [
+              "claim",
+              "ادعاء"
+            ]
+          ],
+          "level": "C1",
+          "language": "en",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Quelle distinction conceptuelle structure le texte ?",
+            "Identifiez une limite ou une nuance dans l’argumentation.",
+            "Discutez la portée de la conclusion à partir du texte."
+          ]
         }
       ]
     },
@@ -1388,6 +1676,54 @@
             "Whose experiences may be missing from official monuments?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "history-6",
+          "title": "Les archives ordinaires et la mémoire d’une société",
+          "text": "L’histoire ne se construit pas uniquement à partir des décisions des souverains, des batailles ou des grands traités. Elle dépend aussi de traces ordinaires : registres scolaires, lettres privées, factures, photographies familiales, journaux locaux et dossiers administratifs. Ces documents permettent d’approcher la vie quotidienne de personnes qui apparaissent rarement dans les récits officiels.\n\nCependant, une archive n’est jamais une fenêtre parfaitement transparente sur le passé. Elle a été produite dans un contexte précis, par une personne ou une institution qui avait ses propres objectifs. Certains groupes ont davantage écrit, conservé et classé leurs documents que d’autres. Le silence des archives peut donc refléter une inégalité de pouvoir plutôt qu’une absence d’expérience historique.\n\nL’historien doit comparer les sources, identifier leur origine et se demander à qui elles s’adressaient. Une lettre peut révéler une émotion, mais elle peut aussi chercher à convaincre son destinataire. Un registre administratif fournit des chiffres, tout en utilisant des catégories qui ne correspondent pas toujours à la réalité vécue.\n\nTravailler sur ces traces exige donc une lecture critique. Il ne s’agit ni de croire chaque document ni de le rejeter systématiquement, mais de comprendre ce qu’il permet d’établir et ce qu’il laisse dans l’ombre. En élargissant les archives étudiées, on enrichit la mémoire collective et l’on découvre des expériences longtemps négligées.",
+          "vocabulary": [
+            [
+              "trace",
+              "أثر"
+            ],
+            [
+              "registre",
+              "سجل"
+            ],
+            [
+              "récit officiel",
+              "رواية رسمية"
+            ],
+            [
+              "transparent",
+              "شفاف"
+            ],
+            [
+              "inégalité",
+              "عدم مساواة"
+            ],
+            [
+              "destinataire",
+              "مرسَل إليه"
+            ],
+            [
+              "catégorie",
+              "فئة"
+            ],
+            [
+              "négligé",
+              "مهمَل"
+            ]
+          ],
+          "level": "C1",
+          "language": "fr",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Quelle distinction conceptuelle structure le texte ?",
+            "Identifiez une limite ou une nuance dans l’argumentation.",
+            "Discutez la portée de la conclusion à partir du texte."
+          ]
         }
       ]
     },
@@ -1526,6 +1862,54 @@
             "Why should accessibility be considered early in product development?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "technology-6",
+          "title": "The hidden cost of convenient technology",
+          "text": "Digital services are often described as effortless. A photograph appears in a cloud library, a map calculates a route, and a recommendation system selects the next video. Yet convenience can conceal a complex infrastructure involving data centres, energy, mineral extraction, logistics, and human labour. The apparent simplicity of an interface does not mean that the service has no material cost.\n\nThis does not make digital technology inherently harmful. Online systems can reduce unnecessary travel, improve access to information, and support scientific collaboration. The important question is how benefits and costs are distributed, measured, and governed. A service may be efficient for an individual user while creating substantial demands elsewhere in the supply chain.\n\nDesign choices influence these outcomes. Developers can reduce unnecessary data collection, improve software efficiency, extend the useful life of devices, and make repair easier. Public institutions can require clearer reporting about energy use and electronic waste. Consumers also have a role, although individual choices cannot replace broader regulation and responsible industrial practices.\n\nA more mature understanding of technology therefore looks beyond speed and convenience. It asks who maintains the system, which resources it consumes, whose data it uses, and who is accountable when it causes harm. Digital progress should be judged not only by what a product allows us to do, but also by the conditions under which it is produced and operated.",
+          "vocabulary": [
+            [
+              "infrastructure",
+              "بنية تحتية"
+            ],
+            [
+              "extraction",
+              "استخراج"
+            ],
+            [
+              "inherently",
+              "بطبيعته"
+            ],
+            [
+              "supply chain",
+              "سلسلة الإمداد"
+            ],
+            [
+              "accountable",
+              "خاضع للمساءلة"
+            ],
+            [
+              "regulation",
+              "تنظيم"
+            ],
+            [
+              "electronic waste",
+              "نفايات إلكترونية"
+            ],
+            [
+              "maintain",
+              "يصون"
+            ]
+          ],
+          "level": "C1",
+          "language": "en",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Quelle distinction conceptuelle structure le texte ?",
+            "Identifiez une limite ou une nuance dans l’argumentation.",
+            "Discutez la portée de la conclusion à partir du texte."
+          ]
         }
       ]
     },
@@ -1664,6 +2048,54 @@
             "Why should volunteering complement rather than replace public services?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "society-6",
+          "title": "La confiance dans les espaces publics",
+          "text": "La confiance entre inconnus se construit souvent dans des lieux que nous partageons sans y penser : une place, un jardin, une bibliothèque, un arrêt de bus ou un marché. Ces espaces permettent à des personnes qui ne se connaissent pas de se croiser, de respecter des règles communes et parfois de s’entraider. Leur qualité influence donc la manière dont une société vit ensemble.\n\nUn espace public accueillant doit être accessible à différents âges et à différentes capacités physiques. Il doit offrir des passages sûrs, des sièges, de l’éclairage et des possibilités de déplacement. Mais l’aménagement matériel ne suffit pas. Les habitants doivent aussi sentir qu’ils ont le droit d’utiliser le lieu, d’y rester et de participer à son évolution.\n\nLorsque certains groupes sont systématiquement éloignés, surveillés ou ignorés, le sentiment d’appartenance diminue. À l’inverse, des activités culturelles, des marchés locaux et des projets associatifs peuvent créer des occasions de coopération. Ces initiatives ne suppriment pas les désaccords, mais elles donnent aux habitants des moyens de se rencontrer autrement que dans les moments de conflit.\n\nLa confiance publique n’est donc pas un sentiment abstrait. Elle dépend de décisions concrètes concernant l’entretien, la sécurité, l’accessibilité et la participation. Une ville qui prend soin de ses lieux communs investit aussi dans les relations qui rendent la vie collective possible.",
+          "vocabulary": [
+            [
+              "inconnu",
+              "غريب"
+            ],
+            [
+              "s’entraider",
+              "يساعد بعضهم بعضاً"
+            ],
+            [
+              "accueillant",
+              "مرحّب"
+            ],
+            [
+              "appartenance",
+              "انتماء"
+            ],
+            [
+              "éloigner",
+              "يبعد"
+            ],
+            [
+              "coopération",
+              "تعاون"
+            ],
+            [
+              "désaccord",
+              "اختلاف"
+            ],
+            [
+              "entretien",
+              "صيانة"
+            ]
+          ],
+          "level": "B2",
+          "language": "fr",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Comment l’auteur organise-t-il son argumentation ?",
+            "Quels facteurs ou conséquences sont mis en relation ?",
+            "Résumez la conclusion avec vos propres mots."
+          ]
         }
       ]
     },
@@ -1806,6 +2238,54 @@
             "What helps confidence become more realistic?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "psychology-6",
+          "title": "Why attention is a limited resource",
+          "text": "Attention is not simply a matter of deciding to concentrate. It is a limited cognitive resource that must be directed, protected, and renewed. When a person moves repeatedly between a message, a task, and a notification, the brain needs time to re-establish the context of the original activity. The cost of each interruption may appear small, but repeated interruptions can make complex work slower and more tiring.\n\nThis helps explain why a busy environment does not always produce better results. A student who checks a phone every few minutes may spend a long period at a desk while completing relatively little demanding work. The problem is not necessarily a lack of motivation. The environment continually invites attention to move elsewhere.\n\nPractical changes can make concentration easier. Keeping the phone outside the immediate workspace, grouping similar tasks, and deciding in advance when to check messages can reduce unnecessary switching. Short breaks are useful when they provide genuine rest rather than another stream of information. It is also important to match the task to the available energy: difficult reading may require a quieter period than routine administration.\n\nAttention can be trained, but it should not be treated as an unlimited personal responsibility. Schools and workplaces also shape the conditions in which people think. Designing environments that respect concentration benefits both individual well-being and the quality of collective work.",
+          "vocabulary": [
+            [
+              "cognitive",
+              "معرفي"
+            ],
+            [
+              "resource",
+              "مورد"
+            ],
+            [
+              "interruption",
+              "مقاطعة"
+            ],
+            [
+              "demanding",
+              "يتطلب جهداً"
+            ],
+            [
+              "motivation",
+              "دافعية"
+            ],
+            [
+              "switching",
+              "التنقل"
+            ],
+            [
+              "concentration",
+              "تركيز"
+            ],
+            [
+              "well-being",
+              "رفاه"
+            ]
+          ],
+          "level": "B2",
+          "language": "en",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Comment l’auteur organise-t-il son argumentation ?",
+            "Quels facteurs ou conséquences sont mis en relation ?",
+            "Résumez la conclusion avec vos propres mots."
+          ]
         }
       ]
     },
@@ -1944,6 +2424,54 @@
             "How is responsibility for waste shared across society?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "environment-6",
+          "title": "L’eau, une ressource à gérer collectivement",
+          "text": "L’eau semble parfois disponible dès que l’on ouvre un robinet. Pourtant, sa présence dépend d’un ensemble d’infrastructures, de conditions climatiques et de décisions collectives. Il faut la capter, la traiter, la transporter, entretenir les réseaux et contrôler sa qualité. Une fuite importante peut gaspiller une quantité considérable d’eau avant même que les habitants ne la remarquent.\n\nLa gestion de cette ressource devient plus difficile lorsque les périodes de sécheresse se prolongent ou que les villes grandissent rapidement. Les agriculteurs, les ménages, les industries et les services publics ont tous des besoins légitimes, mais ces besoins peuvent entrer en concurrence. Une politique efficace doit donc s’appuyer sur des données fiables et sur un dialogue entre les différents usagers.\n\nLes solutions ne se limitent pas à demander aux familles de réduire leur consommation. La réparation des réseaux, l’irrigation plus précise, la réutilisation des eaux traitées lorsque cela est sûr et la protection des zones humides peuvent produire des résultats importants. Il faut également informer le public sur l’origine de l’eau et sur les périodes où la ressource est particulièrement fragile.\n\nL’eau est à la fois un besoin individuel et une responsabilité commune. La préserver exige des gestes quotidiens, mais aussi des investissements, une planification à long terme et des règles transparentes. La sécurité hydrique dépend de la capacité d’une société à anticiper les besoins plutôt qu’à attendre la crise.",
+          "vocabulary": [
+            [
+              "capter",
+              "يلتقط"
+            ],
+            [
+              "infrastructure",
+              "بنية تحتية"
+            ],
+            [
+              "sécheresse",
+              "جفاف"
+            ],
+            [
+              "concurrence",
+              "تنافس"
+            ],
+            [
+              "irrigation",
+              "ري"
+            ],
+            [
+              "réutilisation",
+              "إعادة استعمال"
+            ],
+            [
+              "zone humide",
+              "منطقة رطبة"
+            ],
+            [
+              "hydrique",
+              "مائي"
+            ]
+          ],
+          "level": "B2",
+          "language": "fr",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Comment l’auteur organise-t-il son argumentation ?",
+            "Quels facteurs ou conséquences sont mis en relation ?",
+            "Résumez la conclusion avec vos propres mots."
+          ]
         }
       ]
     },
@@ -2082,6 +2610,54 @@
             "Why can changing one’s mind require intellectual courage?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "philosophy-6",
+          "title": "Can disagreement improve our thinking?",
+          "text": "Disagreement is often treated as a problem to eliminate, especially in environments where speed and consensus are valued. Yet disagreement can reveal assumptions that would otherwise remain invisible. When another person challenges an argument, the speaker must clarify definitions, provide evidence, and distinguish what is known from what is merely believed.\n\nNot every disagreement is productive. A discussion becomes unhelpful when participants attack identities, misrepresent opposing views, or refuse to revise any claim. Productive disagreement requires intellectual discipline: listening carefully, summarising the other position fairly, and responding to its strongest version rather than to an easy caricature.\n\nThere is also a difference between changing one’s mind and abandoning principles. A person may retain a central value while revising the explanation used to defend it. In this sense, intellectual humility is not weakness. It is the recognition that our knowledge is partial and that good reasons should matter more than personal pride.\n\nInstitutions can encourage this kind of exchange by protecting open debate, making evidence accessible, and separating criticism of an idea from hostility toward its author. Classrooms, research groups, and public forums all benefit when disagreement is organised around questions that can be examined.\n\nThe aim is not to disagree endlessly. It is to make agreement more meaningful by testing the path that leads to it. A conclusion that survives serious questioning is usually stronger than one that has never been challenged.",
+          "vocabulary": [
+            [
+              "consensus",
+              "إجماع"
+            ],
+            [
+              "assumption",
+              "افتراض"
+            ],
+            [
+              "clarify",
+              "يوضّح"
+            ],
+            [
+              "caricature",
+              "صورة مشوّهة"
+            ],
+            [
+              "intellectual humility",
+              "تواضع فكري"
+            ],
+            [
+              "partial",
+              "جزئي"
+            ],
+            [
+              "hostility",
+              "عداء"
+            ],
+            [
+              "examine",
+              "يفحص"
+            ]
+          ],
+          "level": "C1",
+          "language": "en",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Quelle distinction conceptuelle structure le texte ?",
+            "Identifiez une limite ou une nuance dans l’argumentation.",
+            "Discutez la portée de la conclusion à partir du texte."
+          ]
         }
       ]
     },
@@ -2220,6 +2796,54 @@
             "Which sources can geographers combine to interpret a landscape?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "geography-6",
+          "title": "Reading a city through its transport network",
+          "text": "A city can be understood by looking at how people move through it. Roads, railway lines, bus routes, footpaths, and cycling lanes do more than connect places; they influence which opportunities are easy to reach. A neighbourhood may be physically close to a university or hospital while remaining difficult to access because public transport is slow or unreliable.\n\nTransport networks also shape economic and social life. Businesses often choose locations near busy routes, while workers may accept long journeys because housing near employment is expensive. When transport planning focuses only on private cars, people who cannot drive may face additional barriers. Children, older residents, and people with disabilities are particularly affected by inaccessible streets and stations.\n\nA balanced transport policy considers the entire journey. Reliable buses need convenient stops, safe walking routes, clear information, and connections with other services. Cycling infrastructure must be continuous rather than appearing in isolated sections. Urban planners also need to consider how new housing and public facilities will affect travel patterns over time.\n\nThe quality of a transport network should not be measured only by vehicle speed. It should also be judged by affordability, safety, accessibility, and the number of opportunities residents can reach within a reasonable time. In this way, transport becomes a question of equality as well as engineering.",
+          "vocabulary": [
+            [
+              "network",
+              "شبكة"
+            ],
+            [
+              "opportunity",
+              "فرصة"
+            ],
+            [
+              "reliable",
+              "موثوق"
+            ],
+            [
+              "barrier",
+              "عائق"
+            ],
+            [
+              "accessible",
+              "سهل الوصول"
+            ],
+            [
+              "infrastructure",
+              "بنية تحتية"
+            ],
+            [
+              "affordability",
+              "القدرة على تحمل التكلفة"
+            ],
+            [
+              "equality",
+              "مساواة"
+            ]
+          ],
+          "level": "B2",
+          "language": "en",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Comment l’auteur organise-t-il son argumentation ?",
+            "Quels facteurs ou conséquences sont mis en relation ?",
+            "Résumez la conclusion avec vos propres mots."
+          ]
         }
       ]
     },
@@ -2358,6 +2982,54 @@
             "What management practices can make remote work fairer and more effective?"
           ],
           "translationComplete": false
+        },
+        {
+          "id": "economics-6",
+          "title": "Comprendre le prix derrière un produit",
+          "text": "Le prix affiché sur un produit ne raconte pas toute son histoire. Il représente une somme que le consommateur doit payer, mais il résulte aussi de plusieurs étapes : matières premières, fabrication, transport, stockage, salaires, taxes et marge commerciale. Comprendre ces éléments aide à mieux comparer les offres et à réfléchir aux conditions dans lesquelles les biens sont produits.\n\nUn prix très bas peut être avantageux pour un budget limité. Il peut aussi s’expliquer par une production à grande échelle, une conception simplifiée ou des coûts réduits à certains endroits de la chaîne. Dans d’autres cas, une partie du coût est supportée par les travailleurs, les collectivités ou l’environnement. Le prix payé en magasin ne reflète donc pas toujours le coût total pour la société.\n\nCela ne signifie pas qu’un consommateur peut vérifier seul chaque étape de fabrication. Les entreprises et les autorités publiques ont une responsabilité importante : fournir des informations fiables, contrôler les conditions de travail et appliquer des règles de sécurité. Les labels peuvent aider, à condition que leurs critères soient transparents et vérifiables.\n\nAcheter de manière réfléchie consiste à tenir compte de ses moyens, de ses besoins et de la durée d’utilisation d’un produit. Un objet réparable et durable peut parfois représenter un meilleur choix qu’un produit moins cher qu’il faudra remplacer rapidement. Le prix est une information utile, mais il ne devrait jamais être la seule.",
+          "vocabulary": [
+            [
+              "matière première",
+              "مادة أولية"
+            ],
+            [
+              "stockage",
+              "تخزين"
+            ],
+            [
+              "marge",
+              "هامش ربح"
+            ],
+            [
+              "avantageux",
+              "مفيد"
+            ],
+            [
+              "chaîne",
+              "سلسلة"
+            ],
+            [
+              "supporter",
+              "يتحمّل"
+            ],
+            [
+              "vérifiable",
+              "قابل للتحقق"
+            ],
+            [
+              "durable",
+              "متين / مستدام"
+            ]
+          ],
+          "level": "B1",
+          "language": "fr",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "Quelle idée principale l’auteur défend-il ?",
+            "Relevez deux arguments qui soutiennent cette idée.",
+            "Expliquez le sens d’un terme important dans son contexte."
+          ]
         }
       ]
     }
@@ -2374,6 +3046,6 @@
     "fr",
     "en"
   ],
-  "updatedAt": "2026-12-07",
-  "description": "Editorially curated multilingual reading catalogue with paragraph-structured long-form articles, comprehension questions and vocabulary across 14 themes."
+  "updatedAt": "2026-12-15",
+  "description": "Expanded curated bilingual reading catalogue with additional substantial texts across all 14 subjects and CEFR levels."
 }
