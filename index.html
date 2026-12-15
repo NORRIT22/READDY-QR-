@@ -4184,7 +4184,7 @@ function openTopicLibrary(){
  const request=++topicLibraryLoadRequest;
  fetch('./content/topic-texts.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{if(request!==topicLibraryLoadRequest||$('topicLibrary').hidden)return;if(!Array.isArray(d.categories)||!d.categories.length||d.categories.some(c=>!Array.isArray(c.texts)))throw Error('Invalid catalogue');topicCatalogue=d;renderTopicCategories()}).catch(e=>{if(request!==topicLibraryLoadRequest||$('topicLibrary').hidden)return;console.warn(e);$('topicStatus').textContent='تعذّر تحميل المكتبة. تحقق من اتصال الإنترنت ثم أعد المحاولة.'});
 }
-function closeTopicLibrary(){topicLibraryLoadRequest++;topicTranslationRequest++;topicBookSearchRequest++;topicBookAbortController?.abort();topicBookAbortController=null;$('topicLibrary').hidden=true;document.body.style.overflow=''}
+function closeTopicLibrary(){topicLibraryLoadRequest++;topicTranslationRequest++;topicInlineRequest++;topicBookSearchRequest++;topicBookAbortController?.abort();topicBookAbortController=null;$('topicLibrary').hidden=true;document.body.style.overflow=''}
 function topicFilterChanged(){topicLevelFilter=$('topicLevelFilter').value;topicLanguageFilter=$('topicLanguageFilter').value;const a=filteredTopicCategories();if(!a.some(x=>x.i===topicCategoryIndex))topicCategoryIndex=a[0]?.i??0;renderTopicCategories()}
 function renderTopicStats(){
  const texts=allTopicCategories().flatMap(c=>c.texts),languages=new Set(texts.map(t=>t.language||'fr')),levels=new Set(texts.map(t=>t.level||'A1'));
@@ -4214,10 +4214,10 @@ function selectTopicCategory(i){topicCategoryIndex=i;topicTextIndex=0;$('topicCa
 function renderTopicTextList(){
  $('topicTextList').innerHTML=currentTopicTexts().map((t,i)=>{
   const words=String(t.text||'').trim().split(/\s+/).filter(Boolean).length;
-  return '<button class="topic-pick '+(i===topicTextIndex?'active':'')+'" onclick="selectTopicText('+i+')"><span>'+topicEsc(t.title)+'</span><small><b>'+topicEsc(t.level||'A1')+'</b><span>'+ (t.language||'fr').toUpperCase() +'</span><span>'+words.toLocaleString()+' كلمة</span></small></button>';
+  return '<button class="topic-pick '+(i===topicTextIndex?'active':'')+'" onclick="selectTopicText('+i+')"><span>'+topicEsc(t.title)+'</span><small><b>'+topicEsc(t.level||'A1')+'</b><span>'+ (t.language||'fr').toUpperCase() +'</span><span>'+words.toLocaleString()+' '+topicEsc(uiText('كلمة'))+'</span></small></button>';
  }).join('');
 }
-function selectTopicText(i){topicTranslationRequest++;topicTextIndex=i;renderTopicTextList();renderTopicText()}
+function selectTopicText(i){topicTranslationRequest++;topicInlineRequest++;topicTextIndex=i;renderTopicTextList();renderTopicText()}
 function toggleTopicDoublePage(){topicDoublePage=!topicDoublePage;$('topicReadingGrid').classList.toggle('double',topicDoublePage);$('topicDoubleBtn').classList.toggle('active',topicDoublePage);$('topicDoubleBtn').setAttribute('aria-pressed',String(topicDoublePage));$('topicTranslationPane').hidden=!topicDoublePage;if(topicDoublePage)loadTopicTranslation()}
 function topicSentenceAt(source,index){
  const text=String(source||''),before=text.slice(0,index),after=text.slice(index);
@@ -4248,8 +4248,8 @@ function renderTopicText(){
  $('topicTextBody').lang=t.language||'fr';$('topicTextBody').dir='ltr';
  $('topicLevel').textContent=t.level||'A1';$('topicLanguageBadge').textContent=(t.language||'fr').toUpperCase();
  $('topicCount').textContent=(topicTextIndex+1)+' / '+currentTopicTexts().length;
- if($('topicWordCount'))$('topicWordCount').textContent=words.length.toLocaleString()+' كلمة';
- if($('topicReadingTime'))$('topicReadingTime').textContent=Math.max(1,Math.ceil(words.length/180))+' دقائق قراءة';
+ if($('topicWordCount'))$('topicWordCount').textContent=words.length.toLocaleString();
+ if($('topicReadingTime'))$('topicReadingTime').textContent=Math.max(1,Math.ceil(words.length/180)).toLocaleString();
  $('topicVocabulary').innerHTML=(t.vocabulary||[]).map((v,i)=>'<button class="topic-word" onclick="translateTopicWord('+i+')"><b>'+topicEsc(v[0])+'</b><small>'+topicEsc(v[1])+'</small></button>').join('');
  const qs=Array.isArray(t.questions)?t.questions:[];$('topicQuestions').hidden=!qs.length;$('topicQuestionsList').dir='ltr';$('topicQuestionsList').lang=t.language||'fr';$('topicQuestionsList').innerHTML=qs.map(q=>'<li>'+topicEsc(q)+'</li>').join('');
  $('topicTranslationPane').hidden=!topicDoublePage;$('topicTranslationBody').textContent='اضغط «ترجمة النص» لإظهار النص المقابل هنا.';
@@ -4272,10 +4272,10 @@ async function translateTopicSelection(word,sentence,activeIndex=null){
  const t=currentTopicTexts()[topicTextIndex];if(!t)return;
  const request=++topicInlineRequest,lang=t.language||'fr',box=$('topicTranslation');
  box.hidden=false;box.setAttribute('aria-live','polite');
- box.innerHTML='<div class="topic-translation-loading">جارٍ تحليل الكلمة داخل سياقها…</div>';
+ box.innerHTML='<div class="topic-translation-loading">'+topicEsc(uiText('جارٍ تحليل الكلمة داخل سياقها…'))+'</div>';
  document.querySelectorAll('.topic-inline-word.is-active').forEach(el=>el.classList.remove('is-active'));
  if(activeIndex!==null)document.querySelector('[data-topic-word="'+activeIndex+'"]')?.classList.add('is-active');
- if(!navigator.onLine){box.textContent='يلزم الاتصال بالإنترنت لترجمة الكلمة والجملة في سياقها.';return}
+ if(!navigator.onLine){box.textContent=uiText('يلزم الاتصال بالإنترنت لترجمة الكلمة والجملة في سياقها.');return}
  const [wordResult,sentenceResult]=await Promise.allSettled([
   translate(word,lang,'ar',180),
   translate(sentence||word,lang,'ar',Math.max(240,String(sentence||word).length+30))
@@ -4283,8 +4283,8 @@ async function translateTopicSelection(word,sentence,activeIndex=null){
  if(request!==topicInlineRequest||currentTopicTexts()[topicTextIndex]?.id!==t.id)return;
  const wordTr=wordResult.status==='fulfilled'?wordResult.value.primary:'';
  const sentenceTr=sentenceResult.status==='fulfilled'?sentenceResult.value.primary:'';
- if(!wordTr&&!sentenceTr){box.textContent='تعذرت الترجمة حالياً. تحقق من اتصال الإنترنت ثم أعد المحاولة.';return}
- box.innerHTML='<div class="topic-context-result"><div class="topic-context-word"><span>المفردة المحددة</span><strong dir="ltr">'+topicEsc(word)+'</strong><b>'+topicEsc(wordTr||'لم تتوفر ترجمة منفصلة')+'</b></div><div class="topic-context-sentence"><span>الجملة في سياقها</span><p dir="ltr" lang="'+topicEsc(lang)+'">'+topicEsc(sentence||word)+'</p><p dir="rtl" lang="ar">'+topicEsc(sentenceTr||'لم تتوفر ترجمة للجملة')+'</p></div></div>';
+ if(!wordTr&&!sentenceTr){box.textContent=uiText('تعذرت الترجمة حالياً. تحقق من اتصال الإنترنت ثم أعد المحاولة.');return}
+ box.innerHTML='<div class="topic-context-result"><div class="topic-context-word"><span>'+topicEsc(uiText('المفردة المحددة'))+'</span><strong dir="ltr">'+topicEsc(word)+'</strong><b>'+topicEsc(wordTr||'لم تتوفر ترجمة منفصلة')+'</b></div><div class="topic-context-sentence"><span>'+topicEsc(uiText('الجملة في سياقها'))+'</span><p dir="ltr" lang="'+topicEsc(lang)+'">'+topicEsc(sentence||word)+'</p><p dir="rtl" lang="ar">'+topicEsc(sentenceTr||'لم تتوفر ترجمة للجملة')+'</p></div></div>';
 }
 function translateTopicInlineWord(index){
  const entry=topicInlineWordEntries[index];if(!entry)return;
@@ -4379,7 +4379,7 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  <section class="topic-discovery"><label for="topicSearch">اكتشف موضوعاً أو ابحث عن نص</label><div class="topic-searchbox"><i class="ms">search</i><input id="topicSearch" type="search" placeholder="ابحث بالعنوان أو الموضوع أو كلمة من النص…" oninput="topicSearchChanged()" aria-label="البحث في مكتبة القراءة"><button type="button" onclick="clearTopicSearch()" aria-label="مسح البحث" title="مسح البحث"><i class="ms">close</i></button></div><p>تصفّح المجالات، أو صفِّ النتائج حسب المستوى واللغة.</p></section>
  <div class="topic-controls"><label>المستوى <select id="topicLevelFilter" onchange="topicFilterChanged()"><option value="all">كل المستويات</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label>لغة النص <select id="topicLanguageFilter" onchange="topicFilterChanged()"><option value="all">الفرنسية والإنجليزية والإسبانية</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select></label><button id="topicDoubleBtn" class="btn" onclick="toggleTopicDoublePage()" aria-pressed="false"><i class="ms">vertical_split</i>عرض الصفحة المزدوجة</button></div>
  <div id="topicStatus" class="topic-empty" role="status">جارٍ تحميل المكتبة…</div><div id="topicCategories" class="topic-grid" hidden></div>
- <div id="topicContent" class="topic-content" hidden><nav id="topicTextList" class="topic-list" aria-label="نصوص الحقل"></nav><article class="topic-reader"><div class="topic-reader-meta"><span id="topicLevel" class="topic-online">A1</span><span id="topicLanguageBadge" class="topic-online">FR</span><span id="topicCount" class="topic-online"></span><span id="topicWordCount" class="topic-online"></span><span id="topicReadingTime" class="topic-online"></span></div><h3 id="topicTextTitle"></h3><div id="topicReadingGrid" class="topic-reading-grid"><section class="topic-reading-pane"><h4>النص الأصلي</h4><div id="topicTextBody" class="topic-reading-text" lang="fr"></div><p class="topic-reader-hint">انقر على أي كلمة في النص لترى ترجمتها وترجمة الجملة المحيطة بها.</p></section><section id="topicTranslationPane" class="topic-reading-pane topic-translated" hidden><h4>الترجمة المقابلة <button id="topicTranslateBtn" class="mini" onclick="requestTopicTranslation()">ترجمة النص</button></h4><p id="topicTranslationBody" dir="rtl" lang="ar"></p></section></div><div id="topicTranslation" class="topic-translation" hidden aria-live="polite"></div><div class="topic-vocab" id="topicVocabulary" aria-label="مفردات النص"></div><section id="topicQuestions" class="topic-questions" hidden aria-label="أسئلة الفهم"><h4>اختبر فهمك</h4><ol id="topicQuestionsList"></ol></section></article></div>
+ <div id="topicContent" class="topic-content" hidden><nav id="topicTextList" class="topic-list" aria-label="نصوص الحقل"></nav><article class="topic-reader"><div class="topic-reader-meta"><span id="topicLevel" class="topic-online">A1</span><span id="topicLanguageBadge" class="topic-online">FR</span><span id="topicCount" class="topic-online"></span><span class="topic-online"><b id="topicWordCount">—</b> <span>كلمة</span></span><span class="topic-online"><b id="topicReadingTime">—</b> <span>دقائق قراءة</span></span></div><h3 id="topicTextTitle"></h3><div id="topicReadingGrid" class="topic-reading-grid"><section class="topic-reading-pane"><h4>النص الأصلي</h4><div id="topicTextBody" class="topic-reading-text" lang="fr"></div><p class="topic-reader-hint">انقر على أي كلمة في النص لترى ترجمتها وترجمة الجملة المحيطة بها.</p></section><section id="topicTranslationPane" class="topic-reading-pane topic-translated" hidden><h4>الترجمة المقابلة <button id="topicTranslateBtn" class="mini" onclick="requestTopicTranslation()">ترجمة النص</button></h4><p id="topicTranslationBody" dir="rtl" lang="ar"></p></section></div><div id="topicTranslation" class="topic-translation" hidden aria-live="polite"></div><div class="topic-vocab" id="topicVocabulary" aria-label="مفردات النص"></div><section id="topicQuestions" class="topic-questions" hidden aria-label="أسئلة الفهم"><h4>اختبر فهمك</h4><ol id="topicQuestionsList"></ol></section></article></div>
  <section class="topic-books"><div class="topic-books-heading"><div><h3>كتب وروايات مجانية</h3><p>ابحث في فهرس Project Gutenberg وافتح الكتاب مباشرةً.</p></div><span class="topic-online">كتب الملكية العامة</span></div><div class="topic-book-search"><input id="topicBookSearch" type="search" placeholder="عنوان الكتاب أو اسم المؤلف…" aria-label="البحث عن كتاب"><select id="topicBookLanguage" aria-label="لغة الكتاب"><option value="all">كل اللغات</option><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option><option value="es">الإسبانية</option></select><button class="btn pri" onclick="searchFreeBooks()"><i class="ms">search</i>بحث</button></div><div id="topicBookResults" class="topic-book-results"><div class="topic-empty">اكتب عنواناً أو اسماً، أو اترك البحث فارغاً لعرض كتب متاحة.</div></div></section>
  <p class="topic-footnote">تحتاج المكتبة والبحث إلى الإنترنت. تختلف إتاحة الكتب حسب قوانين بلدك؛ تحقق من وضع الملكية العامة محلياً.</p>
  </div></section>
