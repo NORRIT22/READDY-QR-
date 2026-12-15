@@ -1079,9 +1079,9 @@ html.dark .toast{background:#e9eddf;color:#111a2e}
  --sh:0 18px 52px rgba(8,14,33,.12);
 }
 html.dark{
- --bg:#060b19;--cv:#080f22;--sheet:#0e172c;--s1:#0e172c;--s2:#141f35;--bd:#263149;
- --tx:#f2f4e9;--sub:#bac2d2;--ac:#c5e371;--act:#d6eb92;--ach:#e0f2a8;--acs:#303e28;
- --onac:#060b19;--onact:#eef4dc;--ok:#c5e371;--hl:#1c2719;--sh:0 18px 52px rgba(0,0,0,.42);
+ --bg:#030713;--cv:#050b18;--sheet:#080f20;--s1:#080f20;--s2:#0c1628;--bd:#1c2940;
+ --tx:#f5f6ef;--sub:#c0c9d8;--ac:#c5e371;--act:#d6eb92;--ach:#e0f2a8;--acs:#26351f;
+ --onac:#030713;--onact:#eef4dc;--ok:#c5e371;--hl:#172316;--sh:0 20px 58px rgba(0,0,0,.5);
 }
 body{background:var(--bg);color:var(--tx)}
 .hdr,.tb,.ph,.dh,.mh{border-color:var(--bd)}
@@ -1258,9 +1258,9 @@ html[dir="rtl"] :where(button:focus-visible,a:focus-visible,input:focus-visible,
 :root{--arabic-ui:'Dubai Arabic','Noto Sans Arabic','Noto Naskh Arabic',sans-serif;--arabic-reading:'Noto Naskh Arabic','Noto Sans Arabic',serif}
 html[lang="ar"] body{font-family:var(--arabic-ui)}
 html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,html[lang="ar"] textarea{font-family:var(--arabic-ui)}
-.body:lang(ar),.body [lang="ar"],.body[dir="rtl"]{font-family:var(--arabic-reading);direction:rtl;text-align:right;line-height:1.95;letter-spacing:0}
-/* Extracted Arabic must use a shaping-safe reading font, independently of the UI font. */
-.body[dir="rtl"],.body[dir="rtl"] :lang(ar),.body[dir="rtl"] [dir="rtl"],.body :lang(ar),.body [lang="ar"],.body [dir="rtl"]{font-family:"Noto Naskh Arabic","Noto Sans Arabic",serif!important;font-weight:400!important;letter-spacing:normal!important;font-kerning:normal;text-rendering:optimizeLegibility}
+.body:lang(ar),.body [lang="ar"],.body[dir="rtl"]{font-family:'Dubai Arabic','Noto Sans Arabic',sans-serif;direction:rtl;text-align:right;line-height:2.05;letter-spacing:0}
+/* Dubai Bold with explicit Arabic shaping features for extracted Arabic text. */
+.body[dir="rtl"],.body[dir="rtl"] :lang(ar),.body[dir="rtl"] [dir="rtl"],.body :lang(ar),.body [lang="ar"],.body [dir="rtl"]{font-family:'Dubai Arabic','Noto Sans Arabic',sans-serif!important;font-weight:700!important;font-feature-settings:'kern' 1,'liga' 1,'clig' 1,'calt' 1,'rlig' 1!important;font-kerning:normal;letter-spacing:0!important;text-rendering:optimizeLegibility}
 </style>
 
 <style id="readdy-landscape-modal-polish">
@@ -2924,39 +2924,27 @@ function localPhrase(sent,w,tokenIndex=-1){
  return String(sent).slice(first.index,last.index+last[0].length);
 }
 
-async function hybrid(word,sent,lang,tokenIndex=-1){
+async function hybrid(word,sent,lang,tokenIndex=-1,targetLang='ar'){
  const w=String(word||'').replace(/^['’-]+|['’-]+$/g,'').trim();
  const phrase=String(sent||w).trim();
  if(!w||!phrase)throw new Error('لا توجد كلمة أو جملة لترجمتها.');
- // Keep the contextual workflow deliberately simple: translate the selected
- // word and its complete sentence independently. A dictionary entry must
- // never override the translation returned for the current context.
  const results=await Promise.allSettled([
-  translate(w,lang,'ar',140),
-  translate(phrase,lang,'ar',Math.max(1100,phrase.length+20))
+  translate(w,lang,targetLang,180),
+  translate(phrase,lang,targetLang,Math.max(1100,phrase.length+20))
  ]);
  const wordResult=results[0].status==='fulfilled'?results[0].value:null;
  const sentenceResult=results[1].status==='fulfilled'?results[1].value:null;
  const known=LEX[lang]?.[w.toLowerCase()];
- const wordArabic=wordResult?.primary||known?.tr||'';
- const sentenceArabic=sentenceResult?.primary||'';
- if(!wordArabic&&!sentenceArabic)throw new Error('لم تُرجع خدمات الترجمة نتيجة صالحة.');
+ const wordTranslation=wordResult?.primary||((targetLang==='ar')?known?.tr:'')||'';
+ const sentenceTranslation=sentenceResult?.primary||'';
+ if(!wordTranslation&&!sentenceTranslation)throw new Error('لم تُرجع خدمات الترجمة نتيجة صالحة.');
  const notes=[];
- if(wordArabic)notes.push('معنى الكلمة في هذا السياق: '+wordArabic+(wordResult?.provider?' · '+wordResult.provider:' · معنى معجمي احتياطي'));
- if(sentenceArabic)notes.push('ترجمة الجملة كاملة: '+sentenceArabic);
+ if(wordTranslation)notes.push('معنى الكلمة في هذا السياق: '+wordTranslation+(wordResult?.provider?' · '+wordResult.provider:''));
+ if(sentenceTranslation)notes.push('ترجمة الجملة كاملة: '+sentenceTranslation);
  if(wordResult?.alternatives?.length)notes.push('معانٍ أخرى محتملة: '+wordResult.alternatives.slice(0,4).join('، '));
- if(!sentenceArabic)notes.push('تعذرت ترجمة الجملة كاملة؛ المعنى المعروض للكلمة تقريبي.');
- return {
-  source_label:(wordResult?.provider||sentenceResult?.provider||'ترجمة متاحة')+' — ترجمة سياقية مبسطة',
-  translation_ar:wordArabic||'تعذرت ترجمة الكلمة منفردة',
-  explanation_ar:notes.join('\n'),
-  ipa:'',
-  pos_ar:known?.pos||(lang==='fr'?'مفردة فرنسية':lang==='es'?'مفردة إسبانية':'مفردة إنجليزية'),
-  lemma:w.toLowerCase(),
-  example_original:'',
-  example_ar:'',
-  sentence_ar:sentenceArabic
- };
+ if(!sentenceTranslation)notes.push('تعذرت ترجمة الجملة كاملة؛ المعنى المعروض للكلمة منفردة.');
+ const pos=lang==='ar'?'مفردة عربية':lang==='fr'?'مفردة فرنسية':lang==='es'?'مفردة إسبانية':'مفردة إنجليزية';
+ return {source_label:(wordResult?.provider||sentenceResult?.provider||'خدمة الترجمة')+' — ترجمة سياقية',translation_ar:wordTranslation||'تعذرت ترجمة الكلمة منفردة',explanation_ar:notes.join('\n'),ipa:'',pos_ar:known?.pos||pos,lemma:w.toLowerCase(),example_original:'',example_ar:'',sentence_ar:sentenceTranslation};
 }
 async function gemini(word,sent,lang,key){
  const sl=lang==='fr'?'French':lang==='es'?'Spanish':'English',str={type:'STRING'};
@@ -3290,90 +3278,60 @@ function rememberTranslation(key,rec){
 async function onWord(el,word,sent,toks,sIdx){
  S.activeEl?.classList.remove('act');hl(toks);el.classList.add('act');S.activeEl=el;S.selIdx=sIdx;if(Speech.loop)Speech.stop();openPanel();
  if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
- const lang=S.lang,low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,''),req=++S.req,hit=LEX[lang][low],occurrenceIndex=Math.max(0,toks.indexOf(el));
- const key=`${lang}::${low}::${sent}::${occurrenceIndex}`,legacyKey=`${lang}::${low}::${sent}`;
+ const low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,'');
+ const sourceLang=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(word)?'ar':S.lang;
+ const targetLang=sourceLang==='ar'?(S.lang==='fr'?'fr':S.lang==='es'?'es':'en'):'ar';
+ const lang=sourceLang,req=++S.req,hit=LEX[lang]?.[low],occurrenceIndex=Math.max(0,toks.indexOf(el));
+ const key=lang+'>'+targetLang+'::'+low+'::'+sent+'::'+occurrenceIndex,legacyKey=lang+'::'+low+'::'+sent;
  const preferGemini=S.gem.trim().length>10&&navigator.onLine;
- 
- if(!S.cache.has(key)&&toks.filter(x=>x.textContent.toLowerCase()===low).length===1&&S.cache.has(legacyKey))rememberTranslation(key,S.cache.get(legacyKey));
-
- // A previously downloaded model is preferred, but its failure must never
- // disable the online engines while the device is connected.
- if(lang!=='es'&&shouldUseLocalModel(localModelInstalled(),navigator.onLine,S.translationMode,preferGemini)){
+ if(sourceLang!=='ar'&&!S.cache.has(key)&&toks.filter(x=>x.textContent.toLowerCase()===low).length===1&&S.cache.has(legacyKey))rememberTranslation(key,S.cache.get(legacyKey));
+ // Local ONNX models currently translate English/French into Arabic only.
+ if(sourceLang!=='ar'&&lang!=='es'&&shouldUseLocalModel(localModelInstalled(),navigator.onLine,S.translationMode,preferGemini)){
   if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
   showSkel(true);
   try{
    const a=await localHybrid(word,sent,lang,toks.indexOf(el));
    if(req!==S.req)return;
-   const rec={word,lang,sentence_original:sent,...a};
-   rememberTranslation(key,rec);
-   renderPanel(rec);
-   return;
+   const rec={word,lang,target_lang:targetLang,sentence_original:sent,...a};
+   rememberTranslation(key,rec);renderPanel(rec);return;
   }catch(err){
    console.warn('Local contextual translation unavailable; trying online engines:',err);
    if(!navigator.onLine){
     if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
-    if(hit){
-     renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — تعذّر تحميل نموذج الترجمة المحلي من الذاكرة؛ هذا معنى معجمي أساسي.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
-    }else{
-     renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'تعذر تحميل النموذج المحلي',explanation_ar:'محرك الترجمة المحلي يدعم الإنجليزية والفرنسية فقط حالياً؛ استخدم الاتصال بالإنترنت لترجمة الإسبانية.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':lang==='es'?'كلمة إسبانية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
-    }
+    if(hit)renderPanel({word,lang,target_lang:targetLang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — تعذّر تحميل نموذج الترجمة المحلي من الذاكرة؛ هذا معنى معجمي أساسي.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+    else renderPanel({word,lang,target_lang:targetLang,source_label:'وضع عدم الاتصال',translation_ar:'تعذر تحميل النموذج المحلي',explanation_ar:'لا تتوفر ترجمة محلية لهذا الاتجاه حالياً. اتصل بالإنترنت لترجمة المفردة العربية.',ipa:'',pos_ar:lang==='ar'?'مفردة عربية':lang==='fr'?'مفردة فرنسية':lang==='es'?'مفردة إسبانية':'مفردة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
     return;
    }
   }
  }
-
- // Offline mode uses saved translations and the embedded dictionary only.
  if(!navigator.onLine){
   if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
-  if(hit){
-   renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — معنى معجمي مدمج؛ قد يتغير المعنى الدقيق بحسب السياق.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
-   return;
-  }
-  renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'لا توجد ترجمة محفوظة لهذه الكلمة',explanation_ar:'هذه المفردة غير محفوظة محلياً. اتصل بالإنترنت لترجمتها. الترجمة الإسبانية دون اتصال غير مدعومة حالياً.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+  if(hit){renderPanel({word,lang,target_lang:targetLang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — معنى معجمي مدمج؛ قد يتغير المعنى الدقيق بحسب السياق.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});return}
+  renderPanel({word,lang,target_lang:targetLang,source_label:'وضع عدم الاتصال',translation_ar:'لا توجد ترجمة محفوظة لهذه الكلمة',explanation_ar:sourceLang==='ar'?'لا توجد ترجمة محلية من العربية إلى '+(targetLang==='fr'?'الفرنسية':'الإنجليزية')+' لهذه المفردة. اتصل بالإنترنت ثم أعد المحاولة.':'هذه المفردة غير محفوظة محلياً. اتصل بالإنترنت لترجمتها.',ipa:'',pos_ar:lang==='ar'?'مفردة عربية':lang==='fr'?'مفردة فرنسية':lang==='es'?'مفردة إسبانية':'مفردة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
   return;
  }
-
- // Online-first before the local OPUS models are installed: Google Translate, Lingva and
- // MyMemory are tried in sequence; optional Gemini is used when configured.
  const cached=S.cache.get(key);
  if(shouldUseCachedTranslation(cached,navigator.onLine,S.translationMode,preferGemini)){renderPanel(cached);return}
  showSkel(true);
  try{
   let a;
-  if(S.gem.trim().length>10){
-   try{a=await gemini(word,sent,lang,S.gem.trim());if(hit)a.translation_ar=hit.tr;a.source_label='Gemini AI'}
-   catch{a=await hybrid(word,sent,lang,toks.indexOf(el))}
-  }else a=await hybrid(word,sent,lang,toks.indexOf(el));
+  if(sourceLang==='ar')a=await hybrid(word,sent,sourceLang,toks.indexOf(el),targetLang);
+  else if(S.gem.trim().length>10){try{a=await gemini(word,sent,lang,S.gem.trim());if(hit)a.translation_ar=hit.tr;a.source_label='Gemini AI'}catch{a=await hybrid(word,sent,lang,toks.indexOf(el),'ar')}}
+  else a=await hybrid(word,sent,lang,toks.indexOf(el),'ar');
   if(req!==S.req)return;
-  const rec={word,lang,sentence_original:sent,...a};
-  rememberTranslation(key,rec);
-  renderPanel(rec);
+  const rec={word,lang,target_lang:targetLang,sentence_original:sent,...a};
+  rememberTranslation(key,rec);renderPanel(rec);
  }catch(err){
   if(req!==S.req)return;
   console.warn('Online translation failed:',err);
-  if(localModelInstalled()){
-   try{
-    const localResult=await localHybrid(word,sent,lang,toks.indexOf(el));
-    if(req!==S.req)return;
-    const localRecord={word,lang,sentence_original:sent,...localResult};
-    rememberTranslation(key,localRecord);
-    renderPanel(localRecord);
-    toast('تعذر المحرك الشبكي؛ تم استخدام الترجمة المحلية.');
-    return;
-   }catch(localError){console.warn('Local fallback unavailable:',localError)}
-  }
-  if(hit){
-   renderPanel({word,lang,source_label:'قاموس محلي — تعذر الاتصال بخدمات الترجمة',translation_ar:hit.tr,explanation_ar:hit.pos+' — معنى معجمي مدمج؛ أعد المحاولة عند استقرار الإنترنت للحصول على المعنى السياقي.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
-   return;
-  }
-  renderPanel({word,lang,source_label:'تعذر الاتصال بخدمات الترجمة',translation_ar:'لم نتمكن من جلب الترجمة الآن',explanation_ar:'تحقق من اتصال الإنترنت ثم أعد الضغط على الكلمة. لم يعد تنزيل النموذج المحلي شرطاً لاستخدام الترجمة عبر الإنترنت.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+  renderPanel({word,lang,target_lang:targetLang,source_label:'تعذر الاتصال بخدمات الترجمة',translation_ar:'لم نتمكن من جلب الترجمة الآن',explanation_ar:'تحقق من اتصال الإنترنت ثم أعد الضغط على الكلمة. '+(sourceLang==='ar'?'تُترجم هذه المفردة إلى '+(targetLang==='fr'?'الفرنسية':'الإنجليزية')+'.':'لم يعد تنزيل النموذج المحلي شرطاً لاستخدام الترجمة عبر الإنترنت.'),ipa:'',pos_ar:lang==='ar'?'مفردة عربية':lang==='fr'?'مفردة فرنسية':lang==='es'?'مفردة إسبانية':'مفردة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
  }
 }
 function showSkel(v){$('skel').hidden=!v;$('pContent').hidden=v}
 function openPanel(){$('panel').hidden=false;document.body.classList.add('panel-open')}
 function closePanel(){const trigger=S.activeEl;S.req++;$('panel').hidden=true;document.body.classList.remove('panel-open');trigger?.classList.remove('act');S.activeEl=null;hl([]);S.selIdx=-1;if(trigger?.isConnected)try{trigger.focus({preventScroll:true})}catch{trigger.focus()}}
 function renderPanel(d){S.sel=d;showSkel(false);const c=$('pContent');c.style.animation='none';c.offsetWidth;c.style.animation='';
- $('engineTag').textContent=d.source_label||'Readdy';$('pTitle').textContent=d.word;$('pLang').textContent=d.lang.toUpperCase();$('pIpa').textContent=d.ipa||'';$('pIpa').hidden=$('pDot').hidden=!d.ipa;
+ $('engineTag').textContent=d.source_label||'Readdy';$('pTitle').textContent=d.word;$('pLang').textContent=(d.lang||'en').toUpperCase();$('pIpa').textContent=d.ipa||'';$('pIpa').hidden=$('pDot').hidden=!d.ipa;
  $('pPos').textContent=d.pos_ar||'';$('pTr').textContent=d.translation_ar;$('pLemma').textContent=d.lemma?`الأصل اللغوي: ${d.lemma}`:'';$('pExp').textContent=d.explanation_ar;
  $('exBox').hidden=!d.example_original;$('pExO').textContent=d.example_original||'';$('pExA').textContent=d.example_ar||'';$('pSO').textContent=d.sentence_original;const translatedSentence=String(d.sentence_ar||'').trim(),contextTranslation=String(d.translation_ar||'').trim();$('pSA').textContent=translatedSentence;$('pSA').hidden=!translatedSentence||translatedSentence===contextTranslation;
  $('panel').scrollTop=0;updBm();repeatUI()}
