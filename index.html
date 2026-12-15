@@ -2260,7 +2260,7 @@ function toggleDocAudio(){Speech.playing?(Speech.paused?Speech.resume():Speech.p
 
 /* ---------- language ---------- */
 function detect(t){if(S.override!=='auto')return S.override;const s=t.slice(0,3000).toLowerCase();
- const es=(s.match(/[áéíóúüñ¿¡]|\b(el|la|los|las|de|que|y|en|un|una|por|para|con|del|como|pero|porque|muy|está|son|ser|estar|tiene|tienen|fue|han|sus|sobre|entre)\b/g)||[]).length;
+ const es=(s.match(/[áéíóúüñ¿¡]|\b(el|los|las|y|un|una|por|para|del|como|pero|porque|muy|está|son|ser|estar|tiene|tienen|fue|han|sus|sobre|entre|también|desde|hasta|cada|cuando|donde|quien|ella|ellos|nosotros|usted|ustedes)\b/g)||[]).length;
  const fr=(s.match(/[éèêëàâîïôùûüçœæ]|\b(le|la|les|des|une|dans|pour|avec|sur|est|sont|qui|que|pas|plus|cette|nous|vous|mais|ou|donc|aux|ces|mon|ma|mes)\b/g)||[]).length;
  const en=(s.match(/\b(the|and|that|have|for|not|with|you|this|but|his|from|they|which|their|would|about|there|into|could|were|been)\b/g)||[]).length;return es>Math.max(fr,en)?'es':fr>en?'fr':'en'}
 function setLang(v){S.override=['auto','en','fr','es'].includes(v)?v:'auto';store.set('readdy_document_language_v1',S.override);const select=$('langSel');if(select)select.value=S.override;S.lang=detect(S.pages.slice(0,5).flatMap(p=>p.blocks.map(b=>b.text)).join(' '));Speech.fill(S.lang);const names={fr:'الفرنسية (FR)',en:'الإنجليزية (EN)',es:'الإسبانية (ES)'};toast(`اللغة المختارة: ${names[S.lang]||names.en}`)}
@@ -3758,7 +3758,7 @@ async function searchFreeBooks(){
  }
 }
 document.addEventListener('DOMContentLoaded',()=>{$('topicBookSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchFreeBooks()}})});
-document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();});
+document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const documentLanguage=$('langSel');if(documentLanguage)documentLanguage.value=S.override;});
 
 </script>
 
