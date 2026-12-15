@@ -56,9 +56,7 @@ assert.ok(html.includes('if(isInstalledApp())showAppSplash();'), 'Splash must on
 assert.ok(!html.includes('openAppLaunchModal') && !html.includes('appWel:'), 'Old welcome popup must not be used as the app splash');
 assert.ok(html.includes("window.matchMedia('(display-mode: standalone)').matches"), 'Standalone PWA display-mode check missing');
 assert.ok(html.includes('navigator.standalone===true'), 'iOS standalone-app detection missing');
-assert.ok(html.includes("appWel:'readdy_hide_app_launch_modal_v1'"), 'App-specific launch-modal preference missing');
-assert.ok(html.includes('function openAppLaunchModal()'), 'App launch modal handler missing');
-assert.ok(html.includes('if(isInstalledApp())openAppLaunchModal();'), 'Welcome modal must only auto-open in the installed app');
+assert.ok(html.includes('if(isInstalledApp())showAppSplash();'), 'Splash must only auto-open in the installed app');
 assert.ok(!html.includes('updBadge();openWelcome(false)'), 'Website must not auto-open the welcome modal');
 assert.ok(html.includes('async function installApp()'), 'PWA install action missing');
 assert.ok(html.includes('install-label'), 'PWA install control must support small screens');
