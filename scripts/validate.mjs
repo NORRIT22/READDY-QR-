@@ -20,11 +20,17 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(htmlVersion, swVersion + '-assets', 'HTML and service-worker cache versions must match');
+assert.equal(swVersion, 'readdy-offline-v22', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
+assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
 const remoteUrls = [...remoteBlock.matchAll(/["'](https:\/\/[^"']+)["']/g)].map(match => match[1]);
 const readinessBlock = html.match(/const REQUIRED_OFFLINE_ASSETS\s*=\s*\[([\s\S]*?)\];/)?.[1] ?? '';
 for (const url of remoteUrls) assert.ok(readinessBlock.includes(url), 'Offline readiness omits: ' + url);
+assert.ok(remoteBlock.includes('family=Archivo:wght@400;500;600;700;800;900'), 'Offline shell must cache the active Archivo UI font stylesheet');
+assert.ok(html.includes('missingAssets=[];'), 'Offline readiness must reset stale missing-asset results');
+assert.ok(!html.includes('readdyGlowCursor') && !html.includes('cursor: none !important'), 'Native browser cursor must remain enabled');
+assert.ok(html.includes('translatedSentence===contextTranslation'), 'Reader panel must not duplicate the same translated sentence');
 assert.ok(html.includes('async function prepareOfflineResources()'), 'Offline resource preparation action missing');
 assert.ok(html.includes('onclick="prepareOfflineResources()"'), 'Offline resource preparation button missing');
 assert.ok(html.includes("if(url.includes('@huggingface/transformers'))throw error"), 'Transformers module must never be stored as an opaque response');
@@ -570,7 +576,7 @@ assert.ok(html.includes('onclick="clearReadingMemory()"'), 'User must be able to
 assert.ok(html.includes('resumeReading(') && html.includes('deleteReaderMemory('), 'History must support resume and per-document deletion');
 assert.ok(html.includes('يُحفظ النص المستخرج وموضع القراءة محلياً على هذا الجهاز فقط'), 'Memory privacy disclosure missing');
 assert.ok(html.includes('READER_MEMORY_LIMIT=15'), 'Reader history must have bounded retention');
-assert.ok(htmlVersion === swVersion + '-assets' && swVersion, 'Offline asset cache must match the active service-worker version');
+assert.ok(htmlVersion === 'readdy-offline-v13-assets' && sw.includes('new Set(["readdy-offline-v13-assets"])') && swVersion, 'Dedicated offline resources must survive service-worker shell upgrades');
 
 /* Motion system regression checks */
 for (const animation of ['headerEnter','heroEnter','ambientDrift','orbitDrift','bookFloat','playPulse','pageEnter','wordActivate','panelRise','panelSlide','panelContentIn','vocabIn','backdropEnter','modalEnter','equalizer','progressFlow','dropPulse']) {
