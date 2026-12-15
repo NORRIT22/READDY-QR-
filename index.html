@@ -3737,26 +3737,68 @@ async function searchFreeBooks(){
  if(!navigator.onLine){root.innerHTML='<div class="topic-empty" role="status">يلزم الاتصال بالإنترنت للبحث عن الكتب.</div>';return}
  const controller=new AbortController(),searchButton=document.querySelector('.topic-book-search button');
  topicBookAbortController=controller;
- const timeout=setTimeout(()=>controller.abort(),12000);
+ let activeTimer=null;
+ const withTimeout=async(url,ms)=>{
+  const localController=new AbortController();
+  const relayAbort=()=>localController.abort();
+  controller.signal.addEventListener('abort',relayAbort,{once:true});
+  activeTimer=setTimeout(()=>localController.abort(),ms);
+  try{
+   const response=await fetch(url,{cache:'no-store',signal:localController.signal,headers:{'Accept':'application/json'}});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   return await response.json();
+  }finally{
+   clearTimeout(activeTimer);activeTimer=null;
+   controller.signal.removeEventListener('abort',relayAbort);
+  }
+ };
+ const renderGutenberg=books=>books.map(b=>{
+  const f=b.formats||{},u=f['text/html; charset=utf-8']||f['text/html']||f['application/epub+zip']||f['text/plain; charset=utf-8']||f['text/plain'];
+  let safe='';try{const parsed=new URL(u);if(parsed.protocol==='https:')safe=parsed.href}catch(_){}
+  return '<article class="topic-book"><div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc((b.authors||[]).map(a=>a.name).join('، ')||'مؤلف غير محدد')+' · '+topicEsc((b.languages||[]).join(', '))+' · Project Gutenberg</small></div>'+(safe?'<a href="'+topicEsc(safe)+'" target="_blank" rel="noopener noreferrer">افتح الكتاب <i class="ms">open_in_new</i></a>':'<span class="topic-no-link">لا تتوفر صيغة مباشرة</span>')+'</article>';
+ }).join('');
+ const renderOpenLibrary=docs=>docs.map(b=>{
+  const key=typeof b.key==='string'&&/^\/works\/OL[0-9]+W$/.test(b.key)?b.key:'';
+  const href=key?'https://openlibrary.org'+key:'';
+  const authors=(b.author_name||[]).slice(0,3).join('، ')||'مؤلف غير محدد';
+  const languages=(b.language||[]).map(x=>({eng:'en',fre:'fr',fra:'fr',spa:'es'}[x]||x)).join(', ');
+  return '<article class="topic-book"><div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc(authors)+' · '+topicEsc(languages||'اللغة غير محددة')+(b.first_publish_year?' · '+topicEsc(String(b.first_publish_year)):'')+' · Open Library</small></div>'+(href?'<a href="'+topicEsc(href)+'" target="_blank" rel="noopener noreferrer">اقرأ مجاناً <i class="ms">open_in_new</i></a>':'<span class="topic-no-link">لا يتوفر رابط قراءة</span>')+'</article>';
+ }).join('');
  if(searchButton)searchButton.disabled=true;
  root.setAttribute('aria-busy','true');
  root.innerHTML='<div class="topic-empty" role="status">جارٍ البحث في فهرس الكتب المجانية…</div>';
  try{
   const p=new URLSearchParams({page_size:'18'});if(q)p.set('search',q);if(lang!=='all')p.set('languages',lang);
-  const r=await fetch('https://gutendex.com/books/?'+p,{cache:'no-store',signal:controller.signal});
-  if(!r.ok)throw Error('Search failed: '+r.status);
-  const d=await r.json();
+  let gutenbergError=null;
+  try{
+   const d=await withTimeout('https://gutendex.com/books/?'+p,25000);
+   if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
+   if(Array.isArray(d.results)&&d.results.length){
+    root.innerHTML=renderGutenberg(d.results);return;
+   }
+  }catch(error){gutenbergError=error;console.warn('Project Gutenberg search failed; trying Open Library:',error)}
+  if(controller.signal.aborted)return;
+  root.innerHTML='<div class="topic-empty" role="status">تعذّر الوصول إلى فهرس Project Gutenberg. جارٍ البحث في مكتبة بديلة…</div>';
+  const languageCode={en:'eng',fr:'fre',es:'spa'}[lang];
+  const query=[q||'*', 'ebook_access:public'].join(' AND ');
+  const fallbackParams=new URLSearchParams({q:query,limit:'18',fields:'key,title,author_name,language,first_publish_year,ebook_access'});
+  if(languageCode)fallbackParams.set('q',query+' AND language:'+languageCode);
+  const fallback=await withTimeout('https://openlibrary.org/search.json?'+fallbackParams,15000);
   if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
-  if(!Array.isArray(d.results)||!d.results.length){root.innerHTML='<div class="topic-empty">لم نعثر على كتب مطابقة. جرّب عنواناً آخر أو غيّر اللغة.</div>';return}
-  root.innerHTML=d.results.map(b=>{const f=b.formats||{},u=f['text/html; charset=utf-8']||f['text/html']||f['application/epub+zip']||f['text/plain; charset=utf-8']||f['text/plain'];let safe='';try{const parsed=new URL(u);if(parsed.protocol==='https:')safe=parsed.href}catch(_){}return '<article class="topic-book"><div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc((b.authors||[]).map(a=>a.name).join('، ')||'مؤلف غير محدد')+' · '+topicEsc((b.languages||[]).join(', '))+'</small></div>'+(safe?'<a href="'+topicEsc(safe)+'" target="_blank" rel="noopener noreferrer">افتح الكتاب <i class="ms">open_in_new</i></a>':'<span class="topic-no-link">لا تتوفر صيغة مباشرة</span>')+'</article>'}).join('');
+  const publicDocs=(fallback.docs||[]).filter(b=>b.ebook_access==='public'&&b.key);
+  if(publicDocs.length){
+   root.innerHTML='<div class="topic-empty" role="status">نتائج من Open Library لأن فهرس Project Gutenberg غير متاح مؤقتاً.</div>'+renderOpenLibrary(publicDocs);
+   return;
+  }
+  root.innerHTML='<div class="topic-empty" role="status">لم نعثر على كتب متاحة للقراءة المجانية بهذا البحث. جرّب عنواناً آخر أو غيّر اللغة.</div>';
  }catch(e){
   if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
-  console.warn('Free-book search failed:',e);
+  console.warn('Free-book search failed on both sources:',e);
   root.innerHTML=controller.signal.aborted
-   ?'<div class="topic-empty" role="status">انتهت مهلة الاتصال بفهرس الكتب. تحقق من الإنترنت ثم أعد المحاولة.</div>'
-   :'<div class="topic-empty" role="status">تعذّر الوصول إلى فهرس الكتب الآن. أعد المحاولة لاحقاً.</div>';
+   ?'<div class="topic-empty" role="status">أُلغيت عملية البحث. أعد المحاولة.</div>'
+   :'<div class="topic-empty" role="status">تعذّر الاتصال بمصادر الكتب حالياً. تحقق من الإنترنت ثم أعد المحاولة.</div>';
  }finally{
-  clearTimeout(timeout);
+  if(activeTimer)clearTimeout(activeTimer);
   if(topicBookAbortController===controller)topicBookAbortController=null;
   if(request===topicBookSearchRequest){root.setAttribute('aria-busy','false');if(searchButton)searchButton.disabled=false}
  }
