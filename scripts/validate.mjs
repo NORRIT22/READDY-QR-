@@ -601,7 +601,8 @@ assert.ok(topicTexts.length >= 40, 'Topic library needs a substantial reading co
 const topicIds = topicTexts.map(item => item.id);
 assert.equal(new Set(topicIds).size, topicIds.length, 'Topic text IDs must be unique');
 for (const item of topicTexts) {
-  assert.ok(item.title && item.text && item.text.length >= 350, 'Every reading must contain a substantial passage');
+  assert.ok(item.title && item.text && item.text.trim().split(/\\s+/).length >= 340, 'Every reading must contain at least 340 words (approximately a full reading page)');
+  assert.equal(item.translationComplete, false, 'Extended readings must not display an outdated partial translation as the complete text');
   assert.ok(['A1','A2','B1','B2','C1','C2'].includes(item.level), 'Every reading must use a valid CEFR level');
   assert.ok(['fr','en'].includes(item.language), 'Every reading must be French or English');
 }
@@ -618,6 +619,7 @@ for (const feature of [
 assert.ok(html.includes("replace(/[&<>\"']/g"), 'Dynamic topic content must be HTML-escaped');
 assert.ok(html.includes("if(request!==topicLibraryLoadRequest||$('topicLibrary').hidden)return"), 'Late catalogue responses must not update a closed library');
 assert.ok(html.includes("topicTranslationRequest++;topicTextIndex=i"), 'Changing texts must invalidate stale translation requests');
+assert.ok(html.includes('t.translation&&t.translationComplete!==false'), 'The reader must not display an old partial translation as a complete translation of an expanded text');
 assert.ok(html.includes('class="topic-category-index" aria-hidden="true"'), 'Topic categories must use stable editorial number badges instead of unsupported font glyphs');
 assert.ok(!html.includes('<i class="ms">\'+topicEsc(c.icon||\'menu_book\')'), 'Topic category cards must not render icons absent from the self-hosted font subset');
 
