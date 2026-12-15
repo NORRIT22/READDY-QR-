@@ -248,13 +248,10 @@ try {
       'App splash must cover the full screen at ' + size.label + ': ' + JSON.stringify(splashBox));
     assert.equal(await splash.locator('.app-splash-logo img').evaluate(img => img.complete && img.naturalWidth > 0), true,
       'Readdy logo must load in the splash screen.');
-    assert.equal(await splash.locator('.app-splash-headline').isVisible(), true,
-      'Arabic editorial headline must be visible in the app intro.');
+    assert.equal(await splash.locator('.app-splash-headline').count(), 0,
+      'Promotional headline must not appear in the app intro.');
     assert.equal(await splash.locator('.app-splash-art .splash-book-cover').isVisible(), true,
       'Layered book artwork must be visible in the app intro.');
-    const headlineBox=await splash.locator('.app-splash-headline').boundingBox();
-    assert.ok(headlineBox&&headlineBox.x>=-1&&headlineBox.x+headlineBox.width<=size.width+1,
-      'Arabic intro headline must remain within the viewport: '+JSON.stringify(headlineBox));
     assert.equal(await splash.locator('#appSplashSound').isVisible(), true, 'Intro sound control must be available.');
     assert.equal(await splash.locator('#appSplashSkip').isVisible(), true, 'Splash skip control must be available.');
     if(size.height<=500){

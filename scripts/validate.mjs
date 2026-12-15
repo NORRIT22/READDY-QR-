@@ -51,7 +51,8 @@ assert.ok(html.includes('function showAppSplash()'), 'Installed-app splash launc
 assert.ok(html.includes('function closeAppSplash()'), 'Splash skip/close handler missing');
 assert.ok(html.includes('async function playAppSplashSound()'), 'Intro sound generator missing');
 assert.ok(html.includes('new AudioContextClass()'), 'Intro sound must use Web Audio');
-assert.ok(html.includes('app-splash-headline') && html.includes('افتح عالماً'), 'Editorial Arabic intro headline missing');
+for (const slogan of ['YOUR PERSONAL READING SPACE','A NEW WAY TO GET LOST IN WORDS','PREPARING YOUR SPACE','EST. FOR THE CURIOUS','MADE FOR THE LOVE OF READING','افتح عالماً','بين السطور.','كل صفحة بداية. وكل كلمة تفتح أفقاً جديداً.']) assert.ok(!html.includes(slogan), 'Promotional splash slogan must stay removed: ' + slogan);
+assert.ok(html.includes('جارٍ تهيئة التطبيق'), 'Splash progress label must remain functional and Arabic.');
 assert.ok(html.includes('splash-book-cover') && html.includes('splash-book-pages'), 'Layered 3D book artwork missing');
 assert.ok(html.includes('splash-light-beam') && html.includes('splash-ghost-type'), 'Cinematic background composition missing');
 assert.ok(html.includes('app-splash-progress') && html.includes('splashProgress 3.65s'), 'Animated progress sequence missing');
