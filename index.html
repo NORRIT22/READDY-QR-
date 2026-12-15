@@ -2357,10 +2357,17 @@ ui(){const on=this.playing&&!this.paused;$('playIcon').textContent=on?'pause':'p
 function toggleDocAudio(){Speech.playing?(Speech.paused?Speech.resume():Speech.pause()):Speech.playFrom(Math.max(0,S.selIdx))}
 
 /* ---------- language ---------- */
-function detect(t){if(S.override!=='auto')return S.override;const s=t.slice(0,3000).toLowerCase();
- const es=(s.match(/[áéíóúüñ¿¡]|\b(el|los|las|y|un|una|por|para|del|como|pero|porque|muy|está|son|ser|estar|tiene|tienen|fue|han|sus|sobre|entre|también|desde|hasta|cada|cuando|donde|quien|ella|ellos|nosotros|usted|ustedes)\b/g)||[]).length;
- const fr=(s.match(/[éèêëàâîïôùûüçœæ]|\b(le|la|les|des|une|dans|pour|avec|sur|est|sont|qui|que|pas|plus|cette|nous|vous|mais|ou|donc|aux|ces|mon|ma|mes)\b/g)||[]).length;
- const en=(s.match(/\b(the|and|that|have|for|not|with|you|this|but|his|from|they|which|their|would|about|there|into|could|were|been)\b/g)||[]).length;return es>Math.max(fr,en)?'es':fr>en?'fr':'en'}
+function detect(t){
+ if(S.override!=='auto')return S.override;
+ const s=String(t||'').slice(0,9000).toLowerCase().replace(/[’']/g,"'");
+ const count=re=>((s.match(re)||[]).length);
+ const es=count(/\b(el|los|las|y|un|una|unos|unas|por|para|del|como|pero|porque|muy|está|están|son|ser|estar|tiene|tienen|fue|han|sus|sobre|entre|también|desde|hasta|cada|cuando|donde|quien|ella|ellos|nosotros|usted|ustedes|esto|esta|estas|estos|mi|mis|tu|tus|se|lo|le|les|al|ya|sin|con)\b/g)+count(/[áéíóúüñ¿¡]/g)*2;
+ const fr=count(/\b(le|la|les|des|une|un|dans|pour|avec|sur|est|sont|qui|que|pas|plus|cette|nous|vous|mais|ou|donc|aux|ces|mon|ma|mes|moi|je|suis|son|sa|ses|il|elle|ils|elles|et|de|du|en|au|ce|dont|où|mais|comme|aussi|leur|leurs|sans|par|chez|tout|tous|toute|toutes|on|ne|se|me|te|lui|y|d'un|d'une|qu'il|qu'elle|aujourd'hui|après|avant|ainsi|être|avoir|été|était|sont|fait|fils|main|route|vie)\b/g)+count(/[éèêëàâîïôùûüçœæ]/g)*2;
+ const en=count(/\b(the|and|that|have|for|not|with|you|this|but|his|from|they|which|their|would|about|there|into|could|were|been|is|are|was|were|of|to|in|it|he|she|we|they|my|your|our|as|at|on|by|be|has|had|do|does|did|will|can|could|should|who|what|when|where|why|how|one|two|from|an|a)\b/g);
+ if(fr>=4&&fr>en&&fr>=es)return'fr';
+ if(es>=4&&es>fr&&es>en)return'es';
+ return en>fr&&en>es?'en':fr>es?'fr':es>0?'es':'en';
+}
 function setLang(v){S.override=['auto','en','fr','es'].includes(v)?v:'auto';store.set('readdy_document_language_v1',S.override);const select=$('langSel');if(select)select.value=S.override;S.lang=detect(S.pages.slice(0,5).flatMap(p=>p.blocks.map(b=>b.text)).join(' '));Speech.fill(S.lang);const names={fr:'الفرنسية (FR)',en:'الإنجليزية (EN)',es:'الإسبانية (ES)'};toast(`اللغة المختارة: ${names[S.lang]||names.en}`)}
 
 /* ---------- exact verbatim ingestion (zero text/punctuation/layout mutation) ---------- */
@@ -3279,8 +3286,9 @@ async function onWord(el,word,sent,toks,sIdx){
  S.activeEl?.classList.remove('act');hl(toks);el.classList.add('act');S.activeEl=el;S.selIdx=sIdx;if(Speech.loop)Speech.stop();openPanel();
  if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
  const low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,'');
- const sourceLang=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(word)?'ar':S.lang;
- const targetLang=sourceLang==='ar'?(S.lang==='fr'?'fr':S.lang==='es'?'es':'en'):'ar';
+ const contextLang=S.override==='auto'?detect(sent):S.lang;
+ const sourceLang=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(word)?'ar':contextLang;
+ const targetLang=sourceLang==='ar'?(contextLang==='fr'?'fr':contextLang==='es'?'es':'en'):'ar';
  const lang=sourceLang,req=++S.req,hit=LEX[lang]?.[low],occurrenceIndex=Math.max(0,toks.indexOf(el));
  const key=lang+'>'+targetLang+'::'+low+'::'+sent+'::'+occurrenceIndex,legacyKey=lang+'::'+low+'::'+sent;
  const preferGemini=S.gem.trim().length>10&&navigator.onLine;
