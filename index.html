@@ -886,32 +886,6 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   .ibtn,.ibtn.sm{width:44px;height:44px}
 }
 
-/* Adaptive luminous pointer — desktop only */
-@media (hover:hover) and (pointer:fine) {
-  html.readdy-glow-cursor, html.readdy-glow-cursor * { cursor: none !important; }
-  #readdyGlowCursor {
-    position: fixed; left: 0; top: 0; z-index: 99999;
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--act);
-    box-shadow: 0 0 5px 2px color-mix(in srgb, var(--ac) 75%, transparent),
-                0 0 14px 5px color-mix(in srgb, var(--ac) 42%, transparent),
-                0 0 28px 9px color-mix(in srgb, var(--ac) 18%, transparent);
-    pointer-events: none; opacity: 0; transform: translate(-50%,-50%);
-    transition: opacity .12s ease, width .12s ease, height .12s ease, background .2s ease, box-shadow .2s ease;
-    will-change: transform; contain: layout style paint;
-  }
-  #readdyGlowCursor.visible { opacity: 1; }
-  #readdyGlowCursor.hovering { width: 13px; height: 13px; }
-  html.dark #readdyGlowCursor {
-    background: var(--ac);
-    box-shadow: 0 0 6px 2px color-mix(in srgb, var(--ac) 90%, transparent),
-                0 0 18px 7px color-mix(in srgb, var(--ac) 48%, transparent),
-                0 0 34px 12px color-mix(in srgb, var(--ac) 22%, transparent);
-  }
-}
-@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
-  #readdyGlowCursor { display:none !important; }
-}
 </style>
 <style id="readdy-product-design-v14">
 /* READDY QR — product UI refinement */
@@ -1469,7 +1443,7 @@ const UI_TEXT={
 'كل المستويات':['All levels','Tous les niveaux'],
 'لغة النص':['Text language','Langue du texte'],
 'الفرنسية والإنجليزية':['French and English','Français et anglais'],
-'عرض الصفحة المزدوجة':['双页视图'.replace('双页视图','Dual-page view'),'Affichage en double page'],
+'عرض الصفحة المزدوجة':['Dual-page view','Affichage en double page'],
 'جارٍ تحميل المكتبة…':['Loading library…','Chargement de la bibliothèque…'],
 'النص الأصلي':['Original text','Texte original'],
 'الترجمة المقابلة':['Parallel translation','Traduction en regard'],
@@ -2411,6 +2385,7 @@ function localModelCacheStatus(cacheKeys,modelId){
 function localModelCacheReady(status){
  return !!(status&&status.encoder&&status.decoder&&status.tokenizer&&status.config&&status.generationConfig);
 }
+// Stable user-managed offline-resource cache; retain it across service-worker shell updates.
 const OFFLINE_ASSET_CACHE='readdy-offline-v13-assets';
 const REQUIRED_OFFLINE_ASSETS=[
   './index.html','./manifest.webmanifest','./icon-192.webp','./icon-512.webp','./icon-maskable.svg',
@@ -2432,7 +2407,7 @@ const REQUIRED_OFFLINE_ASSETS=[
   'https://tessdata.projectnaptha.com/4.0.0_best/eng.traineddata.gz',
   'https://tessdata.projectnaptha.com/4.0.0_best/fra.traineddata.gz',
   'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap'
  ];
  let missingAssets=[];
 
@@ -2482,6 +2457,7 @@ async function prepareOfflineResources(){
  }finally{if(button)button.disabled=false}
 }
 async function checkOfflineReadiness(){
+ missingAssets=[];
  if($('localModelBtn')?.disabled||$('offlineAssetsBtn')?.disabled){toast('انتظر انتهاء عملية التنزيل قبل فحص الجاهزية.');return}
  const checks=[];
  checks.push(['اتصال آمن',location.protocol==='https:'||location.hostname==='localhost']);
@@ -2720,7 +2696,7 @@ function closePanel(){const trigger=S.activeEl;S.req++;$('panel').hidden=true;do
 function renderPanel(d){S.sel=d;showSkel(false);const c=$('pContent');c.style.animation='none';c.offsetWidth;c.style.animation='';
  $('engineTag').textContent=d.source_label||'Readdy';$('pTitle').textContent=d.word;$('pLang').textContent=d.lang.toUpperCase();$('pIpa').textContent=d.ipa||'';$('pIpa').hidden=$('pDot').hidden=!d.ipa;
  $('pPos').textContent=d.pos_ar||'';$('pTr').textContent=d.translation_ar;$('pLemma').textContent=d.lemma?`الأصل اللغوي: ${d.lemma}`:'';$('pExp').textContent=d.explanation_ar;
- $('exBox').hidden=!d.example_original;$('pExO').textContent=d.example_original||'';$('pExA').textContent=d.example_ar||'';$('pSO').textContent=d.sentence_original;$('pSA').textContent=d.sentence_ar||'';
+ $('exBox').hidden=!d.example_original;$('pExO').textContent=d.example_original||'';$('pExA').textContent=d.example_ar||'';$('pSO').textContent=d.sentence_original;const translatedSentence=String(d.sentence_ar||'').trim(),contextTranslation=String(d.translation_ar||'').trim();$('pSA').textContent=translatedSentence;$('pSA').hidden=!translatedSentence||translatedSentence===contextTranslation;
  $('panel').scrollTop=0;updBm();repeatUI()}
 function copyTr(){if(!S.sel)return;navigator.clipboard?.writeText(`${S.sel.word} — ${S.sel.translation_ar}`).catch(()=>{});toast('تم نسخ الترجمة')}
 function sayWord(r){S.sel&&(Speech.speak(S.sel.word,S.sel.lang,r,Speech.loop==='word'?'word':null),repeatUI())}
@@ -3216,32 +3192,6 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();});
  </div></section>
 
 
-<script>
-/* Theme-aware glowing pointer */
-(()=>{
-  const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)');
-  const reducedMotion=window.matchMedia('(prefers-reduced-motion:reduce)');
-  if(!finePointer.matches||reducedMotion.matches)return;
-  const dot=document.createElement('div');
-  dot.id='readdyGlowCursor';
-  dot.setAttribute('aria-hidden','true');
-  document.body.appendChild(dot);
-  document.documentElement.classList.add('readdy-glow-cursor');
-  window.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
-    dot.style.left=e.clientX+'px';
-    dot.style.top=e.clientY+'px';
-    dot.classList.add('visible');
-  },{passive:true});
-  window.addEventListener('pointerover',e=>{
-    if(e.target.closest('button,a,input,select,textarea,label,[role="button"],.wt'))dot.classList.add('hovering');
-    else dot.classList.remove('hovering');
-  },{passive:true});
-  document.documentElement.addEventListener('mouseleave',()=>dot.classList.remove('visible'));
-  document.documentElement.addEventListener('mouseenter',()=>dot.classList.add('visible'));
-  window.addEventListener('blur',()=>dot.classList.remove('visible'));
-  window.addEventListener('focus',()=>dot.classList.add('visible'));
-})();
-</script>
+
 </body>
 </html>
