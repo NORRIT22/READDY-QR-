@@ -2134,7 +2134,7 @@ function localPhrase(sent,w,tokenIndex=-1){
 async function hybrid(word,sent,lang,tokenIndex=-1){
  const w=word.replace(/^['’-]+|['’-]+$/g,''),ph=localPhrase(sent,w,tokenIndex),known=LEX[lang]?.[w.toLowerCase()];
  const[wt,pt,st,m]=await Promise.all([
-  translate(w,lang,'ar',100),
+  known?Promise.resolve({primary:known.tr,alternatives:[],posHint:'',provider:'المعجم المدمج'}):translate(w,lang,'ar',100),
   ph.toLowerCase()!==w.toLowerCase()?trText(ph,lang):Promise.resolve(''),
   trText(sent,lang),
   lexMeta(w,lang)
@@ -2551,7 +2551,7 @@ async function onWord(el,word,sent,toks,sIdx){
  try{
   let a;
   if(S.gem.trim().length>10){
-   try{a=await gemini(word,sent,lang,S.gem.trim());a.source_label='Gemini AI'}
+   try{a=await gemini(word,sent,lang,S.gem.trim());if(hit)a.translation_ar=hit.tr;a.source_label='Gemini AI'}
    catch{a=await hybrid(word,sent,lang,toks.indexOf(el))}
   }else a=await hybrid(word,sent,lang,toks.indexOf(el));
   if(req!==S.req)return;
