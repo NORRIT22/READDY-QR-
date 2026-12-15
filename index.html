@@ -1493,7 +1493,7 @@ function applyUiLanguage(){
   const original=uiOriginalNodes.get(n),trim=original.trim();
   if(!trim)continue;
   const translated=uiText(trim);
-  if(translated!==trim)n.nodeValue=original.replace(trim,translated);
+  const nextValue=translated!==trim?original.replace(trim,translated):original;if(n.nodeValue!==nextValue)n.nodeValue=nextValue;
   else if(uiLang==='ar')n.nodeValue=original;
  }
  const attrs={'aria-label':true,'title':true,'placeholder':true};
