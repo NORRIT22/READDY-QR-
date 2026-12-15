@@ -20,7 +20,7 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(swVersion, 'readdy-offline-v28', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(swVersion, 'readdy-offline-v29', 'Service-worker shell cache must advance when shell assets change');
 assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
 assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
@@ -40,6 +40,17 @@ assert.ok(sw.includes('"fonts.gstatic.com"'), 'Font binaries must be cacheable')
 assert.ok(sw.includes('req.mode === "navigate"'), 'Navigation should refresh from network');
 assert.ok(sw.includes('return cached || fresh || Response.error()'), 'Navigation errors should fall back to cached shell');
 assert.ok(sw.includes('"./icon-maskable.svg"'), 'Maskable icon must be cached');
+
+/* Subtle, accessible interface sound system */
+assert.ok(html.includes("const APP_SOUND_KEY='readdy_ui_sounds_v1'"), 'Interface sound preference must be persisted locally');
+assert.ok(html.includes("function playAppSound(kind='tap')"), 'Short synthesized interface sound engine missing');
+assert.ok(html.includes("playAppSound(navigation?'navigate':'tap')"), 'Clicks and navigation must use separate sound cues');
+assert.ok(html.includes("playAppSound('wait')"), 'Processing start must have a restrained wait cue');
+assert.ok(html.includes('id="appSoundsToggle" type="checkbox"'), 'Interface sounds need a visible on/off setting');
+assert.ok(html.includes('function setAppSoundsEnabled(enabled)'), 'Sound preference handler missing');
+assert.ok(html.includes("store.set(APP_SOUND_KEY,appSoundsEnabled?'on':'off')"), 'Sound preference must persist across sessions');
+assert.ok(html.includes("document.addEventListener('pointerdown',event=>"), 'Audio must be initialized from a user gesture');
+assert.ok(html.includes("if(!appProgressSoundArmed){appProgressSoundArmed=true;playAppSound('wait')}"), 'Wait cue must play once per processing operation');
 assert.ok(html.includes('new URL(asset,location.href).href'), 'Relative offline assets must be resolved to the app base URL');
 assert.equal(new URL('./index.html', 'https://example.github.io/READDY-QR-/').href, 'https://example.github.io/READDY-QR-/index.html');
 
