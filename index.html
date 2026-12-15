@@ -218,7 +218,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
 .topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .topic-category{border:1px solid var(--bd);background:var(--sheet);border-radius:16px;padding:16px;text-align:start;display:flex;align-items:center;gap:12px;min-height:82px;transition:border-color .18s,transform .18s}
 .topic-category:hover{border-color:var(--ac);transform:translateY(-2px)}.topic-category.active{border-color:var(--ach);background:var(--acs)}
-.topic-category .ms{font-size:25px;color:var(--ach)}.topic-category b{display:block;font-size:14px}.topic-category small{display:block;color:var(--sub);font-size:11px;margin-top:3px}
+.topic-category-index{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:var(--acs);color:var(--act);font:700 11px/1 'Archivo',system-ui,sans-serif;letter-spacing:.05em}.topic-category b{display:block;font-size:14px}.topic-category small{display:block;color:var(--sub);font-size:11px;margin-top:3px}
 .topic-content{display:grid;grid-template-columns:minmax(190px,260px) minmax(0,1fr);gap:14px;align-items:start}
 .topic-list{display:flex;flex-direction:column;gap:7px}.topic-pick{border:1px solid var(--bd);background:var(--sheet);border-radius:12px;padding:12px;text-align:start;font-size:13px}.topic-pick.active{border-color:var(--ach);background:var(--acs);font-weight:700}
 .topic-reader{border:1px solid var(--bd);border-radius:18px;background:var(--sheet);padding:clamp(16px,3vw,28px);min-height:300px}
@@ -3119,7 +3119,7 @@ function openTopicLibrary(){
 function closeTopicLibrary(){topicLibraryLoadRequest++;topicTranslationRequest++;topicBookSearchRequest++;topicBookAbortController?.abort();topicBookAbortController=null;$('topicLibrary').hidden=true;document.body.style.overflow=''}
 function topicFilterChanged(){topicLevelFilter=$('topicLevelFilter').value;topicLanguageFilter=$('topicLanguageFilter').value;const a=filteredTopicCategories();if(!a.some(x=>x.i===topicCategoryIndex))topicCategoryIndex=a[0]?.i??0;renderTopicCategories()}
 function renderTopicCategories(){
- const a=filteredTopicCategories();$('topicCategories').innerHTML=a.map(({c,i,texts})=>'<button class="topic-category '+(i===topicCategoryIndex?'active':'')+'" onclick="selectTopicCategory('+i+')"><i class="ms">'+topicEsc(c.icon||'menu_book')+'</i><span><b>'+topicEsc(c.title)+'</b><small>'+topicEsc(c.subtitle||'')+' · '+texts.length+' نصوص</small></span></button>').join('');
+ const a=filteredTopicCategories();$('topicCategories').innerHTML=a.map(({c,i,texts})=>'<button class="topic-category '+(i===topicCategoryIndex?'active':'')+'" onclick="selectTopicCategory('+i+')"><span class="topic-category-index" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><span><b>'+topicEsc(c.title)+'</b><small>'+topicEsc(c.subtitle||'')+' · '+texts.length+' نصوص</small></span></button>').join('');
  $('topicStatus').hidden=!!a.length;if(!a.length)$('topicStatus').textContent='لا توجد نصوص مطابقة لهذا المستوى واللغة حالياً. جرّب تغيير المرشحات.';
  $('topicCategories').hidden=!a.length;$('topicContent').hidden=!a.length;if(a.length)selectTopicCategory(topicCategoryIndex);applyUiLanguage();
 }
