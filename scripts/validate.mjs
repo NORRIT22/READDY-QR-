@@ -179,7 +179,7 @@ delete globalThis.__modeToast;
 assert.ok(html.includes('const preferGemini=S.gem.trim().length>10&&navigator.onLine'), 'Configured Gemini must be preferred online');
 assert.ok(html.includes('const preferLocal') === false, 'No stale local-preference variable should remain');
 assert.ok(html.includes('const preferGemini=S.gem.trim().length>10&&navigator.onLine'), 'Gemini preference flag missing');
-assert.ok(/if\(localModelInstalled\(\)\)\s*\{\s*try\{\s*const localResult=await localHybrid/.test(html), 'Online failure should attempt a local fallback');
+assert.ok(/if\(sourceLang!=='ar'&&lang!=='es'&&shouldUseLocalModel\(localModelInstalled\(\),navigator\.onLine,S\.translationMode,preferGemini\)\)\s*\{\s*if\(S\.cache\.has\(key\)\)\{renderPanel\(S\.cache\.get\(key\)\);return\}\s*showSkel\(true\);\s*try\{\s*const a=await localHybrid/.test(html), 'Local-first and offline reading must attempt contextual translation through the local model');
 
 /* Model cache completeness */
 const cacheStatus = new Function('return (' + extractFunction(html, 'function localModelCacheStatus(cacheKeys,modelId)') + ');')();
