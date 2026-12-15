@@ -2117,6 +2117,20 @@ html body #empty > #readingMemory{
 <!-- READDY_STARTUP_RECOVERY: locale maps initialize before first use; shell cache revalidated at v28. -->
 <!-- Readdy recovery: runtime initialization and trilingual library verified. -->
 <!-- Spanish voice locale is explicitly mapped to es-ES; English remains en-GB. -->
+<style id="readdy-ui-sounds">
+.sound-preference{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;width:100%;padding:13px 14px!important;border:1px solid var(--bd)!important;border-radius:14px!important;background:var(--s1)!important;cursor:pointer}
+.sound-preference-copy{display:grid;gap:4px;min-width:0}
+.sound-preference-copy b{font-size:13px;color:var(--tx)}
+.sound-preference-copy small{font-size:11px;line-height:1.7;color:var(--sub)}
+.sound-switch{position:relative;display:inline-flex!important;align-items:center;flex:none;width:46px;height:27px}
+.sound-switch input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;inset:0 auto auto 0;pointer-events:none}
+.sound-switch-track{position:relative;width:46px;height:27px;border-radius:99px;background:var(--s3,var(--bd));transition:background .2s ease,box-shadow .2s ease}
+.sound-switch-track:after{content:"";position:absolute;top:4px;left:4px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.2,.85,.25,1.16)}
+.sound-switch input:checked+.sound-switch-track{background:var(--ac)}
+.sound-switch input:checked+.sound-switch-track:after{transform:translateX(19px)}
+.sound-switch input:focus-visible+.sound-switch-track{outline:3px solid color-mix(in srgb,var(--ac) 35%,transparent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.sound-switch-track,.sound-switch-track:after{transition:none}}
+</style>
 </head>
 <body>
 <div id="appSplash" class="app-splash" hidden role="status" aria-label="Readdy">
@@ -2281,7 +2295,11 @@ html body #empty > #readingMemory{
     <div class="feat"><i class="ms">translate</i><div style="flex:1;min-width:0"><b>محركان محليان متخصصان — الإنجليزية والفرنسية إلى العربية</b><small>تنزيل محركي OptimaMT/OPUS‑MT بصيغة ONNX: نحو 122 ميغابايت للإنجليزية و119 ميغابايت للفرنسية (نحو 241 ميغابايت إجمالاً بحسب أحجام الملفات الحالية). نزّل المحركين مرة واحدة؛ بعد ذلك تُترجم العبارات والجمل محلياً دون إرسال النص إلى خدمات الترجمة.</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="localModelBtn" class="btn pri" onclick="downloadLocalTranslator()">تنزيل المحركين المحليين</button><button id="offlineCheckBtn" class="btn" onclick="checkOfflineReadiness()">فحص الجاهزية دون إنترنت</button><button id="offlineAssetsBtn" class="btn" onclick="prepareOfflineResources()">إكمال تجهيز ملفات القراءة دون اتصال</button><button id="removeLocalEnginesBtn" class="btn" style="color:#d93025" onclick="removeLocalEngines()">حذف المحركين وتحرير المساحة</button></div><span id="localModelStatus" aria-live="polite" style="font-size:11px;color:var(--sub)">لم يتم تنزيل المحركين بعد.</span></div><progress id="localModelProgress" max="100" value="0" style="width:100%;height:7px;margin-top:8px;accent-color:var(--ac)" hidden></progress><small style="display:block;margin-top:6px">اترك مساحة حرة لا تقل عن 600 ميغابايت قبل التنزيل، واستخدم Chrome أو Edge حديثاً واتصالاً مستقراً. قد يختلف حجم التنزيل الفعلي بحسب الملفات التي يحتفظ بها المتصفح. يتطلب تشغيل ONNX ذاكرة تشغيل كافية؛ يوصى بحاسوب بذاكرة RAM سعتها 8 غيغابايت. الأوزان مرخّصة بـ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. الإسناد المطلوب: <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-ar" target="_blank" rel="noopener noreferrer">Helsinki-NLP / OPUS-MT</a> و<a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT</a> (تصدير ONNX وتعديلات فك الترميز).</small><small style="display:block;margin-top:4px">النماذج: <a href="https://huggingface.co/OptimaMT/en-ar" target="_blank" rel="noopener noreferrer">OptimaMT English → Arabic</a> · <a href="https://huggingface.co/OptimaMT/fr-ar" target="_blank" rel="noopener noreferrer">OptimaMT French → Arabic</a>.</small></div></div>
     <b style="color:var(--tx)">المحركات المحلية لا ترسل النصوص إلى أي خدمة. اختر أدناه بين الترجمة الشبكية عند الاتصال (أعلى مرونة) أو المحلية أولاً (أعلى خصوصية). قبل تنزيل المحركات، تُرسل الكلمة والعبارة والجملة المحددة إلى مزودي الترجمة الشبكيين. وعند تعذّر الترجمة المختارة يمكن استخدام المحرك البديل أثناء الاتصال.</b>
     <label style="display:grid;gap:6px"><b style="color:var(--tx)">طريقة اختيار محرك الترجمة</b><select id="translationModeSel" onchange="setTranslationMode(this.value)" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:10px"><option value="balanced">متوازن — استخدم الإنترنت عند الاتصال، والمحلي عند انقطاعه</option><option value="local">محلي أولاً — حافظ على خصوصية النصوص حتى أثناء الاتصال</option></select><small>إعداد «محلي أولاً» يتطلب تنزيل المحركين. إذا لم يكونا جاهزين، يستعمل التطبيق الترجمة الشبكية مؤقتاً عند الاتصال.</small></label>
-<span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
+<label class="sound-preference" for="appSoundsToggle">
+      <span class="sound-preference-copy"><b>أصوات الواجهة</b><small>مؤثرات صوتية قصيرة وخافتة للنقر والتنقل وبداية المعالجة.</small></span>
+      <span class="sound-switch"><input id="appSoundsToggle" type="checkbox" checked onchange="setAppSoundsEnabled(this.checked)" aria-label="أصوات الواجهة"><span class="sound-switch-track" aria-hidden="true"></span></span>
+    </label>
+    <span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
     <input id="gemKey" type="password" dir="ltr" aria-label="مفتاح Gemini API الشخصي" placeholder="مفتاح Gemini الشخصي" autocomplete="off">
     <small style="color:var(--sub)">تنبيه أمني: لأن Readdy يعمل حالياً من المتصفح دون خادم وسيط، يُرسل المفتاح من المتصفح مباشرة إلى Google. لا تضع مفتاحاً مشتركاً.</small>
   </div>
@@ -2330,6 +2348,10 @@ const UI_TEXT={
 'إلغاء':['Cancel','Annuler'],
 'فتح للقراءة':['Open reader','Ouvrir la lecture'],
 'إعدادات محرك الترجمة':['Translation engine settings','Paramètres du moteur de traduction'],
+'أصوات الواجهة':['Interface sounds','Sons de l’interface'],
+'مؤثرات صوتية قصيرة وخافتة للنقر والتنقل وبداية المعالجة.':['Soft, brief sounds for clicks, navigation and the start of processing.','Sons doux et brefs pour les clics, la navigation et le début du traitement.'],
+'تم تشغيل أصوات الواجهة.':['Interface sounds enabled.','Sons de l’interface activés.'],
+'تم إيقاف أصوات الواجهة.':['Interface sounds disabled.','Sons de l’interface désactivés.'],
 'تنزيل المحركين المحليين':['Download local engines','Télécharger les moteurs locaux'],
 'فحص الجاهزية دون إنترنت':['Check offline readiness','Vérifier la disponibilité hors ligne'],
 'إكمال تجهيز ملفات القراءة دون اتصال':['Prepare offline reading files','Préparer les fichiers de lecture hors ligne'],
@@ -2375,6 +2397,10 @@ const UI_TEXT_ES={
 'نطق صوتي وحقيبة مفردات':'Lectura en voz alta y vocabulario','استماع بسرعات متعددة وتصدير كلماتك المحفوظة.':'Escucha a distintas velocidades y exporta tus palabras guardadas.',
 'الدخول إلى مساحة القراءة':'Entrar al espacio de lectura','عدم إظهار هذه البطاقة مجدداً':'No volver a mostrar esta tarjeta',
 'لصق نص للقراءة':'Pegar texto para leer','إلغاء':'Cancelar','فتح للقراءة':'Abrir lector','إعدادات محرك الترجمة':'Configuración del motor de traducción',
+'أصوات الواجهة':'Sonidos de la interfaz',
+'مؤثرات صوتية قصيرة وخافتة للنقر والتنقل وبداية المعالجة.':'Sonidos breves y suaves para los clics, la navegación y el inicio del procesamiento.',
+'تم تشغيل أصوات الواجهة.':'Sonidos de la interfaz activados.',
+'تم إيقاف أصوات الواجهة.':'Sonidos de la interfaz desactivados.',
 'تنزيل المحركين المحليين':'Descargar los motores locales','فحص الجاهزية دون إنترنت':'Comprobar disponibilidad sin conexión',
 'إكمال تجهيز ملفات القراءة دون اتصال':'Preparar archivos para leer sin conexión','حذف المحركين وتحرير المساحة':'Eliminar motores y liberar espacio',
 'طريقة اختيار محرك الترجمة':'Selección del motor de traducción','مسح ذاكرة الترجمة':'Borrar caché de traducción','إغلاق':'Cerrar','حفظ':'Guardar',
@@ -2506,6 +2532,70 @@ function setUiLanguage(value){
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v8',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
+
+/* ---------- restrained tactile UI sound design ---------- */
+const APP_SOUND_KEY='readdy_ui_sounds_v1';
+let appSoundsEnabled=store.get(APP_SOUND_KEY,'on')!=='off';
+let appAudioContext=null,appProgressSoundArmed=false,lastAppSoundAt=0;
+function primeAppAudio(){
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  if(!appAudioContext||appAudioContext.state==='closed')appAudioContext=new AudioContextClass({latencyHint:'interactive'});
+  if(appAudioContext.state==='suspended')appAudioContext.resume().catch(()=>{});
+ }catch(error){console.debug('Readdy UI audio unavailable:',error)}
+}
+function playAppSound(kind='tap'){
+ if(!appSoundsEnabled)return;
+ const nowMs=performance.now();
+ if(nowMs-lastAppSoundAt<48)return;
+ lastAppSoundAt=nowMs;
+ primeAppAudio();
+ const ctx=appAudioContext;
+ if(!ctx||ctx.state!=='running')return;
+ const now=ctx.currentTime;
+ const presets={
+  tap:[{frequency:126,end:91,delay:0,duration:.078,level:.026}],
+  navigate:[{frequency:104,end:83,delay:0,duration:.14,level:.022},{frequency:156,end:132,delay:.045,duration:.13,level:.014}],
+  wait:[{frequency:92,end:78,delay:0,duration:.24,level:.018}]
+ };
+ for(const tone of presets[kind]||presets.tap){
+  const oscillator=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+  const start=now+tone.delay,finish=start+tone.duration;
+  oscillator.type='sine';
+  oscillator.frequency.setValueAtTime(tone.frequency,start);
+  oscillator.frequency.exponentialRampToValueAtTime(tone.end,finish);
+  filter.type='lowpass';filter.frequency.setValueAtTime(430,start);filter.Q.setValueAtTime(.42,start);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(tone.level,start+.009);
+  gain.gain.exponentialRampToValueAtTime(.0001,finish);
+  oscillator.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+  oscillator.start(start);oscillator.stop(finish+.025);
+ }
+}
+function setAppSoundsEnabled(enabled){
+ appSoundsEnabled=!!enabled;
+ store.set(APP_SOUND_KEY,appSoundsEnabled?'on':'off');
+ const toggle=$('appSoundsToggle');if(toggle)toggle.checked=appSoundsEnabled;
+ if(appSoundsEnabled){primeAppAudio();playAppSound('tap')}
+ toast(appSoundsEnabled?'تم تشغيل أصوات الواجهة.':'تم إيقاف أصوات الواجهة.');
+}
+function appSoundControl(target){
+ return target?.closest?.('button,a,[role="button"],select,input[type="checkbox"]')||null;
+}
+document.addEventListener('pointerdown',event=>{
+ const control=appSoundControl(event.target);
+ if(control&&!control.disabled)primeAppAudio();
+},true);
+document.addEventListener('click',event=>{
+ const control=appSoundControl(event.target);
+ if(!control||control.disabled||control.getAttribute('data-sound')==='off')return;
+ const action=control.getAttribute('onclick')||'';
+ const navigation=control.matches('#topicsBtn,#vocabularyBtn,#settingsBtn,#helpBtn,.topic-category,.topic-pick')||
+  /\b(goHome|openTopicLibrary|closeTopicLibrary|selectTopicCategory|selectTopicText|drawer)\s*\(/.test(action)||
+  control.dataset.soundKind==='navigate';
+ playAppSound(navigation?'navigate':'tap');
+},true);
 const session={get(k,d=''){try{const v=sessionStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 function loadSessionGemKey(){const active=session.get(K.gem,'');const legacy=store.get(K.gem,'');if(!active&&legacy)session.set(K.gem,legacy);if(legacy)store.del(K.gem);return active||legacy||''}
 const MAX_VOCAB_ITEMS=5000,MAX_BACKUP_BYTES=16*1024*1024,MAX_TRANSLATIONS=150;
@@ -2654,7 +2744,7 @@ did|فعل (في الماضي)|فعل مساعد (do)|do`);
 /* ---------- theme / modals / toast ---------- */
 function setThemeIcon(){$('themeIcon').textContent=document.documentElement.classList.contains('dark')?'light_mode':'dark_mode'}
 function toggleTheme(){const d=document.documentElement.classList.toggle('dark');store.set(K.theme,d?'dark':'light');setThemeIcon()}
-function show(id,o){$(id).hidden=!o;if(o){const f=$(id).querySelector('textarea,input[type=password]');if(id==='apiModal'){$('gemKey').value=S.gem;$('translationModeSel').value=S.translationMode}f&&setTimeout(()=>f.focus(),50)}}
+function show(id,o){$(id).hidden=!o;if(o){const f=$(id).querySelector('textarea,input[type=password]');if(id==='apiModal'){$('gemKey').value=S.gem;$('translationModeSel').value=S.translationMode;$('appSoundsToggle').checked=appSoundsEnabled}f&&setTimeout(()=>f.focus(),50)}}
 function isInstalledApp(){
  return Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
 }
@@ -2799,7 +2889,12 @@ function verbatimLines(t){
  const rawLines=stripInvisible(t).replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n');
  return rawLines.map(line=>line.trim().length===0?{type:'gap',text:''}:{type:'line',text:line,indent:0});
 }
-function progress(v,t='',p=0){$('prog').hidden=!v;if(!v)return;$('pgText').textContent=t;$('pgPct').textContent=Math.round(p)+'%';$('pgBar').style.width=Math.round(p)+'%'}
+function progress(v,t='',p=0){
+ $('prog').hidden=!v;
+ if(!v){appProgressSoundArmed=false;return}
+ if(!appProgressSoundArmed){appProgressSoundArmed=true;playAppSound('wait')}
+ $('pgText').textContent=t;$('pgPct').textContent=Math.round(p)+'%';$('pgBar').style.width=Math.round(p)+'%'
+}
 const LIBRARY_CONFIG={
  pdfjs:{src:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',ready:()=>!!window.pdfjsLib},
  mammoth:{src:'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',ready:()=>!!window.mammoth},
