@@ -1494,7 +1494,6 @@ function applyUiLanguage(){
   if(!trim)continue;
   const translated=uiText(trim);
   const nextValue=translated!==trim?original.replace(trim,translated):original;if(n.nodeValue!==nextValue)n.nodeValue=nextValue;
-  else if(uiLang==='ar')n.nodeValue=original;
  }
  const attrs={'aria-label':true,'title':true,'placeholder':true};
  document.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{
@@ -3201,7 +3200,7 @@ async function searchFreeBooks(){
  }
 }
 document.addEventListener('DOMContentLoaded',()=>{$('topicBookSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchFreeBooks()}})});
-document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const observer=new MutationObserver(()=>{if(!window.__readdyUiApplying){window.__readdyUiApplying=true;applyUiLanguage();window.__readdyUiApplying=false}});observer.observe(document.body,{childList:true,subtree:true,characterData:true});});
+document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();});
 
 </script>
 
