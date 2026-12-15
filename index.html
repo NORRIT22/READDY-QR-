@@ -1698,7 +1698,7 @@ function setUiLanguage(value){
 }
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v8',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
+const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v8',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',appWel:'readdy_hide_app_launch_modal_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const session={get(k,d=''){try{const v=sessionStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 function loadSessionGemKey(){const active=session.get(K.gem,'');const legacy=store.get(K.gem,'');if(!active&&legacy)session.set(K.gem,legacy);if(legacy)store.del(K.gem);return active||legacy||''}
@@ -1849,8 +1849,25 @@ did|فعل (في الماضي)|فعل مساعد (do)|do`);
 function setThemeIcon(){$('themeIcon').textContent=document.documentElement.classList.contains('dark')?'light_mode':'dark_mode'}
 function toggleTheme(){const d=document.documentElement.classList.toggle('dark');store.set(K.theme,d?'dark':'light');setThemeIcon()}
 function show(id,o){$(id).hidden=!o;if(o){const f=$(id).querySelector('textarea,input[type=password]');if(id==='apiModal'){$('gemKey').value=S.gem;$('translationModeSel').value=S.translationMode}f&&setTimeout(()=>f.focus(),50)}}
-function openWelcome(f){if(!f&&store.get(K.wel)==='true')return;$('noWelcome').checked=store.get(K.wel)==='true';$('welcomeModal').hidden=false}
-function closeWelcome(){$('noWelcome').checked?store.set(K.wel,'true'):store.del(K.wel);$('welcomeModal').hidden=true}
+function isInstalledApp(){
+ return Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
+}
+let welcomePreferenceKey=K.wel;
+function openWelcome(f){
+ welcomePreferenceKey=K.wel;
+ if(!f&&store.get(K.wel)==='true')return;
+ $('noWelcome').checked=store.get(K.wel)==='true';$('welcomeModal').hidden=false;
+}
+function openAppLaunchModal(){
+ welcomePreferenceKey=K.appWel;
+ if(store.get(K.appWel)==='true')return;
+ $('noWelcome').checked=false;
+ $('welcomeModal').hidden=false;
+}
+function closeWelcome(){
+ $('noWelcome').checked?store.set(welcomePreferenceKey,'true'):store.del(welcomePreferenceKey);
+ $('welcomeModal').hidden=true;
+}
 let tt;function toast(m){const e=$('toast');e.textContent=uiText(String(m));e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
 
 function setTranslationMode(value){
@@ -3034,7 +3051,7 @@ addEventListener('appinstalled',()=>{
 });
 
 /* ---------- init ---------- */
-setThemeIcon();Speech.init();updBadge();openWelcome(false);
+setThemeIcon();Speech.init();updBadge();if(isInstalledApp())openAppLaunchModal();
 Promise.race([document.fonts.load('20px "Material Symbols Outlined"','search'),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}).then(()=>document.documentElement.classList.add('icons'));
 $('fileInput').addEventListener('change',e=>{const f=e.target.files?.[0];if(f){ingest(f);e.target.value=''}});
 $('vocabImportInput').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)importBackup(f);e.target.value=''});
