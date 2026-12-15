@@ -1948,7 +1948,11 @@ const UI_TEXT_ES={
 'الفرنسية والإنجليزية':'Francés, inglés y español','عرض الصفحة المزدوجة':'Vista de página doble','النص الأصلي':'Texto original',
 'الترجمة المقابلة':'Traducción','ترجمة النص':'Traducir texto','كتب وروايات مجانية':'Libros y novelas gratuitos','بحث':'Buscar',
 'الفرنسية':'Francés','الإنجليزية':'Inglés','الإسبانية':'Español','عنوان الكتاب أو اسم المؤلف…':'Título del libro o nombre del autor…',
-'كل اللغات':'Todos los idiomas','إيقاف مؤقت':'Pausar','متابعة الاستماع':'Reanudar audio'
+'كل اللغات':'Todos los idiomas','إيقاف مؤقت':'Pausar','متابعة الاستماع':'Reanudar audio',
+'لم يتم تنزيل المحركين بعد.':'Los dos motores aún no se han descargado.',
+'متوازن — استخدم الإنترنت عند الاتصال، والمحلي عند انقطاعه':'Equilibrado: usa la traducción en línea cuando haya conexión y la local cuando no la haya.',
+'محلي أولاً — حافظ على خصوصية النصوص حتى أثناء الاتصال':'Prioridad local: mantén tus textos privados incluso cuando estés conectado.',
+'جارٍ تحميل المكتبة…':'Cargando la biblioteca…','اختبر فهمك':'Comprueba tu comprensión','العودة':'Volver'
 };
 function uiText(value,lang=uiLang){const pair=UI_TEXT[value];if(lang==='ar')return value;if(lang==='es')return UI_TEXT_ES[value]||pair?.[0]||value;return pair?pair[lang==='fr'?1:0]:value}
 function applyUiLanguage(){
