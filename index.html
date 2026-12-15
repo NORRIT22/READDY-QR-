@@ -1740,7 +1740,7 @@ body.app-splash-open{overflow:hidden}
   </button>
   <input id="docTitleInput" dir="ltr" type="text" aria-label="عنوان المستند">
   <div class="sp"></div>
-  <label class="pill ui-language-pill" title="لغة الواجهة"><i class="ms hide-sm" style="font-size:16px">translate</i><select id="uiLangSelect" aria-label="لغة الواجهة" onchange="setUiLanguage(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="es">Español</option></select></label>
+  <label class="pill ui-language-pill" title="لغة الواجهة"><i class="ms hide-sm" style="font-size:16px">translate</i><select id="uiLangSelect" aria-label="لغة الواجهة" onchange="setUiLanguage(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></label>
   <label class="pill" title="لغة المستند"><i class="ms hide-sm" style="font-size:16px">language</i>
     <select id="langSel" aria-label="لغة المستند" onchange="setLang(this.value)"><option value="auto">Auto</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></label>
   <button id="uploadBtn" class="btn pri" onclick="$('fileInput').click()" aria-label="رفع ملف"><i class="ms">upload_file</i><span class="lbl">رفع ملف</span></button>
@@ -3230,7 +3230,7 @@ async function onWord(el,word,sent,toks,sIdx){
    renderPanel({word,lang,source_label:'قاموس محلي دون اتصال',translation_ar:hit.tr,explanation_ar:hit.pos+' — معنى معجمي مدمج؛ قد يتغير المعنى الدقيق بحسب السياق.',ipa:'',pos_ar:hit.pos,lemma:hit.lemma||low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
    return;
   }
-  renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'لا توجد ترجمة محفوظة لهذه الكلمة',explanation_ar:'هذه المفردة غير محفوظة محلياً. اتصل بالإنترنت لترجمتها، أو نزّل محرك الترجمة المحلي لاستخدامه دون اتصال.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
+  renderPanel({word,lang,source_label:'وضع عدم الاتصال',translation_ar:'لا توجد ترجمة محفوظة لهذه الكلمة',explanation_ar:'هذه المفردة غير محفوظة محلياً. اتصل بالإنترنت لترجمتها. الترجمة الإسبانية دون اتصال غير مدعومة حالياً.',ipa:'',pos_ar:lang==='fr'?'كلمة فرنسية':'كلمة إنجليزية',lemma:low,example_original:'',example_ar:'',sentence_original:sent,sentence_ar:''});
   return;
  }
 
