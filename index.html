@@ -56,6 +56,11 @@ html:not(.icons) .ms{visibility:hidden}
 .badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--ac);color:var(--onac);font:700 10px/16px sans-serif;text-align:center}
 #empty{flex:1;display:grid;place-items:center;padding:24px 16px}
 .hero{position:relative;width:100%;max-width:640px;background:var(--s1);border:1px solid var(--bd);border-radius:28px;padding:clamp(24px,6vw,48px);text-align:center;overflow:hidden}
+.home-settings-entry{display:flex;justify-content:center;margin-top:14px}
+.home-settings-button{min-width:148px;justify-content:center;padding:9px 18px!important;border-radius:12px!important;background:var(--s2)!important;color:var(--tx)!important;border-color:var(--bd)!important;font-weight:650}
+.home-settings-button .ms{font-size:18px}
+.home-settings-button:hover{border-color:var(--ac)!important;background:var(--acs)!important}
+
 .hero::before{content:'';position:absolute;inset:-40%;background:radial-gradient(closest-side at 30% 30%,rgba(155,191,78,.13),transparent 60%),radial-gradient(closest-side at 70% 70%,rgba(197,227,113,.15),transparent 60%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
 .hero>*{position:relative;animation:rise .6s both}.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}
 .hero h1{font-size:clamp(19px,5vw,25px);margin:0 0 8px}.hero p{font-size:14px;color:var(--sub);line-height:1.8;max-width:430px;margin:0 auto 24px}
@@ -2199,7 +2204,7 @@ html body #empty > #readingMemory{
   <button id="installBtn" class="btn" onclick="installApp()" aria-label="تثبيت Readdy" title="تثبيت التطبيق على جهازك" hidden><i class="ms">install_mobile</i><span class="install-label">تثبيت</span></button>
   <button id="themeBtn" class="ibtn" onclick="toggleTheme()" aria-label="تبديل الوضع"><i id="themeIcon" class="ms">dark_mode</i></button>
   <button id="helpBtn" class="ibtn hide-sm" onclick="openWelcome(true)" aria-label="دليل المنصة"><i class="ms">info</i></button>
-  <button id="settingsBtn" class="ibtn" onclick="show('apiModal',1)" aria-label="إعدادات الترجمة"><i class="ms">tune</i></button>
+  <button id="settingsBtn" class="ibtn" onclick="show('apiModal',1)" aria-label="الإعدادات" title="الإعدادات"><i class="ms">settings</i></button>
   <button id="topicsBtn" class="ibtn" onclick="openTopicLibrary()" aria-label="النصوص الموضوعية" title="النصوص الموضوعية"><i class="ms">auto_stories</i></button>
   <button id="vocabularyBtn" class="ibtn" onclick="drawer(1)" aria-label="الكلمات المحفوظة"><i class="ms">bookmarks</i><b id="badge" class="badge" hidden>0</b></button>
 </header>
@@ -2212,6 +2217,11 @@ html body #empty > #readingMemory{
     <div class="row">
       <button class="btn pri lg" onclick="$('fileInput').click()"><i class="ms">folder_open</i>اختيار ملف من الجهاز</button>
       <button class="btn lg" onclick="show('pasteModal',1)"><i class="ms">content_paste</i>لصق نص مباشرة</button>
+    </div>
+    <div class="home-settings-entry">
+      <button id="homeSettingsBtn" class="btn home-settings-button" type="button" onclick="show('apiModal',1)" aria-label="الإعدادات">
+        <i class="ms">settings</i><span>الإعدادات</span>
+      </button>
     </div>
     <div>
       <div class="row fmts"><span>PDF</span><span>DOCX</span><span>TXT</span><span>OCR صور وPDF الممسوح</span></div><p style="font-size:11px;color:var(--sub);text-align:center;margin:8px 0 0">تُقرأ الملفات داخل متصفحك ولا تُرفع كملفات. في الوضع الافتراضي «متوازن» تُرسل الكلمة والعبارة والجملة إلى مزودي ترجمة خارجيين أثناء الاتصال بالإنترنت. لمعالجتها على جهازك، نزّل المحركين واختر «محلي أولاً» من إعدادات الترجمة. الحد الأقصى 25 MB.</p>
@@ -2321,6 +2331,8 @@ const $=id=>document.getElementById(id);
 /* ---------- Interface language (independent from document language) ---------- */
 const UI_LANG_KEY='readdy_ui_language_v1';
 const UI_TEXT={
+'الإعدادات':['Settings','Paramètres'],
+
 'رفع ملف':['Upload file','Importer un fichier'],
 'تثبيت':['Install','Installer'],
 'اقرأ المستندات الإنجليزية والفرنسية والإسبانية بذكاء':['Read English, French and Spanish documents intelligently','Lisez intelligemment les documents anglais, français et espagnols'],
@@ -2394,6 +2406,8 @@ Object.assign(UI_TEXT,{"العربية":["Arabic","Arabe"],"Français":["French"
 const uiOriginalNodes=new WeakMap();
 let uiLang=(()=>{try{return localStorage.getItem(UI_LANG_KEY)||'ar'}catch{return'ar'}})();
 const UI_TEXT_ES={
+'الإعدادات':'Configuración',
+
 'رفع ملف':'Subir archivo','تثبيت':'Instalar','اقرأ المستندات الإنجليزية والفرنسية والإسبانية بذكاء':'Lee documentos en inglés, francés y español',
 'اختيار ملف من الجهاز':'Elegir archivo','لصق نص مباشرة':'Pegar texto','ذاكرة القراءة':'Memoria de lectura',
 'تابع من الموضع الذي توقفت عنده، حتى بعد إغلاق التطبيق.':'Continúa donde lo dejaste, incluso después de cerrar la aplicación.',
