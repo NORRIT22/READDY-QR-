@@ -1898,7 +1898,30 @@ async function translate(q,sl,tl='ar',max=600){const e=encodeURIComponent(q.slic
   async()=>{const d=await jfetch(`https://api.mymemory.translated.net/get?q=${e}&langpair=${sl}|${tl}`,4500),t=d?.responseData?.translatedText?.trim();if(!t||t.includes('MYMEMORY WARNING'))throw 0;return{primary:t,alternatives:[],posHint:'',provider:'MyMemory'}}
  ];
  for(const f of tries){try{return await f()}catch{}}throw new Error('fail')}
-const trText=(t,l)=>t&&t.trim()?translate(t,l).then(r=>r.primary).catch(()=>''):Promise.resolve('');
+function splitTranslationChunks(value,max=850){
+ const text=String(value||'').replace(/\r\n?/g,'\n').trim();if(!text)return [];
+ const units=text.split(/(?<=[.!?。！？])\s+|\n+/).filter(Boolean),chunks=[];let current='';
+ const push=()=>{if(current.trim())chunks.push(current.trim());current=''};
+ for(const unit of units){
+  if(unit.length>max){push();const words=unit.split(/\s+/);let part='';
+   for(const word of words){if(part&&(part+' '+word).length>max){chunks.push(part);part=word}else part=part?part+' '+word:word}
+   if(part)current=part;
+  }else if(!current)current=unit;
+  else if((current+' '+unit).length<=max)current+=' '+unit;
+  else{push();current=unit}
+ }
+ push();return chunks;
+}
+async function translateLongText(value,sl,tl='ar',maxChunk=850,onProgress=null){
+ const chunks=splitTranslationChunks(value,maxChunk);if(!chunks.length)return '';const out=[];
+ for(let i=0;i<chunks.length;i++){
+  const result=await translate(chunks[i],sl,tl,Math.max(maxChunk+50,chunks[i].length));
+  if(!result?.primary)throw new Error('Incomplete translation at chunk '+(i+1));
+  out.push(result.primary);if(onProgress)onProgress(i+1,chunks.length);
+ }
+ return out.join('\\n\\n');
+}
+const trText=(t,l)=>t&&t.trim()?translateLongText(t,l).catch(()=>''):Promise.resolve('');
 
 load('fr',`bonjour|مرحباً|تحية
 bonsoir|مساء الخير|تحية
@@ -2107,7 +2130,7 @@ async function hybrid(word,sent,lang,tokenIndex=-1){
  }
  return{
   source_label:wt.provider+' + سياق',
-  translation_ar:wt.primary||'—',
+  translation_ar:pt||wt.primary||'—',
   explanation_ar:parts.join('\n'),
   ipa:m.ipa,
   pos_ar:posAr,
@@ -2981,7 +3004,7 @@ async function requestTopicTranslation(){
  const t=currentTopicTexts()[topicTextIndex];if(!t)return;if(t.translation){$('topicTranslationBody').textContent=t.translation;return}
  if(!navigator.onLine){$('topicTranslationBody').textContent='يلزم الاتصال بالإنترنت لترجمة هذا النص.';return}
  const key=t.id+'|'+(t.language||'fr'),request=++topicTranslationRequest;$('topicTranslateBtn').disabled=true;$('topicTranslationBody').textContent='جارٍ ترجمة النص…';
- try{const r=await translate(t.text,t.language||'fr','ar',12000);const v=r?.primary||r?.translation||r?.text;if(!v)throw Error('No translation');topicTranslationCache.set(key,v);if(request===topicTranslationRequest&&currentTopicTexts()[topicTextIndex]?.id===t.id)$('topicTranslationBody').textContent=v}catch(_){if(request===topicTranslationRequest)$('topicTranslationBody').textContent='تعذرت الترجمة الآلية حالياً. حاول مرة أخرى لاحقاً.'}finally{if(request===topicTranslationRequest)$('topicTranslateBtn').disabled=false}
+ try{const v=await translateLongText(t.text,t.language||'fr','ar',850,(done,total)=>{if(request===topicTranslationRequest)$('topicTranslationBody').textContent='جارٍ ترجمة الجزء '+done+' من '+total+'…'});if(!v)throw Error('No translation');topicTranslationCache.set(key,v);if(request===topicTranslationRequest&&currentTopicTexts()[topicTextIndex]?.id===t.id)$('topicTranslationBody').textContent=v}catch(_){if(request===topicTranslationRequest)$('topicTranslationBody').textContent='تعذرت ترجمة النص كاملاً. تحقق من الاتصال ثم أعد المحاولة؛ لم نعد نعرض ترجمة مبتورة بصمت.'}finally{if(request===topicTranslationRequest)$('topicTranslateBtn').disabled=false}
 }
 async function translateTopicWord(i){const t=currentTopicTexts()[topicTextIndex],v=t?.vocabulary?.[i];if(!v)return;const b=$('topicTranslation');b.hidden=false;b.textContent='جارٍ التحقق من معنى «'+v[0]+'»…';try{const r=await translate(v[0],t.language||'fr','ar',120);b.textContent=v[0]+' — '+(r.primary||v[1]||'')}catch(_){b.textContent=v[0]+' — '+(v[1]||'تعذرت الترجمة')}}
 async function searchFreeBooks(){
