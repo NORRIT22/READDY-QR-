@@ -51,7 +51,12 @@ assert.ok(html.includes('function showAppSplash()'), 'Installed-app splash launc
 assert.ok(html.includes('function closeAppSplash()'), 'Splash skip/close handler missing');
 assert.ok(html.includes('async function playAppSplashSound()'), 'Intro sound generator missing');
 assert.ok(html.includes('new AudioContextClass()'), 'Intro sound must use Web Audio');
-assert.ok(html.includes('app-splash-wordmark') && html.includes('app-splash-progress'), 'Splash logo animation and progress animation missing');
+assert.ok(html.includes('app-splash-headline') && html.includes('افتح عالماً'), 'Editorial Arabic intro headline missing');
+assert.ok(html.includes('splash-book-cover') && html.includes('splash-book-pages'), 'Layered 3D book artwork missing');
+assert.ok(html.includes('splash-light-beam') && html.includes('splash-ghost-type'), 'Cinematic background composition missing');
+assert.ok(html.includes('app-splash-progress') && html.includes('splashProgress 3.65s'), 'Animated progress sequence missing');
+assert.ok(html.includes('appSplashTimer=setTimeout(closeAppSplash,4200)'), 'Intro timing must allow the full animation sequence.');
+assert.ok(html.includes('createConvolver()') && html.includes('splashLogoShine'), 'Layered audio sting and logo light sweep missing.');
 assert.ok(html.includes('if(isInstalledApp())showAppSplash();'), 'Splash must only appear on installed-app launch');
 assert.ok(!html.includes('openAppLaunchModal') && !html.includes('appWel:'), 'Old welcome popup must not be used as the app splash');
 assert.ok(html.includes("window.matchMedia('(display-mode: standalone)').matches"), 'Standalone PWA display-mode check missing');
