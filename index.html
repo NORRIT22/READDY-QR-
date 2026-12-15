@@ -4205,8 +4205,7 @@ function topicSearchChanged(){
 function clearTopicSearch(){if(!$('topicSearch'))return;$('topicSearch').value='';topicSearchQuery='';topicSearchChanged();$('topicSearch').focus()}
 function renderTopicCategories(){
  const a=filteredTopicCategories();
- const iconFallback='auto_stories';
- $('topicCategories').innerHTML=a.map(({c,i,texts})=>'<button class="topic-category '+(i===topicCategoryIndex?'active':'')+'" onclick="selectTopicCategory('+i+')"><span class="topic-category-index" aria-hidden="true"><i class="ms">'+topicEsc(c.icon||iconFallback)+'</i></span><span class="topic-category-copy"><b>'+topicEsc(c.title)+'</b><small>'+topicEsc(c.subtitle||'')+'</small></span><span class="topic-category-count">'+texts.length+'</span></button>').join('');
+ $('topicCategories').innerHTML=a.map(({c,i,texts})=>'<button class="topic-category '+(i===topicCategoryIndex?'active':'')+'" onclick="selectTopicCategory('+i+')"><span class="topic-category-index" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><span class="topic-category-copy"><b>'+topicEsc(c.title)+'</b><small>'+topicEsc(c.subtitle||'')+'</small></span><span class="topic-category-count">'+texts.length+'</span></button>').join('');
  $('topicStatus').hidden=!!a.length;
  if(!a.length)$('topicStatus').textContent=topicSearchQuery?'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو غيّر المرشحات.':'لا توجد نصوص مطابقة لهذا المستوى واللغة حالياً. جرّب تغيير المرشحات.';
  $('topicCategories').hidden=!a.length;$('topicContent').hidden=!a.length;
