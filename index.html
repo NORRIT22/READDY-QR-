@@ -1740,9 +1740,9 @@ body.app-splash-open{overflow:hidden}
   </button>
   <input id="docTitleInput" dir="ltr" type="text" aria-label="عنوان المستند">
   <div class="sp"></div>
-  <label class="pill ui-language-pill" title="لغة الواجهة"><i class="ms hide-sm" style="font-size:16px">translate</i><select id="uiLangSelect" aria-label="لغة الواجهة" onchange="setUiLanguage(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></label>
+  <label class="pill ui-language-pill" title="لغة الواجهة"><i class="ms hide-sm" style="font-size:16px">translate</i><select id="uiLangSelect" aria-label="لغة الواجهة" onchange="setUiLanguage(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="es">Español</option></select></label>
   <label class="pill" title="لغة المستند"><i class="ms hide-sm" style="font-size:16px">language</i>
-    <select id="langSel" aria-label="لغة المستند" onchange="setLang(this.value)"><option value="auto">Auto</option><option value="en">English</option><option value="fr">Français</option></select></label>
+    <select id="langSel" aria-label="لغة المستند" onchange="setLang(this.value)"><option value="auto">Auto</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="es">Español</option></select></label>
   <button id="uploadBtn" class="btn pri" onclick="$('fileInput').click()" aria-label="رفع ملف"><i class="ms">upload_file</i><span class="lbl">رفع ملف</span></button>
   <button id="installBtn" class="btn" onclick="installApp()" aria-label="تثبيت Readdy" title="تثبيت التطبيق على جهازك" hidden><i class="ms">install_mobile</i><span class="install-label">تثبيت</span></button>
   <button id="themeBtn" class="ibtn" onclick="toggleTheme()" aria-label="تبديل الوضع"><i id="themeIcon" class="ms">dark_mode</i></button>
@@ -1928,7 +1928,29 @@ Object.assign(UI_TEXT,{"لغة الواجهة":["Interface language","Langue de 
 Object.assign(UI_TEXT,{"العربية":["Arabic","Arabe"],"Français":["French","Français"],"كل اللغات":["All languages","Toutes les langues"],"المناظر الطبيعية والنباتات والحيوانات":["Landscapes, plants and animals","Paysages, plantes et animaux"],"الطبيعة والحياة البرية":["Nature and wildlife","Nature et vie sauvage"],"التدريب والفرق والصحة":["Training, teams and health","Entraînement, équipes et santé"],"الرياضة واللياقة":["Sport and fitness","Sport et forme physique"],"الرسم والموسيقى والتصميم":["Drawing, music and design","Dessin, musique et design"],"الفنون والإبداع":["Arts and creativity","Arts et créativité"],"الكتب والروايات والكتّاب":["Books, novels and writers","Livres, romans et écrivains"],"الأدب والقراءة":["Literature and reading","Littérature et lecture"],"التعلّم، المدرسة، طرق التدريس، والتقويم":["Learning, school, teaching methods and assessment","Apprentissage, école, méthodes pédagogiques et évaluation"],"التربية والتعليم":["Education and teaching","Éducation et enseignement"],"المنهج العلمي، الفيزياء، الأحياء والفضاء":["Scientific method, physics, biology and space","Méthode scientifique, physique, biologie et espace"],"العلوم والاكتشاف":["Science and discovery","Sciences et découvertes"],"الحضارات، التحولات، الشخصيات والذاكرة":["Civilisations, transformations, figures and memory","Civilisations, transformations, figures et mémoire"],"التاريخ والحضارات":["History and civilisations","Histoire et civilisations"],"الابتكار، البيانات، الإنترنت والتحول الرقمي":["Innovation, data, the internet and digital transformation","Innovation, données, internet et transformation numérique"],"التكنولوجيا والذكاء الاصطناعي":["Technology and artificial intelligence","Technologie et intelligence artificielle"],"العلاقات، الهوية، الإعلام والحياة العامة":["Relationships, identity, media and public life","Relations, identité, médias et vie publique"],"المجتمع والثقافة":["Society and culture","Société et culture"],"الذاكرة، العادات، الانتباه والدافعية":["Memory, habits, attention and motivation","Mémoire, habitudes, attention et motivation"],"علم النفس والسلوك":["Psychology and behaviour","Psychologie et comportement"],"التنوع الحيوي، الموارد والاستدامة":["Biodiversity, resources and sustainability","Biodiversité, ressources et durabilité"],"البيئة والمناخ":["Environment and climate","Environnement et climat"],"الحقيقة، الحرية، الأخلاق وطبيعة المعرفة":["Truth, freedom, ethics and the nature of knowledge","Vérité, liberté, éthique et nature de la connaissance"],"الفلسفة والأفكار":["Philosophy and ideas","Philosophie et idées"],"المدن، البلدان، السكان والرحلات":["Cities, countries, populations and travel","Villes, pays, populations et voyages"],"الجغرافيا والسفر":["Geography and travel","Géographie et voyage"],"المال، الأسواق، ريادة الأعمال والمهن":["Money, markets, entrepreneurship and careers","Argent, marchés, entrepreneuriat et carrières"],"الاقتصاد والعمل":["Economics and work","Économie et travail"]});
 const uiOriginalNodes=new WeakMap();
 let uiLang=(()=>{try{return localStorage.getItem(UI_LANG_KEY)||'ar'}catch{return'ar'}})();
-function uiText(value,lang=uiLang){const pair=UI_TEXT[value];return lang==='ar'||!pair?value:pair[lang==='fr'?1:0]}
+const UI_TEXT_ES={
+'رفع ملف':'Subir archivo','تثبيت':'Instalar','اقرأ المستندات الإنجليزية والفرنسية بذكاء':'Lee documentos en inglés, francés y español',
+'اختيار ملف من الجهاز':'Elegir archivo','لصق نص مباشرة':'Pegar texto','ذاكرة القراءة':'Memoria de lectura',
+'تابع من الموضع الذي توقفت عنده، حتى بعد إغلاق التطبيق.':'Continúa donde lo dejaste, incluso después de cerrar la aplicación.',
+'مسح':'Borrar','استماع للمستند':'Escuchar documento','السرعة:':'Velocidad:','صفحة':'Página','حفظ المكان':'Guardar posición','جديد':'Nuevo',
+'الترجمة والشرح السياقي':'Traducción y explicación contextual','نطق':'Pronunciar','بطيء':'Lento','المعنى السياقي والترجمة':'Significado contextual y traducción',
+'نسخ':'Copiar','المعنى والشرح':'Significado y explicación','مثال تطبيقي':'Ejemplo','الجملة الكاملة في النص':'Oración completa en el texto',
+'الكلمات المحفوظة':'Palabras guardadas','نسخة':'Copia de seguridad','استيراد':'Importar','منصة القراءة الذكية • Readdy':'Plataforma de lectura inteligente • Readdy',
+'ترجمة سياقية دقيقة':'Traducción contextual precisa','استخراج منظم للمستندات':'Extracción estructurada de documentos',
+'نطق صوتي وحقيبة مفردات':'Lectura en voz alta y vocabulario','استماع بسرعات متعددة وتصدير كلماتك المحفوظة.':'Escucha a distintas velocidades y exporta tus palabras guardadas.',
+'الدخول إلى مساحة القراءة':'Entrar al espacio de lectura','عدم إظهار هذه البطاقة مجدداً':'No volver a mostrar esta tarjeta',
+'لصق نص للقراءة':'Pegar texto para leer','إلغاء':'Cancelar','فتح للقراءة':'Abrir lector','إعدادات محرك الترجمة':'Configuración del motor de traducción',
+'تنزيل المحركين المحليين':'Descargar los motores locales','فحص الجاهزية دون إنترنت':'Comprobar disponibilidad sin conexión',
+'إكمال تجهيز ملفات القراءة دون اتصال':'Preparar archivos para leer sin conexión','حذف المحركين وتحرير المساحة':'Eliminar motores y liberar espacio',
+'طريقة اختيار محرك الترجمة':'Selección del motor de traducción','مسح ذاكرة الترجمة':'Borrar caché de traducción','إغلاق':'Cerrar','حفظ':'Guardar',
+'مكتبة Readdy للقراءة':'Biblioteca de lectura de Readdy','حقول معرفية متنوعة ونصوص طويلة بمستويات CEFR من A1 إلى C2.':'Temas variados y textos extensos de los niveles MCER A1 a C2.',
+'عبر الإنترنت':'En línea','المستوى':'Nivel','كل المستويات':'Todos los niveles','لغة النص':'Idioma del texto',
+'الفرنسية والإنجليزية':'Francés, inglés y español','عرض الصفحة المزدوجة':'Vista de página doble','النص الأصلي':'Texto original',
+'الترجمة المقابلة':'Traducción','ترجمة النص':'Traducir texto','كتب وروايات مجانية':'Libros y novelas gratuitos','بحث':'Buscar',
+'الفرنسية':'Francés','الإنجليزية':'Inglés','الإسبانية':'Español','عنوان الكتاب أو اسم المؤلف…':'Título del libro o nombre del autor…',
+'كل اللغات':'Todos los idiomas','إيقاف مؤقت':'Pausar','متابعة الاستماع':'Reanudar audio'
+};
+function uiText(value,lang=uiLang){const pair=UI_TEXT[value];if(lang==='ar')return value;if(lang==='es')return UI_TEXT_ES[value]||pair?.[0]||value;return pair?pair[lang==='fr'?1:0]:value}
 function applyUiLanguage(){
  const root=document.documentElement,rtl=uiLang==='ar';
  root.lang=uiLang;root.dir=rtl?'rtl':'ltr';
@@ -1954,10 +1976,10 @@ function applyUiLanguage(){
  });
 }
 function setUiLanguage(value){
- uiLang=['ar','en','fr'].includes(value)?value:'ar';
+ uiLang=['ar','en','fr','es'].includes(value)?value:'ar';
  try{localStorage.setItem(UI_LANG_KEY,uiLang)}catch{}
  applyUiLanguage();
- toast(uiLang==='ar'?'تم تغيير لغة الواجهة.':uiLang==='fr'?'Langue de l’interface modifiée.':'Interface language changed.');
+ toast(uiLang==='ar'?'تم تغيير لغة الواجهة.':uiLang==='fr'?'Langue de l’interface modifiée.':uiLang==='es'?'Idioma de la interfaz cambiado.':'Interface language changed.');
 }
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1971,7 +1993,7 @@ function normalizeVocabulary(items){
  for(const item of Array.isArray(items)?items:[]){
   if(!item||typeof item!=='object')continue;
   const word=String(item.word||'').trim(),lang=String(item.lang||'').toLowerCase();
-  if(!word||word.length>160||!['en','fr'].includes(lang))continue;
+  if(!word||word.length>160||!['en','fr','es'].includes(lang))continue;
   const key=lang+'::'+word.toLowerCase();if(seen.has(key))continue;seen.add(key);
   output.push({word,lang,ipa:String(item.ipa||'').slice(0,100),translation_ar:String(item.translation_ar||'').slice(0,2000),pos_ar:String(item.pos_ar||'').slice(0,160)});
   if(output.length>=MAX_VOCAB_ITEMS)break;
@@ -1984,13 +2006,13 @@ try{
  const savedCache=JSON.parse(store.get(K.cache,'{}'));
  if(savedCache&&typeof savedCache==='object'&&!Array.isArray(savedCache)){
   Object.entries(savedCache).slice(-MAX_TRANSLATIONS).forEach(([key,value])=>{
-   if(typeof key==='string'&&value&&typeof value==='object'&&['en','fr'].includes(value.lang)&&typeof value.word==='string'&&typeof value.translation_ar==='string'&&!String(value.source_label||'').includes('NLLB'))S.cache.set(key,value);
+   if(typeof key==='string'&&value&&typeof value==='object'&&['en','fr','es'].includes(value.lang)&&typeof value.word==='string'&&typeof value.translation_ar==='string'&&!String(value.source_label||'').includes('NLLB'))S.cache.set(key,value);
   });
  }
 }catch{}
 
 /* ---------- built-in function-word lexicon: word|translation|pos|lemma ---------- */
-const LEX={fr:{},en:{}};
+const LEX={fr:{},en:{},es:{}};
 const load=(l,t)=>t.trim().split('\n').forEach(r=>{const[w,tr,pos,lem]=r.split('|');LEX[l][w]={tr,pos,lemma:lem||w}});
 load('fr',`mon|ـي / خاصتي (مذكر مفرد)|صفة ملكية|mon
 ma|ـي (مؤنث مفرد)|صفة ملكية|mon
@@ -2215,11 +2237,11 @@ function setTranslationMode(value){
 const Speech={voices:[],uri:'',rate:1,playing:false,paused:false,idx:0,loop:null,timer:null,sid:0,
 init(){if(!('speechSynthesis' in window))return;const l=()=>{const v=speechSynthesis.getVoices()||[];if(v.length){this.voices=v;this.fill(S.lang)}};l();speechSynthesis.onvoiceschanged=l;setTimeout(l,600)},
 rank(v,p){const n=v.name.toLowerCase(),tag=v.lang.toLowerCase().replace('_','-');if(!tag.startsWith(p))return -1;let s=10;if(p==='en'&&tag.startsWith('en-gb'))s+=35;if(n.includes('google'))s+=45;if(/natural|neural|online/.test(n))s+=35;if(/premium|enhanced/.test(n))s+=30;if(/aria|denise|henri|samantha|thomas|am[ée]lie/.test(n))s+=25;return s},
-ranked(l){const p=l==='fr'?'fr':'en';return this.voices.map(v=>[v,this.rank(v,p)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0])},
+ranked(l){const p=l==='fr'?'fr':l==='es'?'es':'en';return this.voices.map(v=>[v,this.rank(v,p)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0])},
 fill(l){const s=$('voiceSel');if(!s)return;const r=this.ranked(l);s.replaceChildren();if(!r.length){s.add(new Option(`الصوت الافتراضي (${l.toUpperCase()})`,''));this.uri='';return}
  r.forEach(v=>s.add(new Option(`${v.name.replace(/Microsoft |Google |Apple /g,'')} (${v.lang})`,v.voiceURI)));if(!r.some(v=>v.voiceURI===this.uri))this.uri=r[0].voiceURI;s.value=this.uri},
 best(l){const r=this.ranked(l);return r.find(v=>v.voiceURI===this.uri)||r[0]||null},
-utter(t,l,rate){const u=new SpeechSynthesisUtterance(t);u.lang=l==='fr'?'fr-FR':'en-GB';u.rate=rate;const v=this.best(l);if(v)u.voice=v;return u},
+utter(t,l,rate){const u=new SpeechSynthesisUtterance(t);u.lang=l==='fr'?'fr-FR':l==='es'?'es-ES':'en-GB';u.rate=rate;const v=this.best(l);if(v)u.voice=v;return u},
 setRate(r){this.rate=r;if(this.playing&&!this.paused)this.playFrom(this.idx)},
 wave(a){$('wave').classList.toggle('on',a)},
 speak(text,lang,rate=1,loop=null){if(!('speechSynthesis' in window)||!text)return;this.stop(false);this.loop=loop;const sid=this.sid;
@@ -2238,9 +2260,10 @@ function toggleDocAudio(){Speech.playing?(Speech.paused?Speech.resume():Speech.p
 
 /* ---------- language ---------- */
 function detect(t){if(S.override!=='auto')return S.override;const s=t.slice(0,3000).toLowerCase();
+ const es=(s.match(/[áéíóúüñ¿¡]|\b(el|la|los|las|de|que|y|en|un|una|por|para|con|del|como|pero|porque|muy|está|son|ser|estar|tiene|tienen|fue|han|sus|sobre|entre)\b/g)||[]).length;
  const fr=(s.match(/[éèêëàâîïôùûüçœæ]|\b(le|la|les|des|une|dans|pour|avec|sur|est|sont|qui|que|pas|plus|cette|nous|vous|mais|ou|donc|aux|ces|mon|ma|mes)\b/g)||[]).length;
- const en=(s.match(/\b(the|and|that|have|for|not|with|you|this|but|his|from|they|which|their|would|about|there|into|could|were|been)\b/g)||[]).length;return fr>en?'fr':'en'}
-function setLang(v){S.override=v;S.lang=detect(S.pages.slice(0,5).flatMap(p=>p.blocks.map(b=>b.text)).join(' '));Speech.fill(S.lang);toast(`اللغة المختارة: ${S.lang==='fr'?'الفرنسية (FR)':'الإنجليزية (EN)'}`)}
+ const en=(s.match(/\b(the|and|that|have|for|not|with|you|this|but|his|from|they|which|their|would|about|there|into|could|were|been)\b/g)||[]).length;return es>Math.max(fr,en)?'es':fr>en?'fr':'en'}
+function setLang(v){S.override=['auto','en','fr','es'].includes(v)?v:'auto';S.lang=detect(S.pages.slice(0,5).flatMap(p=>p.blocks.map(b=>b.text)).join(' '));Speech.fill(S.lang);const names={fr:'الفرنسية (FR)',en:'الإنجليزية (EN)',es:'الإسبانية (ES)'};toast(`اللغة المختارة: ${names[S.lang]||names.en}`)}
 
 /* ---------- exact verbatim ingestion (zero text/punctuation/layout mutation) ---------- */
 const stripInvisible=t=>t.replace(/[\u200B-\u200D\uFEFF]/g,'');
@@ -2506,7 +2529,7 @@ function applyReaderTextDirection(element,value,fallback='ltr'){
  const counts=countScriptChars(value);
  const direction=counts.ar===counts.latin?fallback:(counts.ar>counts.latin?'rtl':'ltr');
  element.dir=direction;
- element.lang=direction==='rtl'?'ar':(S.lang==='fr'?'fr':'en');
+ element.lang=direction==='rtl'?'ar':S.lang;
  return direction;
 }
 function renderPage(pi){const a=$('pages').children[pi];if(!a||a.dataset.done)return;a.dataset.done=1;a.classList.remove('pending');
@@ -2829,7 +2852,7 @@ async function hybrid(word,sent,lang,tokenIndex=-1){
   translation_ar:wordArabic||'تعذرت ترجمة الكلمة منفردة',
   explanation_ar:notes.join('\n'),
   ipa:'',
-  pos_ar:known?.pos||(lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية'),
+  pos_ar:known?.pos||(lang==='fr'?'مفردة فرنسية':lang==='es'?'مفردة إسبانية':'مفردة إنجليزية'),
   lemma:w.toLowerCase(),
   example_original:'',
   example_ar:'',
@@ -2837,7 +2860,7 @@ async function hybrid(word,sent,lang,tokenIndex=-1){
  };
 }
 async function gemini(word,sent,lang,key){
- const sl=lang==='fr'?'French':'English',str={type:'STRING'};
+ const sl=lang==='fr'?'French':lang==='es'?'Spanish':'English',str={type:'STRING'};
  const keys=['translation_ar','explanation_ar','ipa','pos_ar','lemma','example_original','example_ar','sentence_ar'];
  const prompt=`Target word: "${word}" (${sl})\nFull sentence context: "${sent}"\n\nProvide:\n1. translation_ar: The exact, natural Arabic translation of "${word}" as used specifically in this sentence (not a generic dictionary list).\n2. explanation_ar: Clear Arabic explanation of why it means this in this context, plus any subtle nuance.\n3. ipa: IPA pronunciation.\n4. pos_ar: Part of speech in Arabic (e.g., اسم، فعل، صفة، ظرف).\n5. lemma: Dictionary base/root form in ${sl}.\n6. example_original: A fresh, natural ${sl} sentence illustrating "${word}" with the exact same contextual meaning.\n7. example_ar: Natural Arabic translation of example_original.\n8. sentence_ar: Accurate, fluent Arabic translation of the full sentence context.`;
  const d=await jfetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',12000,{
@@ -2921,7 +2944,7 @@ async function localHybrid(word,sent,lang,tokenIndex=-1){
   translation_ar:known?.tr||'استنتج معنى الكلمة من ترجمة الجملة',
   explanation_ar:notes.join('\n'),
   ipa:'',
-  pos_ar:known?.pos||(lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية'),
+  pos_ar:known?.pos||(lang==='fr'?'مفردة فرنسية':lang==='es'?'مفردة إسبانية':'مفردة إنجليزية'),
   lemma:w.toLowerCase(),
   example_original:'',
   example_ar:'',
@@ -3176,7 +3199,7 @@ async function onWord(el,word,sent,toks,sIdx){
 
  // A previously downloaded model is preferred, but its failure must never
  // disable the online engines while the device is connected.
- if(shouldUseLocalModel(localModelInstalled(),navigator.onLine,S.translationMode,preferGemini)){
+ if(lang!=='es'&&shouldUseLocalModel(localModelInstalled(),navigator.onLine,S.translationMode,preferGemini)){
   if(S.cache.has(key)){renderPanel(S.cache.get(key));return}
   showSkel(true);
   try{
@@ -3324,7 +3347,7 @@ async function importBackup(file){
   const clean=[];
   for(const item of data.vocabulary){
    const word=String(item?.word||'').trim(),lang=String(item?.lang||'').toLowerCase();
-   if(!word||word.length>160||!['en','fr'].includes(lang))continue;
+   if(!word||word.length>160||!['en','fr','es'].includes(lang))continue;
    clean.push({word,lang,ipa:String(item.ipa||'').slice(0,100),translation_ar:String(item.translation_ar||'').slice(0,2000),pos_ar:String(item.pos_ar||'').slice(0,160)});
   }
   if(!clean.length)throw new Error('empty');
@@ -3740,10 +3763,10 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();});
 
 <section id="topicLibrary" class="topic-overlay" hidden aria-label="المكتبة الموضوعية"><div class="topic-shell">
  <div class="topic-top"><button class="ibtn" onclick="closeTopicLibrary()" aria-label="العودة"><i class="ms">arrow_forward</i></button><div><h2>مكتبة Readdy للقراءة</h2><p>حقول معرفية متنوعة ونصوص طويلة بمستويات CEFR من A1 إلى C2.</p></div><span class="topic-online"><i class="ms">cloud</i> عبر الإنترنت</span></div>
- <div class="topic-controls"><label>المستوى <select id="topicLevelFilter" onchange="topicFilterChanged()"><option value="all">كل المستويات</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label>لغة النص <select id="topicLanguageFilter" onchange="topicFilterChanged()"><option value="all">الفرنسية والإنجليزية</option><option value="fr">Français</option><option value="en">English</option></select></label><button id="topicDoubleBtn" class="btn" onclick="toggleTopicDoublePage()" aria-pressed="false"><i class="ms">vertical_split</i>عرض الصفحة المزدوجة</button></div>
+ <div class="topic-controls"><label>المستوى <select id="topicLevelFilter" onchange="topicFilterChanged()"><option value="all">كل المستويات</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label>لغة النص <select id="topicLanguageFilter" onchange="topicFilterChanged()"><option value="all">الفرنسية والإنجليزية</option><option value="fr">Français</option><option value="es">Español</option><option value="en">English</option><option value="es">Español</option></select></label><button id="topicDoubleBtn" class="btn" onclick="toggleTopicDoublePage()" aria-pressed="false"><i class="ms">vertical_split</i>عرض الصفحة المزدوجة</button></div>
  <div id="topicStatus" class="topic-empty" role="status">جارٍ تحميل المكتبة…</div><div id="topicCategories" class="topic-grid" hidden></div>
  <div id="topicContent" class="topic-content" hidden><nav id="topicTextList" class="topic-list" aria-label="نصوص الحقل"></nav><article class="topic-reader"><div class="topic-reader-meta"><span id="topicLevel" class="topic-online">A1</span><span id="topicLanguageBadge" class="topic-online">FR</span><span id="topicCount" class="topic-online"></span></div><h3 id="topicTextTitle"></h3><div id="topicReadingGrid" class="topic-reading-grid"><section class="topic-reading-pane"><h4>النص الأصلي</h4><div id="topicTextBody" class="topic-reading-text" lang="fr"></div></section><section id="topicTranslationPane" class="topic-reading-pane topic-translated" hidden><h4>الترجمة المقابلة <button id="topicTranslateBtn" class="mini" onclick="requestTopicTranslation()">ترجمة النص</button></h4><p id="topicTranslationBody" dir="rtl" lang="ar"></p></section></div><div class="topic-vocab" id="topicVocabulary" aria-label="مفردات النص"></div><section id="topicQuestions" class="topic-questions" hidden aria-label="أسئلة الفهم"><h4>اختبر فهمك</h4><ol id="topicQuestionsList"></ol></section><div id="topicTranslation" class="topic-translation" hidden aria-live="polite"></div></article></div>
- <section class="topic-books"><div class="topic-books-heading"><div><h3>كتب وروايات مجانية</h3><p>ابحث في فهرس Project Gutenberg وافتح الكتاب مباشرةً.</p></div><span class="topic-online">كتب الملكية العامة</span></div><div class="topic-book-search"><input id="topicBookSearch" type="search" placeholder="عنوان الكتاب أو اسم المؤلف…" aria-label="البحث عن كتاب"><select id="topicBookLanguage" aria-label="لغة الكتاب"><option value="all">كل اللغات</option><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option></select><button class="btn pri" onclick="searchFreeBooks()"><i class="ms">search</i>بحث</button></div><div id="topicBookResults" class="topic-book-results"><div class="topic-empty">اكتب عنواناً أو اسماً، أو اترك البحث فارغاً لعرض كتب متاحة.</div></div></section>
+ <section class="topic-books"><div class="topic-books-heading"><div><h3>كتب وروايات مجانية</h3><p>ابحث في فهرس Project Gutenberg وافتح الكتاب مباشرةً.</p></div><span class="topic-online">كتب الملكية العامة</span></div><div class="topic-book-search"><input id="topicBookSearch" type="search" placeholder="عنوان الكتاب أو اسم المؤلف…" aria-label="البحث عن كتاب"><select id="topicBookLanguage" aria-label="لغة الكتاب"><option value="all">كل اللغات</option><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option><option value="es">الإسبانية</option></select><button class="btn pri" onclick="searchFreeBooks()"><i class="ms">search</i>بحث</button></div><div id="topicBookResults" class="topic-book-results"><div class="topic-empty">اكتب عنواناً أو اسماً، أو اترك البحث فارغاً لعرض كتب متاحة.</div></div></section>
  <p class="topic-footnote">تحتاج المكتبة والبحث إلى الإنترنت. تختلف إتاحة الكتب حسب قوانين بلدك؛ تحقق من وضع الملكية العامة محلياً.</p>
  </div></section>
 
