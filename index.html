@@ -2161,13 +2161,13 @@ function localPhrase(sent,w,tokenIndex=-1){
 }
 
 async function hybrid(word,sent,lang,tokenIndex=-1){
- const w=word.replace(/^['’-]+|['’-]+$/g,''),ph=localPhrase(sent,w,tokenIndex),known=LEX[lang]?.[w.toLowerCase()];
- const[wt,pt,st,m]=await Promise.all([
+ const w=word.replace(/^['’-]+|['’-]+$/g,''),ph=String(sent||w).trim(),known=LEX[lang]?.[w.toLowerCase()];
+ const[wt,pt,m]=await Promise.all([
   known?Promise.resolve({primary:known.tr,alternatives:[],posHint:'',provider:'المعجم المدمج'}):translate(w,lang,'ar',100),
-  ph.toLowerCase()!==w.toLowerCase()?trText(ph,lang):Promise.resolve(''),
-  trText(sent,lang),
+  trText(ph,lang),
   lexMeta(w,lang)
  ]);
+ const st=pt;
  const[exA,defA]=await Promise.all([
   m.ex?trText(m.ex,lang):Promise.resolve(''),
   m.def?trText(m.def,lang):Promise.resolve('')
@@ -2268,13 +2268,12 @@ async function translateLocalText(text,lang){
 }
 async function localHybrid(word,sent,lang,tokenIndex=-1){
  const w=word.replace(/^['’-]+|['’-]+$/g,'');
- const phrase=localPhrase(sent,w,tokenIndex);
- // OPUS-MT translates the surrounding phrase and complete sentence; it does
- // not return word-level alignment, so the UI never invents a token mapping.
+ const phrase=String(sent||w).trim();
+ // Always translate the complete sentence (from one sentence-ending mark
+ // to the next), even when the selected word is displayed on a wrapped line.
+ // OPUS-MT does not return word-level alignment, so no token mapping is invented.
  const phraseTranslation=await translateLocalText(phrase,lang);
- const sentenceTranslation=phrase.toLowerCase()===sent.trim().toLowerCase()
-  ?phraseTranslation
-  :await translateLocalText(sent,lang);
+ const sentenceTranslation=phraseTranslation;
  const notes=[];
  if(phraseTranslation)notes.push('ترجمة العبارة المحيطة بالكلمة («'+phrase+'»): '+phraseTranslation);
  notes.push('المحرك المحلي يترجم العبارات والجمل ولا يحدد مقابلاً منفصلاً للكلمة بمحاذاة دقيقة؛ استنتج معناها من العبارة والجملة المترجمتين.');
