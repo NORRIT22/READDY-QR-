@@ -149,21 +149,8 @@ try {
     await page.screenshot({ path: resolve(ROOT, 'test-results', `home-${size.label}.png`), fullPage: true });
 
     const welcomeModal = page.locator('#welcomeModal');
-    if (await welcomeModal.isVisible()) {
-      const welcomeBox = await welcomeModal.locator('.mbox').boundingBox();
-      assert.ok(welcomeBox && welcomeBox.x >= -1 && welcomeBox.x + welcomeBox.width <= size.width + 1,
-        'welcome modal exceeds viewport at ' + size.width + ': ' + JSON.stringify(welcomeBox));
-      if (size.height <= 500) {
-        const welcomeBody = await welcomeModal.locator('.mb').evaluate(el => ({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }));
-        assert.ok(welcomeBody.scrollHeight <= welcomeBody.clientHeight + 2,
-          'welcome guide content should fit without scrolling on short landscape screens: ' + JSON.stringify(welcomeBody));
-        const enterButton = await welcomeModal.locator('.mb > .btn').boundingBox();
-        assert.ok(enterButton && enterButton.y >= welcomeBox.y && enterButton.y + enterButton.height <= welcomeBox.y + welcomeBox.height + 1,
-          'welcome guide action button is not visible on short landscape screens: ' + JSON.stringify({ welcomeBox, enterButton }));
-      }
-      await welcomeModal.locator('button[aria-label="إغلاق"]').click();
-      await page.waitForTimeout(260);
-    }
+    assert.equal(await welcomeModal.isVisible(), false,
+      'The welcome popup must not auto-open when Readdy is visited as a website.');
 
     // Open an actual document with a deliberately long token to exercise wrapping.
     await page.evaluate(() => {
@@ -224,6 +211,66 @@ try {
       readerPageWidth: Math.round(reader.sheet?.width || 0),
       topicWidth: Math.round(library.topic?.width || 0)
     });
+    await context.close();
+  }
+
+  // An installed PWA must show the launch popup; a normal website must not.
+  for (const size of [
+    { width: 390, height: 844, label: 'app-phone' },
+    { width: 844, height: 390, label: 'app-short-landscape' }
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      deviceScaleFactor: 1,
+      isMobile: size.width <= 767,
+      hasTouch: size.width <= 767,
+      serviceWorkers: 'block'
+    });
+    await context.addInitScript(() => {
+      const nativeMatchMedia = window.matchMedia.bind(window);
+      window.matchMedia = query => {
+        if (query === '(display-mode: standalone)') {
+          return {
+            matches: true, media: query, onchange: null,
+            addListener() {}, removeListener() {},
+            addEventListener() {}, removeEventListener() {},
+            dispatchEvent() { return true; }
+          };
+        }
+        return nativeMatchMedia(query);
+      };
+    });
+    const page = await context.newPage();
+    failOnPageErrors(page, size.label);
+    await page.route('https://**', route => route.abort());
+    await page.goto(origin, { waitUntil: 'domcontentloaded' });
+    const launchModal = page.locator('#welcomeModal');
+    await launchModal.waitFor({ state: 'visible', timeout: 5000 });
+    const launchBox = await launchModal.locator('.mbox').boundingBox();
+    assert.ok(launchBox && launchBox.x >= -1 && launchBox.x + launchBox.width <= size.width + 1 &&
+      launchBox.y >= -1 && launchBox.y + launchBox.height <= size.height + 1,
+      'App launch modal exceeds viewport at ' + size.label + ': ' + JSON.stringify(launchBox));
+    if (size.height <= 500) {
+      const launchBody = await launchModal.locator('.mb').evaluate(el => ({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }));
+      assert.ok(launchBody.scrollHeight <= launchBody.clientHeight + 2,
+        'App launch content must fit on a short landscape screen: ' + JSON.stringify(launchBody));
+      const enterButton = await launchModal.locator('.mb > .btn').boundingBox();
+      assert.ok(enterButton && enterButton.y >= launchBox.y && enterButton.y + enterButton.height <= launchBox.y + launchBox.height + 1,
+        'App launch action button is not visible in short landscape: ' + JSON.stringify({ launchBox, enterButton }));
+    }
+    // Dismissing without opting out should show it on the next app launch.
+    await launchModal.locator('button[aria-label="إغلاق"]').click();
+    await page.waitForFunction(() => document.getElementById('welcomeModal').hidden);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await launchModal.waitFor({ state: 'visible', timeout: 5000 });
+    await launchModal.locator('#noWelcome').check();
+    await launchModal.locator('.mb > .btn').click();
+    await page.waitForFunction(() => document.getElementById('welcomeModal').hidden);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(150);
+    assert.equal(await launchModal.isVisible(), false,
+      'App launch popup preference should persist after choosing not to show it again.');
+    results.push({ viewport: size.label, launchModal: 'shown-on-app-launch', optOut: 'persisted' });
     await context.close();
   }
 } finally {

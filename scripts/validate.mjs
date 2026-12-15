@@ -20,7 +20,7 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(swVersion, 'readdy-offline-v22', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(swVersion, 'readdy-offline-v23', 'Service-worker shell cache must advance when shell assets change');
 assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
 assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
@@ -45,6 +45,13 @@ assert.equal(new URL('./index.html', 'https://example.github.io/READDY-QR-/').hr
 
 assert.ok(html.includes("addEventListener('beforeinstallprompt'"), 'PWA install prompt handler missing');
 assert.ok(html.includes("addEventListener('appinstalled'"), 'PWA installed handler missing');
+assert.ok(html.includes('function isInstalledApp()'), 'Installed-app display-mode detection missing');
+assert.ok(html.includes("window.matchMedia('(display-mode: standalone)').matches"), 'Standalone PWA display-mode check missing');
+assert.ok(html.includes('navigator.standalone===true'), 'iOS standalone-app detection missing');
+assert.ok(html.includes("appWel:'readdy_hide_app_launch_modal_v1'"), 'App-specific launch-modal preference missing');
+assert.ok(html.includes('function openAppLaunchModal()'), 'App launch modal handler missing');
+assert.ok(html.includes('if(isInstalledApp())openAppLaunchModal();'), 'Welcome modal must only auto-open in the installed app');
+assert.ok(!html.includes('updBadge();openWelcome(false)'), 'Website must not auto-open the welcome modal');
 assert.ok(html.includes('async function installApp()'), 'PWA install action missing');
 assert.ok(html.includes('install-label'), 'PWA install control must support small screens');
 assert.ok(html.includes('<link rel="icon" href="./icon-512.webp"'), 'Favicon must use Readdy icon');
