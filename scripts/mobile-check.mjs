@@ -148,9 +148,9 @@ try {
     await mkdir(resolve(ROOT, 'test-results'), { recursive: true });
     await page.screenshot({ path: resolve(ROOT, 'test-results', `home-${size.label}.png`), fullPage: true });
 
-    const welcomeModal = page.locator('#welcomeModal');
-    assert.equal(await welcomeModal.isVisible(), false,
-      'The welcome popup must not auto-open when Readdy is visited as a website.');
+    const websiteSplash = page.locator('#appSplash');
+    assert.equal(await websiteSplash.isVisible(), false,
+      'The branded splash must not auto-open when Readdy is visited as a website.');
 
     // Open an actual document with a deliberately long token to exercise wrapping.
     await page.evaluate(() => {
@@ -214,7 +214,7 @@ try {
     await context.close();
   }
 
-  // An installed PWA must show the launch popup; a normal website must not.
+  // Installed-app launches show the cinematic branded splash, including its intro sound control.
   for (const size of [
     { width: 390, height: 844, label: 'app-phone' },
     { width: 844, height: 390, label: 'app-short-landscape' }
@@ -230,47 +230,40 @@ try {
       const nativeMatchMedia = window.matchMedia.bind(window);
       window.matchMedia = query => {
         if (query === '(display-mode: standalone)') {
-          return {
-            matches: true, media: query, onchange: null,
-            addListener() {}, removeListener() {},
-            addEventListener() {}, removeEventListener() {},
-            dispatchEvent() { return true; }
-          };
+          return { matches:true, media:query, onchange:null, addListener(){}, removeListener(){}, addEventListener(){}, removeEventListener(){}, dispatchEvent(){return true;} };
         }
         return nativeMatchMedia(query);
       };
+      localStorage.setItem('readdy_hide_app_launch_modal_v1','true');
     });
     const page = await context.newPage();
     failOnPageErrors(page, size.label);
     await page.route('https://**', route => route.abort());
     await page.goto(origin, { waitUntil: 'domcontentloaded' });
-    const launchModal = page.locator('#welcomeModal');
-    await launchModal.waitFor({ state: 'visible', timeout: 5000 });
-    const launchBox = await launchModal.locator('.mbox').boundingBox();
-    assert.ok(launchBox && launchBox.x >= -1 && launchBox.x + launchBox.width <= size.width + 1 &&
-      launchBox.y >= -1 && launchBox.y + launchBox.height <= size.height + 1,
-      'App launch modal exceeds viewport at ' + size.label + ': ' + JSON.stringify(launchBox));
-    if (size.height <= 500) {
-      const launchBody = await launchModal.locator('.mb').evaluate(el => ({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }));
-      assert.ok(launchBody.scrollHeight <= launchBody.clientHeight + 2,
-        'App launch content must fit on a short landscape screen: ' + JSON.stringify(launchBody));
-      const enterButton = await launchModal.locator('.mb > .btn').boundingBox();
-      assert.ok(enterButton && enterButton.y >= launchBox.y && enterButton.y + enterButton.height <= launchBox.y + launchBox.height + 1,
-        'App launch action button is not visible in short landscape: ' + JSON.stringify({ launchBox, enterButton }));
+    const splash = page.locator('#appSplash');
+    await splash.waitFor({ state:'visible', timeout:5000 });
+    const splashBox = await splash.boundingBox();
+    assert.ok(splashBox && splashBox.x <= 1 && splashBox.y <= 1 &&
+      splashBox.width >= size.width - 1 && splashBox.height >= size.height - 1,
+      'App splash must cover the full screen at ' + size.label + ': ' + JSON.stringify(splashBox));
+    assert.equal(await splash.locator('.app-splash-logo img').evaluate(img => img.complete && img.naturalWidth > 0), true,
+      'Readdy logo must load in the splash screen.');
+    assert.equal(await splash.locator('#appSplashSound').isVisible(), true, 'Intro sound control must be available.');
+    assert.equal(await splash.locator('#appSplashSkip').isVisible(), true, 'Splash skip control must be available.');
+    if(size.height<=500){
+      const mainBox=await splash.locator('.app-splash-main').boundingBox();
+      const controlsBox=await splash.locator('.app-splash-controls').boundingBox();
+      assert.ok(mainBox&&mainBox.y>=-1&&mainBox.y+mainBox.height<=size.height+1,
+        'Splash content must fit on short landscape screens: '+JSON.stringify(mainBox));
+      assert.ok(controlsBox&&controlsBox.y+controlsBox.height<=size.height+1,
+        'Splash controls must fit on short landscape screens: '+JSON.stringify(controlsBox));
     }
-    // Dismissing without opting out should show it on the next app launch.
-    await launchModal.locator('button[aria-label="إغلاق"]').click();
-    await page.waitForFunction(() => document.getElementById('welcomeModal').hidden);
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await launchModal.waitFor({ state: 'visible', timeout: 5000 });
-    await launchModal.locator('#noWelcome').check();
-    await launchModal.locator('.mb > .btn').click();
-    await page.waitForFunction(() => document.getElementById('welcomeModal').hidden);
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(150);
-    assert.equal(await launchModal.isVisible(), false,
-      'App launch popup preference should persist after choosing not to show it again.');
-    results.push({ viewport: size.label, launchModal: 'shown-on-app-launch', optOut: 'persisted' });
+    await splash.locator('#appSplashSkip').click();
+    await page.waitForFunction(() => document.getElementById('appSplash').hidden, null, {timeout:2000});
+    await page.reload({waitUntil:'domcontentloaded'});
+    await splash.waitFor({state:'visible',timeout:5000});
+    assert.equal(await splash.isVisible(),true,'Splash must play on every installed-app launch.');
+    results.push({viewport:size.label,splash:'shown-on-every-app-launch',branding:'loaded',soundControl:'available'});
     await context.close();
   }
 } finally {
