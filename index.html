@@ -1257,6 +1257,28 @@ html[lang="ar"] body{font-family:var(--arabic-ui)}
 html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,html[lang="ar"] textarea{font-family:var(--arabic-ui)}
 .body:lang(ar),.body [lang="ar"],.body[dir="rtl"]{font-family:var(--arabic-reading);direction:rtl;text-align:right;line-height:1.95;letter-spacing:0}
 </style>
+
+<style id="readdy-landscape-modal-polish">
+/* Keep the first-run guide actionable on short landscape screens without forcing a scroll. */
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape) {
+  #welcomeModal.modal { padding:6px; }
+  #welcomeModal .mbox {
+    width:min(620px,100%);
+    max-height:calc(100dvh - 12px);
+    display:flex;
+    flex-direction:column;
+  }
+  #welcomeModal .mh { flex:0 0 auto; padding:8px 12px; }
+  #welcomeModal .mb { padding:8px 12px; gap:6px; }
+  #welcomeModal .feat { padding:6px 9px; gap:8px; }
+  #welcomeModal .feat .ms { padding:3px; }
+  #welcomeModal .feat small { font-size:10px; line-height:1.4; }
+  #welcomeModal .mb>small { font-size:10px; line-height:1.4; }
+  #welcomeModal .mb>.btn { min-height:40px; padding:8px 12px; }
+  #welcomeModal .mb>label { font-size:10px; }
+}
+</style>
+
 </head>
 <body>
 <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp,.bmp,image/png,image/jpeg,image/webp,image/bmp" hidden>
