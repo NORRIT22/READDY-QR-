@@ -1683,6 +1683,68 @@ body.app-splash-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.topic-category,.topic-book,.topic-word{transition:none!important}}
 
 </style>
+
+<style id="readdy-mobile-ux-v15">
+@media (max-width: 767px), (pointer: coarse) {
+  html { scroll-padding-top: calc(var(--hh, 84px) + var(--th, 48px) + 12px); }
+  body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  button, a, select, input, textarea { -webkit-tap-highlight-color: transparent; }
+  button, .btn, .ibtn, .mini, .topic-word, .topic-pick, .topic-category { touch-action: manipulation; }
+  .hdr { isolation: isolate; }
+  .hdr > button.btn:not([hidden]), .hdr > button.ibtn:not([hidden]) { width:44px;min-width:44px;height:44px;min-height:44px; }
+  .tb { scrollbar-width:none;scroll-snap-type:x proximity; }
+  .tb::-webkit-scrollbar,.topic-list::-webkit-scrollbar { display:none; }
+  .tb > * { scroll-snap-align:start; }
+  .canvas,#pages,.sheet,.body { min-width:0; }
+  .sheet { overflow-wrap:anywhere; }
+  .body { line-height:1.85; }
+  #panel { max-height:min(70dvh,620px);padding-bottom:max(12px,env(safe-area-inset-bottom)); }
+  .ph { min-height:52px; }
+  .pc { padding:12px 12px calc(16px + env(safe-area-inset-bottom)); }
+  body.panel-open .canvas { padding-bottom:calc(min(70dvh,620px) + 24px + env(safe-area-inset-bottom)); }
+  .modal { overscroll-behavior:contain; }
+  .mbox,.mbox.w { max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - 8px);padding-bottom:env(safe-area-inset-bottom);overscroll-behavior:contain; }
+  .mb { line-height:1.9; }
+  .mf { gap:8px;flex-wrap:wrap; }
+  .mf .btn { flex:1 1 auto;min-height:44px; }
+  .topic-overlay { overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding-top:max(8px,env(safe-area-inset-top)); }
+  .topic-shell { gap:12px; }
+  .topic-top { padding-block:7px; }
+  .topic-top > button { flex:0 0 44px; }
+  .topic-controls { gap:10px; }
+  .topic-controls label { min-width:0;line-height:1.5; }
+  .topic-controls select,.topic-book-search select,.topic-book-search input,.topic-book-search button { min-height:46px; }
+  .topic-grid { gap:8px; }
+  .topic-category { min-height:76px;padding:11px 9px; }
+  .topic-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible;gap:7px; }
+  .topic-pick { min-height:54px;justify-content:center;padding:10px; }
+  .topic-reader { padding:14px 12px; }
+  .topic-reader h3 { font-size:19px;line-height:1.55; }
+  .topic-reading-pane { padding:13px 11px; }
+  .topic-reading-pane h4 { gap:8px;flex-wrap:wrap; }
+  .topic-reading-pane p,.topic-reading-text { font-size:17px;line-height:1.95;overflow-wrap:anywhere; }
+  .topic-word { min-height:44px;padding:9px 12px; }
+  .topic-book { padding:13px;gap:9px; }
+  .topic-book a { min-height:42px;padding:9px 12px; }
+  .memory-list { overscroll-behavior:contain; }
+  input,select,textarea { font-size:16px!important; }
+  button,.btn,.ibtn,select,input,textarea { touch-action:manipulation; }
+}
+@media (max-width: 380px) {
+  .hdr > .brand span { font-size:14px; }
+  .hdr > label.pill select { width:68px; }
+  .topic-grid,.topic-list { grid-template-columns:minmax(0,1fr); }
+  .topic-controls { grid-template-columns:minmax(0,1fr); }
+  .topic-controls #topicDoubleBtn { grid-column:auto; }
+  .topic-category { min-height:64px; }
+}
+@media (max-width: 767px) and (orientation: landscape) {
+  #panel { max-height:76dvh; }
+  .topic-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .mbox,.mbox.w { max-height:calc(100dvh - 12px); }
+}
+@media (prefers-reduced-motion: reduce) { .tb { scroll-behavior:auto; } }
+</style>
 </head>
 <body>
 <div id="appSplash" class="app-splash" hidden role="status" aria-label="Readdy">
