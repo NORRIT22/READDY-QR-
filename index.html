@@ -1407,7 +1407,7 @@ html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,html[lang="a
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v6',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
+const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v7',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const session={get(k,d=''){try{const v=sessionStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 function loadSessionGemKey(){const active=session.get(K.gem,'');const legacy=store.get(K.gem,'');if(!active&&legacy)session.set(K.gem,legacy);if(legacy)store.del(K.gem);return active||legacy||''}
@@ -1882,22 +1882,48 @@ function goHome(){Speech.stop();S.io?.disconnect();S.pages=[];S.recs=[];S.sel=nu
 
 /* ---------- enhanced contextual translation engine ---------- */
 async function jfetch(url,ms=4200,opt={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
-async function translate(q,sl,tl='ar',max=600){const e=encodeURIComponent(q.slice(0,max));
+function isPlausibleTranslation(value,source,target){
+ const out=String(value||'').trim(),src=String(source||'').trim();
+ if(!out||out.length<1||out.length>Math.max(180,src.length*9))return false;
+ if(src&&out.toLowerCase()===src.toLowerCase())return false;
+ if(target==='ar'){
+  if(!/[\\u0600-\\u06FF]/.test(out))return false;
+  if(/الترجمة العربية|ترجمة جوجل|google translate|translation api|my memory warning/i.test(out))return false;
+ }
+ return true;
+}
+async function translate(q,sl,tl='ar',max=600){
+ const source=String(q||'').trim().slice(0,max);
+ if(!source)throw new Error('empty source');
+ const e=encodeURIComponent(source);
  const tries=[
   async()=>{
    const d=await jfetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&dt=bd&dt=rm&q=${e}`);
-   const p=(d[0]||[]).map(c=>c[0]||'').join('').trim();if(!p)throw 0;
+   const p=(d[0]||[]).map(c=>c[0]||'').join('').trim();
+   if(!isPlausibleTranslation(p,source,tl))throw new Error('Implausible Google translation');
    const alt=[],posList=[];
    (d[1]||[]).forEach(g=>{
     if(g[0])posList.push(g[0]);
-    (g[1]||[]).slice(0,4).forEach(a=>{if(a&&a!==p&&!alt.includes(a))alt.push(a)});
+    (g[1]||[]).slice(0,4).forEach(a=>{if(a&&a!==p&&isPlausibleTranslation(a,source,tl)&&!alt.includes(a))alt.push(a)});
    });
-   return{primary:p,alternatives:alt.slice(0,5),posHint:posList[0]||'',provider:'Google'}
+   return{primary:p,alternatives:alt.slice(0,5),posHint:posList[0]||'',provider:'Google'};
   },
-  async()=>{const d=await jfetch(`https://lingva.ml/api/v1/${sl}/${tl}/${e}`);if(!d.translation)throw 0;return{primary:d.translation.trim(),alternatives:[],posHint:'',provider:'Lingva'}},
-  async()=>{const d=await jfetch(`https://api.mymemory.translated.net/get?q=${e}&langpair=${sl}|${tl}`,4500),t=d?.responseData?.translatedText?.trim();if(!t||t.includes('MYMEMORY WARNING'))throw 0;return{primary:t,alternatives:[],posHint:'',provider:'MyMemory'}}
+  async()=>{
+   const d=await jfetch(`https://lingva.ml/api/v1/${sl}/${tl}/${e}`,5500);
+   const p=String(d.translation||'').trim();
+   if(!isPlausibleTranslation(p,source,tl))throw new Error('Implausible Lingva translation');
+   return{primary:p,alternatives:[],posHint:'',provider:'Lingva'};
+  },
+  async()=>{
+   const d=await jfetch(`https://api.mymemory.translated.net/get?q=${e}&langpair=${sl}|${tl}`,4500);
+   const p=String(d?.responseData?.translatedText||'').trim();
+   if(!isPlausibleTranslation(p,source,tl)||/MYMEMORY WARNING/i.test(p))throw new Error('Implausible MyMemory translation');
+   return{primary:p,alternatives:[],posHint:'',provider:'MyMemory'};
+  }
  ];
- for(const f of tries){try{return await f()}catch{}}throw new Error('fail')}
+ for(const f of tries){try{return await f()}catch(error){console.warn('Translation provider rejected:',error?.message||error)}}
+ throw new Error('No reliable translation provider returned a usable result');
+}
 function splitTranslationChunks(value,max=850){
  const text=String(value||'').replace(/\r\n?/g,'\n').trim();if(!text)return [];
  const units=text.split(/(?<=[.!?。！？])\s+|\n+/).filter(Boolean),chunks=[];let current='';
@@ -1931,6 +1957,9 @@ femme|امرأة|اسم
 enfant|طفل|اسم
 maison|منزل|اسم
 livre|كتاب|اسم
+laine|صوف|اسم
+soie|حرير|اسم
+laineux|صوفي|صفة
 école|مدرسة|اسم
 professeur|أستاذ|اسم
 étudiant|طالب|اسم
@@ -2103,9 +2132,9 @@ function localPhrase(sent,w,tokenIndex=-1){
 }
 
 async function hybrid(word,sent,lang,tokenIndex=-1){
- const w=word.replace(/^['’-]+|['’-]+$/g,''),ph=localPhrase(sent,w,tokenIndex);
+ const w=word.replace(/^['’-]+|['’-]+$/g,''),ph=localPhrase(sent,w,tokenIndex),known=LEX[lang]?.[w.toLowerCase()];
  const[wt,pt,st,m]=await Promise.all([
-  translate(w,lang,'ar',100),
+  known?Promise.resolve({primary:known.tr,alternatives:[],posHint:'',provider:'المعجم المدمج'}):translate(w,lang,'ar',100),
   ph.toLowerCase()!==w.toLowerCase()?trText(ph,lang):Promise.resolve(''),
   trText(sent,lang),
   lexMeta(w,lang)
@@ -2114,9 +2143,9 @@ async function hybrid(word,sent,lang,tokenIndex=-1){
   m.ex?trText(m.ex,lang):Promise.resolve(''),
   m.def?trText(m.def,lang):Promise.resolve('')
  ]);
- const posAr=m.pos_ar||(wt.posHint?POS_MAP[wt.posHint.toLowerCase()]||wt.posHint:'')||(lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية');
+ const posAr=known?.pos||m.pos_ar||(wt.posHint?POS_MAP[wt.posHint.toLowerCase()]||wt.posHint:'')||(lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية');
  const parts=[];
- if(pt && ph.toLowerCase()!==w.toLowerCase()){
+ if(pt && ph.toLowerCase()!==w.toLowerCase() && isPlausibleTranslation(pt,ph,'ar')){
   parts.push(`• في العبارة السياقية («${ph}»): تُترجم إلى «${pt}».`);
  }
  if(defA){
@@ -2130,7 +2159,7 @@ async function hybrid(word,sent,lang,tokenIndex=-1){
  }
  return{
   source_label:wt.provider+' + سياق',
-  translation_ar:pt||wt.primary||'—',
+  translation_ar:known?.tr||wt.primary||'—',
   explanation_ar:parts.join('\n'),
   ipa:m.ipa,
   pos_ar:posAr,
@@ -2522,7 +2551,7 @@ async function onWord(el,word,sent,toks,sIdx){
  try{
   let a;
   if(S.gem.trim().length>10){
-   try{a=await gemini(word,sent,lang,S.gem.trim());a.source_label='Gemini AI'}
+   try{a=await gemini(word,sent,lang,S.gem.trim());if(hit)a.translation_ar=hit.tr;a.source_label='Gemini AI'}
    catch{a=await hybrid(word,sent,lang,toks.indexOf(el))}
   }else a=await hybrid(word,sent,lang,toks.indexOf(el));
   if(req!==S.req)return;
