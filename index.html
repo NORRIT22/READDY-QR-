@@ -2809,44 +2809,39 @@ function localPhrase(sent,w,tokenIndex=-1){
 }
 
 async function hybrid(word,sent,lang,tokenIndex=-1){
- const w=word.replace(/^['’-]+|['’-]+$/g,''),ph=String(sent||w).trim(),known=LEX[lang]?.[w.toLowerCase()];
- const[wt,pt,m]=await Promise.all([
-  known?Promise.resolve({primary:known.tr,alternatives:[],posHint:'',provider:'المعجم المدمج'}):translate(w,lang,'ar',100),
-  trText(ph,lang),
-  lexMeta(w,lang)
+ const w=String(word||'').replace(/^['’-]+|['’-]+$/g,'').trim();
+ const phrase=String(sent||w).trim();
+ if(!w||!phrase)throw new Error('لا توجد كلمة أو جملة لترجمتها.');
+ // Keep the contextual workflow deliberately simple: translate the selected
+ // word and its complete sentence independently. A dictionary entry must
+ // never override the translation returned for the current context.
+ const results=await Promise.allSettled([
+  translate(w,lang,'ar',140),
+  translate(phrase,lang,'ar',Math.max(1100,phrase.length+20))
  ]);
- const st=pt;
- const[exA,defA]=await Promise.all([
-  m.ex?trText(m.ex,lang):Promise.resolve(''),
-  m.def?trText(m.def,lang):Promise.resolve('')
- ]);
- const posAr=known?.pos||m.pos_ar||(wt.posHint?POS_MAP[wt.posHint.toLowerCase()]||wt.posHint:'')||(lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية');
- const parts=[];
- if(pt && ph.toLowerCase()!==w.toLowerCase() && isPlausibleTranslation(pt,ph,'ar')){
-  parts.push(`• في العبارة السياقية («${ph}»): تُترجم إلى «${pt}».`);
- }
- if(defA){
-  parts.push(`• التعريف اللغوي: ${defA}`);
- }
- if(wt.alternatives.length){
-  parts.push(`• معانٍ ومرادفات أخرى: ${wt.alternatives.join('، ')}.`);
- }
- if(!parts.length){
-  parts.push(`تُترجم «${w}» في هذا السياق إلى «${wt.primary}».`);
- }
- return{
-  source_label:wt.provider+' + سياق',
-  translation_ar:known?.tr||wt.primary||'—',
-  explanation_ar:parts.join('\n'),
-  ipa:m.ipa,
-  pos_ar:posAr,
-  lemma:m.lemma,
-  example_original:m.ex,
-  example_ar:exA,
-  sentence_ar:st
- }
+ const wordResult=results[0].status==='fulfilled'?results[0].value:null;
+ const sentenceResult=results[1].status==='fulfilled'?results[1].value:null;
+ const known=LEX[lang]?.[w.toLowerCase()];
+ const wordArabic=wordResult?.primary||known?.tr||'';
+ const sentenceArabic=sentenceResult?.primary||'';
+ if(!wordArabic&&!sentenceArabic)throw new Error('لم تُرجع خدمات الترجمة نتيجة صالحة.');
+ const notes=[];
+ if(wordArabic)notes.push('معنى الكلمة في هذا السياق: '+wordArabic+(wordResult?.provider?' · '+wordResult.provider:' · معنى معجمي احتياطي'));
+ if(sentenceArabic)notes.push('ترجمة الجملة كاملة: '+sentenceArabic);
+ if(wordResult?.alternatives?.length)notes.push('معانٍ أخرى محتملة: '+wordResult.alternatives.slice(0,4).join('، '));
+ if(!sentenceArabic)notes.push('تعذرت ترجمة الجملة كاملة؛ المعنى المعروض للكلمة تقريبي.');
+ return {
+  source_label:(wordResult?.provider||sentenceResult?.provider||'ترجمة متاحة')+' — ترجمة سياقية مبسطة',
+  translation_ar:wordArabic||'تعذرت ترجمة الكلمة منفردة',
+  explanation_ar:notes.join('\\n'),
+  ipa:'',
+  pos_ar:known?.pos||(lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية'),
+  lemma:w.toLowerCase(),
+  example_original:'',
+  example_ar:'',
+  sentence_ar:sentenceArabic
+ };
 }
-
 async function gemini(word,sent,lang,key){
  const sl=lang==='fr'?'French':'English',str={type:'STRING'};
  const keys=['translation_ar','explanation_ar','ipa','pos_ar','lemma','example_original','example_ar','sentence_ar'];
@@ -2915,23 +2910,24 @@ async function translateLocalText(text,lang){
  return result?.[0]?.translation_text?.trim()||'';
 }
 async function localHybrid(word,sent,lang,tokenIndex=-1){
- const w=word.replace(/^['’-]+|['’-]+$/g,'');
+ const w=String(word||'').replace(/^['’-]+|['’-]+$/g,'').trim();
  const phrase=String(sent||w).trim();
- // Always translate the complete sentence (from one sentence-ending mark
- // to the next), even when the selected word is displayed on a wrapped line.
- // OPUS-MT does not return word-level alignment, so no token mapping is invented.
- const phraseTranslation=await translateLocalText(phrase,lang);
- const sentenceTranslation=phraseTranslation;
+ // The offline model translates the complete sentence. It has no reliable
+ // word-alignment output, so never present the sentence translation as if it
+ // were the selected word's translation.
+ const sentenceTranslation=await translateLocalText(phrase,lang);
+ const known=LEX[lang]?.[w.toLowerCase()];
+ if(!sentenceTranslation&&!known?.tr)throw new Error('تعذر توليد ترجمة محلية.');
  const notes=[];
- if(phraseTranslation)notes.push('ترجمة العبارة المحيطة بالكلمة («'+phrase+'»): '+phraseTranslation);
- notes.push('المحرك المحلي يترجم العبارات والجمل ولا يحدد مقابلاً منفصلاً للكلمة بمحاذاة دقيقة؛ استنتج معناها من العبارة والجملة المترجمتين.');
- notes.push('الترجمة آلية وقد تحتاج الكلمات متعددة المعاني إلى مراجعة السياق.');
+ if(known?.tr)notes.push('المعنى المعجمي للكلمة: '+known.tr+'؛ قد يتغير بحسب السياق.');
+ if(sentenceTranslation)notes.push('ترجمة الجملة كاملة: '+sentenceTranslation);
+ notes.push('المحرك المحلي يترجم الجملة كاملة، ولا يوفّر محاذاة موثوقة بين كل كلمة ومقابلها العربي.');
  return {
-  source_label:'OptimaMT المحلي — دون اتصال',
-  translation_ar:phraseTranslation||sentenceTranslation||'تعذر توليد ترجمة سياقية',
-  explanation_ar:notes.join('\n'),
+  source_label:'OptimaMT المحلي — ترجمة سياقية دون اتصال',
+  translation_ar:known?.tr||'استنتج معنى الكلمة من ترجمة الجملة',
+  explanation_ar:notes.join('\\n'),
   ipa:'',
-  pos_ar:lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية',
+  pos_ar:known?.pos||(lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية'),
   lemma:w.toLowerCase(),
   example_original:'',
   example_ar:'',
