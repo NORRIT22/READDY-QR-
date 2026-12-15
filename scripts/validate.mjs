@@ -101,7 +101,8 @@ assert.ok(downloader.indexOf("translateLocalText('Bonjour.','fr')") < downloader
 
 assert.ok(html.includes('function localHybrid'), 'Local contextual translation missing');
 assert.ok(html.includes('translateLocalText(phrase,lang)'), 'Context phrase must be translated locally');
-assert.ok(html.includes('translation_ar:phraseTranslation||sentenceTranslation'), 'Local result must not fake word alignment');
+assert.ok(html.includes("translation_ar:known?.tr||'استنتج معنى الكلمة من ترجمة الجملة'"), 'Local result must not present a full sentence as the selected word');
+assert.ok(html.includes('sentence_ar:sentenceTranslation'), 'Local full-sentence translation must remain available separately');
 assert.ok(html.includes('function localPhrase(sent,w,tokenIndex=-1)'), 'Clicked-occurrence phrase extraction missing');
 assert.ok(html.includes('occurrenceIndex=Math.max(0,toks.indexOf(el))'), 'Cache must distinguish repeated word positions');
 assert.ok(html.includes('function rememberTranslation(key,rec)'), 'Bounded translation cache helper missing');
