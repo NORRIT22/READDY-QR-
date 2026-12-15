@@ -565,7 +565,7 @@ assert.ok(html.includes("if($('localModelBtn')?.disabled||$('offlineAssetsBtn')?
 assert.ok(html.includes("if($('offlineAssetsBtn')?.disabled||$('offlineCheckBtn')?.disabled)"), 'Model downloads must not compete with offline asset preparation');
 
 /* Speech defaults and safe PWA update hand-off */
-assert.ok(html.includes("u.lang=l==='fr'?'fr-FR':'en-GB'"), 'English speech must default to British English');
+assert.ok(html.includes("u.lang=l==='fr'?'fr-FR':l==='es'?'es-ES':'en-GB'"), 'French, Spanish and British English speech locales must be selected correctly');
 assert.ok(html.includes("if(p==='en'&&tag.startsWith('en-gb'))s+=35"), 'British English voices should be preferred');
 assert.ok(html.includes('let pendingControllerReload=false'), 'PWA update hand-off state missing');
 assert.ok(html.includes("if(document.body.classList.contains('has-doc'))"), 'PWA updates must not interrupt an open document');
