@@ -2120,6 +2120,10 @@ html body #empty > #readingMemory{
 <style id="readdy-ui-sounds">
 .sound-preference{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;width:100%;padding:13px 14px!important;border:1px solid var(--bd)!important;border-radius:14px!important;background:var(--s1)!important;cursor:pointer}
 .sound-preference-copy{display:grid;gap:4px;min-width:0}
+.sound-preference-actions{display:flex;align-items:center;gap:10px;justify-content:flex-start;margin-top:8px}
+.sound-preference-actions small{font-size:11px;color:var(--sub)}
+.sound-test-button{font-size:12px!important;padding:7px 12px!important}
+.sound-test-button:disabled{opacity:.45;cursor:not-allowed}
 .sound-preference-copy b{font-size:13px;color:var(--tx)}
 .sound-preference-copy small{font-size:11px;line-height:1.7;color:var(--sub)}
 .sound-switch{position:relative;display:inline-flex!important;align-items:center;flex:none;width:46px;height:27px}
@@ -2299,6 +2303,10 @@ html body #empty > #readingMemory{
       <span class="sound-preference-copy"><b>أصوات الواجهة</b><small>مؤثرات صوتية قصيرة وخافتة للنقر والتنقل وبداية المعالجة.</small></span>
       <span class="sound-switch"><input id="appSoundsToggle" type="checkbox" checked onchange="setAppSoundsEnabled(this.checked)" aria-label="أصوات الواجهة"><span class="sound-switch-track" aria-hidden="true"></span></span>
     </label>
+    <div class="sound-preference-actions">
+      <button id="appSoundsPreview" class="btn sm sound-test-button" type="button" data-sound="off" onclick="previewAppSound()">اختبار الصوت</button>
+      <small>استمع إلى عينة قصيرة للتأكد من عمل الصوت.</small>
+    </div>
     <span>اختياري: أدخل مفتاحك الشخصي لتفعيل التحليل العميق عبر <b>Gemini AI</b>. يُحتفظ به في ذاكرة جلسة هذا المتصفح فقط، ولا يُضمَّن في ملفات الموقع.</span>
     <input id="gemKey" type="password" dir="ltr" aria-label="مفتاح Gemini API الشخصي" placeholder="مفتاح Gemini الشخصي" autocomplete="off">
     <small style="color:var(--sub)">تنبيه أمني: لأن Readdy يعمل حالياً من المتصفح دون خادم وسيط، يُرسل المفتاح من المتصفح مباشرة إلى Google. لا تضع مفتاحاً مشتركاً.</small>
@@ -2536,64 +2544,86 @@ const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d
 /* ---------- restrained tactile UI sound design ---------- */
 const APP_SOUND_KEY='readdy_ui_sounds_v1';
 let appSoundsEnabled=store.get(APP_SOUND_KEY,'on')!=='off';
-let appAudioContext=null,appProgressSoundArmed=false,lastAppSoundAt=0;
+let appAudioContext=null,appAudioResumePromise=null,appProgressSoundArmed=false,lastAppSoundAt=0;
 function primeAppAudio(){
- if(!appSoundsEnabled)return;
+ if(!appSoundsEnabled)return Promise.resolve(null);
  try{
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass)return;
-  if(!appAudioContext||appAudioContext.state==='closed')appAudioContext=new AudioContextClass({latencyHint:'interactive'});
-  if(appAudioContext.state==='suspended')appAudioContext.resume().catch(()=>{});
- }catch(error){console.debug('Readdy UI audio unavailable:',error)}
+  if(!AudioContextClass)return Promise.resolve(null);
+  if(!appAudioContext||appAudioContext.state==='closed'){
+   appAudioContext=new AudioContextClass({latencyHint:'interactive'});
+   appAudioResumePromise=null;
+  }
+  if(appAudioContext.state==='running')return Promise.resolve(appAudioContext);
+  if(!appAudioResumePromise){
+   appAudioResumePromise=appAudioContext.resume()
+    .then(()=>appAudioContext)
+    .catch(error=>{console.debug('Readdy UI audio resume unavailable:',error);return null})
+    .finally(()=>{appAudioResumePromise=null});
+  }
+  return appAudioResumePromise;
+ }catch(error){
+  console.debug('Readdy UI audio unavailable:',error);
+  return Promise.resolve(null);
+ }
 }
 function playAppSound(kind='tap'){
  if(!appSoundsEnabled)return;
  const nowMs=performance.now();
- if(nowMs-lastAppSoundAt<48)return;
+ if(nowMs-lastAppSoundAt<70)return;
  lastAppSoundAt=nowMs;
- primeAppAudio();
- const ctx=appAudioContext;
- if(!ctx||ctx.state!=='running')return;
- const now=ctx.currentTime;
- const presets={
-  tap:[{frequency:126,end:91,delay:0,duration:.078,level:.026}],
-  navigate:[{frequency:104,end:83,delay:0,duration:.14,level:.022},{frequency:156,end:132,delay:.045,duration:.13,level:.014}],
-  wait:[{frequency:92,end:78,delay:0,duration:.24,level:.018}]
+ const emit=()=>{
+  if(!appSoundsEnabled)return;
+  const ctx=appAudioContext;
+  if(!ctx||ctx.state!=='running')return;
+  const now=ctx.currentTime;
+  const presets={
+   tap:[{frequency:196,end:146,delay:0,duration:.105,level:.072}],
+   navigate:[{frequency:164,end:130,delay:0,duration:.16,level:.062},{frequency:246,end:196,delay:.045,duration:.14,level:.032}],
+   wait:[{frequency:174,end:138,delay:0,duration:.27,level:.058}]
+  };
+  for(const tone of presets[kind]||presets.tap){
+   const oscillator=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+   const start=now+tone.delay,finish=start+tone.duration;
+   oscillator.type='sine';
+   oscillator.frequency.setValueAtTime(tone.frequency,start);
+   oscillator.frequency.exponentialRampToValueAtTime(tone.end,finish);
+   filter.type='lowpass';filter.frequency.setValueAtTime(760,start);filter.Q.setValueAtTime(.48,start);
+   gain.gain.setValueAtTime(.0001,start);
+   gain.gain.exponentialRampToValueAtTime(tone.level,start+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,finish);
+   oscillator.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+   oscillator.start(start);oscillator.stop(finish+.03);
+  }
  };
- for(const tone of presets[kind]||presets.tap){
-  const oscillator=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
-  const start=now+tone.delay,finish=start+tone.duration;
-  oscillator.type='sine';
-  oscillator.frequency.setValueAtTime(tone.frequency,start);
-  oscillator.frequency.exponentialRampToValueAtTime(tone.end,finish);
-  filter.type='lowpass';filter.frequency.setValueAtTime(430,start);filter.Q.setValueAtTime(.42,start);
-  gain.gain.setValueAtTime(.0001,start);
-  gain.gain.exponentialRampToValueAtTime(tone.level,start+.009);
-  gain.gain.exponentialRampToValueAtTime(.0001,finish);
-  oscillator.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
-  oscillator.start(start);oscillator.stop(finish+.025);
- }
+ /* Queue the cue until the browser confirms AudioContext is running. */
+ primeAppAudio().then(emit);
+}
+function previewAppSound(){
+ if(!appSoundsEnabled)return;
+ playAppSound('navigate');
 }
 function setAppSoundsEnabled(enabled){
  appSoundsEnabled=!!enabled;
  store.set(APP_SOUND_KEY,appSoundsEnabled?'on':'off');
  const toggle=$('appSoundsToggle');if(toggle)toggle.checked=appSoundsEnabled;
+ const preview=$('appSoundsPreview');if(preview)preview.disabled=!appSoundsEnabled;
  if(appSoundsEnabled){primeAppAudio();playAppSound('tap')}
  toast(appSoundsEnabled?'تم تشغيل أصوات الواجهة.':'تم إيقاف أصوات الواجهة.');
 }
 function appSoundControl(target){
- return target?.closest?.('button,a,[role="button"],select,input[type="checkbox"]')||null;
+ return target?.closest?.('button,a,[role="button"],select,input[type="checkbox"],summary,[tabindex]')||null;
 }
 document.addEventListener('pointerdown',event=>{
- const control=appSoundControl(event.target);
- if(control&&!control.disabled)primeAppAudio();
+ /* Unlock from the first real user gesture, including custom controls. */
+ primeAppAudio();
 },true);
 document.addEventListener('click',event=>{
  const control=appSoundControl(event.target);
  if(!control||control.disabled||control.getAttribute('data-sound')==='off')return;
  const action=control.getAttribute('onclick')||'';
  const navigation=control.matches('#topicsBtn,#vocabularyBtn,#settingsBtn,#helpBtn,.topic-category,.topic-pick')||
-  /\b(goHome|openTopicLibrary|closeTopicLibrary|selectTopicCategory|selectTopicText|drawer)\s*\(/.test(action)||
+  ['goHome(','openTopicLibrary(','closeTopicLibrary(','selectTopicCategory(','selectTopicText(','drawer('].some(name=>action.includes(name))||
   control.dataset.soundKind==='navigate';
  playAppSound(navigation?'navigate':'tap');
 },true);
@@ -2745,7 +2775,7 @@ did|فعل (في الماضي)|فعل مساعد (do)|do`);
 /* ---------- theme / modals / toast ---------- */
 function setThemeIcon(){$('themeIcon').textContent=document.documentElement.classList.contains('dark')?'light_mode':'dark_mode'}
 function toggleTheme(){const d=document.documentElement.classList.toggle('dark');store.set(K.theme,d?'dark':'light');setThemeIcon()}
-function show(id,o){$(id).hidden=!o;if(o){const f=$(id).querySelector('textarea,input[type=password]');if(id==='apiModal'){$('gemKey').value=S.gem;$('translationModeSel').value=S.translationMode;$('appSoundsToggle').checked=appSoundsEnabled}f&&setTimeout(()=>f.focus(),50)}}
+function show(id,o){$(id).hidden=!o;if(o){const f=$(id).querySelector('textarea,input[type=password]');if(id==='apiModal'){$('gemKey').value=S.gem;$('translationModeSel').value=S.translationMode;$('appSoundsToggle').checked=appSoundsEnabled;$('appSoundsPreview').disabled=!appSoundsEnabled}f&&setTimeout(()=>f.focus(),50)}}
 function isInstalledApp(){
  return Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
 }
