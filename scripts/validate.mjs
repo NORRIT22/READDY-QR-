@@ -20,7 +20,7 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(swVersion, 'readdy-offline-v29', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(swVersion, 'readdy-offline-v30', 'Service-worker shell cache must advance when shell assets change');
 assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
 assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
@@ -44,6 +44,9 @@ assert.ok(sw.includes('"./icon-maskable.svg"'), 'Maskable icon must be cached');
 /* Subtle, accessible interface sound system */
 assert.ok(html.includes("const APP_SOUND_KEY='readdy_ui_sounds_v1'"), 'Interface sound preference must be persisted locally');
 assert.ok(html.includes("function playAppSound(kind='tap')"), 'Short synthesized interface sound engine missing');
+assert.ok(html.includes("primeAppAudio().then(emit)"), 'Sound cues must wait for AudioContext resume instead of being dropped');
+assert.ok(html.includes('id="appSoundsPreview"'), 'Users need a direct sound-preview control');
+assert.ok(html.includes("playAppSound('navigate')"), 'Sound preview must trigger an audible navigation cue');
 assert.ok(html.includes("playAppSound(navigation?'navigate':'tap')"), 'Clicks and navigation must use separate sound cues');
 assert.ok(html.includes("playAppSound('wait')"), 'Processing start must have a restrained wait cue');
 assert.ok(html.includes('id="appSoundsToggle" type="checkbox"'), 'Interface sounds need a visible on/off setting');
