@@ -4779,6 +4779,7 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  if(!root||root.dataset.uxReady==='1')return;
  root.dataset.uxReady='1';
  const $=id=>document.getElementById(id);
+ const booksSection=root.querySelector('.topic-books');if(booksSection&&!booksSection.id)booksSection.id='topicBooks';
  const nav=document.createElement('nav');
  nav.className='topic-quicknav';nav.setAttribute('aria-label','التنقل داخل المكتبة');
  nav.innerHTML=[
