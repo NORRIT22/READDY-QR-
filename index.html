@@ -3159,12 +3159,12 @@ function renderTopicText(){
 }
 async function loadTopicTranslation(){
  const t=currentTopicTexts()[topicTextIndex];if(!t)return;const key=t.id+'|'+(t.language||'fr');$('topicTranslationPane').hidden=false;
- if(t.translation){$('topicTranslationBody').textContent=t.translation;return}
+ if(t.translation&&t.translationComplete!==false){$('topicTranslationBody').textContent=t.translation;return}
  if(topicTranslationCache.has(key)){$('topicTranslationBody').textContent=topicTranslationCache.get(key);return}
  $('topicTranslationBody').textContent='لا توجد ترجمة محفوظة لهذا النص. يمكنك طلب ترجمة فورية عبر الإنترنت.';
 }
 async function requestTopicTranslation(){
- const t=currentTopicTexts()[topicTextIndex];if(!t)return;if(t.translation){$('topicTranslationBody').textContent=t.translation;return}
+ const t=currentTopicTexts()[topicTextIndex];if(!t)return;if(t.translation&&t.translationComplete!==false){$('topicTranslationBody').textContent=t.translation;return}
  if(!navigator.onLine){$('topicTranslationBody').textContent='يلزم الاتصال بالإنترنت لترجمة هذا النص.';return}
  const key=t.id+'|'+(t.language||'fr'),request=++topicTranslationRequest;$('topicTranslateBtn').disabled=true;$('topicTranslationBody').textContent='جارٍ ترجمة النص…';
  try{const v=await translateLongText(t.text,t.language||'fr','ar',850,(done,total)=>{if(request===topicTranslationRequest)$('topicTranslationBody').textContent='جارٍ ترجمة الجزء '+done+' من '+total+'…'});if(!v)throw Error('No translation');topicTranslationCache.set(key,v);if(request===topicTranslationRequest&&currentTopicTexts()[topicTextIndex]?.id===t.id)$('topicTranslationBody').textContent=v}catch(_){if(request===topicTranslationRequest)$('topicTranslationBody').textContent='تعذرت ترجمة النص كاملاً. تحقق من الاتصال ثم أعد المحاولة؛ لم نعد نعرض ترجمة مبتورة بصمت.'}finally{if(request===topicTranslationRequest)$('topicTranslateBtn').disabled=false}
