@@ -1293,6 +1293,7 @@ html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,html[lang="a
   </button>
   <input id="docTitleInput" dir="ltr" type="text" aria-label="عنوان المستند">
   <div class="sp"></div>
+  <label class="pill ui-language-pill" title="لغة الواجهة"><i class="ms hide-sm" style="font-size:16px">translate</i><select id="uiLangSelect" aria-label="لغة الواجهة" onchange="setUiLanguage(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></label>
   <label class="pill" title="لغة المستند"><i class="ms hide-sm" style="font-size:16px">language</i>
     <select id="langSel" aria-label="لغة المستند" onchange="setLang(this.value)"><option value="auto">Auto</option><option value="en">English</option><option value="fr">Français</option></select></label>
   <button id="uploadBtn" class="btn pri" onclick="$('fileInput').click()" aria-label="رفع ملف"><i class="ms">upload_file</i><span class="lbl">رفع ملف</span></button>
@@ -1409,6 +1410,108 @@ html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,html[lang="a
 
 <script>
 const $=id=>document.getElementById(id);
+
+/* ---------- Interface language (independent from document language) ---------- */
+const UI_LANG_KEY='readdy_ui_language_v1';
+const UI_TEXT={
+'رفع ملف':['Upload file','Importer un fichier'],
+'تثبيت':['Install','Installer'],
+'اقرأ المستندات الإنجليزية والفرنسية بذكاء':['Read English and French documents intelligently','Lisez intelligemment les documents anglais et français'],
+'اختيار ملف من الجهاز':['Choose a file','Choisir un fichier'],
+'لصق نص مباشرة':['Paste text','Coller du texte'],
+'ذاكرة القراءة':['Reading memory','Mémoire de lecture'],
+'تابع من الموضع الذي توقفت عنده، حتى بعد إغلاق التطبيق.':['Continue where you left off, even after closing the app.','Reprenez là où vous vous êtes arrêté, même après avoir fermé l’application.'],
+'مسح':['Clear','Effacer'],
+'استماع للمستند':['Listen to document','Écouter le document'],
+'السرعة:':['Speed:','Vitesse :'],
+'صفحة':['Page','Page'],
+'حفظ المكان':['Save position','Enregistrer la position'],
+'جديد':['New','Nouveau'],
+'الترجمة والشرح السياقي':['Contextual translation and explanation','Traduction et explication contextuelles'],
+'نطق':['Pronounce','Prononcer'],
+'بطيء':['Slow','Lent'],
+'المعنى السياقي والترجمة':['Contextual meaning and translation','Sens contextuel et traduction'],
+'نسخ':['Copy','Copier'],
+'المعنى والشرح':['Meaning and explanation','Sens et explication'],
+'مثال تطبيقي':['Example','Exemple'],
+'الجملة الكاملة في النص':['Full sentence in the text','Phrase complète dans le texte'],
+'الكلمات المحفوظة':['Saved words','Mots enregistrés'],
+'نسخة':['Backup','Sauvegarde'],
+'استيراد':['Import','Importer'],
+'منصة القراءة الذكية • Readdy':['Smart reading platform • Readdy','Plateforme de lecture intelligente • Readdy'],
+'ترجمة سياقية دقيقة':['Accurate contextual translation','Traduction contextuelle précise'],
+'استخراج منظم للمستندات':['Structured document extraction','Extraction structurée des documents'],
+'نطق صوتي وحقيبة مفردات':['Text-to-speech and vocabulary collection','Lecture audio et collection de vocabulaire'],
+'استماع بسرعات متعددة وتصدير كلماتك المحفوظة.':['Listen at different speeds and export your saved words.','Écoutez à différentes vitesses et exportez vos mots enregistrés.'],
+'الدخول إلى مساحة القراءة':['Enter the reading space','Accéder à l’espace de lecture'],
+'عدم إظهار هذه البطاقة مجدداً':['Do not show this card again','Ne plus afficher cette carte'],
+'لصق نص للقراءة':['Paste text to read','Coller un texte à lire'],
+'إلغاء':['Cancel','Annuler'],
+'فتح للقراءة':['Open reader','Ouvrir la lecture'],
+'إعدادات محرك الترجمة':['Translation engine settings','Paramètres du moteur de traduction'],
+'تنزيل المحركين المحليين':['Download local engines','Télécharger les moteurs locaux'],
+'فحص الجاهزية دون إنترنت':['Check offline readiness','Vérifier la disponibilité hors ligne'],
+'إكمال تجهيز ملفات القراءة دون اتصال':['Prepare offline reading files','Préparer les fichiers de lecture hors ligne'],
+'حذف المحركين وتحرير المساحة':['Delete engines and free up space','Supprimer les moteurs et libérer de l’espace'],
+'لم يتم تنزيل المحركين بعد.':['The two engines have not been downloaded yet.','Les deux moteurs ne sont pas encore téléchargés.'],
+'طريقة اختيار محرك الترجمة':['Translation engine selection','Choix du moteur de traduction'],
+'متوازن — استخدم الإنترنت عند الاتصال، والمحلي عند انقطاعه':['Balanced — use online translation when connected and local translation offline','Équilibré — traduction en ligne si connecté, locale hors ligne'],
+'محلي أولاً — حافظ على خصوصية النصوص حتى أثناء الاتصال':['Local first — keep your text private even while online','Local d’abord — préservez la confidentialité de vos textes, même en ligne'],
+'مسح ذاكرة الترجمة':['Clear translation cache','Effacer le cache de traduction'],
+'إغلاق':['Close','Fermer'],
+'حفظ':['Save','Enregistrer'],
+'مكتبة Readdy للقراءة':['Readdy Reading Library','Bibliothèque de lecture Readdy'],
+'حقول معرفية متنوعة ونصوص طويلة بمستويات CEFR من A1 إلى C2.':['Explore topics and long texts across CEFR levels A1 to C2.','Explorez des thèmes et des textes longs du niveau A1 au C2.'],
+'عبر الإنترنت':['Online','En ligne'],
+'المستوى':['Level','Niveau'],
+'كل المستويات':['All levels','Tous les niveaux'],
+'لغة النص':['Text language','Langue du texte'],
+'الفرنسية والإنجليزية':['French and English','Français et anglais'],
+'عرض الصفحة المزدوجة':['双页视图'.replace('双页视图','Dual-page view'),'Affichage en double page'],
+'جارٍ تحميل المكتبة…':['Loading library…','Chargement de la bibliothèque…'],
+'النص الأصلي':['Original text','Texte original'],
+'الترجمة المقابلة':['Parallel translation','Traduction en regard'],
+'ترجمة النص':['Translate text','Traduire le texte'],
+'اختبر فهمك':['Test your understanding','Testez votre compréhension'],
+'كتب وروايات مجانية':['Free books and novels','Livres et romans gratuits'],
+'بحث':['Search','Rechercher'],
+'العودة':['Back','Retour']
+};
+const uiOriginalNodes=new WeakMap();
+let uiLang=(()=>{try{return localStorage.getItem(UI_LANG_KEY)||'ar'}catch{return'ar'}})();
+function uiText(value,lang=uiLang){const pair=UI_TEXT[value];return lang==='ar'||!pair?value:pair[lang==='fr'?1:0]}
+function applyUiLanguage(){
+ const root=document.documentElement,rtl=uiLang==='ar';
+ root.lang=uiLang;root.dir=rtl?'rtl':'ltr';
+ const sel=$('uiLangSelect');if(sel)sel.value=uiLang;
+ document.body.style.fontFamily=rtl?"'Noto Sans Arabic','Inter',system-ui,sans-serif":"'Inter',system-ui,sans-serif";
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const n=walker.currentNode,el=n.parentElement;
+  if(!el||el.closest('.body,script,style,textarea,input,select,option,.ms,[contenteditable="true"]'))continue;
+  if(!uiOriginalNodes.has(n))uiOriginalNodes.set(n,n.nodeValue);
+  const original=uiOriginalNodes.get(n),trim=original.trim();
+  if(!trim)continue;
+  const translated=uiText(trim);
+  const nextValue=translated!==trim?original.replace(trim,translated):original;if(n.nodeValue!==nextValue)n.nodeValue=nextValue;
+  else if(uiLang==='ar')n.nodeValue=original;
+ }
+ const attrs={'aria-label':true,'title':true,'placeholder':true};
+ document.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{
+  for(const a in attrs){if(!el.hasAttribute(a))continue;
+   const key='data-ui-original-'+a;
+   if(!el.hasAttribute(key))el.setAttribute(key,el.getAttribute(a));
+   const original=el.getAttribute(key);el.setAttribute(a,uiText(original));
+  }
+ });
+}
+function setUiLanguage(value){
+ uiLang=['ar','en','fr'].includes(value)?value:'ar';
+ try{localStorage.setItem(UI_LANG_KEY,uiLang)}catch{}
+ applyUiLanguage();
+ toast(uiLang==='ar'?'تم تغيير لغة الواجهة.':uiLang==='fr'?'Langue de l’interface modifiée.':'Interface language changed.');
+}
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v8',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
@@ -3098,6 +3201,7 @@ async function searchFreeBooks(){
  }
 }
 document.addEventListener('DOMContentLoaded',()=>{$('topicBookSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchFreeBooks()}})});
+document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const observer=new MutationObserver(()=>{if(!window.__readdyUiApplying){window.__readdyUiApplying=true;applyUiLanguage();window.__readdyUiApplying=false}});observer.observe(document.body,{childList:true,subtree:true,characterData:true});});
 
 </script>
 
