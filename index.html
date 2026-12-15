@@ -1826,13 +1826,28 @@ function buildSheets(){const c=$('pages');S.io?.disconnect();c.replaceChildren()
   a.innerHTML=`<div class="body"></div><div class="sf"><b>Readdy</b><span>${pg.pageNumber} / ${S.pages.length}</span></div>`;fr.append(a)});
  c.append(fr);[...c.children].forEach(a=>S.io?S.io.observe(a):renderPage(+a.dataset.p))}
 const WORD=/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+function countScriptChars(value){
+ const text=String(value||'');
+ return {ar:(text.match(/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/g)||[]).length,
+  latin:(text.match(/[A-Za-z]/g)||[]).length};
+}
+function applyReaderTextDirection(element,value,fallback='ltr'){
+ const counts=countScriptChars(value);
+ const direction=counts.ar===counts.latin?fallback:(counts.ar>counts.latin?'rtl':'ltr');
+ element.dir=direction;
+ element.lang=direction==='rtl'?'ar':(S.lang==='fr'?'fr':'en');
+ return direction;
+}
 function renderPage(pi){const a=$('pages').children[pi];if(!a||a.dataset.done)return;a.dataset.done=1;a.classList.remove('pending');
  const saved=new Set(S.saved.map(w=>w.word.toLowerCase())),body=a.firstChild,tag={h1:'h1',h2:'h2'};
+ const pageText=S.pages[pi].blocks.map(b=>b.text||'').join(' ');
+ applyReaderTextDirection(body,pageText,'ltr');
  S.pages[pi].blocks.forEach(b=>{
   if(b.type==='gap'){const g=document.createElement('div');g.className='raw-gap';body.append(g);return}
   const el=document.createElement(tag[b.type]||'div');
   if(!tag[b.type])el.className='raw-line';
-  if(b.indent)el.style.paddingLeft=b.indent+'px';
+  applyReaderTextDirection(el,b.text,body.dir);
+  if(b.indent)el.style.paddingInlineStart=b.indent+'px';
   if(!b.sents||!b.sents.length){el.textContent=b.text;body.append(el);return}
   b.sents.forEach(({raw,id})=>{const rec=S.recs[id];rec.tokens=[];let last=0;
    for(const m of raw.matchAll(WORD)){const w=m[0];if(m.index>last)el.append(raw.slice(last,m.index));
