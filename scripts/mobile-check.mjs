@@ -153,6 +153,14 @@ try {
       const welcomeBox = await welcomeModal.locator('.mbox').boundingBox();
       assert.ok(welcomeBox && welcomeBox.x >= -1 && welcomeBox.x + welcomeBox.width <= size.width + 1,
         'welcome modal exceeds viewport at ' + size.width + ': ' + JSON.stringify(welcomeBox));
+      if (size.height <= 500) {
+        const welcomeBody = await welcomeModal.locator('.mb').evaluate(el => ({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }));
+        assert.ok(welcomeBody.scrollHeight <= welcomeBody.clientHeight + 2,
+          'welcome guide content should fit without scrolling on short landscape screens: ' + JSON.stringify(welcomeBody));
+        const enterButton = await welcomeModal.locator('.mb > .btn').boundingBox();
+        assert.ok(enterButton && enterButton.y >= welcomeBox.y && enterButton.y + enterButton.height <= welcomeBox.y + welcomeBox.height + 1,
+          'welcome guide action button is not visible on short landscape screens: ' + JSON.stringify({ welcomeBox, enterButton }));
+      }
       await welcomeModal.locator('button[aria-label="إغلاق"]').click();
       await page.waitForTimeout(260);
     }
