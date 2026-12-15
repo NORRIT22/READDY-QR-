@@ -71,6 +71,8 @@ async function layout(page, width, state) {
       .map(el => ({ id: el.id, ...rect(el) }));
     return {
       innerWidth: window.innerWidth,
+      layoutViewportWidth: document.documentElement.clientWidth,
+      bodyClientWidth: document.body.clientWidth,
       innerHeight: window.innerHeight,
       documentWidth: document.documentElement.scrollWidth,
       bodyWidth: document.body.scrollWidth,
@@ -98,10 +100,12 @@ async function layout(page, width, state) {
     }
   }
   if (state === 'home' && (width <= 767 || (width <= 960 && result.innerHeight <= 500)) && result.hero) {
-    const centerError = Math.abs((result.hero.left + result.hero.right) / 2 - width / 2);
-    assert.ok(centerError <= 2, `${state}: home card is not centered at ${width}px (error ${centerError}px)`);
-    assert.ok(result.hero.left >= -1 && result.hero.right <= width + 1,
-      `${state}: home card exceeds the viewport at ${width}px`);
+    const layoutWidth = result.bodyClientWidth || result.layoutViewportWidth || width;
+    const centerError = Math.abs((result.hero.left + result.hero.right) / 2 - layoutWidth / 2);
+    const viewportMetrics = JSON.stringify({hero:result.hero,bodyClientWidth:result.bodyClientWidth,layoutViewportWidth:result.layoutViewportWidth,innerWidth:result.innerWidth});
+    assert.ok(centerError <= 2, `${state}: home card is not centered in the usable layout viewport at ${width}px (error ${centerError}px; ${viewportMetrics})`);
+    assert.ok(result.hero.left >= -1 && result.hero.right <= layoutWidth + 1,
+      `${state}: home card exceeds the usable layout viewport at ${width}px (${viewportMetrics})`);
   }
   if (state === 'reader' && result.sheet) {
     assert.ok(result.sheet.left >= -1 && result.sheet.right <= width + 1,

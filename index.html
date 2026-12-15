@@ -218,7 +218,7 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
 .topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .topic-category{border:1px solid var(--bd);background:var(--sheet);border-radius:16px;padding:16px;text-align:start;display:flex;align-items:center;gap:12px;min-height:82px;transition:border-color .18s,transform .18s}
 .topic-category:hover{border-color:var(--ac);transform:translateY(-2px)}.topic-category.active{border-color:var(--ach);background:var(--acs)}
-.topic-category .ms{font-size:25px;color:var(--ach)}.topic-category b{display:block;font-size:14px}.topic-category small{display:block;color:var(--sub);font-size:11px;margin-top:3px}
+.topic-category-index{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:var(--acs);color:var(--act);font:700 11px/1 'Archivo',system-ui,sans-serif;letter-spacing:.05em}.topic-category b{display:block;font-size:14px}.topic-category small{display:block;color:var(--sub);font-size:11px;margin-top:3px}
 .topic-content{display:grid;grid-template-columns:minmax(190px,260px) minmax(0,1fr);gap:14px;align-items:start}
 .topic-list{display:flex;flex-direction:column;gap:7px}.topic-pick{border:1px solid var(--bd);background:var(--sheet);border-radius:12px;padding:12px;text-align:start;font-size:13px}.topic-pick.active{border-color:var(--ach);background:var(--acs);font-weight:700}
 .topic-reader{border:1px solid var(--bd);border-radius:18px;background:var(--sheet);padding:clamp(16px,3vw,28px);min-height:300px}
@@ -886,32 +886,6 @@ body.drag::after{animation:dropPulse 1.3s ease-in-out infinite;background:rgba(1
   .ibtn,.ibtn.sm{width:44px;height:44px}
 }
 
-/* Adaptive luminous pointer — desktop only */
-@media (hover:hover) and (pointer:fine) {
-  html.readdy-glow-cursor, html.readdy-glow-cursor * { cursor: none !important; }
-  #readdyGlowCursor {
-    position: fixed; left: 0; top: 0; z-index: 99999;
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--act);
-    box-shadow: 0 0 5px 2px color-mix(in srgb, var(--ac) 75%, transparent),
-                0 0 14px 5px color-mix(in srgb, var(--ac) 42%, transparent),
-                0 0 28px 9px color-mix(in srgb, var(--ac) 18%, transparent);
-    pointer-events: none; opacity: 0; transform: translate(-50%,-50%);
-    transition: opacity .12s ease, width .12s ease, height .12s ease, background .2s ease, box-shadow .2s ease;
-    will-change: transform; contain: layout style paint;
-  }
-  #readdyGlowCursor.visible { opacity: 1; }
-  #readdyGlowCursor.hovering { width: 13px; height: 13px; }
-  html.dark #readdyGlowCursor {
-    background: var(--ac);
-    box-shadow: 0 0 6px 2px color-mix(in srgb, var(--ac) 90%, transparent),
-                0 0 18px 7px color-mix(in srgb, var(--ac) 48%, transparent),
-                0 0 34px 12px color-mix(in srgb, var(--ac) 22%, transparent);
-  }
-}
-@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
-  #readdyGlowCursor { display:none !important; }
-}
 </style>
 <style id="readdy-product-design-v14">
 /* READDY QR — product UI refinement */
@@ -1469,7 +1443,7 @@ const UI_TEXT={
 'كل المستويات':['All levels','Tous les niveaux'],
 'لغة النص':['Text language','Langue du texte'],
 'الفرنسية والإنجليزية':['French and English','Français et anglais'],
-'عرض الصفحة المزدوجة':['双页视图'.replace('双页视图','Dual-page view'),'Affichage en double page'],
+'عرض الصفحة المزدوجة':['Dual-page view','Affichage en double page'],
 'جارٍ تحميل المكتبة…':['Loading library…','Chargement de la bibliothèque…'],
 'النص الأصلي':['Original text','Texte original'],
 'الترجمة المقابلة':['Parallel translation','Traduction en regard'],
@@ -1479,6 +1453,8 @@ const UI_TEXT={
 'بحث':['Search','Rechercher'],
 'العودة':['Back','Retour']
 };
+Object.assign(UI_TEXT,{"لغة الواجهة":["Interface language","Langue de l’interface"],"لغة المستند":["Document language","Langue du document"],"عنوان المستند":["Document title","Titre du document"],"تبديل الوضع":["Toggle theme","Changer le thème"],"دليل المنصة":["App guide","Guide de l’application"],"إعدادات الترجمة":["Translation settings","Paramètres de traduction"],"النصوص الموضوعية":["Topic library","Bibliothèque thématique"],"تثبيت Readdy":["Install Readdy","Installer Readdy"],"OCR صور وPDF الممسوح":["OCR for images and scanned PDFs","OCR des images et PDF numérisés"],"ارفع ملف PDF أو مستند Word أو صورة نصية، ليُستخرج النص مع الحفاظ على ترتيب فقراته قدر الإمكان، وانقر على أي كلمة للحصول على ترجمتها وشرحها داخل السياق مع النطق الصوتي.":["Upload a PDF, Word document or image. Readdy extracts the text while preserving paragraph order where possible. Select any word to see its contextual meaning, Arabic translation and pronunciation.","Importez un PDF, un document Word ou une image. Readdy extrait le texte en préservant autant que possible l’ordre des paragraphes. Sélectionnez un mot pour afficher son sens en contexte, sa traduction arabe et sa prononciation."],"تُقرأ الملفات داخل متصفحك ولا تُرفع كملفات. في الوضع الافتراضي «متوازن» تُرسل الكلمة والعبارة والجملة إلى مزودي ترجمة خارجيين أثناء الاتصال بالإنترنت. لمعالجتها على جهازك، نزّل المحركين واختر «محلي أولاً» من إعدادات الترجمة. الحد الأقصى 25 MB.":["Files are read in your browser and are not uploaded. In Balanced mode, the selected word, phrase and sentence are sent to external translation providers while online. To process them on your device, download both engines and choose “Local first” in Translation settings. Maximum file size: 25 MB.","Les fichiers sont lus dans votre navigateur et ne sont pas téléversés. En mode équilibré, le mot, l’expression et la phrase sélectionnés sont envoyés aux services de traduction externes lorsque vous êtes en ligne. Pour les traiter sur votre appareil, téléchargez les deux moteurs et choisissez « Local d’abord » dans les paramètres. Taille maximale : 25 Mo."],"يُحفظ النص المستخرج وموضع القراءة محلياً على هذا الجهاز فقط، ولا يُرفع إلى أي خادم.":["Extracted text and reading position are stored only on this device and are not uploaded to a server.","Le texte extrait et la position de lecture sont enregistrés uniquement sur cet appareil et ne sont envoyés à aucun serveur."],"السرعة:":["Speed:","Vitesse :"],"صوت القراءة":["Reading voice","Voix de lecture"],"إيقاف":["Stop","Arrêter"],"تصغير":["Decrease text size","Réduire la taille du texte"],"حفظ موضع القراءة الحالي":["Save current reading position","Enregistrer la position de lecture actuelle"],"حفظ موضع القراءة":["Save reading position","Enregistrer la position de lecture"],"حفظ الكلمة":["Save word","Enregistrer le mot"],"تكرار الجملة":["Repeat sentence","Répéter la phrase"],"تكرار":["Repeat","Répéter"],"الجملة الكاملة في النص":["Full sentence in the document","Phrase complète dans le document"],"مثال تطبيقي":["Example","Exemple"],"نسخة احتياطية JSON":["JSON backup","Sauvegarde JSON"],"استيراد نسخة احتياطية":["Import backup","Importer une sauvegarde"],"تصدير CSV":["Export CSV","Exporter CSV"],"البحث في الكلمات المحفوظة":["Search saved words","Rechercher les mots enregistrés"],"بحث في المفردات...":["Search vocabulary…","Rechercher dans le vocabulaire…"],"لا توجد كلمات محفوظة":["No saved words yet","Aucun mot enregistré"],"لا توجد نتائج مطابقة":["No matching results","Aucun résultat correspondant"],"ترجمة سياقية دقيقة":["Accurate contextual translation","Traduction contextuelle précise"],"تحليل معنى الكلمة داخل الجملة والعبارة المحيطة لتقديم ترجمة عربية طبيعية ودقيقة.":["Analyse the word within its sentence and surrounding phrase to produce a natural Arabic translation.","Analysez le mot dans sa phrase et son expression environnante afin de produire une traduction arabe naturelle."],"استخراج منظم للمستندات":["Structured document extraction","Extraction structurée des documents"],"قراءة PDF وDOCX وTXT والصور، مع الحفاظ على النص والفقرات وعلامات الترقيم قدر الإمكان. قد يختلف تنسيق بعض الملفات بحسب بنيتها وجودة المسح.":["Read PDF, DOCX, TXT and images while preserving text, paragraphs and punctuation where possible. Results may vary with file structure and scan quality.","Lisez les fichiers PDF, DOCX, TXT et les images en préservant autant que possible le texte, les paragraphes et la ponctuation. Le résultat dépend de la structure du fichier et de la qualité du scan."],"نطق صوتي وحقيبة مفردات":["Speech and saved vocabulary","Lecture audio et vocabulaire enregistré"],"يمكن تثبيت Readdy كتطبيق مستقل من زر «تثبيت» عند ظهوره، أو من قائمة المتصفح. على iPhone وiPad استخدم «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».":["Install Readdy as a standalone app using the Install button when available, or through your browser menu. On iPhone and iPad, choose Share, then Add to Home Screen.","Installez Readdy comme application autonome à l’aide du bouton Installer lorsqu’il est disponible, ou via le menu du navigateur. Sur iPhone et iPad, choisissez Partager, puis Sur l’écran d’accueil."],"الدخول إلى مساحة القراءة":["Open the reader","Ouvrir l’espace de lecture"],"عدم إظهار هذه البطاقة مجدداً":["Do not show this again","Ne plus afficher"],"لصق نص للقراءة":["Paste text to read","Coller un texte à lire"],"النص الإنجليزي أو الفرنسي":["English or French text","Texte anglais ou français"],"الصق النص الإنجليزي أو الفرنسي هنا...":["Paste English or French text here…","Collez votre texte anglais ou français ici…"],"فتح للقراءة":["Open reader","Ouvrir le lecteur"],"محركان محليان متخصصان — الإنجليزية والفرنسية إلى العربية":["Two specialist local engines — English and French to Arabic","Deux moteurs locaux spécialisés — anglais et français vers l’arabe"],"طريقة اختيار محرك الترجمة":["Translation engine preference","Préférence du moteur de traduction"],"مفتاح Gemini API الشخصي":["Personal Gemini API key","Clé API Gemini personnelle"],"مفتاح Gemini الشخصي":["Personal Gemini key","Clé Gemini personnelle"],"تنبيه أمني: لأن Readdy يعمل حالياً من المتصفح دون خادم وسيط، يُرسل المفتاح من المتصفح مباشرة إلى Google. لا تضع مفتاحاً مشتركاً.":["Security note: Readdy currently runs in the browser without a proxy server, so the key is sent directly from your browser to Google. Do not enter a shared key.","Sécurité : Readdy fonctionne actuellement dans le navigateur sans serveur proxy. La clé est donc envoyée directement à Google depuis votre navigateur. N’utilisez pas de clé partagée."],"تم تغيير لغة الواجهة.":["Interface language updated.","Langue de l’interface modifiée."],"تم نسخ الترجمة":["Translation copied.","Traduction copiée."],"العودة":["Back","Retour"],"النص الأصلي":["Original text","Texte original"],"الترجمة المقابلة":["Parallel translation","Traduction en regard"],"ترجمة النص":["Translate text","Traduire le texte"],"اختبر فهمك":["Test your understanding","Testez votre compréhension"],"كتب وروايات مجانية":["Free books and novels","Livres et romans gratuits"],"بحث":["Search","Rechercher"],"المستوى":["Level","Niveau"],"لغة النص":["Text language","Langue du texte"],"كل المستويات":["All levels","Tous les niveaux"],"الفرنسية والإنجليزية":["French and English","Français et anglais"],"عبر الإنترنت":["Online","En ligne"],"مفردات النص":["Text vocabulary","Vocabulaire du texte"]});
+Object.assign(UI_TEXT,{"العربية":["Arabic","Arabe"],"Français":["French","Français"],"كل اللغات":["All languages","Toutes les langues"],"المناظر الطبيعية والنباتات والحيوانات":["Landscapes, plants and animals","Paysages, plantes et animaux"],"الطبيعة والحياة البرية":["Nature and wildlife","Nature et vie sauvage"],"التدريب والفرق والصحة":["Training, teams and health","Entraînement, équipes et santé"],"الرياضة واللياقة":["Sport and fitness","Sport et forme physique"],"الرسم والموسيقى والتصميم":["Drawing, music and design","Dessin, musique et design"],"الفنون والإبداع":["Arts and creativity","Arts et créativité"],"الكتب والروايات والكتّاب":["Books, novels and writers","Livres, romans et écrivains"],"الأدب والقراءة":["Literature and reading","Littérature et lecture"],"التعلّم، المدرسة، طرق التدريس، والتقويم":["Learning, school, teaching methods and assessment","Apprentissage, école, méthodes pédagogiques et évaluation"],"التربية والتعليم":["Education and teaching","Éducation et enseignement"],"المنهج العلمي، الفيزياء، الأحياء والفضاء":["Scientific method, physics, biology and space","Méthode scientifique, physique, biologie et espace"],"العلوم والاكتشاف":["Science and discovery","Sciences et découvertes"],"الحضارات، التحولات، الشخصيات والذاكرة":["Civilisations, transformations, figures and memory","Civilisations, transformations, figures et mémoire"],"التاريخ والحضارات":["History and civilisations","Histoire et civilisations"],"الابتكار، البيانات، الإنترنت والتحول الرقمي":["Innovation, data, the internet and digital transformation","Innovation, données, internet et transformation numérique"],"التكنولوجيا والذكاء الاصطناعي":["Technology and artificial intelligence","Technologie et intelligence artificielle"],"العلاقات، الهوية، الإعلام والحياة العامة":["Relationships, identity, media and public life","Relations, identité, médias et vie publique"],"المجتمع والثقافة":["Society and culture","Société et culture"],"الذاكرة، العادات، الانتباه والدافعية":["Memory, habits, attention and motivation","Mémoire, habitudes, attention et motivation"],"علم النفس والسلوك":["Psychology and behaviour","Psychologie et comportement"],"التنوع الحيوي، الموارد والاستدامة":["Biodiversity, resources and sustainability","Biodiversité, ressources et durabilité"],"البيئة والمناخ":["Environment and climate","Environnement et climat"],"الحقيقة، الحرية، الأخلاق وطبيعة المعرفة":["Truth, freedom, ethics and the nature of knowledge","Vérité, liberté, éthique et nature de la connaissance"],"الفلسفة والأفكار":["Philosophy and ideas","Philosophie et idées"],"المدن، البلدان، السكان والرحلات":["Cities, countries, populations and travel","Villes, pays, populations et voyages"],"الجغرافيا والسفر":["Geography and travel","Géographie et voyage"],"المال، الأسواق، ريادة الأعمال والمهن":["Money, markets, entrepreneurship and careers","Argent, marchés, entrepreneuriat et carrières"],"الاقتصاد والعمل":["Economics and work","Économie et travail"]});
 const uiOriginalNodes=new WeakMap();
 let uiLang=(()=>{try{return localStorage.getItem(UI_LANG_KEY)||'ar'}catch{return'ar'}})();
 function uiText(value,lang=uiLang){const pair=UI_TEXT[value];return lang==='ar'||!pair?value:pair[lang==='fr'?1:0]}
@@ -1490,7 +1466,7 @@ function applyUiLanguage(){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
   const n=walker.currentNode,el=n.parentElement;
-  if(!el||el.closest('.body,script,style,textarea,input,select,option,.ms,[contenteditable="true"]'))continue;
+  if(!el||el.closest('.body,script,style,textarea,input,.ms,[contenteditable="true"]'))continue;
   if(!uiOriginalNodes.has(n))uiOriginalNodes.set(n,n.nodeValue);
   const original=uiOriginalNodes.get(n),trim=original.trim();
   if(!trim)continue;
@@ -1667,7 +1643,7 @@ function toggleTheme(){const d=document.documentElement.classList.toggle('dark')
 function show(id,o){$(id).hidden=!o;if(o){const f=$(id).querySelector('textarea,input[type=password]');if(id==='apiModal'){$('gemKey').value=S.gem;$('translationModeSel').value=S.translationMode}f&&setTimeout(()=>f.focus(),50)}}
 function openWelcome(f){if(!f&&store.get(K.wel)==='true')return;$('noWelcome').checked=store.get(K.wel)==='true';$('welcomeModal').hidden=false}
 function closeWelcome(){$('noWelcome').checked?store.set(K.wel,'true'):store.del(K.wel);$('welcomeModal').hidden=true}
-let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
+let tt;function toast(m){const e=$('toast');e.textContent=uiText(String(m));e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
 
 function setTranslationMode(value){
  const mode=value==='local'?'local':'balanced';
@@ -2411,6 +2387,7 @@ function localModelCacheStatus(cacheKeys,modelId){
 function localModelCacheReady(status){
  return !!(status&&status.encoder&&status.decoder&&status.tokenizer&&status.config&&status.generationConfig);
 }
+// Stable user-managed offline-resource cache; retain it across service-worker shell updates.
 const OFFLINE_ASSET_CACHE='readdy-offline-v13-assets';
 const REQUIRED_OFFLINE_ASSETS=[
   './index.html','./manifest.webmanifest','./icon-192.webp','./icon-512.webp','./icon-maskable.svg',
@@ -2432,7 +2409,7 @@ const REQUIRED_OFFLINE_ASSETS=[
   'https://tessdata.projectnaptha.com/4.0.0_best/eng.traineddata.gz',
   'https://tessdata.projectnaptha.com/4.0.0_best/fra.traineddata.gz',
   'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap'
  ];
  let missingAssets=[];
 
@@ -2482,6 +2459,7 @@ async function prepareOfflineResources(){
  }finally{if(button)button.disabled=false}
 }
 async function checkOfflineReadiness(){
+ missingAssets=[];
  if($('localModelBtn')?.disabled||$('offlineAssetsBtn')?.disabled){toast('انتظر انتهاء عملية التنزيل قبل فحص الجاهزية.');return}
  const checks=[];
  checks.push(['اتصال آمن',location.protocol==='https:'||location.hostname==='localhost']);
@@ -2720,7 +2698,7 @@ function closePanel(){const trigger=S.activeEl;S.req++;$('panel').hidden=true;do
 function renderPanel(d){S.sel=d;showSkel(false);const c=$('pContent');c.style.animation='none';c.offsetWidth;c.style.animation='';
  $('engineTag').textContent=d.source_label||'Readdy';$('pTitle').textContent=d.word;$('pLang').textContent=d.lang.toUpperCase();$('pIpa').textContent=d.ipa||'';$('pIpa').hidden=$('pDot').hidden=!d.ipa;
  $('pPos').textContent=d.pos_ar||'';$('pTr').textContent=d.translation_ar;$('pLemma').textContent=d.lemma?`الأصل اللغوي: ${d.lemma}`:'';$('pExp').textContent=d.explanation_ar;
- $('exBox').hidden=!d.example_original;$('pExO').textContent=d.example_original||'';$('pExA').textContent=d.example_ar||'';$('pSO').textContent=d.sentence_original;$('pSA').textContent=d.sentence_ar||'';
+ $('exBox').hidden=!d.example_original;$('pExO').textContent=d.example_original||'';$('pExA').textContent=d.example_ar||'';$('pSO').textContent=d.sentence_original;const translatedSentence=String(d.sentence_ar||'').trim(),contextTranslation=String(d.translation_ar||'').trim();$('pSA').textContent=translatedSentence;$('pSA').hidden=!translatedSentence||translatedSentence===contextTranslation;
  $('panel').scrollTop=0;updBm();repeatUI()}
 function copyTr(){if(!S.sel)return;navigator.clipboard?.writeText(`${S.sel.word} — ${S.sel.translation_ar}`).catch(()=>{});toast('تم نسخ الترجمة')}
 function sayWord(r){S.sel&&(Speech.speak(S.sel.word,S.sel.lang,r,Speech.loop==='word'?'word':null),repeatUI())}
@@ -2764,11 +2742,10 @@ function drawer(o){
  drawerReturnFocus=null;
 }
 function renderVocab(){const q=$('vsearch').value.trim().toLowerCase(),l=$('vlist'),it=S.saved.filter(x=>String(x.word||'').toLowerCase().includes(q)||String(x.translation_ar||'').includes(q));
- if(!it.length){l.innerHTML=`<div class="none"><i class="ms" style="font-size:30px;opacity:.5">bookmark_border</i><p>${S.saved.length?'لا توجد نتائج مطابقة':'لا توجد كلمات محفوظة'}</p></div>`;return}
+ if(!it.length){l.innerHTML=`<div class="none"><i class="ms" style="font-size:30px;opacity:.5">bookmark_border</i><p>${S.saved.length?'لا توجد نتائج مطابقة':'لا توجد كلمات محفوظة'}</p></div>`;applyUiLanguage();return}
  l.innerHTML=it.map((x,i)=>`<div class="vitem" style="--item-index:${Math.min(i,8)}"><div><div dir="ltr" class="vw"><span class="tag">${esc(x.lang)}</span><b>${esc(x.word)}</b></div><p>${esc(x.translation_ar)}</p></div>
   <div style="display:flex;flex:none"><button class="ibtn sm" style="border:0;background:none;color:var(--act)" data-a="say" data-w="${esc(x.word)}" data-l="${esc(x.lang)}" aria-label="نطق"><i class="ms">volume_up</i></button>
-  <button class="ibtn sm" style="border:0;background:none;color:#d93025" data-a="del" data-w="${esc(x.word)}" data-l="${esc(x.lang)}" aria-label="حذف"><i class="ms">delete</i></button></div></div>`).join('')}
-
+  <button class="ibtn sm" style="border:0;background:none;color:#d93025" data-a="del" data-w="${esc(x.word)}" data-l="${esc(x.lang)}" aria-label="حذف"><i class="ms">delete</i></button></div></div>`).join('');applyUiLanguage()}
 $('vlist').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
  if(b.dataset.a==='say')Speech.speak(b.dataset.w,b.dataset.l);
  else{S.saved=S.saved.filter(w=>!(w.word.toLowerCase()===b.dataset.w.toLowerCase()&&w.lang===b.dataset.l));afterVocab('تم حذف الكلمة من المفردات')}
@@ -2973,7 +2950,7 @@ async function refreshReadingMemory(){
    const m=entry.meta,p=entry.progress||{},pct=Math.round(readerMemoryClamp(p.progressPct,0,100));
    const page=Math.max(1,Math.min(m.pageCount||1,p.pageNumber||1));
    const stamp=p.updatedAt||m.updatedAt||m.createdAt;
-   const date=stamp?new Intl.DateTimeFormat('ar-DZ',{dateStyle:'medium',timeStyle:'short'}).format(new Date(stamp)):'';
+   const date=stamp?new Intl.DateTimeFormat(uiLang==='fr'?'fr-DZ':uiLang==='en'?'en-GB':'ar-DZ',{dateStyle:'medium',timeStyle:'short'}).format(new Date(stamp)):'';
    return '<article class="memory-item" style="animation-delay:'+Math.min(index,5)*35+'ms">'+
     '<button class="memory-open" onclick="resumeReading(\''+esc(m.id)+'\')" aria-label="متابعة '+esc(m.title)+'">'+
      '<span class="memory-title">'+esc(m.title)+'</span>'+
@@ -2983,7 +2960,7 @@ async function refreshReadingMemory(){
     '<button class="memory-delete" onclick="deleteReaderMemory(\''+esc(m.id)+'\')" aria-label="حذف '+esc(m.title)+' من الذاكرة" title="حذف من الذاكرة"><i class="ms">delete</i></button>'+
    '</article>';
   }).join('');
-  panel.hidden=false;
+  panel.hidden=false;applyUiLanguage();
  }catch(error){console.warn('Reader memory list unavailable:',error);panel.hidden=true}
 }
 async function initializeReaderMemory(token,title,pages,restore=null){
@@ -3142,9 +3119,9 @@ function openTopicLibrary(){
 function closeTopicLibrary(){topicLibraryLoadRequest++;topicTranslationRequest++;topicBookSearchRequest++;topicBookAbortController?.abort();topicBookAbortController=null;$('topicLibrary').hidden=true;document.body.style.overflow=''}
 function topicFilterChanged(){topicLevelFilter=$('topicLevelFilter').value;topicLanguageFilter=$('topicLanguageFilter').value;const a=filteredTopicCategories();if(!a.some(x=>x.i===topicCategoryIndex))topicCategoryIndex=a[0]?.i??0;renderTopicCategories()}
 function renderTopicCategories(){
- const a=filteredTopicCategories();$('topicCategories').innerHTML=a.map(({c,i,texts})=>'<button class="topic-category '+(i===topicCategoryIndex?'active':'')+'" onclick="selectTopicCategory('+i+')"><i class="ms">'+topicEsc(c.icon||'menu_book')+'</i><span><b>'+topicEsc(c.title)+'</b><small>'+topicEsc(c.subtitle||'')+' · '+texts.length+' نصوص</small></span></button>').join('');
+ const a=filteredTopicCategories();$('topicCategories').innerHTML=a.map(({c,i,texts})=>'<button class="topic-category '+(i===topicCategoryIndex?'active':'')+'" onclick="selectTopicCategory('+i+')"><span class="topic-category-index" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><span><b>'+topicEsc(c.title)+'</b><small>'+topicEsc(c.subtitle||'')+' · '+texts.length+' نصوص</small></span></button>').join('');
  $('topicStatus').hidden=!!a.length;if(!a.length)$('topicStatus').textContent='لا توجد نصوص مطابقة لهذا المستوى واللغة حالياً. جرّب تغيير المرشحات.';
- $('topicCategories').hidden=!a.length;$('topicContent').hidden=!a.length;if(a.length)selectTopicCategory(topicCategoryIndex);
+ $('topicCategories').hidden=!a.length;$('topicContent').hidden=!a.length;if(a.length)selectTopicCategory(topicCategoryIndex);applyUiLanguage();
 }
 function selectTopicCategory(i){topicCategoryIndex=i;topicTextIndex=0;$('topicCategories').querySelectorAll('.topic-category').forEach((e,n)=>e.classList.toggle('active',e.getAttribute('onclick')==='selectTopicCategory('+i+')'));$('topicContent').hidden=false;renderTopicTextList();renderTopicText()}
 function renderTopicTextList(){ $('topicTextList').innerHTML=currentTopicTexts().map((t,i)=>'<button class="topic-pick '+(i===topicTextIndex?'active':'')+'" onclick="selectTopicText('+i+')"><span>'+topicEsc(t.title)+'</span><small>'+topicEsc(t.level||'A1')+' · '+(t.language||'fr').toUpperCase()+'</small></button>').join('') }
@@ -3216,32 +3193,6 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();});
  </div></section>
 
 
-<script>
-/* Theme-aware glowing pointer */
-(()=>{
-  const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)');
-  const reducedMotion=window.matchMedia('(prefers-reduced-motion:reduce)');
-  if(!finePointer.matches||reducedMotion.matches)return;
-  const dot=document.createElement('div');
-  dot.id='readdyGlowCursor';
-  dot.setAttribute('aria-hidden','true');
-  document.body.appendChild(dot);
-  document.documentElement.classList.add('readdy-glow-cursor');
-  window.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
-    dot.style.left=e.clientX+'px';
-    dot.style.top=e.clientY+'px';
-    dot.classList.add('visible');
-  },{passive:true});
-  window.addEventListener('pointerover',e=>{
-    if(e.target.closest('button,a,input,select,textarea,label,[role="button"],.wt'))dot.classList.add('hovering');
-    else dot.classList.remove('hovering');
-  },{passive:true});
-  document.documentElement.addEventListener('mouseleave',()=>dot.classList.remove('visible'));
-  document.documentElement.addEventListener('mouseenter',()=>dot.classList.add('visible'));
-  window.addEventListener('blur',()=>dot.classList.remove('visible'));
-  window.addEventListener('focus',()=>dot.classList.add('visible'));
-})();
-</script>
+
 </body>
 </html>
