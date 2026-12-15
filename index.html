@@ -1407,7 +1407,7 @@ html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,html[lang="a
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v7',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
+const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v8',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const session={get(k,d=''){try{const v=sessionStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
 function loadSessionGemKey(){const active=session.get(K.gem,'');const legacy=store.get(K.gem,'');if(!active&&legacy)session.set(K.gem,legacy);if(legacy)store.del(K.gem);return active||legacy||''}
@@ -1810,13 +1810,42 @@ function splitSentences(text){
  const out=[],re=/[.!?…]+["'»”)\]]*\s*/g;let last=0,m;
  while((m=re.exec(p))){const end=m.index+m[0].length;if(!/\s$/.test(m[0])&&end<p.length)continue;out.push(p.slice(last,end));last=end}
  if(last<p.length)out.push(p.slice(last));return out.map(s=>s.split(N).join('.'))}
+function assignSentenceSegments(blocks,pageIndex){
+ blocks.forEach(b=>b.sents=[]);
+ let group=[];
+ const flush=()=>{
+  if(!group.length)return;
+  let joined='';const ranges=[];
+  group.forEach((b,i)=>{
+   if(i)joined+=' ';
+   const start=joined.length;joined+=String(b.text||'');ranges.push({block:b,start,end:joined.length});
+  });
+  let cursor=0;
+  for(const raw of splitSentences(joined)){
+   const rawStart=cursor,rawEnd=rawStart+raw.length;cursor=rawEnd;
+   const left=raw.search(/\S/);if(left<0)continue;
+   const right=raw.length-raw.match(/\s*$/)[0].length;
+   const start=rawStart+left,end=rawStart+right,text=joined.slice(start,end);
+   if(!text)continue;
+   const id=S.recs.length;S.recs.push({text,tokens:[],page:pageIndex});
+   ranges.forEach(({block,start:lineStart,end:lineEnd})=>{
+    const a=Math.max(start,lineStart),z=Math.min(end,lineEnd);
+    if(z>a)block.sents.push({raw:joined.slice(a,z),id});
+   });
+  }
+  group=[];
+ };
+ blocks.forEach(b=>{
+  if(b.type==='gap'||!String(b.text||'').trim()){flush();b.sents=[];return}
+  if(b.type==='h1'||b.type==='h2'){flush();group.push(b);flush();return}
+  group.push(b);
+ });
+ flush();
+}
 function openDoc(title,pages){Speech.stop();progress(false);
  if(!pages.some(p=>p.blocks.some(b=>b.text.trim().length>0))){toast('لا يوجد نص قابل للقراءة في هذا الملف.');return}
  S.title=title;S.pages=pages;S.recs=[];S.sel=null;S.selIdx=-1;S.lang=detect(pages.slice(0,6).flatMap(p=>p.blocks.map(b=>b.text)).join(' '));$('langSel').value=S.override;Speech.fill(S.lang);
- pages.forEach((pg,pi)=>pg.blocks.forEach(b=>{
-  if(b.type==='gap'||!b.text.trim()){b.sents=[];return}
-  b.sents=splitSentences(b.text).map(raw=>{const text=raw.trim();if(!text)return null;S.recs.push({text,tokens:[],page:pi});return{raw,id:S.recs.length-1}}).filter(Boolean)
- }));
+ pages.forEach((pg,pi)=>assignSentenceSegments(pg.blocks,pi));
  $('empty').hidden=true;$('work').hidden=false;document.body.classList.add('has-doc');$('docTitleInput').value=title;$('jump').max=pages.length;$('jump').value=1;$('pgCount').textContent=`/ ${pages.length}`;
  closePanel();scrollTo(0,0);buildSheets()}
 function buildSheets(){const c=$('pages');S.io?.disconnect();c.replaceChildren();
@@ -1849,7 +1878,7 @@ function renderPage(pi){const a=$('pages').children[pi];if(!a||a.dataset.done)re
   applyReaderTextDirection(el,b.text,body.dir);
   if(b.indent)el.style.paddingInlineStart=b.indent+'px';
   if(!b.sents||!b.sents.length){el.textContent=b.text;body.append(el);return}
-  b.sents.forEach(({raw,id})=>{const rec=S.recs[id];rec.tokens=[];let last=0;
+  b.sents.forEach(({raw,id})=>{const rec=S.recs[id];let last=0;
    for(const m of raw.matchAll(WORD)){const w=m[0];if(m.index>last)el.append(raw.slice(last,m.index));
     const s=document.createElement('span');s.className='wt'+(saved.has(w.toLowerCase())?' bm':'');s.textContent=w;s.dataset.s=id;s.dataset.w=w.toLowerCase();s.setAttribute('role','button');s.setAttribute('aria-label','ترجمة '+w);s.tabIndex=-1;rec.tokens.push(s);el.append(s);last=m.index+w.length}
    if(last<raw.length)el.append(raw.slice(last))});
@@ -2132,13 +2161,13 @@ function localPhrase(sent,w,tokenIndex=-1){
 }
 
 async function hybrid(word,sent,lang,tokenIndex=-1){
- const w=word.replace(/^['’-]+|['’-]+$/g,''),ph=localPhrase(sent,w,tokenIndex),known=LEX[lang]?.[w.toLowerCase()];
- const[wt,pt,st,m]=await Promise.all([
+ const w=word.replace(/^['’-]+|['’-]+$/g,''),ph=String(sent||w).trim(),known=LEX[lang]?.[w.toLowerCase()];
+ const[wt,pt,m]=await Promise.all([
   known?Promise.resolve({primary:known.tr,alternatives:[],posHint:'',provider:'المعجم المدمج'}):translate(w,lang,'ar',100),
-  ph.toLowerCase()!==w.toLowerCase()?trText(ph,lang):Promise.resolve(''),
-  trText(sent,lang),
+  trText(ph,lang),
   lexMeta(w,lang)
  ]);
+ const st=pt;
  const[exA,defA]=await Promise.all([
   m.ex?trText(m.ex,lang):Promise.resolve(''),
   m.def?trText(m.def,lang):Promise.resolve('')
@@ -2239,13 +2268,12 @@ async function translateLocalText(text,lang){
 }
 async function localHybrid(word,sent,lang,tokenIndex=-1){
  const w=word.replace(/^['’-]+|['’-]+$/g,'');
- const phrase=localPhrase(sent,w,tokenIndex);
- // OPUS-MT translates the surrounding phrase and complete sentence; it does
- // not return word-level alignment, so the UI never invents a token mapping.
+ const phrase=String(sent||w).trim();
+ // Always translate the complete sentence (from one sentence-ending mark
+ // to the next), even when the selected word is displayed on a wrapped line.
+ // OPUS-MT does not return word-level alignment, so no token mapping is invented.
  const phraseTranslation=await translateLocalText(phrase,lang);
- const sentenceTranslation=phrase.toLowerCase()===sent.trim().toLowerCase()
-  ?phraseTranslation
-  :await translateLocalText(sent,lang);
+ const sentenceTranslation=phraseTranslation;
  const notes=[];
  if(phraseTranslation)notes.push('ترجمة العبارة المحيطة بالكلمة («'+phrase+'»): '+phraseTranslation);
  notes.push('المحرك المحلي يترجم العبارات والجمل ولا يحدد مقابلاً منفصلاً للكلمة بمحاذاة دقيقة؛ استنتج معناها من العبارة والجملة المترجمتين.');
