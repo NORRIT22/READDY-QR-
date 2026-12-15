@@ -289,6 +289,54 @@
             "Relevez deux arguments qui soutiennent cette idée.",
             "Expliquez le sens d’un terme important dans son contexte."
           ]
+        },
+        {
+          "id": "nature-es-1",
+          "title": "La vida secreta de un bosque",
+          "text": "Un bosque parece tranquilo cuando una persona camina por sus senderos, pero en realidad está lleno de actividad. Bajo la tierra, las raíces de los árboles buscan agua y ayudan a mantener el suelo en su lugar. Sobre las ramas, las aves construyen sus nidos y buscan alimento. Los insectos visitan las flores, mientras que los hongos transforman las hojas caídas en sustancias que enriquecen la tierra. Cada ser vivo cumple una función y depende, de alguna manera, de los demás.\\n\\nCuando desaparece una especie, el cambio puede afectar a muchas otras. Si disminuyen los insectos, algunas aves encuentran menos comida. Si se destruyen los árboles jóvenes, el bosque puede tener dificultades para renovarse. Por eso, proteger la naturaleza no consiste solamente en plantar árboles: también es necesario conservar los animales, el agua y la diversidad de plantas.\\n\\nLas personas pueden contribuir con acciones sencillas. Es importante no dejar basura, respetar los caminos señalados y observar a los animales sin molestarlos. También podemos aprender los nombres de las especies locales y compartir esa información con otras personas. Conocer un bosque permite comprender que no es un decorado, sino un sistema vivo que necesita tiempo y cuidado.",
+          "vocabulary": [
+            [
+              "bosque",
+              "غابة"
+            ],
+            [
+              "raíz",
+              "جذر"
+            ],
+            [
+              "suelo",
+              "تربة"
+            ],
+            [
+              "rama",
+              "غصن"
+            ],
+            [
+              "especie",
+              "نوع"
+            ],
+            [
+              "desaparecer",
+              "يختفي"
+            ],
+            [
+              "renovarse",
+              "يتجدد"
+            ],
+            [
+              "cuidar",
+              "يعتني"
+            ]
+          ],
+          "level": "A2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
+          ]
         }
       ]
     },
@@ -584,6 +632,54 @@
             "Quels facteurs ou conséquences sont mis en relation ?",
             "Résumez la conclusion avec vos propres mots."
           ]
+        },
+        {
+          "id": "sport-es-1",
+          "title": "El deporte como hábito, no como castigo",
+          "text": "Muchas personas empiezan a hacer ejercicio porque desean cambiar su aspecto físico. Sin embargo, mantener una actividad deportiva durante mucho tiempo resulta más fácil cuando se entiende como una forma de cuidar el cuerpo y no como un castigo por haber comido demasiado. Caminar, nadar, montar en bicicleta o practicar un deporte de equipo pueden mejorar la resistencia, fortalecer los músculos y ayudar a dormir mejor. No es necesario entrenar durante horas para obtener beneficios: la regularidad suele ser más importante que la intensidad ocasional.\\n\\nAntes de comenzar, conviene elegir una actividad que se adapte a la condición física, al tiempo disponible y a los gustos personales. Una persona que disfruta caminando probablemente mantendrá ese hábito con más facilidad que otra que se obliga a correr sin interés. También es importante aumentar el esfuerzo poco a poco, descansar y prestar atención a las señales del cuerpo. El dolor intenso no debe considerarse una prueba de éxito.\\n\\nEl deporte puede enseñar paciencia. Los resultados no aparecen todos los días y algunas semanas parecen menos productivas que otras. Registrar los avances, fijar objetivos realistas y celebrar la constancia ayuda a continuar. La mejor rutina no es necesariamente la más difícil, sino aquella que puede integrarse de manera saludable en la vida cotidiana.",
+          "vocabulary": [
+            [
+              "hábito",
+              "عادة"
+            ],
+            [
+              "castigo",
+              "عقاب"
+            ],
+            [
+              "resistencia",
+              "قدرة على التحمل"
+            ],
+            [
+              "fortalecer",
+              "يقوّي"
+            ],
+            [
+              "regularidad",
+              "انتظام"
+            ],
+            [
+              "descansar",
+              "يرتاح"
+            ],
+            [
+              "esfuerzo",
+              "مجهود"
+            ],
+            [
+              "constancia",
+              "مواظبة"
+            ]
+          ],
+          "level": "A2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
+          ]
         }
       ]
     },
@@ -864,6 +960,54 @@
             "Comment l’auteur organise-t-il son argumentation ?",
             "Quels facteurs ou conséquences sont mis en relation ?",
             "Résumez la conclusion avec vos propres mots."
+          ]
+        },
+        {
+          "id": "art-es-1",
+          "title": "El arte de mirar con atención",
+          "text": "Una obra de arte no siempre revela su significado en el primer momento. Ante una pintura, una fotografía o una escultura, el espectador puede sentir curiosidad, rechazo o incluso indiferencia. Mirar con atención significa detenerse y observar decisiones que suelen pasar desapercibidas: la elección de los colores, la posición de las figuras, la luz, los materiales y el espacio vacío. Estos elementos no son simples adornos; contribuyen a construir el mensaje de la obra.\\n\\nDos personas pueden contemplar la misma imagen y llegar a interpretaciones diferentes. Una recuerda una experiencia personal, mientras que otra presta atención al contexto histórico o a la técnica utilizada. Esto no significa que cualquier interpretación sea igualmente válida. Una lectura sólida debe apoyarse en detalles visibles y distinguir entre lo que la obra muestra y lo que el observador imagina.\\n\\nEl arte también refleja las condiciones de una época. Los artistas trabajan con los materiales, las ideas y los conflictos de su sociedad, aunque no siempre estén de acuerdo con ellos. Algunas obras cuestionan las normas; otras conservan recuerdos o celebran formas de vida. Aprender a observarlas amplía nuestra comprensión del mundo y nos enseña a formular preguntas antes de emitir un juicio definitivo.",
+          "vocabulary": [
+            [
+              "espectador",
+              "متفرج"
+            ],
+            [
+              "escultura",
+              "منحوتة"
+            ],
+            [
+              "desapercibido",
+              "غير ملحوظ"
+            ],
+            [
+              "vacío",
+              "فراغ"
+            ],
+            [
+              "interpretación",
+              "تفسير"
+            ],
+            [
+              "apoyarse en",
+              "يستند إلى"
+            ],
+            [
+              "cuestionar",
+              "يشكك في"
+            ],
+            [
+              "juicio",
+              "حكم"
+            ]
+          ],
+          "level": "B1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
           ]
         }
       ]
@@ -1154,6 +1298,54 @@
             "Quels facteurs ou conséquences sont mis en relation ?",
             "Résumez la conclusion avec vos propres mots."
           ]
+        },
+        {
+          "id": "literature-es-1",
+          "title": "Por qué seguimos leyendo novelas",
+          "text": "Leer una novela exige algo más que reconocer palabras y seguir una sucesión de acontecimientos. El lector construye mentalmente los lugares, imagina las voces de los personajes y establece relaciones entre hechos que pueden aparecer separados por muchos capítulos. A diferencia de un resumen, una novela permite permanecer durante un tiempo dentro de una experiencia ajena y observar cómo una persona cambia bajo la presión de sus decisiones y circunstancias.\\n\\nLos personajes interesantes no son necesariamente buenos ni malos. A menudo desean cosas incompatibles, cometen errores y justifican sus actos de maneras que el lector puede comprender sin tener que aprobarlos. Esta complejidad convierte la lectura en una oportunidad para examinar los motivos humanos. También permite descubrir realidades sociales o históricas que quizá estén lejos de nuestra experiencia cotidiana.\\n\\nNo todas las novelas producen el mismo efecto ni todas tienen que gustarnos. Algunas destacan por su lenguaje, otras por la estructura narrativa y otras por las preguntas que dejan abiertas. Hablar de un libro después de terminarlo puede revelar detalles que no habíamos notado. La lectura, por tanto, no termina necesariamente en la última página: continúa en la reflexión, la conversación y la comparación con otras obras.",
+          "vocabulary": [
+            [
+              "sucesión",
+              "تتابع"
+            ],
+            [
+              "acontecimiento",
+              "حدث"
+            ],
+            [
+              "ajeno",
+              "خاص بالآخر"
+            ],
+            [
+              "presión",
+              "ضغط"
+            ],
+            [
+              "justificar",
+              "يبرر"
+            ],
+            [
+              "complejidad",
+              "تعقيد"
+            ],
+            [
+              "narrativa",
+              "سردية"
+            ],
+            [
+              "reflexión",
+              "تأمل"
+            ]
+          ],
+          "level": "B1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
+          ]
         }
       ]
     },
@@ -1356,6 +1548,54 @@
             "Relevez deux arguments qui soutiennent cette idée.",
             "Expliquez le sens d’un terme important dans son contexte."
           ]
+        },
+        {
+          "id": "education-es-1",
+          "title": "Aprender a aprender",
+          "text": "Estudiar no consiste solamente en leer una lección muchas veces. Para comprender y recordar una información, el estudiante necesita trabajar con ella de distintas maneras. Puede explicar una idea con sus propias palabras, responder preguntas sin mirar el libro o relacionar el tema con un ejemplo de la vida diaria. Estas actividades muestran qué partes entiende y cuáles necesita revisar.\\n\\nLa organización también influye en el aprendizaje. Un horario realista permite distribuir el trabajo y evitar que todas las tareas se acumulen antes de un examen. Es mejor estudiar durante periodos concentrados y hacer pausas breves que pasar muchas horas frente a una página sin atención. Dormir suficientemente ayuda a mantener la concentración y a consolidar lo aprendido.\\n\\nEquivocarse forma parte del proceso. Cuando una respuesta es incorrecta, conviene descubrir la razón del error en lugar de memorizar solamente la solución correcta. Quizá faltaba una regla, se interpretó mal una pregunta o se confundieron dos conceptos. El estudiante que analiza sus errores puede ajustar su método y avanzar con mayor autonomía. Aprender a aprender es una habilidad útil en la escuela, en el trabajo y durante toda la vida.",
+          "vocabulary": [
+            [
+              "lección",
+              "درس"
+            ],
+            [
+              "recordar",
+              "يتذكر"
+            ],
+            [
+              "relacionar",
+              "يربط"
+            ],
+            [
+              "horario",
+              "جدول زمني"
+            ],
+            [
+              "acumularse",
+              "يتراكم"
+            ],
+            [
+              "pausa",
+              "استراحة"
+            ],
+            [
+              "equivocarse",
+              "يخطئ"
+            ],
+            [
+              "autonomía",
+              "استقلالية"
+            ]
+          ],
+          "level": "A2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
+          ]
         }
       ]
     },
@@ -1533,6 +1773,54 @@
             "Quelle distinction conceptuelle structure le texte ?",
             "Identifiez une limite ou une nuance dans l’argumentation.",
             "Discutez la portée de la conclusion à partir du texte."
+          ]
+        },
+        {
+          "id": "science-es-1",
+          "title": "La ciencia y el valor de las preguntas",
+          "text": "La ciencia comienza a menudo con una pregunta sobre algo que parece familiar. ¿Por qué cambia la temperatura durante el día? ¿Cómo se orientan algunas aves? ¿Qué ocurre cuando una sustancia entra en contacto con otra? Para responder, los investigadores formulan hipótesis y buscan pruebas que permitan evaluarlas. Una hipótesis no es una certeza, sino una explicación provisional que puede modificarse cuando aparecen nuevos datos.\\n\\nLa observación y el experimento son herramientas importantes, pero los resultados necesitan analizarse con cuidado. Un cambio puede deberse a varios factores y una coincidencia no demuestra necesariamente que exista una relación causal. Por eso, los científicos describen sus métodos, comparan resultados y permiten que otros equipos revisen sus conclusiones. La posibilidad de corregir una explicación es una fortaleza del conocimiento científico, no una señal de fracaso.\\n\\nLa ciencia tampoco responde por sí sola a todas las preguntas humanas. Puede estudiar los efectos de una tecnología o medir los riesgos de una decisión, pero las sociedades también deben debatir qué objetivos consideran justos y qué consecuencias están dispuestas a aceptar. Comprender esta diferencia ayuda a utilizar la información científica sin atribuirle respuestas que no puede ofrecer.",
+          "vocabulary": [
+            [
+              "investigador",
+              "باحث"
+            ],
+            [
+              "hipótesis",
+              "فرضية"
+            ],
+            [
+              "provisional",
+              "مؤقت"
+            ],
+            [
+              "prueba",
+              "دليل"
+            ],
+            [
+              "coincidencia",
+              "مصادفة"
+            ],
+            [
+              "causal",
+              "سببي"
+            ],
+            [
+              "conclusión",
+              "استنتاج"
+            ],
+            [
+              "riesgo",
+              "خطر"
+            ]
+          ],
+          "level": "B1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
           ]
         }
       ]
@@ -1724,6 +2012,54 @@
             "Identifiez une limite ou une nuance dans l’argumentation.",
             "Discutez la portée de la conclusion à partir du texte."
           ]
+        },
+        {
+          "id": "history-es-1",
+          "title": "Las ciudades como memoria de la historia",
+          "text": "Una ciudad conserva su historia de muchas maneras. Los edificios antiguos muestran técnicas de construcción y estilos artísticos, mientras que los nombres de las calles recuerdan a personas, oficios o acontecimientos. Los mercados, las plazas y los lugares de culto permiten comprender cómo se organizaba la vida colectiva en diferentes épocas. Sin embargo, una ciudad no es un museo inmóvil: sus habitantes transforman los espacios y les dan nuevos usos.\\n\\nA veces, un edificio cambia de función sin perder su valor histórico. Una antigua estación puede convertirse en centro cultural, y una fábrica puede recibir talleres o exposiciones. Estas transformaciones plantean decisiones difíciles: conservar todos los elementos originales puede ser costoso, pero destruirlos puede eliminar testimonios importantes del pasado. La restauración requiere investigar los materiales, documentar los cambios y decidir qué merece protección.\\n\\nConocer la historia urbana ayuda a entender que el presente se construye sobre decisiones anteriores. También permite reconocer que los relatos oficiales no siempre incluyen las experiencias de todos los grupos sociales. Escuchar testimonios, consultar archivos y comparar distintas fuentes ofrece una imagen más completa. La memoria de una ciudad pertenece tanto a sus monumentos como a las personas que la habitan.",
+          "vocabulary": [
+            [
+              "conservar",
+              "يحافظ على"
+            ],
+            [
+              "acontecimiento",
+              "حدث"
+            ],
+            [
+              "plaza",
+              "ساحة"
+            ],
+            [
+              "inmóvil",
+              "ثابت"
+            ],
+            [
+              "restauración",
+              "ترميم"
+            ],
+            [
+              "testimonio",
+              "شهادة"
+            ],
+            [
+              "archivo",
+              "أرشيف"
+            ],
+            [
+              "habitar",
+              "يسكن"
+            ]
+          ],
+          "level": "B1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
+          ]
         }
       ]
     },
@@ -1910,6 +2246,54 @@
             "Identifiez une limite ou une nuance dans l’argumentation.",
             "Discutez la portée de la conclusion à partir du texte."
           ]
+        },
+        {
+          "id": "technology-es-1",
+          "title": "La inteligencia artificial y la responsabilidad humana",
+          "text": "Los sistemas de inteligencia artificial pueden analizar grandes cantidades de información, reconocer patrones y producir textos o imágenes en pocos segundos. Estas capacidades ofrecen oportunidades en la educación, la medicina, la investigación y numerosos sectores profesionales. Sin embargo, la rapidez de una herramienta no garantiza que sus resultados sean correctos ni que su utilización sea adecuada para cualquier situación.\\n\\nUn sistema puede reproducir errores presentes en los datos con los que fue desarrollado. También puede ofrecer una respuesta convincente aunque carezca de pruebas suficientes. Por eso, las personas que utilizan estas tecnologías deben comprobar la información importante, proteger los datos personales y comprender los límites del sistema. En ámbitos sensibles, como la salud o la justicia, la supervisión humana y la posibilidad de impugnar una decisión automatizada resultan especialmente importantes.\\n\\nLa cuestión central no es solamente qué tareas puede realizar una máquina, sino quién define sus objetivos, quién se beneficia de su uso y quién asume las consecuencias de un error. Una innovación responsable necesita transparencia, evaluación independiente y normas adaptadas a los riesgos. La inteligencia artificial puede ampliar las capacidades humanas, pero no elimina la obligación de pensar críticamente ni la responsabilidad de tomar decisiones.",
+          "vocabulary": [
+            [
+              "reconocer patrones",
+              "يتعرف على الأنماط"
+            ],
+            [
+              "capacidad",
+              "قدرة"
+            ],
+            [
+              "reproducir",
+              "يعيد إنتاج"
+            ],
+            [
+              "convincente",
+              "مقنع"
+            ],
+            [
+              "supervisión",
+              "إشراف"
+            ],
+            [
+              "impugnar",
+              "يطعن في"
+            ],
+            [
+              "transparencia",
+              "شفافية"
+            ],
+            [
+              "consecuencia",
+              "نتيجة"
+            ]
+          ],
+          "level": "B2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
+          ]
         }
       ]
     },
@@ -2095,6 +2479,54 @@
             "Comment l’auteur organise-t-il son argumentation ?",
             "Quels facteurs ou conséquences sont mis en relation ?",
             "Résumez la conclusion avec vos propres mots."
+          ]
+        },
+        {
+          "id": "society-es-1",
+          "title": "La convivencia en una sociedad diversa",
+          "text": "En una sociedad diversa, las personas pueden tener lenguas, costumbres, creencias y experiencias diferentes. Esta diversidad no garantiza por sí sola una convivencia pacífica, pero ofrece oportunidades para aprender y ampliar la manera de comprender el mundo. Para aprovecharlas, es necesario que las diferencias no se conviertan en motivos de exclusión y que todas las personas puedan participar en la vida colectiva.\\n\\nLa convivencia se construye mediante prácticas concretas. Escuchar antes de responder, respetar las normas comunes y resolver los desacuerdos sin violencia son acciones cotidianas que fortalecen la confianza. También es importante reconocer que no todas las personas tienen las mismas posibilidades de acceder a la educación, al empleo o a los servicios públicos. Una sociedad justa debe examinar esas desigualdades y buscar soluciones que respeten la dignidad de cada individuo.\\n\\nEl diálogo no significa que todos deban pensar igual. Al contrario, permite expresar desacuerdos y explicar las razones propias sin negar el derecho de los demás a hacerlo. Cuando existen espacios seguros para participar, las decisiones pueden incorporar más experiencias y responder mejor a las necesidades reales. La diversidad se convierte así en una responsabilidad compartida y no solamente en una característica de la población.",
+          "vocabulary": [
+            [
+              "diverso",
+              "متنوع"
+            ],
+            [
+              "convivencia",
+              "تعايش"
+            ],
+            [
+              "exclusión",
+              "إقصاء"
+            ],
+            [
+              "desacuerdo",
+              "خلاف"
+            ],
+            [
+              "confianza",
+              "ثقة"
+            ],
+            [
+              "desigualdad",
+              "لامساواة"
+            ],
+            [
+              "dignidad",
+              "كرامة"
+            ],
+            [
+              "compartido",
+              "مشترك"
+            ]
+          ],
+          "level": "B1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
           ]
         }
       ]
@@ -2286,6 +2718,54 @@
             "Quels facteurs ou conséquences sont mis en relation ?",
             "Résumez la conclusion avec vos propres mots."
           ]
+        },
+        {
+          "id": "psychology-es-1",
+          "title": "Comprender las emociones sin obedecerlas siempre",
+          "text": "Las emociones proporcionan información sobre la manera en que una persona interpreta lo que sucede. El miedo puede señalar un peligro, la tristeza puede aparecer después de una pérdida y la alegría puede acompañar una experiencia valiosa. No obstante, sentir una emoción no significa que todas las conclusiones que produce sean exactas. Una persona puede interpretar el silencio de un amigo como rechazo cuando existen otras explicaciones posibles.\\n\\nReconocer una emoción es diferente de actuar inmediatamente bajo su influencia. Hacer una pausa permite identificar qué se siente, qué situación lo ha provocado y qué necesidad podría estar relacionada. A veces, hablar con alguien de confianza ayuda a ordenar los pensamientos; en otras ocasiones, escribir o caminar ofrece un espacio para reflexionar. Estas estrategias no eliminan todas las dificultades, pero pueden reducir las reacciones impulsivas.\\n\\nLa regulación emocional no consiste en ocultar lo que sentimos ni en mantener una calma permanente. Significa desarrollar recursos para responder de una manera flexible y adecuada al contexto. También implica aceptar que algunas emociones necesitan tiempo y que pedir ayuda no representa una debilidad. Comprender la vida emocional permite tomar decisiones más conscientes y relacionarse con los demás con mayor empatía.",
+          "vocabulary": [
+            [
+              "interpretar",
+              "يفسر"
+            ],
+            [
+              "pérdida",
+              "فقدان"
+            ],
+            [
+              "rechazo",
+              "رفض"
+            ],
+            [
+              "provocar",
+              "يسبب"
+            ],
+            [
+              "pausa",
+              "مهلة"
+            ],
+            [
+              "impulsivo",
+              "مندفع"
+            ],
+            [
+              "regular",
+              "ينظم"
+            ],
+            [
+              "empatía",
+              "تعاطف"
+            ]
+          ],
+          "level": "B2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
+          ]
         }
       ]
     },
@@ -2471,6 +2951,54 @@
             "Comment l’auteur organise-t-il son argumentation ?",
             "Quels facteurs ou conséquences sont mis en relation ?",
             "Résumez la conclusion avec vos propres mots."
+          ]
+        },
+        {
+          "id": "environment-es-1",
+          "title": "El agua: un recurso limitado que exige cooperación",
+          "text": "El agua dulce es indispensable para la salud, la agricultura, la industria y el funcionamiento de los ecosistemas. Aunque el planeta contiene enormes cantidades de agua, solo una parte pequeña está disponible de forma accesible para las necesidades humanas. Además, su distribución es desigual: algunas regiones reciben lluvias abundantes, mientras que otras atraviesan largos periodos de sequía. El crecimiento de las ciudades y el aumento de la demanda hacen que la gestión del recurso sea cada vez más compleja.\\n\\nAhorrar agua en los hogares es útil, pero no basta para resolver el problema. También es necesario reparar las redes de distribución, reducir las pérdidas en la agricultura, tratar las aguas residuales y proteger los ríos y acuíferos frente a la contaminación. Estas medidas requieren inversiones, conocimientos técnicos y cooperación entre autoridades, empresas y comunidades.\\n\\nLa planificación debe considerar tanto las necesidades actuales como las de las generaciones futuras. Construir infraestructuras sin evaluar sus efectos puede trasladar el problema a otra región o perjudicar a los ecosistemas. Una política responsable combina datos científicos, participación pública y mecanismos transparentes para distribuir el agua. Proteger este recurso significa reconocer que su valor no se limita a lo que cuesta en una factura: sostiene la vida y la actividad de toda la sociedad.",
+          "vocabulary": [
+            [
+              "agua dulce",
+              "مياه عذبة"
+            ],
+            [
+              "distribución",
+              "توزيع"
+            ],
+            [
+              "sequía",
+              "جفاف"
+            ],
+            [
+              "demanda",
+              "طلب"
+            ],
+            [
+              "aguas residuales",
+              "مياه مستعملة"
+            ],
+            [
+              "acuífero",
+              "مستودع مائي جوفي"
+            ],
+            [
+              "infraestructura",
+              "بنية تحتية"
+            ],
+            [
+              "generación",
+              "جيل"
+            ]
+          ],
+          "level": "B2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
           ]
         }
       ]
@@ -2658,6 +3186,54 @@
             "Identifiez une limite ou une nuance dans l’argumentation.",
             "Discutez la portée de la conclusion à partir du texte."
           ]
+        },
+        {
+          "id": "philosophy-es-1",
+          "title": "Pensar críticamente en una época de certezas rápidas",
+          "text": "Pensar críticamente no consiste en desconfiar de todo ni en adoptar una postura contraria a cualquier afirmación. Consiste, más bien, en examinar las razones que sostienen una idea, identificar los supuestos que contiene y valorar la calidad de las pruebas disponibles. Una opinión puede resultar atractiva por su sencillez o porque confirma lo que ya creemos, pero esas características no demuestran que sea verdadera.\\n\\nEn la vida cotidiana recibimos mensajes que compiten por nuestra atención. Algunos presentan datos sin contexto, otros utilizan emociones intensas y muchos reducen problemas complejos a explicaciones demasiado simples. Frente a ellos, conviene preguntar quién comunica la información, qué pruebas ofrece, qué aspectos deja fuera y si existen fuentes independientes que confirmen lo esencial. También debemos estar dispuestos a modificar una conclusión cuando aparecen argumentos mejores.\\n\\nLa duda razonada tiene límites y necesita criterios. Si se exige una prueba imposible para aceptar cualquier conocimiento, la duda se convierte en una forma de rechazo permanente. Si, por el contrario, se acepta la primera explicación disponible, se renuncia al examen. El pensamiento crítico busca un equilibrio: confiar de manera proporcionada a las pruebas, reconocer la incertidumbre y distinguir entre hechos, interpretaciones y juicios de valor. Esta actitud no garantiza que nunca cometamos errores, pero permite detectarlos y corregirlos con mayor responsabilidad.",
+          "vocabulary": [
+            [
+              "supuesto",
+              "افتراض"
+            ],
+            [
+              "prueba",
+              "دليل"
+            ],
+            [
+              "atractivo",
+              "جذاب"
+            ],
+            [
+              "contexto",
+              "سياق"
+            ],
+            [
+              "fuente independiente",
+              "مصدر مستقل"
+            ],
+            [
+              "razonado",
+              "قائم على التعليل"
+            ],
+            [
+              "incertidumbre",
+              "عدم يقين"
+            ],
+            [
+              "juicio de valor",
+              "حكم قيمي"
+            ]
+          ],
+          "level": "C1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
+          ]
         }
       ]
     },
@@ -2843,6 +3419,54 @@
             "Comment l’auteur organise-t-il son argumentation ?",
             "Quels facteurs ou conséquences sont mis en relation ?",
             "Résumez la conclusion avec vos propres mots."
+          ]
+        },
+        {
+          "id": "geography-es-1",
+          "title": "Viajar para conocer un lugar de verdad",
+          "text": "Viajar no significa solamente visitar monumentos y hacer fotografías. También permite conocer cómo viven las personas, qué alimentos preparan y qué historias cuentan sobre su región. Antes de salir, es útil consultar un mapa, conocer el clima y aprender algunas expresiones de la lengua local. Una preparación sencilla puede evitar problemas y hacer que el viaje sea más agradable.\\n\\nCuando llegamos a un lugar nuevo, conviene caminar con atención y respetar las costumbres de sus habitantes. Podemos visitar un mercado, utilizar el transporte público o preguntar por la historia de un edificio. Estas experiencias ofrecen una perspectiva diferente de la que aparece en las imágenes turísticas. También es importante cuidar los espacios naturales, no dejar residuos y evitar actividades que dañen el patrimonio.\\n\\nUn buen viaje no tiene que ser caro ni durar muchas semanas. A veces, una excursión cercana permite descubrir paisajes y tradiciones que desconocíamos. Lo importante es mantener la curiosidad, escuchar a las personas y no tratar cada lugar como un simple escenario. Al regresar, las fotografías y las notas ayudan a recordar lo aprendido, pero las conversaciones y los encuentros suelen permanecer en la memoria durante más tiempo.",
+          "vocabulary": [
+            [
+              "viajar",
+              "يسافر"
+            ],
+            [
+              "monumento",
+              "معلم"
+            ],
+            [
+              "mapa",
+              "خريطة"
+            ],
+            [
+              "costumbre",
+              "عادة"
+            ],
+            [
+              "habitante",
+              "ساكن"
+            ],
+            [
+              "mercado",
+              "سوق"
+            ],
+            [
+              "residuo",
+              "نفاية"
+            ],
+            [
+              "patrimonio",
+              "تراث"
+            ]
+          ],
+          "level": "A2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
           ]
         }
       ]
@@ -3030,6 +3654,54 @@
             "Relevez deux arguments qui soutiennent cette idée.",
             "Expliquez le sens d’un terme important dans son contexte."
           ]
+        },
+        {
+          "id": "economics-es-1",
+          "title": "Cómo tomar decisiones con un presupuesto",
+          "text": "Un presupuesto personal permite comprender cómo se distribuye el dinero durante un periodo determinado. Para prepararlo, conviene anotar los ingresos y separar los gastos necesarios de aquellos que pueden cambiar. El alquiler, el transporte y las facturas suelen ser compromisos regulares, mientras que las compras ocasionales y el ocio dependen más de las decisiones de cada persona. Esta clasificación ayuda a reconocer cuánto dinero queda disponible después de cubrir las necesidades básicas.\\n\\nEl objetivo de un presupuesto no es eliminar todos los gastos agradables, sino evitar que las decisiones se tomen sin conocer sus consecuencias. Comparar precios, revisar las suscripciones y planificar las compras puede reducir algunos costes. También es útil reservar una pequeña cantidad para imprevistos, siempre que los ingresos lo permitan. No todas las personas tienen el mismo margen económico, por lo que un presupuesto debe adaptarse a la realidad de cada hogar.\\n\\nLas prioridades pueden cambiar con el tiempo. Una persona puede ahorrar para estudiar, reparar un aparato o realizar un viaje. Dividir un objetivo grande en cantidades pequeñas facilita seguir el progreso y ajustar el plan cuando aparece un gasto inesperado. Administrar el dinero con responsabilidad no significa controlar cada céntimo con ansiedad, sino disponer de información suficiente para elegir con claridad.",
+          "vocabulary": [
+            [
+              "presupuesto",
+              "ميزانية"
+            ],
+            [
+              "ingreso",
+              "دخل"
+            ],
+            [
+              "gasto",
+              "نفقة"
+            ],
+            [
+              "alquiler",
+              "إيجار"
+            ],
+            [
+              "suscripción",
+              "اشتراك"
+            ],
+            [
+              "imprevisto",
+              "طارئ"
+            ],
+            [
+              "ahorrar",
+              "يدخر"
+            ],
+            [
+              "ajustar",
+              "يعدّل"
+            ]
+          ],
+          "level": "B1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false,
+          "questions": [
+            "¿Cuál es la idea principal del texto?",
+            "Menciona dos detalles o argumentos que apoyan esa idea.",
+            "Explica el significado de una palabra importante según su contexto."
+          ]
         }
       ]
     }
@@ -3044,8 +3716,9 @@
   ],
   "languages": [
     "fr",
-    "en"
+    "en",
+    "es"
   ],
   "updatedAt": "2026-12-15",
-  "description": "Expanded curated bilingual reading catalogue with additional substantial texts across all 14 subjects and CEFR levels."
+  "description": "Expanded curated multilingual reading catalogue with substantial French, English and Spanish texts across 14 subjects and CEFR levels."
 }
