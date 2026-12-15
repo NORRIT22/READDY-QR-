@@ -1887,7 +1887,7 @@ function isPlausibleTranslation(value,source,target){
  if(!out||out.length<1||out.length>Math.max(180,src.length*9))return false;
  if(src&&out.toLowerCase()===src.toLowerCase())return false;
  if(target==='ar'){
-  if(!/[\\u0600-\\u06FF]/.test(out))return false;
+  if(!/[\u0600-\u06FF]/.test(out))return false;
   if(/الترجمة العربية|ترجمة جوجل|google translate|translation api|my memory warning/i.test(out))return false;
  }
  return true;
