@@ -1,5 +1,5 @@
 /* Readdy offline-first service worker */
-const VERSION = "readdy-offline-v26";
+const VERSION = "readdy-offline-v27";
 const SHELL = [
   "./",
   "./index.html",
@@ -25,6 +25,7 @@ const REMOTE = [
   "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0/tesseract-core-simd-lstm.wasm",
   "https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int/eng.traineddata.gz",
   "https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/4.0.0_best_int/fra.traineddata.gz",
+  "https://cdn.jsdelivr.net/npm/@tesseract.js-data/spa@1.0.0/4.0.0_best_int/spa.traineddata.gz",
   "https://tessdata.projectnaptha.com/4.0.0_best/eng.traineddata.gz",
   "https://tessdata.projectnaptha.com/4.0.0_best/fra.traineddata.gz",
   "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2",
