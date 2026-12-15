@@ -2395,7 +2395,7 @@ Object.assign(UI_TEXT,{
 'مسح البحث':['Clear search','Effacer la recherche'],
 'تصفّح المجالات، أو صفِّ النتائج حسب المستوى واللغة.':['Browse the fields, or filter results by level and language.','Parcourez les domaines ou filtrez les résultats par niveau et langue.'],
 'انقر على أي كلمة في النص لترى ترجمتها وترجمة الجملة المحيطة بها.':['Select any word in the text to see its translation and the translation of its surrounding sentence.','Sélectionnez un mot du texte pour voir sa traduction et celle de la phrase qui l’entoure.'],
-'المفردة المحددة':['Selected word','Mot sélectionné'],'الجملة في سياقها':['In context','Dans son contexte'],
+'ترجمة':['Translate','Traduire'],'المفردة المحددة':['Selected word','Mot sélectionné'],'الجملة في سياقها':['In context','Dans son contexte'],
 'كلمة':['words','mots'],'دقائق قراءة':['min read','min de lecture'],
 'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو غيّر المرشحات.':['No matching results. Try another word or change the filters.','Aucun résultat correspondant. Essayez un autre mot ou modifiez les filtres.'],
 'جارٍ تحليل الكلمة داخل سياقها…':['Analysing the word in context…','Analyse du mot dans son contexte…'],
@@ -2443,7 +2443,7 @@ Object.assign(UI_TEXT_ES,{
 'البحث في مكتبة القراءة':'Buscar en la biblioteca de lectura','مسح البحث':'Borrar búsqueda',
 'تصفّح المجالات، أو صفِّ النتائج حسب المستوى واللغة.':'Explora las áreas o filtra los resultados por nivel e idioma.',
 'انقر على أي كلمة في النص لترى ترجمتها وترجمة الجملة المحيطة بها.':'Selecciona cualquier palabra para ver su traducción y la de la oración que la rodea.',
-'المفردة المحددة':'Palabra seleccionada','الجملة في سياقها':'La oración en contexto',
+'ترجمة':'Traducir','المفردة المحددة':'Palabra seleccionada','الجملة في سياقها':'La oración en contexto',
 'كلمة':'palabras','دقائق قراءة':'min de lectura',
 'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو غيّر المرشحات.':'No hay resultados. Prueba otra palabra o cambia los filtros.',
 'جارٍ تحليل الكلمة داخل سياقها…':'Analizando la palabra en su contexto…',
@@ -4170,7 +4170,8 @@ const allTopicCategories=()=>topicCatalogue?.categories||[];
 function filteredTopicCategories(){
  const q=String($('topicSearch')?.value||topicSearchQuery||'').trim().toLocaleLowerCase();
  return allTopicCategories().map((c,i)=>{
-  const categoryMatch=(String(c.title||'')+' '+String(c.subtitle||'')).toLocaleLowerCase().includes(q);
+  const categorySearchText=[c.title,c.subtitle,uiText(c.title),uiText(c.subtitle)].join(' ').toLocaleLowerCase();
+  const categoryMatch=categorySearchText.includes(q);
   const texts=c.texts.filter(t=>(topicLevelFilter==="all"||t.level===topicLevelFilter)&&(topicLanguageFilter==="all"||(t.language||"fr")===topicLanguageFilter)&&(!q||categoryMatch||(String(t.title||'')+' '+String(t.text||'')).toLocaleLowerCase().includes(q)));
   return {c,i,texts};
  }).filter(x=>x.texts.length);
@@ -4233,7 +4234,7 @@ function renderTopicPassage(source){
   while((match=wordPattern.exec(paragraph))){
    html+=topicEsc(paragraph.slice(last,match.index));
    const index=topicInlineWordEntries.push({word:match[0],sentence:topicSentenceAt(paragraph,match.index)})-1;
-   html+='<button type="button" class="topic-inline-word" data-topic-word="'+index+'" onclick="translateTopicInlineWord('+index+')" aria-label="ترجمة '+topicEsc(match[0])+'">'+topicEsc(match[0])+'</button>';
+   html+='<button type="button" class="topic-inline-word" data-topic-word="'+index+'" onclick="translateTopicInlineWord('+index+')" aria-label="'+topicEsc(uiText('ترجمة'))+' '+topicEsc(match[0])+'">'+topicEsc(match[0])+'</button>';
    last=match.index+match[0].length;
   }
   html+=topicEsc(paragraph.slice(last));
