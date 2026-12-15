@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "language": "fr",
   "level": "A1-A2",
   "categories": [
@@ -293,7 +293,7 @@
         {
           "id": "nature-es-1",
           "title": "La vida secreta de un bosque",
-          "text": "Un bosque parece tranquilo cuando una persona camina por sus senderos, pero en realidad está lleno de actividad. Bajo la tierra, las raíces de los árboles buscan agua y ayudan a mantener el suelo en su lugar. Sobre las ramas, las aves construyen sus nidos y buscan alimento. Los insectos visitan las flores, mientras que los hongos transforman las hojas caídas en sustancias que enriquecen la tierra. Cada ser vivo cumple una función y depende, de alguna manera, de los demás.\\n\\nCuando desaparece una especie, el cambio puede afectar a muchas otras. Si disminuyen los insectos, algunas aves encuentran menos comida. Si se destruyen los árboles jóvenes, el bosque puede tener dificultades para renovarse. Por eso, proteger la naturaleza no consiste solamente en plantar árboles: también es necesario conservar los animales, el agua y la diversidad de plantas.\\n\\nLas personas pueden contribuir con acciones sencillas. Es importante no dejar basura, respetar los caminos señalados y observar a los animales sin molestarlos. También podemos aprender los nombres de las especies locales y compartir esa información con otras personas. Conocer un bosque permite comprender que no es un decorado, sino un sistema vivo que necesita tiempo y cuidado.",
+          "text": "Un bosque parece tranquilo cuando una persona camina por sus senderos, pero en realidad está lleno de actividad. Bajo la tierra, las raíces de los árboles buscan agua y ayudan a mantener el suelo en su lugar. Sobre las ramas, las aves construyen sus nidos y buscan alimento. Los insectos visitan las flores, mientras que los hongos transforman las hojas caídas en sustancias que enriquecen la tierra. Cada ser vivo cumple una función y depende, de alguna manera, de los demás.\\n\\nCuando desaparece una especie, el cambio puede afectar a muchas otras. Si disminuyen los insectos, algunas aves encuentran menos comida. Si se destruyen los árboles jóvenes, el bosque puede tener dificultades para renovarse. Por eso, proteger la naturaleza no consiste solamente en plantar árboles: también es necesario conservar los animales, el agua y la diversidad de plantas.\\n\\nLas personas pueden contribuir con acciones sencillas. Es importante no dejar basura, respetar los caminos señalados y observar a los animales sin molestarlos. También podemos aprender los nombres de las especies locales y compartir esa información con otras personas. Conocer un bosque permite comprender que no es un decorado, sino un sistema vivo que necesita tiempo y cuidado.\n\nAdemás, la conservación de un bosque necesita decisiones colectivas. Los municipios pueden limitar ciertas actividades en las zonas más frágiles, mantener senderos seguros y explicar por qué algunas áreas deben permanecer tranquilas. Las escuelas también pueden organizar visitas educativas para que los niños conozcan las especies de su región. Cuando una comunidad entiende cómo funciona su entorno, resulta más fácil reconocer los daños y actuar antes de que sean irreversibles. La protección no depende de una sola campaña, sino de hábitos constantes y de políticas que respeten los ciclos naturales.",
           "vocabulary": [
             [
               "bosque",
@@ -337,6 +337,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "nature-es-2",
+          "title": "Un huerto compartido en la ciudad",
+          "text": "En un barrio hay un pequeño terreno que antes estaba vacío. Un grupo de vecinos decide transformarlo en un huerto. Limpian el suelo, preparan la tierra y plantan tomates, lechugas, zanahorias y flores. Cada persona tiene una tarea. Algunas riegan las plantas, otras quitan las malas hierbas y otras preparan carteles con los nombres de las verduras.\n\nEl huerto cambia con las estaciones. En primavera aparecen las primeras hojas y, durante el verano, muchas plantas necesitan agua. Los vecinos organizan turnos para cuidar el terreno, especialmente cuando hace mucho calor. También utilizan hojas secas y restos vegetales para preparar compost. Así aprovechan materiales que normalmente terminarían en la basura.\n\nEl proyecto no sirve solamente para producir alimentos. Los niños aprenden cómo crecen las plantas y los adultos comparten consejos. Personas que antes apenas se saludaban empiezan a conversar mientras trabajan. Cuando llega la cosecha, reparten parte de las verduras entre las familias y reservan algunas para una pequeña comida común.\n\nUn huerto urbano necesita paciencia. No todas las semillas crecen y algunas plantas se estropean por el frío o los insectos. Sin embargo, los vecinos comprenden que el resultado no depende de una sola persona. El cuidado compartido permite mantener el espacio y fortalece las relaciones del barrio. Un terreno pequeño puede convertirse en un lugar de aprendizaje, cooperación y encuentro.",
+          "vocabulary": [
+            [
+              "huerto",
+              "بستان / حديقة زراعية"
+            ],
+            [
+              "terreno",
+              "قطعة أرض"
+            ],
+            [
+              "regar",
+              "يسقي"
+            ],
+            [
+              "semilla",
+              "بذرة"
+            ],
+            [
+              "cosecha",
+              "محصول"
+            ],
+            [
+              "vecino",
+              "جار"
+            ],
+            [
+              "compost",
+              "سماد عضوي"
+            ]
+          ],
+          "questions": [
+            "¿Qué actividades realizan los vecinos en el huerto?",
+            "¿Por qué preparan compost?",
+            "¿Qué beneficios tiene el proyecto además de producir alimentos?"
+          ],
+          "level": "A1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -636,7 +680,7 @@
         {
           "id": "sport-es-1",
           "title": "El deporte como hábito, no como castigo",
-          "text": "Muchas personas empiezan a hacer ejercicio porque desean cambiar su aspecto físico. Sin embargo, mantener una actividad deportiva durante mucho tiempo resulta más fácil cuando se entiende como una forma de cuidar el cuerpo y no como un castigo por haber comido demasiado. Caminar, nadar, montar en bicicleta o practicar un deporte de equipo pueden mejorar la resistencia, fortalecer los músculos y ayudar a dormir mejor. No es necesario entrenar durante horas para obtener beneficios: la regularidad suele ser más importante que la intensidad ocasional.\\n\\nAntes de comenzar, conviene elegir una actividad que se adapte a la condición física, al tiempo disponible y a los gustos personales. Una persona que disfruta caminando probablemente mantendrá ese hábito con más facilidad que otra que se obliga a correr sin interés. También es importante aumentar el esfuerzo poco a poco, descansar y prestar atención a las señales del cuerpo. El dolor intenso no debe considerarse una prueba de éxito.\\n\\nEl deporte puede enseñar paciencia. Los resultados no aparecen todos los días y algunas semanas parecen menos productivas que otras. Registrar los avances, fijar objetivos realistas y celebrar la constancia ayuda a continuar. La mejor rutina no es necesariamente la más difícil, sino aquella que puede integrarse de manera saludable en la vida cotidiana.",
+          "text": "Muchas personas empiezan a hacer ejercicio porque desean cambiar su aspecto físico. Sin embargo, mantener una actividad deportiva durante mucho tiempo resulta más fácil cuando se entiende como una forma de cuidar el cuerpo y no como un castigo por haber comido demasiado. Caminar, nadar, montar en bicicleta o practicar un deporte de equipo pueden mejorar la resistencia, fortalecer los músculos y ayudar a dormir mejor. No es necesario entrenar durante horas para obtener beneficios: la regularidad suele ser más importante que la intensidad ocasional.\\n\\nAntes de comenzar, conviene elegir una actividad que se adapte a la condición física, al tiempo disponible y a los gustos personales. Una persona que disfruta caminando probablemente mantendrá ese hábito con más facilidad que otra que se obliga a correr sin interés. También es importante aumentar el esfuerzo poco a poco, descansar y prestar atención a las señales del cuerpo. El dolor intenso no debe considerarse una prueba de éxito.\\n\\nEl deporte puede enseñar paciencia. Los resultados no aparecen todos los días y algunas semanas parecen menos productivas que otras. Registrar los avances, fijar objetivos realistas y celebrar la constancia ayuda a continuar. La mejor rutina no es necesariamente la más difícil, sino aquella que puede integrarse de manera saludable en la vida cotidiana.\n\nTambién conviene recordar que la actividad física cambia según la edad, la experiencia y las condiciones de cada persona. Un programa adecuado debe permitir adaptar la duración y la intensidad sin convertir la comparación con otros en una fuente de presión. Los entrenadores pueden ofrecer instrucciones claras, mientras que cada participante aprende a distinguir el cansancio normal de una señal que exige detenerse. El progreso puede medirse de varias maneras: caminar con menos esfuerzo, recuperar mejor la respiración o disfrutar de una actividad que antes parecía difícil. Estos cambios tienen valor aunque no aparezcan en una competición.",
           "vocabulary": [
             [
               "hábito",
@@ -680,6 +724,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "sport-es-2",
+          "title": "Prepararse juntos para una carrera",
+          "text": "En una ciudad, un grupo de amigos decide participar en una carrera de cinco kilómetros. Algunos ya practican deporte, pero otros nunca han corrido una distancia tan larga. Por eso, comienzan con un plan sencillo. Se reúnen tres veces por semana, caminan durante unos minutos y después alternan periodos cortos de carrera con descansos.\n\nCada persona tiene un ritmo diferente. Una amiga puede correr más rápido, mientras que otro necesita caminar con frecuencia. El grupo aprende que no es necesario competir durante los entrenamientos. Lo importante es avanzar poco a poco, respirar con comodidad y escuchar las señales del cuerpo. Cuando alguien está cansado, los demás esperan y continúan juntos.\n\nTambién preparan lo que necesitan para el día de la carrera. Eligen zapatos cómodos, llevan agua y revisan el recorrido. La noche anterior descansan y evitan probar alimentos nuevos. El día del evento llegan temprano, escuchan las instrucciones y comienzan a correr sin salir demasiado rápido.\n\nAlgunos terminan antes que otros, pero todos alcanzan la meta. Se felicitan porque han mantenido el compromiso durante varias semanas. La experiencia les enseña que el ejercicio puede ser una actividad social y agradable. Una meta deportiva no tiene que consistir en ganar una competición; también puede significar desarrollar un hábito, conocer los propios límites y disfrutar de un esfuerzo compartido.",
+          "vocabulary": [
+            [
+              "carrera",
+              "سباق"
+            ],
+            [
+              "recorrido",
+              "مسار"
+            ],
+            [
+              "ritmo",
+              "وتيرة"
+            ],
+            [
+              "descanso",
+              "راحة"
+            ],
+            [
+              "meta",
+              "خط النهاية / هدف"
+            ],
+            [
+              "esfuerzo",
+              "مجهود"
+            ],
+            [
+              "compromiso",
+              "التزام"
+            ]
+          ],
+          "questions": [
+            "¿Cuántas veces por semana se reúne el grupo?",
+            "¿Por qué no compiten durante los entrenamientos?",
+            "¿Qué aprenden al terminar la carrera?"
+          ],
+          "level": "A1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -965,7 +1053,7 @@
         {
           "id": "art-es-1",
           "title": "El arte de mirar con atención",
-          "text": "Una obra de arte no siempre revela su significado en el primer momento. Ante una pintura, una fotografía o una escultura, el espectador puede sentir curiosidad, rechazo o incluso indiferencia. Mirar con atención significa detenerse y observar decisiones que suelen pasar desapercibidas: la elección de los colores, la posición de las figuras, la luz, los materiales y el espacio vacío. Estos elementos no son simples adornos; contribuyen a construir el mensaje de la obra.\\n\\nDos personas pueden contemplar la misma imagen y llegar a interpretaciones diferentes. Una recuerda una experiencia personal, mientras que otra presta atención al contexto histórico o a la técnica utilizada. Esto no significa que cualquier interpretación sea igualmente válida. Una lectura sólida debe apoyarse en detalles visibles y distinguir entre lo que la obra muestra y lo que el observador imagina.\\n\\nEl arte también refleja las condiciones de una época. Los artistas trabajan con los materiales, las ideas y los conflictos de su sociedad, aunque no siempre estén de acuerdo con ellos. Algunas obras cuestionan las normas; otras conservan recuerdos o celebran formas de vida. Aprender a observarlas amplía nuestra comprensión del mundo y nos enseña a formular preguntas antes de emitir un juicio definitivo.",
+          "text": "Una obra de arte no siempre revela su significado en el primer momento. Ante una pintura, una fotografía o una escultura, el espectador puede sentir curiosidad, rechazo o incluso indiferencia. Mirar con atención significa detenerse y observar decisiones que suelen pasar desapercibidas: la elección de los colores, la posición de las figuras, la luz, los materiales y el espacio vacío. Estos elementos no son simples adornos; contribuyen a construir el mensaje de la obra.\\n\\nDos personas pueden contemplar la misma imagen y llegar a interpretaciones diferentes. Una recuerda una experiencia personal, mientras que otra presta atención al contexto histórico o a la técnica utilizada. Esto no significa que cualquier interpretación sea igualmente válida. Una lectura sólida debe apoyarse en detalles visibles y distinguir entre lo que la obra muestra y lo que el observador imagina.\\n\\nEl arte también refleja las condiciones de una época. Los artistas trabajan con los materiales, las ideas y los conflictos de su sociedad, aunque no siempre estén de acuerdo con ellos. Algunas obras cuestionan las normas; otras conservan recuerdos o celebran formas de vida. Aprender a observarlas amplía nuestra comprensión del mundo y nos enseña a formular preguntas antes de emitir un juicio definitivo.\n\nLa observación atenta puede practicarse fuera de los museos. En una calle, una estación o una casa hay decisiones visuales que cuentan algo sobre las personas que utilizan esos espacios. La luz de una fotografía, el material de una escultura pública o la disposición de los objetos en una habitación pueden revelar prioridades y recuerdos. Comparar varias obras permite descubrir que el arte no ofrece una única respuesta, sino distintas maneras de organizar la experiencia. El espectador participa en ese proceso cuando formula preguntas, busca pruebas y acepta revisar su primera impresión.",
           "vocabulary": [
             [
               "espectador",
@@ -1009,6 +1097,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "art-es-2",
+          "title": "El primer día en un taller de cerámica",
+          "text": "Marta se inscribe en un taller de cerámica porque quiere aprender a trabajar con las manos. El primer día, la profesora muestra diferentes objetos: tazas, platos, jarrones y pequeñas figuras. Explica que todos comienzan con un material sencillo, la arcilla, pero que el resultado depende de la forma, la presión y el tiempo de trabajo.\n\nCada participante recibe una porción de arcilla y una tabla. Marta intenta hacer un cuenco, pero las paredes quedan demasiado finas y el objeto pierde su forma. La profesora le aconseja trabajar más despacio y mantener las manos húmedas. Marta vuelve a intentarlo. Esta vez consigue una pieza sencilla, aunque no es perfectamente redonda.\n\nDespués aprende que la cerámica necesita varias etapas. Primero se modela la arcilla, luego se deja secar y finalmente se cuece en un horno especial. Más tarde se puede aplicar un esmalte para dar color y proteger la superficie. No todo puede hacerse en una sola sesión, porque cada etapa requiere tiempo y atención.\n\nAl final de la clase, Marta observa los trabajos de los demás. Cada objeto tiene diferencias y refleja las decisiones de quien lo ha creado. Comprende que aprender una técnica artística no consiste en copiar un modelo sin errores. También significa experimentar, aceptar los resultados inesperados y descubrir soluciones propias. Decide volver la semana siguiente para continuar con su cuenco.",
+          "vocabulary": [
+            [
+              "arcilla",
+              "طين خزفي"
+            ],
+            [
+              "taller",
+              "ورشة"
+            ],
+            [
+              "cuenco",
+              "وعاء"
+            ],
+            [
+              "modelar",
+              "يشكّل"
+            ],
+            [
+              "horno",
+              "فرن"
+            ],
+            [
+              "esmalte",
+              "طلاء زجاجي"
+            ],
+            [
+              "superficie",
+              "سطح"
+            ]
+          ],
+          "questions": [
+            "¿Por qué se inscribe Marta en el taller?",
+            "¿Qué etapas necesita la cerámica?",
+            "¿Qué aprende Marta de su primer intento?"
+          ],
+          "level": "A1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -1302,7 +1434,7 @@
         {
           "id": "literature-es-1",
           "title": "Por qué seguimos leyendo novelas",
-          "text": "Leer una novela exige algo más que reconocer palabras y seguir una sucesión de acontecimientos. El lector construye mentalmente los lugares, imagina las voces de los personajes y establece relaciones entre hechos que pueden aparecer separados por muchos capítulos. A diferencia de un resumen, una novela permite permanecer durante un tiempo dentro de una experiencia ajena y observar cómo una persona cambia bajo la presión de sus decisiones y circunstancias.\\n\\nLos personajes interesantes no son necesariamente buenos ni malos. A menudo desean cosas incompatibles, cometen errores y justifican sus actos de maneras que el lector puede comprender sin tener que aprobarlos. Esta complejidad convierte la lectura en una oportunidad para examinar los motivos humanos. También permite descubrir realidades sociales o históricas que quizá estén lejos de nuestra experiencia cotidiana.\\n\\nNo todas las novelas producen el mismo efecto ni todas tienen que gustarnos. Algunas destacan por su lenguaje, otras por la estructura narrativa y otras por las preguntas que dejan abiertas. Hablar de un libro después de terminarlo puede revelar detalles que no habíamos notado. La lectura, por tanto, no termina necesariamente en la última página: continúa en la reflexión, la conversación y la comparación con otras obras.",
+          "text": "Leer una novela exige algo más que reconocer palabras y seguir una sucesión de acontecimientos. El lector construye mentalmente los lugares, imagina las voces de los personajes y establece relaciones entre hechos que pueden aparecer separados por muchos capítulos. A diferencia de un resumen, una novela permite permanecer durante un tiempo dentro de una experiencia ajena y observar cómo una persona cambia bajo la presión de sus decisiones y circunstancias.\\n\\nLos personajes interesantes no son necesariamente buenos ni malos. A menudo desean cosas incompatibles, cometen errores y justifican sus actos de maneras que el lector puede comprender sin tener que aprobarlos. Esta complejidad convierte la lectura en una oportunidad para examinar los motivos humanos. También permite descubrir realidades sociales o históricas que quizá estén lejos de nuestra experiencia cotidiana.\\n\\nNo todas las novelas producen el mismo efecto ni todas tienen que gustarnos. Algunas destacan por su lenguaje, otras por la estructura narrativa y otras por las preguntas que dejan abiertas. Hablar de un libro después de terminarlo puede revelar detalles que no habíamos notado. La lectura, por tanto, no termina necesariamente en la última página: continúa en la reflexión, la conversación y la comparación con otras obras.\n\nLa lectura también depende de las condiciones en las que se realiza. Un espacio tranquilo, una iluminación adecuada y un tiempo reservado pueden ayudar a mantener la atención. Sin embargo, no existe una única forma correcta de leer: algunas personas prefieren avanzar en silencio, otras escuchan audiolibros y otras comentan cada capítulo con un grupo. Lo importante es que el encuentro con la obra permita seguir sus ideas sin convertir la velocidad en el único criterio. Una lectura lenta puede revelar detalles del lenguaje y de los personajes que pasan desapercibidos cuando solo se busca terminar pronto.",
           "vocabulary": [
             [
               "sucesión",
@@ -1346,6 +1478,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "literature-es-2",
+          "title": "Elegir un libro y encontrar una historia",
+          "text": "Entrar en una biblioteca puede resultar difícil cuando hay miles de títulos en las estanterías. Una persona que desea leer más no necesita elegir inmediatamente una novela famosa o muy extensa. Puede comenzar por un tema que ya le interese: un viaje, una historia familiar, una aventura o un problema social. La curiosidad suele ser un buen punto de partida.\n\nLa portada y el título ofrecen algunas pistas, pero no explican todo el contenido. Leer la descripción de la contraportada permite conocer el conflicto principal sin descubrir el final. También es útil abrir el libro y leer la primera página. El estilo, la longitud de las frases y la voz del narrador pueden indicar si la lectura será cómoda o exigirá más esfuerzo.\n\nNo todas las personas disfrutan de los mismos géneros. Alguien puede preferir relatos breves porque dispone de poco tiempo, mientras que otra persona busca una novela larga para seguir a los personajes durante varias semanas. Las recomendaciones de amigos y bibliotecarios ayudan, aunque no sustituyen el gusto personal.\n\nUna vez elegido el libro, conviene establecer un momento tranquilo para leer. Diez o quince minutos al día pueden crear una rutina estable. Si una obra no despierta interés después de varios capítulos, cambiar de lectura no representa necesariamente un fracaso. La biblioteca ofrece la posibilidad de explorar sin tener que comprar cada libro. Poco a poco, cada lector descubre qué autores, temas y formas narrativas le permiten disfrutar y aprender.",
+          "vocabulary": [
+            [
+              "estantería",
+              "رفّ الكتب"
+            ],
+            [
+              "título",
+              "عنوان"
+            ],
+            [
+              "contraportada",
+              "الغلاف الخلفي"
+            ],
+            [
+              "narrador",
+              "راوٍ"
+            ],
+            [
+              "género",
+              "نوع أدبي"
+            ],
+            [
+              "relato",
+              "قصة قصيرة"
+            ],
+            [
+              "rutina",
+              "عادة منتظمة"
+            ]
+          ],
+          "questions": [
+            "¿Qué puede ayudar a elegir un libro?",
+            "¿Por qué es útil leer la primera página?",
+            "¿Por qué cambiar de libro no siempre es un fracaso?"
+          ],
+          "level": "A2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -1552,7 +1728,7 @@
         {
           "id": "education-es-1",
           "title": "Aprender a aprender",
-          "text": "Estudiar no consiste solamente en leer una lección muchas veces. Para comprender y recordar una información, el estudiante necesita trabajar con ella de distintas maneras. Puede explicar una idea con sus propias palabras, responder preguntas sin mirar el libro o relacionar el tema con un ejemplo de la vida diaria. Estas actividades muestran qué partes entiende y cuáles necesita revisar.\\n\\nLa organización también influye en el aprendizaje. Un horario realista permite distribuir el trabajo y evitar que todas las tareas se acumulen antes de un examen. Es mejor estudiar durante periodos concentrados y hacer pausas breves que pasar muchas horas frente a una página sin atención. Dormir suficientemente ayuda a mantener la concentración y a consolidar lo aprendido.\\n\\nEquivocarse forma parte del proceso. Cuando una respuesta es incorrecta, conviene descubrir la razón del error en lugar de memorizar solamente la solución correcta. Quizá faltaba una regla, se interpretó mal una pregunta o se confundieron dos conceptos. El estudiante que analiza sus errores puede ajustar su método y avanzar con mayor autonomía. Aprender a aprender es una habilidad útil en la escuela, en el trabajo y durante toda la vida.",
+          "text": "Estudiar no consiste solamente en leer una lección muchas veces. Para comprender y recordar una información, el estudiante necesita trabajar con ella de distintas maneras. Puede explicar una idea con sus propias palabras, responder preguntas sin mirar el libro o relacionar el tema con un ejemplo de la vida diaria. Estas actividades muestran qué partes entiende y cuáles necesita revisar.\\n\\nLa organización también influye en el aprendizaje. Un horario realista permite distribuir el trabajo y evitar que todas las tareas se acumulen antes de un examen. Es mejor estudiar durante periodos concentrados y hacer pausas breves que pasar muchas horas frente a una página sin atención. Dormir suficientemente ayuda a mantener la concentración y a consolidar lo aprendido.\\n\\nEquivocarse forma parte del proceso. Cuando una respuesta es incorrecta, conviene descubrir la razón del error en lugar de memorizar solamente la solución correcta. Quizá faltaba una regla, se interpretó mal una pregunta o se confundieron dos conceptos. El estudiante que analiza sus errores puede ajustar su método y avanzar con mayor autonomía. Aprender a aprender es una habilidad útil en la escuela, en el trabajo y durante toda la vida.\n\nEl aprendizaje mejora cuando el estudiante recibe información concreta sobre su progreso. Decir solamente que una respuesta está mal ofrece poca ayuda; explicar qué parte del razonamiento debe revisarse permite actuar. El docente puede pedir que el alumno compare dos soluciones, justifique una regla o vuelva a resolver un ejercicio después de estudiar el error. También es útil que el estudiante revise sus estrategias y compruebe si el tiempo dedicado a una tarea produce resultados. De esta manera, estudiar deja de ser una repetición automática y se convierte en un proceso consciente.",
           "vocabulary": [
             [
               "lección",
@@ -1596,6 +1772,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "education-es-2",
+          "title": "Aprender mediante proyectos",
+          "text": "En algunas clases, los estudiantes no trabajan solamente con ejercicios de un libro. También preparan proyectos que les permiten investigar una pregunta y presentar sus resultados. Por ejemplo, una clase puede estudiar el consumo de agua en la escuela, observar los hábitos diarios y proponer formas de reducir el desperdicio.\n\nEl proyecto comienza con una pregunta clara. Después, los estudiantes deciden qué información necesitan y cómo pueden obtenerla. Pueden realizar una encuesta, consultar documentos, tomar medidas o entrevistar a otras personas. El profesor les ayuda a organizar el trabajo, pero cada grupo debe distribuir las tareas y cumplir los plazos acordados.\n\nDurante la investigación aparecen dificultades. Algunos datos no son completos, una entrevista se cancela o dos estudiantes tienen opiniones diferentes. En lugar de ocultar esos problemas, el grupo aprende a revisar su plan y justificar sus decisiones. La colaboración exige escuchar, explicar las ideas y aceptar responsabilidades individuales.\n\nAl final, los estudiantes presentan lo que han descubierto. Una buena presentación no consiste en copiar muchos datos, sino en seleccionar la información más importante y explicar cómo se obtuvo. También deben reconocer los límites del proyecto: una encuesta pequeña no representa necesariamente a toda la población. El trabajo por proyectos conecta los conocimientos escolares con situaciones reales y desarrolla habilidades que sirven fuera del aula, como la organización, la comunicación y la resolución de problemas.",
+          "vocabulary": [
+            [
+              "proyecto",
+              "مشروع"
+            ],
+            [
+              "desperdicio",
+              "هدر"
+            ],
+            [
+              "encuesta",
+              "استبيان"
+            ],
+            [
+              "plazo",
+              "أجل محدد"
+            ],
+            [
+              "colaboración",
+              "تعاون"
+            ],
+            [
+              "justificar",
+              "يبرّر"
+            ],
+            [
+              "límite",
+              "حدّ"
+            ]
+          ],
+          "questions": [
+            "¿Cuál puede ser la pregunta inicial de un proyecto?",
+            "¿Cómo resuelve el grupo las dificultades?",
+            "¿Por qué una encuesta pequeña tiene límites?"
+          ],
+          "level": "A2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -1778,7 +1998,7 @@
         {
           "id": "science-es-1",
           "title": "La ciencia y el valor de las preguntas",
-          "text": "La ciencia comienza a menudo con una pregunta sobre algo que parece familiar. ¿Por qué cambia la temperatura durante el día? ¿Cómo se orientan algunas aves? ¿Qué ocurre cuando una sustancia entra en contacto con otra? Para responder, los investigadores formulan hipótesis y buscan pruebas que permitan evaluarlas. Una hipótesis no es una certeza, sino una explicación provisional que puede modificarse cuando aparecen nuevos datos.\\n\\nLa observación y el experimento son herramientas importantes, pero los resultados necesitan analizarse con cuidado. Un cambio puede deberse a varios factores y una coincidencia no demuestra necesariamente que exista una relación causal. Por eso, los científicos describen sus métodos, comparan resultados y permiten que otros equipos revisen sus conclusiones. La posibilidad de corregir una explicación es una fortaleza del conocimiento científico, no una señal de fracaso.\\n\\nLa ciencia tampoco responde por sí sola a todas las preguntas humanas. Puede estudiar los efectos de una tecnología o medir los riesgos de una decisión, pero las sociedades también deben debatir qué objetivos consideran justos y qué consecuencias están dispuestas a aceptar. Comprender esta diferencia ayuda a utilizar la información científica sin atribuirle respuestas que no puede ofrecer.",
+          "text": "La ciencia comienza a menudo con una pregunta sobre algo que parece familiar. ¿Por qué cambia la temperatura durante el día? ¿Cómo se orientan algunas aves? ¿Qué ocurre cuando una sustancia entra en contacto con otra? Para responder, los investigadores formulan hipótesis y buscan pruebas que permitan evaluarlas. Una hipótesis no es una certeza, sino una explicación provisional que puede modificarse cuando aparecen nuevos datos.\\n\\nLa observación y el experimento son herramientas importantes, pero los resultados necesitan analizarse con cuidado. Un cambio puede deberse a varios factores y una coincidencia no demuestra necesariamente que exista una relación causal. Por eso, los científicos describen sus métodos, comparan resultados y permiten que otros equipos revisen sus conclusiones. La posibilidad de corregir una explicación es una fortaleza del conocimiento científico, no una señal de fracaso.\\n\\nLa ciencia tampoco responde por sí sola a todas las preguntas humanas. Puede estudiar los efectos de una tecnología o medir los riesgos de una decisión, pero las sociedades también deben debatir qué objetivos consideran justos y qué consecuencias están dispuestas a aceptar. Comprender esta diferencia ayuda a utilizar la información científica sin atribuirle respuestas que no puede ofrecer.\n\nLa comunicación científica tiene una responsabilidad especial cuando los resultados llegan al público. Explicar una incertidumbre no debilita necesariamente un hallazgo; puede mostrar con precisión qué se conoce y qué permanece abierto. Los gráficos necesitan escalas claras y los datos deben presentarse con suficiente contexto para evitar conclusiones exageradas. Además, las investigaciones pueden cambiar cuando aparecen nuevas técnicas o muestras más amplias. La confianza en la ciencia no debería depender de que cada respuesta sea definitiva, sino de la transparencia de los métodos y de la disposición a corregir errores.",
           "vocabulary": [
             [
               "investigador",
@@ -1822,6 +2042,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "science-es-2",
+          "title": "Observar el cielo para comprender el tiempo",
+          "text": "El cielo cambia durante el día y ofrece muchas señales sobre las condiciones atmosféricas. Por la mañana puede estar despejado, pero unas horas después aparecen nubes y el viento aumenta. Observar estos cambios ayuda a formular preguntas: ¿por qué algunas nubes son oscuras?, ¿qué relación existe entre la temperatura y la humedad?, ¿cómo se forma la lluvia?\n\nPara estudiar el tiempo, los especialistas utilizan instrumentos. El termómetro mide la temperatura, el barómetro registra la presión atmosférica y el pluviómetro recoge la cantidad de lluvia. También se emplean satélites que permiten observar grandes regiones y seguir el movimiento de los sistemas nubosos. Ningún instrumento ofrece por sí solo toda la información necesaria.\n\nLas observaciones se comparan con datos anteriores. Si una estación registra temperaturas durante muchos años, los investigadores pueden estudiar tendencias y reconocer variaciones. Es importante distinguir entre el tiempo de un día y el clima de una región: una jornada fría no demuestra que el planeta se esté enfriando, del mismo modo que una tarde calurosa no explica por sí sola una tendencia climática.\n\nAprender a observar requiere paciencia y precisión. Anotar la hora, el lugar y las condiciones permite comparar registros de manera justa. La ciencia transforma impresiones personales en preguntas que pueden investigarse. Mirar el cielo con atención no significa predecir siempre lo que ocurrirá, sino aprender qué datos necesitamos para comprender mejor los fenómenos naturales.",
+          "vocabulary": [
+            [
+              "atmósfera",
+              "غلاف جوي"
+            ],
+            [
+              "humedad",
+              "رطوبة"
+            ],
+            [
+              "termómetro",
+              "مقياس الحرارة"
+            ],
+            [
+              "presión",
+              "ضغط"
+            ],
+            [
+              "pluviómetro",
+              "مقياس المطر"
+            ],
+            [
+              "tendencia",
+              "اتجاه"
+            ],
+            [
+              "registro",
+              "تسجيل"
+            ]
+          ],
+          "questions": [
+            "¿Qué mide un barómetro?",
+            "¿Cuál es la diferencia entre tiempo y clima?",
+            "¿Por qué es importante anotar el lugar y la hora?"
+          ],
+          "level": "A2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -2016,7 +2280,7 @@
         {
           "id": "history-es-1",
           "title": "Las ciudades como memoria de la historia",
-          "text": "Una ciudad conserva su historia de muchas maneras. Los edificios antiguos muestran técnicas de construcción y estilos artísticos, mientras que los nombres de las calles recuerdan a personas, oficios o acontecimientos. Los mercados, las plazas y los lugares de culto permiten comprender cómo se organizaba la vida colectiva en diferentes épocas. Sin embargo, una ciudad no es un museo inmóvil: sus habitantes transforman los espacios y les dan nuevos usos.\\n\\nA veces, un edificio cambia de función sin perder su valor histórico. Una antigua estación puede convertirse en centro cultural, y una fábrica puede recibir talleres o exposiciones. Estas transformaciones plantean decisiones difíciles: conservar todos los elementos originales puede ser costoso, pero destruirlos puede eliminar testimonios importantes del pasado. La restauración requiere investigar los materiales, documentar los cambios y decidir qué merece protección.\\n\\nConocer la historia urbana ayuda a entender que el presente se construye sobre decisiones anteriores. También permite reconocer que los relatos oficiales no siempre incluyen las experiencias de todos los grupos sociales. Escuchar testimonios, consultar archivos y comparar distintas fuentes ofrece una imagen más completa. La memoria de una ciudad pertenece tanto a sus monumentos como a las personas que la habitan.",
+          "text": "Una ciudad conserva su historia de muchas maneras. Los edificios antiguos muestran técnicas de construcción y estilos artísticos, mientras que los nombres de las calles recuerdan a personas, oficios o acontecimientos. Los mercados, las plazas y los lugares de culto permiten comprender cómo se organizaba la vida colectiva en diferentes épocas. Sin embargo, una ciudad no es un museo inmóvil: sus habitantes transforman los espacios y les dan nuevos usos.\\n\\nA veces, un edificio cambia de función sin perder su valor histórico. Una antigua estación puede convertirse en centro cultural, y una fábrica puede recibir talleres o exposiciones. Estas transformaciones plantean decisiones difíciles: conservar todos los elementos originales puede ser costoso, pero destruirlos puede eliminar testimonios importantes del pasado. La restauración requiere investigar los materiales, documentar los cambios y decidir qué merece protección.\\n\\nConocer la historia urbana ayuda a entender que el presente se construye sobre decisiones anteriores. También permite reconocer que los relatos oficiales no siempre incluyen las experiencias de todos los grupos sociales. Escuchar testimonios, consultar archivos y comparar distintas fuentes ofrece una imagen más completa. La memoria de una ciudad pertenece tanto a sus monumentos como a las personas que la habitan.\n\nLa memoria histórica también se transforma cuando aparecen nuevas fuentes o se escuchan voces que antes fueron ignoradas. Un archivo puede conservar documentos oficiales, mientras que las entrevistas familiares revelan experiencias que rara vez aparecen en esos registros. Ninguna fuente es completa por sí sola: los recuerdos pueden cambiar con el tiempo y los documentos pueden reflejar los intereses de quienes los redactaron. Comparar testimonios distintos permite reconocer coincidencias, contradicciones y silencios. Así, estudiar el pasado no consiste en repetir una narración fija, sino en examinar cómo se construyó y qué preguntas todavía necesita responder.",
           "vocabulary": [
             [
               "conservar",
@@ -2060,6 +2324,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "history-es-2",
+          "title": "Lo que puede contar un objeto antiguo",
+          "text": "Un objeto antiguo puede parecer poco importante cuando se observa fuera de su contexto. Una llave oxidada, una herramienta agrícola o una carta familiar no suelen aparecer en los grandes relatos políticos, pero ofrecen información sobre la vida cotidiana. Para interpretarlos, el historiador necesita preguntar quién los utilizó, con qué materiales se fabricaron y en qué circunstancias llegaron hasta nosotros.\n\nEl estado de conservación también proporciona pistas. Las marcas de uso pueden indicar qué partes se tocaban con frecuencia, mientras que las reparaciones muestran que alguien intentó prolongar la vida del objeto. Sin embargo, una señal aislada no basta para construir una explicación. Es necesario comparar el objeto con otros testimonios, documentos, fotografías y registros arqueológicos.\n\nLa procedencia resulta especialmente importante. Si no se conoce el lugar donde apareció una pieza, puede ser difícil comprender su relación con una comunidad o un periodo. Los museos deben documentar las adquisiciones y explicar qué información está confirmada y qué aspectos siguen siendo inciertos. Esta práctica ayuda a evitar interpretaciones exageradas o relatos que separan los objetos de las personas que los produjeron.\n\nEstudiar objetos cotidianos amplía la idea de patrimonio histórico. La historia no se encuentra únicamente en palacios, monumentos y documentos oficiales. También está presente en las herramientas del trabajo, los utensilios domésticos y los recuerdos conservados por las familias. Cada pieza puede abrir una pregunta, pero su valor depende del cuidado con que se investigue y se sitúe dentro de una historia más amplia.",
+          "vocabulary": [
+            [
+              "oxidado",
+              "صدئ"
+            ],
+            [
+              "herramienta",
+              "أداة"
+            ],
+            [
+              "procedencia",
+              "مصدر / منشأ"
+            ],
+            [
+              "testimonio",
+              "شهادة"
+            ],
+            [
+              "adquisición",
+              "اقتناء"
+            ],
+            [
+              "patrimonio",
+              "تراث"
+            ],
+            [
+              "utensilio",
+              "أداة منزلية"
+            ]
+          ],
+          "questions": [
+            "¿Qué información puede ofrecer una herramienta usada?",
+            "¿Por qué es importante conocer la procedencia?",
+            "¿Qué otros elementos forman parte del patrimonio histórico?"
+          ],
+          "level": "B1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -2250,7 +2558,7 @@
         {
           "id": "technology-es-1",
           "title": "La inteligencia artificial y la responsabilidad humana",
-          "text": "Los sistemas de inteligencia artificial pueden analizar grandes cantidades de información, reconocer patrones y producir textos o imágenes en pocos segundos. Estas capacidades ofrecen oportunidades en la educación, la medicina, la investigación y numerosos sectores profesionales. Sin embargo, la rapidez de una herramienta no garantiza que sus resultados sean correctos ni que su utilización sea adecuada para cualquier situación.\\n\\nUn sistema puede reproducir errores presentes en los datos con los que fue desarrollado. También puede ofrecer una respuesta convincente aunque carezca de pruebas suficientes. Por eso, las personas que utilizan estas tecnologías deben comprobar la información importante, proteger los datos personales y comprender los límites del sistema. En ámbitos sensibles, como la salud o la justicia, la supervisión humana y la posibilidad de impugnar una decisión automatizada resultan especialmente importantes.\\n\\nLa cuestión central no es solamente qué tareas puede realizar una máquina, sino quién define sus objetivos, quién se beneficia de su uso y quién asume las consecuencias de un error. Una innovación responsable necesita transparencia, evaluación independiente y normas adaptadas a los riesgos. La inteligencia artificial puede ampliar las capacidades humanas, pero no elimina la obligación de pensar críticamente ni la responsabilidad de tomar decisiones.",
+          "text": "Los sistemas de inteligencia artificial pueden analizar grandes cantidades de información, reconocer patrones y producir textos o imágenes en pocos segundos. Estas capacidades ofrecen oportunidades en la educación, la medicina, la investigación y numerosos sectores profesionales. Sin embargo, la rapidez de una herramienta no garantiza que sus resultados sean correctos ni que su utilización sea adecuada para cualquier situación.\\n\\nUn sistema puede reproducir errores presentes en los datos con los que fue desarrollado. También puede ofrecer una respuesta convincente aunque carezca de pruebas suficientes. Por eso, las personas que utilizan estas tecnologías deben comprobar la información importante, proteger los datos personales y comprender los límites del sistema. En ámbitos sensibles, como la salud o la justicia, la supervisión humana y la posibilidad de impugnar una decisión automatizada resultan especialmente importantes.\\n\\nLa cuestión central no es solamente qué tareas puede realizar una máquina, sino quién define sus objetivos, quién se beneficia de su uso y quién asume las consecuencias de un error. Una innovación responsable necesita transparencia, evaluación independiente y normas adaptadas a los riesgos. La inteligencia artificial puede ampliar las capacidades humanas, pero no elimina la obligación de pensar críticamente ni la responsabilidad de tomar decisiones.\n\nLa responsabilidad tecnológica incluye evaluar los efectos a largo plazo. Una herramienta puede ahorrar tiempo en una tarea y, al mismo tiempo, crear dependencia de un proveedor o dificultar que el usuario traslade sus datos a otro servicio. Por eso, antes de adoptar una solución conviene considerar la seguridad, la accesibilidad, el consumo de recursos y la posibilidad de corregir errores. Las organizaciones deben explicar quién puede acceder a la información y qué ocurre cuando termina el servicio. La innovación resulta más sólida cuando sus beneficios pueden comprobarse y sus riesgos se reconocen desde el principio.",
           "vocabulary": [
             [
               "reconocer patrones",
@@ -2294,6 +2602,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "technology-es-2",
+          "title": "Proteger la privacidad en la vida digital",
+          "text": "Cada vez que una persona utiliza una aplicación, visita una página o crea una cuenta, puede dejar datos sobre sus actividades. Algunos datos son necesarios para ofrecer un servicio, pero otros se recopilan para analizar hábitos, personalizar anuncios o elaborar perfiles comerciales. Por eso, la privacidad digital no depende solamente de evitar publicar información personal: también exige comprender qué sucede detrás de una pantalla.\n\nUna primera medida consiste en revisar los permisos de las aplicaciones. Una herramienta para editar documentos quizá no necesite acceder continuamente a la ubicación o al micrófono. También conviene utilizar contraseñas distintas y activar la verificación en dos pasos cuando esté disponible. Estas medidas no eliminan todos los riesgos, pero dificultan que una cuenta sea utilizada por otra persona.\n\nLos mensajes sospechosos merecen especial atención. Un correo puede imitar el diseño de un banco o de una empresa conocida y pedir que el usuario confirme una contraseña. Antes de abrir un enlace, es mejor comprobar la dirección del remitente y entrar en el servicio desde su página oficial. La urgencia artificial es una estrategia frecuente para impedir que la persona piense con calma.\n\nLa responsabilidad también corresponde a las empresas y a las instituciones. Deben explicar de manera comprensible qué datos recogen, con qué finalidad y durante cuánto tiempo los conservan. Una sociedad digital más segura necesita herramientas técnicas, normas claras y usuarios capaces de tomar decisiones informadas. Proteger la privacidad es una práctica continua, no una configuración que se realiza una sola vez.",
+          "vocabulary": [
+            [
+              "privacidad",
+              "خصوصية"
+            ],
+            [
+              "permiso",
+              "إذن"
+            ],
+            [
+              "ubicación",
+              "موقع جغرافي"
+            ],
+            [
+              "verificación",
+              "تحقّق"
+            ],
+            [
+              "remitente",
+              "مُرسِل"
+            ],
+            [
+              "enlace",
+              "رابط"
+            ],
+            [
+              "recopilar",
+              "يجمع البيانات"
+            ]
+          ],
+          "questions": [
+            "¿Para qué pueden utilizarse los datos de los usuarios?",
+            "¿Qué señales pueden indicar un mensaje sospechoso?",
+            "¿Qué responsabilidades tienen las empresas?"
+          ],
+          "level": "B1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -2484,7 +2836,7 @@
         {
           "id": "society-es-1",
           "title": "La convivencia en una sociedad diversa",
-          "text": "En una sociedad diversa, las personas pueden tener lenguas, costumbres, creencias y experiencias diferentes. Esta diversidad no garantiza por sí sola una convivencia pacífica, pero ofrece oportunidades para aprender y ampliar la manera de comprender el mundo. Para aprovecharlas, es necesario que las diferencias no se conviertan en motivos de exclusión y que todas las personas puedan participar en la vida colectiva.\\n\\nLa convivencia se construye mediante prácticas concretas. Escuchar antes de responder, respetar las normas comunes y resolver los desacuerdos sin violencia son acciones cotidianas que fortalecen la confianza. También es importante reconocer que no todas las personas tienen las mismas posibilidades de acceder a la educación, al empleo o a los servicios públicos. Una sociedad justa debe examinar esas desigualdades y buscar soluciones que respeten la dignidad de cada individuo.\\n\\nEl diálogo no significa que todos deban pensar igual. Al contrario, permite expresar desacuerdos y explicar las razones propias sin negar el derecho de los demás a hacerlo. Cuando existen espacios seguros para participar, las decisiones pueden incorporar más experiencias y responder mejor a las necesidades reales. La diversidad se convierte así en una responsabilidad compartida y no solamente en una característica de la población.",
+          "text": "En una sociedad diversa, las personas pueden tener lenguas, costumbres, creencias y experiencias diferentes. Esta diversidad no garantiza por sí sola una convivencia pacífica, pero ofrece oportunidades para aprender y ampliar la manera de comprender el mundo. Para aprovecharlas, es necesario que las diferencias no se conviertan en motivos de exclusión y que todas las personas puedan participar en la vida colectiva.\\n\\nLa convivencia se construye mediante prácticas concretas. Escuchar antes de responder, respetar las normas comunes y resolver los desacuerdos sin violencia son acciones cotidianas que fortalecen la confianza. También es importante reconocer que no todas las personas tienen las mismas posibilidades de acceder a la educación, al empleo o a los servicios públicos. Una sociedad justa debe examinar esas desigualdades y buscar soluciones que respeten la dignidad de cada individuo.\\n\\nEl diálogo no significa que todos deban pensar igual. Al contrario, permite expresar desacuerdos y explicar las razones propias sin negar el derecho de los demás a hacerlo. Cuando existen espacios seguros para participar, las decisiones pueden incorporar más experiencias y responder mejor a las necesidades reales. La diversidad se convierte así en una responsabilidad compartida y no solamente en una característica de la población.\n\nLa convivencia requiere, además, instituciones que traten a las personas con criterios transparentes. Cuando una norma se aplica de forma distinta según el origen, la edad o la situación económica, la confianza se debilita. Escuchar a quienes experimentan una dificultad permite descubrir obstáculos que no siempre son visibles desde una oficina. Las asociaciones vecinales, los centros educativos y las administraciones pueden crear espacios de diálogo donde las diferencias se expresen sin convertirlas en ataques personales. El objetivo no es eliminar el desacuerdo, sino establecer formas justas de abordarlo.",
           "vocabulary": [
             [
               "diverso",
@@ -2528,6 +2880,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "society-es-2",
+          "title": "La confianza en los espacios compartidos",
+          "text": "Una plaza, una biblioteca o un transporte público son espacios utilizados por personas que no necesariamente se conocen. Para que funcionen bien, necesitan reglas comunes y una cierta confianza entre quienes los comparten. Esa confianza no aparece de manera automática: se desarrolla cuando las personas sienten que pueden utilizar el lugar sin miedo a ser excluidas o tratadas de forma injusta.\n\nEl diseño de los espacios influye en la convivencia. Una plaza con bancos, sombra e iluminación adecuada puede invitar a permanecer y conversar. En cambio, un lugar sin mantenimiento o con barreras difíciles de superar puede excluir a personas mayores, familias con niños o personas con movilidad reducida. La accesibilidad no es un detalle decorativo; determina quién puede participar en la vida pública.\n\nTambién importa cómo se toman las decisiones. Si los vecinos conocen los proyectos que afectan a su barrio y pueden expresar sus necesidades, es más fácil identificar problemas antes de que se conviertan en conflictos. La participación no significa que todas las propuestas puedan aceptarse, pero exige explicar los criterios y escuchar las razones de quienes serán afectados.\n\nLos espacios compartidos revelan la calidad de las relaciones sociales. Su cuidado depende de las autoridades, pero también de los usuarios que respetan las instalaciones y a las demás personas. Cuando un lugar resulta acogedor y accesible, puede facilitar encuentros entre generaciones y grupos diferentes. La confianza se construye mediante pequeñas experiencias repetidas: encontrar un entorno limpio, recibir ayuda y comprobar que las normas se aplican de manera justa.",
+          "vocabulary": [
+            [
+              "espacio compartido",
+              "فضاء مشترك"
+            ],
+            [
+              "convivencia",
+              "تعايش"
+            ],
+            [
+              "accesibilidad",
+              "إمكانية الوصول"
+            ],
+            [
+              "barrera",
+              "حاجز"
+            ],
+            [
+              "participación",
+              "مشاركة"
+            ],
+            [
+              "criterio",
+              "معيار"
+            ],
+            [
+              "acogedor",
+              "مرحّب / مريح"
+            ]
+          ],
+          "questions": [
+            "¿Qué condiciones ayudan a crear confianza en una plaza?",
+            "¿Por qué la accesibilidad influye en la participación?",
+            "¿Cómo pueden los vecinos participar en las decisiones?"
+          ],
+          "level": "B1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -2722,7 +3118,7 @@
         {
           "id": "psychology-es-1",
           "title": "Comprender las emociones sin obedecerlas siempre",
-          "text": "Las emociones proporcionan información sobre la manera en que una persona interpreta lo que sucede. El miedo puede señalar un peligro, la tristeza puede aparecer después de una pérdida y la alegría puede acompañar una experiencia valiosa. No obstante, sentir una emoción no significa que todas las conclusiones que produce sean exactas. Una persona puede interpretar el silencio de un amigo como rechazo cuando existen otras explicaciones posibles.\\n\\nReconocer una emoción es diferente de actuar inmediatamente bajo su influencia. Hacer una pausa permite identificar qué se siente, qué situación lo ha provocado y qué necesidad podría estar relacionada. A veces, hablar con alguien de confianza ayuda a ordenar los pensamientos; en otras ocasiones, escribir o caminar ofrece un espacio para reflexionar. Estas estrategias no eliminan todas las dificultades, pero pueden reducir las reacciones impulsivas.\\n\\nLa regulación emocional no consiste en ocultar lo que sentimos ni en mantener una calma permanente. Significa desarrollar recursos para responder de una manera flexible y adecuada al contexto. También implica aceptar que algunas emociones necesitan tiempo y que pedir ayuda no representa una debilidad. Comprender la vida emocional permite tomar decisiones más conscientes y relacionarse con los demás con mayor empatía.",
+          "text": "Las emociones proporcionan información sobre la manera en que una persona interpreta lo que sucede. El miedo puede señalar un peligro, la tristeza puede aparecer después de una pérdida y la alegría puede acompañar una experiencia valiosa. No obstante, sentir una emoción no significa que todas las conclusiones que produce sean exactas. Una persona puede interpretar el silencio de un amigo como rechazo cuando existen otras explicaciones posibles.\\n\\nReconocer una emoción es diferente de actuar inmediatamente bajo su influencia. Hacer una pausa permite identificar qué se siente, qué situación lo ha provocado y qué necesidad podría estar relacionada. A veces, hablar con alguien de confianza ayuda a ordenar los pensamientos; en otras ocasiones, escribir o caminar ofrece un espacio para reflexionar. Estas estrategias no eliminan todas las dificultades, pero pueden reducir las reacciones impulsivas.\\n\\nLa regulación emocional no consiste en ocultar lo que sentimos ni en mantener una calma permanente. Significa desarrollar recursos para responder de una manera flexible y adecuada al contexto. También implica aceptar que algunas emociones necesitan tiempo y que pedir ayuda no representa una debilidad. Comprender la vida emocional permite tomar decisiones más conscientes y relacionarse con los demás con mayor empatía.\n\nEs importante distinguir entre comprender una emoción y buscar una explicación única para ella. La misma situación puede provocar respuestas diferentes porque las personas tienen historias, expectativas y recursos distintos. Registrar lo que ocurre antes de una reacción puede ayudar a identificar patrones, aunque no debe convertirse en una obligación rígida. Si el malestar es intenso o interfiere durante mucho tiempo en la vida diaria, el apoyo de un profesional puede ser apropiado. La regulación emocional no consiste en controlar todos los sentimientos, sino en disponer de más de una forma de responder.",
           "vocabulary": [
             [
               "interpretar",
@@ -2766,6 +3162,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "psychology-es-2",
+          "title": "La atención en un mundo de notificaciones",
+          "text": "La atención es un recurso limitado. Cuando una persona intenta leer, estudiar o resolver un problema, cada interrupción puede obligarla a reconstruir mentalmente el punto en el que se encontraba. Una notificación breve parece ocupar solo unos segundos, pero el cambio de tarea puede dejar una parte de la concentración pendiente incluso después de cerrar la aplicación.\n\nEl uso de dispositivos digitales no tiene siempre el mismo efecto. Una llamada importante puede ser necesaria, mientras que una sucesión de avisos sin urgencia puede fragmentar el trabajo. Por eso, la cuestión no consiste en rechazar toda tecnología, sino en decidir cuándo conviene estar disponible y cuándo se necesita un periodo sin interrupciones. Desactivar avisos no esenciales y dejar el teléfono fuera del campo visual son medidas sencillas que algunas personas encuentran útiles.\n\nLa dificultad también depende del tipo de actividad. Las tareas que requieren memoria de trabajo, razonamiento o lectura profunda suelen ser más sensibles a los cambios frecuentes. En cambio, algunas actividades rutinarias permiten escuchar música o responder mensajes sin grandes consecuencias. Conocer la propia tarea ayuda a elegir un entorno adecuado, en lugar de aplicar una regla idéntica a todas las situaciones.\n\nRecuperar la atención no significa trabajar continuamente. Las pausas planificadas, el sueño suficiente y la alternancia entre actividades exigentes y ligeras pueden favorecer un ritmo sostenible. La concentración se desarrolla mediante condiciones y hábitos, no únicamente mediante fuerza de voluntad. Organizar el entorno permite reservar la atención para aquello que realmente merece nuestro esfuerzo.",
+          "vocabulary": [
+            [
+              "notificación",
+              "إشعار"
+            ],
+            [
+              "interrupción",
+              "مقاطعة"
+            ],
+            [
+              "concentración",
+              "تركيز"
+            ],
+            [
+              "fragmentar",
+              "يُجزّئ"
+            ],
+            [
+              "memoria de trabajo",
+              "ذاكرة عاملة"
+            ],
+            [
+              "pausa planificada",
+              "استراحة مخططة"
+            ],
+            [
+              "sostenible",
+              "قابل للاستمرار"
+            ]
+          ],
+          "questions": [
+            "¿Por qué una interrupción puede afectar más que su duración?",
+            "¿Qué diferencia existe entre tareas profundas y rutinarias?",
+            "¿Qué condiciones ayudan a mantener la atención?"
+          ],
+          "level": "B2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -2956,7 +3396,7 @@
         {
           "id": "environment-es-1",
           "title": "El agua: un recurso limitado que exige cooperación",
-          "text": "El agua dulce es indispensable para la salud, la agricultura, la industria y el funcionamiento de los ecosistemas. Aunque el planeta contiene enormes cantidades de agua, solo una parte pequeña está disponible de forma accesible para las necesidades humanas. Además, su distribución es desigual: algunas regiones reciben lluvias abundantes, mientras que otras atraviesan largos periodos de sequía. El crecimiento de las ciudades y el aumento de la demanda hacen que la gestión del recurso sea cada vez más compleja.\\n\\nAhorrar agua en los hogares es útil, pero no basta para resolver el problema. También es necesario reparar las redes de distribución, reducir las pérdidas en la agricultura, tratar las aguas residuales y proteger los ríos y acuíferos frente a la contaminación. Estas medidas requieren inversiones, conocimientos técnicos y cooperación entre autoridades, empresas y comunidades.\\n\\nLa planificación debe considerar tanto las necesidades actuales como las de las generaciones futuras. Construir infraestructuras sin evaluar sus efectos puede trasladar el problema a otra región o perjudicar a los ecosistemas. Una política responsable combina datos científicos, participación pública y mecanismos transparentes para distribuir el agua. Proteger este recurso significa reconocer que su valor no se limita a lo que cuesta en una factura: sostiene la vida y la actividad de toda la sociedad.",
+          "text": "El agua dulce es indispensable para la salud, la agricultura, la industria y el funcionamiento de los ecosistemas. Aunque el planeta contiene enormes cantidades de agua, solo una parte pequeña está disponible de forma accesible para las necesidades humanas. Además, su distribución es desigual: algunas regiones reciben lluvias abundantes, mientras que otras atraviesan largos periodos de sequía. El crecimiento de las ciudades y el aumento de la demanda hacen que la gestión del recurso sea cada vez más compleja.\\n\\nAhorrar agua en los hogares es útil, pero no basta para resolver el problema. También es necesario reparar las redes de distribución, reducir las pérdidas en la agricultura, tratar las aguas residuales y proteger los ríos y acuíferos frente a la contaminación. Estas medidas requieren inversiones, conocimientos técnicos y cooperación entre autoridades, empresas y comunidades.\\n\\nLa planificación debe considerar tanto las necesidades actuales como las de las generaciones futuras. Construir infraestructuras sin evaluar sus efectos puede trasladar el problema a otra región o perjudicar a los ecosistemas. Una política responsable combina datos científicos, participación pública y mecanismos transparentes para distribuir el agua. Proteger este recurso significa reconocer que su valor no se limita a lo que cuesta en una factura: sostiene la vida y la actividad de toda la sociedad.\n\nLas decisiones sobre el agua deben incluir a quienes viven en las zonas afectadas. Una infraestructura puede mejorar el abastecimiento de una ciudad y perjudicar a comunidades situadas aguas abajo si no se evalúan sus consecuencias. Publicar datos sobre consumo, calidad y pérdidas permite discutir las prioridades con mayor claridad. También es necesario distinguir entre medidas de emergencia y soluciones duraderas: restringir el uso durante una sequía puede ser indispensable, pero no sustituye la reparación de redes ni la planificación de nuevas fuentes. La cooperación exige información fiable y reglas que se apliquen con justicia.",
           "vocabulary": [
             [
               "agua dulce",
@@ -3000,6 +3440,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "environment-es-2",
+          "title": "Una ciudad que aprende a reducir sus residuos",
+          "text": "La gestión de los residuos urbanos suele comenzar mucho antes de que un camión llegue a recoger la basura. Las decisiones de diseño, producción y consumo determinan qué materiales entran en una ciudad y cuánto tiempo permanecen en uso. Cuando los productos se fabrican para durar poco o no pueden repararse, aumenta la cantidad de objetos que deben eliminarse.\n\nSeparar papel, vidrio, metal y materia orgánica facilita algunos procesos de reciclaje, pero la clasificación doméstica no resuelve por sí sola el problema. Los sistemas municipales necesitan contenedores adecuados, rutas de recogida fiables e instalaciones capaces de tratar los materiales. Si los residuos están mezclados o contaminados, una parte puede perder su valor y terminar en un vertedero.\n\nLas ciudades pueden actuar también sobre la prevención. Los mercados que permiten comprar productos a granel, los talleres de reparación y los sistemas de reutilización reducen la necesidad de fabricar objetos nuevos. Las instituciones públicas pueden incorporar criterios de durabilidad en sus compras y ofrecer información clara sobre los resultados de sus programas. Sin datos verificables, una campaña ambiental corre el riesgo de convertirse en una actividad simbólica.\n\nLa transición hacia una economía con menos residuos exige distribuir responsabilidades. Los consumidores pueden cambiar algunos hábitos, pero los fabricantes deben facilitar la reparación y las autoridades deben crear infraestructuras y normas coherentes. El objetivo no es trasladar toda la carga a los hogares, sino transformar el sistema para que generar menos residuos sea la opción más sencilla. Una ciudad sostenible mide no solo cuánto recicla, sino también cuánto evita producir y qué efectos tiene su política sobre los distintos barrios.",
+          "vocabulary": [
+            [
+              "residuo",
+              "نفاية"
+            ],
+            [
+              "vertedero",
+              "مكبّ نفايات"
+            ],
+            [
+              "a granel",
+              "بالجملة / دون تغليف"
+            ],
+            [
+              "reutilización",
+              "إعادة الاستخدام"
+            ],
+            [
+              "durabilidad",
+              "متانة"
+            ],
+            [
+              "infraestructura",
+              "بنية تحتية"
+            ],
+            [
+              "prevención",
+              "وقاية / منع"
+            ]
+          ],
+          "questions": [
+            "¿Por qué la gestión de residuos comienza antes de la recogida?",
+            "¿Qué limita la eficacia del reciclaje?",
+            "¿Cómo se distribuyen las responsabilidades entre consumidores, empresas y autoridades?"
+          ],
+          "level": "B2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -3190,7 +3674,7 @@
         {
           "id": "philosophy-es-1",
           "title": "Pensar críticamente en una época de certezas rápidas",
-          "text": "Pensar críticamente no consiste en desconfiar de todo ni en adoptar una postura contraria a cualquier afirmación. Consiste, más bien, en examinar las razones que sostienen una idea, identificar los supuestos que contiene y valorar la calidad de las pruebas disponibles. Una opinión puede resultar atractiva por su sencillez o porque confirma lo que ya creemos, pero esas características no demuestran que sea verdadera.\\n\\nEn la vida cotidiana recibimos mensajes que compiten por nuestra atención. Algunos presentan datos sin contexto, otros utilizan emociones intensas y muchos reducen problemas complejos a explicaciones demasiado simples. Frente a ellos, conviene preguntar quién comunica la información, qué pruebas ofrece, qué aspectos deja fuera y si existen fuentes independientes que confirmen lo esencial. También debemos estar dispuestos a modificar una conclusión cuando aparecen argumentos mejores.\\n\\nLa duda razonada tiene límites y necesita criterios. Si se exige una prueba imposible para aceptar cualquier conocimiento, la duda se convierte en una forma de rechazo permanente. Si, por el contrario, se acepta la primera explicación disponible, se renuncia al examen. El pensamiento crítico busca un equilibrio: confiar de manera proporcionada a las pruebas, reconocer la incertidumbre y distinguir entre hechos, interpretaciones y juicios de valor. Esta actitud no garantiza que nunca cometamos errores, pero permite detectarlos y corregirlos con mayor responsabilidad.",
+          "text": "Pensar críticamente no consiste en desconfiar de todo ni en adoptar una postura contraria a cualquier afirmación. Consiste, más bien, en examinar las razones que sostienen una idea, identificar los supuestos que contiene y valorar la calidad de las pruebas disponibles. Una opinión puede resultar atractiva por su sencillez o porque confirma lo que ya creemos, pero esas características no demuestran que sea verdadera.\\n\\nEn la vida cotidiana recibimos mensajes que compiten por nuestra atención. Algunos presentan datos sin contexto, otros utilizan emociones intensas y muchos reducen problemas complejos a explicaciones demasiado simples. Frente a ellos, conviene preguntar quién comunica la información, qué pruebas ofrece, qué aspectos deja fuera y si existen fuentes independientes que confirmen lo esencial. También debemos estar dispuestos a modificar una conclusión cuando aparecen argumentos mejores.\\n\\nLa duda razonada tiene límites y necesita criterios. Si se exige una prueba imposible para aceptar cualquier conocimiento, la duda se convierte en una forma de rechazo permanente. Si, por el contrario, se acepta la primera explicación disponible, se renuncia al examen. El pensamiento crítico busca un equilibrio: confiar de manera proporcionada a las pruebas, reconocer la incertidumbre y distinguir entre hechos, interpretaciones y juicios de valor. Esta actitud no garantiza que nunca cometamos errores, pero permite detectarlos y corregirlos con mayor responsabilidad.\n\nUna dificultad adicional aparece cuando varias fuentes parecen fiables, pero conducen a conclusiones diferentes. En ese caso, el pensamiento crítico necesita comparar los métodos utilizados, reconocer posibles conflictos de interés y determinar qué afirmaciones pueden comprobarse. No siempre será posible alcanzar una certeza completa. Sin embargo, es posible formular una conclusión provisional, explicar por qué se acepta y señalar qué evidencia podría hacerla cambiar. Esta disposición evita confundir la seguridad personal con la solidez de un argumento. Pensar críticamente es también asumir la responsabilidad de revisar nuestras propias creencias.",
           "vocabulary": [
             [
               "supuesto",
@@ -3234,6 +3718,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "philosophy-es-2",
+          "title": "La libertad y las condiciones para elegir",
+          "text": "Hablar de libertad suele llevarnos a pensar en la posibilidad de elegir entre varias opciones. Sin embargo, la existencia formal de alternativas no garantiza que una persona pueda ejercer una elección significativa. Quien debe aceptar un trabajo peligroso porque carece de recursos dispone, en cierto sentido, de una opción, pero su margen real de decisión es muy reducido. La libertad depende tanto de la ausencia de coerción como de las condiciones que hacen posible actuar.\n\nEsta distinción obliga a examinar las relaciones sociales y económicas que rodean las decisiones individuales. La educación, la seguridad material, el acceso a la información y la protección frente a la violencia amplían la capacidad de una persona para orientar su vida. No eliminan las dificultades ni garantizan resultados iguales, pero reducen dependencias que pueden convertir una elección aparente en una obligación encubierta.\n\nAl mismo tiempo, la libertad no significa que cualquier decisión carezca de consecuencias para los demás. Conducir un vehículo, publicar información o utilizar un recurso común implica responsabilidades. Las normas pueden limitar ciertas acciones para proteger derechos ajenos, aunque también deben justificarse y someterse a revisión. Una restricción no se vuelve legítima simplemente porque una autoridad la imponga; es necesario examinar su finalidad, proporcionalidad y aplicación.\n\nUna comprensión exigente de la libertad evita dos simplificaciones: imaginar al individuo como alguien completamente independiente de su entorno o reducirlo a un producto de las estructuras sociales. Las personas actúan dentro de condiciones que no han elegido, pero pueden participar en su transformación. La pregunta relevante no es solo cuántas opciones existen, sino quién puede utilizarlas, qué obstáculos encuentra y qué responsabilidades acompañan cada elección.",
+          "vocabulary": [
+            [
+              "coerción",
+              "إكراه"
+            ],
+            [
+              "margen de decisión",
+              "هامش القرار"
+            ],
+            [
+              "dependencia",
+              "تبعية"
+            ],
+            [
+              "encubierto",
+              "مستتر"
+            ],
+            [
+              "proporcionalidad",
+              "تناسب"
+            ],
+            [
+              "legítimo",
+              "مشروع"
+            ],
+            [
+              "estructura social",
+              "بنية اجتماعية"
+            ]
+          ],
+          "questions": [
+            "¿Por qué la existencia formal de opciones no garantiza libertad real?",
+            "¿Qué condiciones pueden ampliar la capacidad de elegir?",
+            "¿Cuándo puede justificarse una restricción de la libertad?"
+          ],
+          "level": "C1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -3424,7 +3952,7 @@
         {
           "id": "geography-es-1",
           "title": "Viajar para conocer un lugar de verdad",
-          "text": "Viajar no significa solamente visitar monumentos y hacer fotografías. También permite conocer cómo viven las personas, qué alimentos preparan y qué historias cuentan sobre su región. Antes de salir, es útil consultar un mapa, conocer el clima y aprender algunas expresiones de la lengua local. Una preparación sencilla puede evitar problemas y hacer que el viaje sea más agradable.\\n\\nCuando llegamos a un lugar nuevo, conviene caminar con atención y respetar las costumbres de sus habitantes. Podemos visitar un mercado, utilizar el transporte público o preguntar por la historia de un edificio. Estas experiencias ofrecen una perspectiva diferente de la que aparece en las imágenes turísticas. También es importante cuidar los espacios naturales, no dejar residuos y evitar actividades que dañen el patrimonio.\\n\\nUn buen viaje no tiene que ser caro ni durar muchas semanas. A veces, una excursión cercana permite descubrir paisajes y tradiciones que desconocíamos. Lo importante es mantener la curiosidad, escuchar a las personas y no tratar cada lugar como un simple escenario. Al regresar, las fotografías y las notas ayudan a recordar lo aprendido, pero las conversaciones y los encuentros suelen permanecer en la memoria durante más tiempo.",
+          "text": "Viajar no significa solamente visitar monumentos y hacer fotografías. También permite conocer cómo viven las personas, qué alimentos preparan y qué historias cuentan sobre su región. Antes de salir, es útil consultar un mapa, conocer el clima y aprender algunas expresiones de la lengua local. Una preparación sencilla puede evitar problemas y hacer que el viaje sea más agradable.\\n\\nCuando llegamos a un lugar nuevo, conviene caminar con atención y respetar las costumbres de sus habitantes. Podemos visitar un mercado, utilizar el transporte público o preguntar por la historia de un edificio. Estas experiencias ofrecen una perspectiva diferente de la que aparece en las imágenes turísticas. También es importante cuidar los espacios naturales, no dejar residuos y evitar actividades que dañen el patrimonio.\\n\\nUn buen viaje no tiene que ser caro ni durar muchas semanas. A veces, una excursión cercana permite descubrir paisajes y tradiciones que desconocíamos. Lo importante es mantener la curiosidad, escuchar a las personas y no tratar cada lugar como un simple escenario. Al regresar, las fotografías y las notas ayudan a recordar lo aprendido, pero las conversaciones y los encuentros suelen permanecer en la memoria durante más tiempo.\n\nConocer un destino requiere prestar atención a las condiciones de quienes viven allí. El precio de la vivienda, el transporte, el acceso al agua y la distribución de los servicios influyen en la experiencia del visitante y en la vida de los residentes. Una zona turística puede generar empleo, pero también aumentar los costes para la población local. Antes de viajar, resulta útil informarse sobre las normas ambientales y culturales, elegir servicios responsables y respetar los espacios cotidianos. De ese modo, el viaje puede convertirse en un encuentro más equilibrado y no en un consumo rápido del paisaje.",
           "vocabulary": [
             [
               "viajar",
@@ -3468,6 +3996,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "geography-es-2",
+          "title": "Los mapas también cuentan historias",
+          "text": "Un mapa parece representar el territorio de una manera neutral, pero toda representación geográfica implica decisiones. Quien elabora un mapa selecciona qué elementos aparecen, qué escala utiliza y qué símbolos permiten interpretarlos. Una imagen centrada en las carreteras muestra una realidad distinta de otra que destaca los cursos de agua, las fronteras administrativas o los desplazamientos de la población.\n\nLa escala determina qué detalles pueden observarse. Un mapa de una ciudad puede mostrar calles, parques y estaciones, mientras que uno de un país necesita simplificar parte de esa información. Las proyecciones cartográficas también modifican la apariencia de las superficies: representar una esfera en un plano exige transformar distancias, áreas o formas. Por ello, ningún mapa debe interpretarse como una copia perfecta del espacio.\n\nLos mapas históricos ofrecen otra dificultad. Las fronteras, los nombres y las categorías políticas cambian con el tiempo, de modo que una representación antigua refleja también las ideas y los intereses de quienes la produjeron. Comparar mapas de distintas épocas permite estudiar transformaciones territoriales, pero requiere considerar quién tenía capacidad para describir el territorio y qué comunidades quedaron fuera de esa descripción.\n\nLa cartografía es, por tanto, una herramienta de conocimiento y una forma de comunicación. Puede ayudar a planificar servicios, comprender desigualdades y estudiar cambios ambientales. También puede simplificar conflictos o presentar decisiones políticas como si fueran hechos naturales. Leer un mapa críticamente implica preguntar qué muestra, qué omite, para quién fue elaborado y qué interpretación facilita. El territorio existe más allá del papel, pero nuestra comprensión de él está mediada por representaciones que conviene examinar.",
+          "vocabulary": [
+            [
+              "representación",
+              "تمثيل"
+            ],
+            [
+              "escala",
+              "مقياس رسم"
+            ],
+            [
+              "proyección cartográfica",
+              "إسقاط خرائطي"
+            ],
+            [
+              "frontera administrativa",
+              "حدّ إداري"
+            ],
+            [
+              "cartografía",
+              "علم الخرائط"
+            ],
+            [
+              "mediada",
+              "موسّطة"
+            ],
+            [
+              "omitir",
+              "يغفل / يحذف"
+            ]
+          ],
+          "questions": [
+            "¿Por qué un mapa no es una copia neutral del territorio?",
+            "¿Qué efectos tiene la escala en la información visible?",
+            "¿Qué preguntas ayudan a leer un mapa críticamente?"
+          ],
+          "level": "C1",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     },
@@ -3658,7 +4230,7 @@
         {
           "id": "economics-es-1",
           "title": "Cómo tomar decisiones con un presupuesto",
-          "text": "Un presupuesto personal permite comprender cómo se distribuye el dinero durante un periodo determinado. Para prepararlo, conviene anotar los ingresos y separar los gastos necesarios de aquellos que pueden cambiar. El alquiler, el transporte y las facturas suelen ser compromisos regulares, mientras que las compras ocasionales y el ocio dependen más de las decisiones de cada persona. Esta clasificación ayuda a reconocer cuánto dinero queda disponible después de cubrir las necesidades básicas.\\n\\nEl objetivo de un presupuesto no es eliminar todos los gastos agradables, sino evitar que las decisiones se tomen sin conocer sus consecuencias. Comparar precios, revisar las suscripciones y planificar las compras puede reducir algunos costes. También es útil reservar una pequeña cantidad para imprevistos, siempre que los ingresos lo permitan. No todas las personas tienen el mismo margen económico, por lo que un presupuesto debe adaptarse a la realidad de cada hogar.\\n\\nLas prioridades pueden cambiar con el tiempo. Una persona puede ahorrar para estudiar, reparar un aparato o realizar un viaje. Dividir un objetivo grande en cantidades pequeñas facilita seguir el progreso y ajustar el plan cuando aparece un gasto inesperado. Administrar el dinero con responsabilidad no significa controlar cada céntimo con ansiedad, sino disponer de información suficiente para elegir con claridad.",
+          "text": "Un presupuesto personal permite comprender cómo se distribuye el dinero durante un periodo determinado. Para prepararlo, conviene anotar los ingresos y separar los gastos necesarios de aquellos que pueden cambiar. El alquiler, el transporte y las facturas suelen ser compromisos regulares, mientras que las compras ocasionales y el ocio dependen más de las decisiones de cada persona. Esta clasificación ayuda a reconocer cuánto dinero queda disponible después de cubrir las necesidades básicas.\\n\\nEl objetivo de un presupuesto no es eliminar todos los gastos agradables, sino evitar que las decisiones se tomen sin conocer sus consecuencias. Comparar precios, revisar las suscripciones y planificar las compras puede reducir algunos costes. También es útil reservar una pequeña cantidad para imprevistos, siempre que los ingresos lo permitan. No todas las personas tienen el mismo margen económico, por lo que un presupuesto debe adaptarse a la realidad de cada hogar.\\n\\nLas prioridades pueden cambiar con el tiempo. Una persona puede ahorrar para estudiar, reparar un aparato o realizar un viaje. Dividir un objetivo grande en cantidades pequeñas facilita seguir el progreso y ajustar el plan cuando aparece un gasto inesperado. Administrar el dinero con responsabilidad no significa controlar cada céntimo con ansiedad, sino disponer de información suficiente para elegir con claridad.\n\nLa educación financiera también ayuda a reconocer los riesgos de las decisiones impulsivas. Una oferta que promete un beneficio elevado en poco tiempo puede ocultar condiciones difíciles de comprender o pérdidas posibles. Antes de firmar un contrato, es importante revisar los costes totales, las fechas de pago y las consecuencias de retrasarse. Pedir una explicación o comparar varias opciones no es una señal de incapacidad, sino una forma de proteger los propios intereses. Las decisiones económicas se toman mejor cuando la información es clara y el plan tiene en cuenta tanto los objetivos como los imprevistos.",
           "vocabulary": [
             [
               "presupuesto",
@@ -3702,6 +4274,50 @@
             "Menciona dos detalles o argumentos que apoyan esa idea.",
             "Explica el significado de una palabra importante según su contexto."
           ]
+        },
+        {
+          "id": "economics-es-2",
+          "title": "El valor económico del trabajo de cuidados",
+          "text": "Una parte considerable del funcionamiento económico depende de actividades que no suelen registrarse como transacciones de mercado: cuidar a niños, acompañar a personas mayores, preparar alimentos, organizar un hogar o sostener a alguien durante una enfermedad. Aunque estas tareas no siempre reciben una remuneración, consumen tiempo, requieren competencias y producen condiciones materiales y emocionales sin las cuales buena parte del empleo formal sería inviable.\n\nLa invisibilidad estadística del cuidado puede distorsionar la manera en que una sociedad evalúa su riqueza y distribuye sus recursos. Si los indicadores económicos contabilizan la producción mercantil pero apenas reconocen el trabajo no remunerado, presentan una imagen incompleta de quién sostiene la vida cotidiana. Además, la distribución desigual de estas responsabilidades puede limitar las oportunidades educativas y profesionales de quienes asumen la mayor parte de ellas.\n\nReconocer el valor del cuidado no exige convertir todas las relaciones humanas en servicios comerciales. Significa identificar su contribución, estudiar cómo se reparte y diseñar políticas que eviten que la responsabilidad recaiga sistemáticamente sobre los mismos grupos. Los servicios públicos de atención, los permisos parentales, los horarios laborales previsibles y las infraestructuras accesibles pueden modificar esa distribución, aunque su eficacia depende de financiación, calidad y cobertura.\n\nLa economía del cuidado plantea, además, una pregunta sobre los criterios con los que se define la productividad. Una sociedad puede aumentar su producción registrada y, al mismo tiempo, deteriorar las condiciones que permiten cuidar, descansar y mantener vínculos. Una evaluación más completa debe considerar no solo cuánto se produce, sino también quién realiza el trabajo imprescindible, en qué condiciones y con qué posibilidades de elegir. Hacer visible el cuidado no resuelve automáticamente sus desigualdades, pero constituye un paso necesario para discutirlas con rigor.",
+          "vocabulary": [
+            [
+              "trabajo de cuidados",
+              "عمل الرعاية"
+            ],
+            [
+              "remuneración",
+              "أجر"
+            ],
+            [
+              "invisibilidad estadística",
+              "غياب عن الإحصاءات"
+            ],
+            [
+              "transacción",
+              "معاملة"
+            ],
+            [
+              "productividad",
+              "إنتاجية"
+            ],
+            [
+              "cobertura",
+              "تغطية"
+            ],
+            [
+              "desigualdad",
+              "لامساواة"
+            ]
+          ],
+          "questions": [
+            "¿Qué actividades forman parte del trabajo de cuidados?",
+            "¿Cómo puede la invisibilidad estadística distorsionar la evaluación económica?",
+            "¿Qué políticas podrían repartir mejor las responsabilidades de cuidado?"
+          ],
+          "level": "C2",
+          "language": "es",
+          "translation": "",
+          "translationComplete": false
         }
       ]
     }
@@ -3720,5 +4336,5 @@
     "es"
   ],
   "updatedAt": "2026-12-15",
-  "description": "Expanded curated multilingual reading catalogue with substantial French, English and Spanish texts across 14 subjects and CEFR levels."
+  "description": "Biblioteca trilingüe de lectura temática con contenidos graduados de A1 a C2."
 }
