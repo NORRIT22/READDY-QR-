@@ -2622,7 +2622,7 @@ async function translateLongText(value,sl,tl='ar',maxChunk=850,onProgress=null){
   if(!result?.primary)throw new Error('Incomplete translation at chunk '+(i+1));
   out.push(result.primary);if(onProgress)onProgress(i+1,chunks.length);
  }
- return out.join('\\n\\n');
+ return out.join('\n\n');
 }
 const trText=(t,l)=>t&&t.trim()?translateLongText(t,l).catch(()=>''):Promise.resolve('');
 
@@ -2833,7 +2833,7 @@ async function hybrid(word,sent,lang,tokenIndex=-1){
  return {
   source_label:(wordResult?.provider||sentenceResult?.provider||'ترجمة متاحة')+' — ترجمة سياقية مبسطة',
   translation_ar:wordArabic||'تعذرت ترجمة الكلمة منفردة',
-  explanation_ar:notes.join('\\n'),
+  explanation_ar:notes.join('\n'),
   ipa:'',
   pos_ar:known?.pos||(lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية'),
   lemma:w.toLowerCase(),
@@ -2925,7 +2925,7 @@ async function localHybrid(word,sent,lang,tokenIndex=-1){
  return {
   source_label:'OptimaMT المحلي — ترجمة سياقية دون اتصال',
   translation_ar:known?.tr||'استنتج معنى الكلمة من ترجمة الجملة',
-  explanation_ar:notes.join('\\n'),
+  explanation_ar:notes.join('\n'),
   ipa:'',
   pos_ar:known?.pos||(lang==='fr'?'مفردة فرنسية':'مفردة إنجليزية'),
   lemma:w.toLowerCase(),
