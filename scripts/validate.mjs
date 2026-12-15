@@ -618,6 +618,8 @@ for (const feature of [
 assert.ok(html.includes("replace(/[&<>\"']/g"), 'Dynamic topic content must be HTML-escaped');
 assert.ok(html.includes("if(request!==topicLibraryLoadRequest||$('topicLibrary').hidden)return"), 'Late catalogue responses must not update a closed library');
 assert.ok(html.includes("topicTranslationRequest++;topicTextIndex=i"), 'Changing texts must invalidate stale translation requests');
+assert.ok(html.includes('class="topic-category-index" aria-hidden="true"'), 'Topic categories must use stable editorial number badges instead of unsupported font glyphs');
+assert.ok(!html.includes('<i class="ms">\'+topicEsc(c.icon||\'menu_book\')'), 'Topic category cards must not render icons absent from the self-hosted font subset');
 
 
 /* Phone layout regression guards */
