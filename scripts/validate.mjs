@@ -8,7 +8,7 @@ const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', impo
 
 const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1]).filter(source => source.trim());
-assert.equal(scripts.length, 3, 'Expected three application inline scripts including reader memory');
+assert.equal(scripts.length, 4, 'Expected four application inline scripts including reader memory and pointer-only text zoom');
 scripts.forEach((source, i) => {
   try { new Function(source); }
   catch (error) { throw new Error('Inline script ' + (i + 1) + ' syntax error: ' + error.message); }
@@ -20,7 +20,7 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(swVersion, 'readdy-offline-v25', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(swVersion, 'readdy-offline-v28', 'Service-worker shell cache must advance when shell assets change');
 assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
 assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
@@ -624,7 +624,7 @@ for (const item of topicTexts) {
   assert.ok(item.title && item.text && item.text.trim().split(/\s+/).length >= 340, 'Every reading must contain at least 340 words (approximately a full reading page)');
   assert.equal(item.translationComplete, false, 'Extended readings must not display an outdated partial translation as the complete text');
   assert.ok(['A1','A2','B1','B2','C1','C2'].includes(item.level), 'Every reading must use a valid CEFR level');
-  assert.ok(['fr','en'].includes(item.language), 'Every reading must be French or English');
+  assert.ok(['fr','en','es'].includes(item.language), 'Every reading must be French, English or Spanish');
 }
 for (const level of ['A1','A2','B1','B2','C1','C2']) {
   assert.ok(topicTexts.some(item => item.level === level), 'The topic library must include level ' + level);
@@ -638,7 +638,7 @@ for (const feature of [
 ]) assert.ok(html.includes(feature), 'Topic library regression guard missing: ' + feature);
 assert.ok(html.includes("replace(/[&<>\"']/g"), 'Dynamic topic content must be HTML-escaped');
 assert.ok(html.includes("if(request!==topicLibraryLoadRequest||$('topicLibrary').hidden)return"), 'Late catalogue responses must not update a closed library');
-assert.ok(html.includes("topicTranslationRequest++;topicTextIndex=i"), 'Changing texts must invalidate stale translation requests');
+assert.ok(html.includes('topicTranslationRequest++;topicInlineRequest++;topicTextIndex=i'), 'Changing texts must invalidate stale full-text and inline-word translation requests');
 assert.ok(html.includes('t.translation&&t.translationComplete!==false'), 'The reader must not display an old partial translation as a complete translation of an expanded text');
 assert.ok(html.includes('class="topic-category-index" aria-hidden="true"'), 'Topic categories must use stable editorial number badges instead of unsupported font glyphs');
 assert.ok(!html.includes('<i class="ms">\'+topicEsc(c.icon||\'menu_book\')'), 'Topic category cards must not render icons absent from the self-hosted font subset');
