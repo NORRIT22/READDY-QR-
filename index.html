@@ -4526,7 +4526,7 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  <section class="topic-discovery"><label for="topicSearch">اكتشف موضوعاً أو ابحث عن نص</label><div class="topic-searchbox"><i class="ms">search</i><input id="topicSearch" type="search" placeholder="ابحث بالعنوان أو الموضوع أو كلمة من النص…" oninput="topicSearchChanged()" aria-label="البحث في مكتبة القراءة"><button type="button" onclick="clearTopicSearch()" aria-label="مسح البحث" title="مسح البحث"><i class="ms">close</i></button></div><p>تصفّح المجالات، أو صفِّ النتائج حسب المستوى واللغة.</p></section>
  <div class="topic-controls"><label>المستوى <select id="topicLevelFilter" onchange="topicFilterChanged()"><option value="all">كل المستويات</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label>لغة النص <select id="topicLanguageFilter" onchange="topicFilterChanged()"><option value="all">الفرنسية والإنجليزية والإسبانية</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select></label><button id="topicDoubleBtn" class="btn" onclick="toggleTopicDoublePage()" aria-pressed="false"><i class="ms">vertical_split</i>عرض الصفحة المزدوجة</button></div>
  <div id="topicStatus" class="topic-empty" role="status">جارٍ تحميل المكتبة…</div><div id="topicCategories" class="topic-grid" hidden></div>
- <div id="topicContent" class="topic-content" hidden><nav id="topicTextList" class="topic-list" aria-label="نصوص الحقل"></nav><article class="topic-reader"><div class="topic-reader-meta"><span id="topicLevel" class="topic-online">A1</span><span id="topicLanguageBadge" class="topic-online">FR</span><span id="topicCount" class="topic-online"></span><span class="topic-online"><b id="topicWordCount">—</b> <span>كلمة</span></span><span class="topic-online"><b id="topicReadingTime">—</b> <span>دقائق قراءة</span></span></div><h3 id="topicTextTitle"></h3><div id="topicReadingGrid" class="topic-reading-grid"><section class="topic-reading-pane"><h4>النص الأصلي</h4><div id="topicTextBody" class="topic-reading-text" lang="fr"></div><p class="topic-reader-hint">انقر على أي كلمة في النص لترى ترجمتها وترجمة الجملة المحيطة بها.</p></section><section id="topicTranslationPane" class="topic-reading-pane topic-translated" hidden><h4>الترجمة المقابلة <button id="topicTranslateBtn" class="mini" onclick="requestTopicTranslation()">ترجمة النص</button></h4><p id="topicTranslationBody" dir="rtl" lang="ar"></p></section></div><div id="topicTranslation" class="topic-translation" hidden aria-live="polite"></div><div class="topic-vocab" id="topicVocabulary" aria-label="مفردات النص"></div><section id="topicQuestions" class="topic-questions" hidden aria-label="أسئلة الفهم"><h4>اختبر فهمك</h4><ol id="topicQuestionsList"></ol></section></article></div>
+ <div id="topicContent" class="topic-content" hidden><nav id="topicTextList" class="topic-list" aria-label="نصوص الحقل"></nav><article class="topic-reader"><div class="topic-reader-meta"><span id="topicLevel" class="topic-online">A1</span><span id="topicLanguageBadge" class="topic-online">FR</span><span id="topicCount" class="topic-online"></span><span class="topic-online"><b id="topicWordCount">—</b> <span>كلمة</span></span><span class="topic-online"><b id="topicReadingTime">—</b> <span>دقائق قراءة</span></span></div><h3 id="topicTextTitle"></h3><div id="topicReadingGrid" class="topic-reading-grid"><section class="topic-reading-pane"><h4>النص الأصلي</h4><div id="topicTextBody" class="topic-reading-text" lang="fr"></div><p class="topic-reader-hint">انقر على أي كلمة في النص لترى ترجمتها وترجمة الجملة المحيطة بها.</p></section><section id="topicTranslationPane" class="topic-reading-pane topic-translated" hidden><h4>الترجمة المقابلة <button id="topicTranslateBtn" class="mini" onclick="requestTopicTranslation()">ترجمة النص</button></h4><p id="topicTranslationBody" dir="rtl" lang="ar"></p></section><aside id="topicTranslation" class="topic-translation" hidden aria-live="polite" aria-label="الترجمة السياقية"></aside></div><div class="topic-vocab" id="topicVocabulary" aria-label="مفردات النص"></div><section id="topicQuestions" class="topic-questions" hidden aria-label="أسئلة الفهم"><h4>اختبر فهمك</h4><ol id="topicQuestionsList"></ol></section></article></div>
  <section class="topic-books"><div class="topic-books-heading"><div><h3>كتب وروايات مجانية</h3><p>ابحث في فهرس Project Gutenberg وافتح الكتاب مباشرةً.</p></div><span class="topic-online">كتب الملكية العامة</span></div><div class="topic-book-search"><input id="topicBookSearch" type="search" placeholder="عنوان الكتاب أو اسم المؤلف…" aria-label="البحث عن كتاب"><select id="topicBookLanguage" aria-label="لغة الكتاب"><option value="all">كل اللغات</option><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option><option value="es">الإسبانية</option></select><button class="btn pri" onclick="searchFreeBooks()"><i class="ms">search</i>بحث</button></div><div id="topicBookResults" class="topic-book-results"><div class="topic-empty">اكتب عنواناً أو اسماً، أو اترك البحث فارغاً لعرض كتب متاحة.</div></div></section>
  <p class="topic-footnote">تحتاج المكتبة والبحث إلى الإنترنت. تختلف إتاحة الكتب حسب قوانين بلدك؛ تحقق من وضع الملكية العامة محلياً.</p>
  </div></section>
@@ -4881,6 +4881,51 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  refreshReaderNav();
 })();
 </script>
+
+
+<style id="readdy-context-translation-side-panel">
+/* Contextual word + sentence translation belongs beside the passage, not below it. */
+#topicReadingGrid{align-items:start}
+#topicReadingGrid:has(>#topicTranslation:not([hidden])){
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(260px,.68fr)!important;
+ gap:14px!important;
+}
+#topicReadingGrid:has(>#topicTranslation:not([hidden]))>.topic-reading-pane:first-child{
+ grid-column:1;grid-row:1;min-width:0
+}
+#topicReadingGrid>#topicTranslation:not([hidden]){
+ grid-column:2;grid-row:1;align-self:start;
+ position:sticky;top:112px;
+ max-height:min(68vh,620px);overflow:auto;
+ margin:0!important;
+ box-shadow:0 10px 28px rgba(8,14,33,.07)
+}
+#topicReadingGrid:has(>#topicTranslation:not([hidden]))>#topicTranslationPane:not([hidden]){
+ grid-column:1/-1;grid-row:2
+}
+#topicReadingGrid>#topicTranslation .topic-context-result{
+ grid-template-columns:minmax(0,1fr);
+}
+#topicReadingGrid>#topicTranslation .topic-context-word{
+ border-inline-end:0;border-bottom:1px solid var(--bd);
+ padding:13px 15px
+}
+#topicReadingGrid>#topicTranslation .topic-context-sentence{padding:14px 15px}
+@media(max-width:760px){
+ #topicReadingGrid:has(>#topicTranslation:not([hidden])){
+  grid-template-columns:minmax(0,1fr)!important
+ }
+ #topicReadingGrid:has(>#topicTranslation:not([hidden]))>.topic-reading-pane:first-child,
+ #topicReadingGrid>#topicTranslation:not([hidden]),
+ #topicReadingGrid:has(>#topicTranslation:not([hidden]))>#topicTranslationPane:not([hidden]){
+  grid-column:1;grid-row:auto;position:static;max-height:none
+ }
+ #topicReadingGrid>#topicTranslation .topic-context-result{
+  grid-template-columns:minmax(0,1fr)
+ }
+}
+</style>
 
 </body>
 </html>
