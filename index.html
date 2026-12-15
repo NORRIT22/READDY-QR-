@@ -1259,6 +1259,8 @@ html[dir="rtl"] :where(button:focus-visible,a:focus-visible,input:focus-visible,
 html[lang="ar"] body{font-family:var(--arabic-ui)}
 html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,html[lang="ar"] textarea{font-family:var(--arabic-ui)}
 .body:lang(ar),.body [lang="ar"],.body[dir="rtl"]{font-family:var(--arabic-reading);direction:rtl;text-align:right;line-height:1.95;letter-spacing:0}
+/* Extracted Arabic must use a shaping-safe reading font, independently of the UI font. */
+.body[dir="rtl"],.body[dir="rtl"] :lang(ar),.body[dir="rtl"] [dir="rtl"],.body :lang(ar),.body [lang="ar"],.body [dir="rtl"]{font-family:"Noto Naskh Arabic","Noto Sans Arabic",serif!important;font-weight:400!important;letter-spacing:normal!important;font-kerning:normal;text-rendering:optimizeLegibility}
 </style>
 
 <style id="readdy-landscape-modal-polish">
