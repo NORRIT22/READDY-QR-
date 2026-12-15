@@ -1745,6 +1745,33 @@ body.app-splash-open{overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce) { .tb { scroll-behavior:auto; } }
 </style>
+
+<style id="readdy-reader-mobile-layout-fix">
+@media (max-width: 767px) {
+  #topicContent.topic-content {
+    display:flex !important; flex-direction:column !important;
+    align-items:stretch !important; width:100% !important;
+    max-width:100% !important; min-width:0 !important;
+  }
+  #topicTextList, #topicContent > .topic-reader {
+    width:100% !important; max-width:100% !important;
+    min-width:0 !important; flex:0 0 auto !important;
+    box-sizing:border-box !important;
+  }
+  #topicContent > .topic-reader {
+    display:block !important; align-self:stretch !important;
+    overflow:hidden;
+  }
+  #topicReadingGrid, #topicReadingGrid > .topic-reading-pane,
+  #topicTextBody, #topicTranslationBody {
+    width:100% !important; max-width:100% !important;
+    min-width:0 !important; box-sizing:border-box !important;
+  }
+  #topicReadingGrid { display:grid !important; grid-template-columns:minmax(0,1fr) !important; }
+  #topicTextBody, #topicTranslationBody { overflow-wrap:anywhere; word-break:normal; white-space:normal; }
+  #topicTextTitle { max-width:100%; overflow-wrap:anywhere; }
+}
+</style>
 </head>
 <body>
 <div id="appSplash" class="app-splash" hidden role="status" aria-label="Readdy">
