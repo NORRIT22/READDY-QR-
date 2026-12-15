@@ -1803,6 +1803,122 @@ body.app-splash-open{overflow:hidden}
  #empty{min-height:100svh!important;padding:22px 12px!important;gap:14px!important}
  #empty>.hero{width:100%!important}
 }
+
+/* Landing screen refinement — centred hierarchy, clearer upload zone and readable guidance */
+#empty{
+  min-height:calc(100svh - var(--hh))!important;
+  padding:clamp(24px,5vh,48px) 18px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:22px!important;
+}
+#empty>.hero{
+  width:min(100%,760px)!important;
+  max-width:760px!important;
+  padding:clamp(30px,4.2vw,48px) clamp(20px,5vw,54px) 30px!important;
+  border-radius:26px!important;
+  border:1px solid rgba(151,170,205,.25)!important;
+  box-shadow:0 22px 64px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+#empty>.hero h1{
+  max-width:22em!important;
+  margin-inline:auto!important;
+  font-size:clamp(25px,3.2vw,34px)!important;
+  line-height:1.55!important;
+  letter-spacing:0!important;
+}
+#empty>.hero>div:nth-child(3)>p{
+  max-width:590px!important;
+  margin:0 auto 25px!important;
+  font-size:clamp(14px,1.5vw,15px)!important;
+  line-height:2.05!important;
+  color:#d0d8e8!important;
+}
+#empty>.hero>.row:not(.fmts){
+  width:min(100%,440px)!important;
+  margin:24px auto 0!important;
+  padding:13px!important;
+  gap:10px!important;
+  border:1px dashed rgba(178,195,222,.28)!important;
+  border-radius:20px!important;
+  background:rgba(255,255,255,.025)!important;
+}
+#empty>.hero>.row:not(.fmts) .btn{
+  min-height:56px!important;
+  justify-content:center!important;
+  font-size:14px!important;
+  border-radius:14px!important;
+}
+#empty>.hero>.row:not(.fmts) .btn.pri{
+  min-height:60px!important;
+  box-shadow:0 9px 26px rgba(197,227,113,.2)!important;
+}
+#empty>.hero>.row:not(.fmts) .btn:not(.pri){
+  background:rgba(255,255,255,.045)!important;
+  border-color:rgba(178,195,222,.34)!important;
+}
+#empty>.hero .fmts{
+  margin-top:20px!important;
+  gap:8px!important;
+}
+#empty>.hero .fmts span{
+  min-height:30px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:5px 13px!important;
+  font-size:12px!important;
+  letter-spacing:0!important;
+}
+#empty>.hero>div:last-child>p{
+  max-width:650px!important;
+  margin:15px auto 0!important;
+  padding-top:14px!important;
+  border-top:1px solid rgba(178,195,222,.16)!important;
+  color:#b9c4d9!important;
+  font-size:12px!important;
+  line-height:2!important;
+  text-wrap:pretty;
+}
+#empty>.hero .prog{margin-top:18px!important}
+body.drag #empty>.hero{
+  border-color:#c5e371!important;
+  box-shadow:0 0 0 4px rgba(197,227,113,.14),0 22px 64px rgba(0,0,0,.28)!important;
+}
+body.drag #empty>.hero>.row:not(.fmts){
+  border-color:#c5e371!important;
+  background:rgba(197,227,113,.09)!important;
+}
+#empty>#readingMemory{width:min(100%,900px)!important}
+@media(max-width:767px){
+  #empty{
+    min-height:calc(100svh - var(--hh))!important;
+    padding:24px 13px!important;
+    justify-content:center!important;
+    gap:16px!important;
+  }
+  #empty>.hero{
+    width:100%!important;
+    padding:27px 17px 23px!important;
+    border-radius:21px!important;
+  }
+  #empty>.hero h1{font-size:23px!important;line-height:1.6!important}
+  #empty>.hero>div:nth-child(3)>p{font-size:13px!important;line-height:1.95!important;margin-bottom:20px!important}
+  #empty>.hero>.row:not(.fmts){padding:9px!important;margin-top:18px!important;border-radius:16px!important}
+  #empty>.hero>.row:not(.fmts) .btn{min-height:51px!important;font-size:13px!important}
+  #empty>.hero>.row:not(.fmts) .btn.pri{min-height:56px!important}
+  #empty>.hero .fmts{margin-top:17px!important;gap:6px!important}
+  #empty>.hero .fmts span{font-size:10px!important;padding:5px 9px!important}
+  #empty>.hero>div:last-child>p{font-size:11px!important;line-height:1.9!important;margin-top:12px!important;padding-top:11px!important}
+}
+@media(max-height:650px) and (min-width:768px){
+  #empty{padding-block:18px!important}
+  #empty>.hero{padding-block:24px!important}
+  #empty>.hero>div:nth-child(3)>p{margin-bottom:16px!important}
+  #empty>.hero>.row:not(.fmts){margin-top:14px!important}
+}
+
 </style>
 </head>
 <body>
