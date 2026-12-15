@@ -2538,6 +2538,7 @@ const APP_SOUND_KEY='readdy_ui_sounds_v1';
 let appSoundsEnabled=store.get(APP_SOUND_KEY,'on')!=='off';
 let appAudioContext=null,appProgressSoundArmed=false,lastAppSoundAt=0;
 function primeAppAudio(){
+ if(!appSoundsEnabled)return;
  try{
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
   if(!AudioContextClass)return;
