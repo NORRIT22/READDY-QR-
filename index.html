@@ -17,7 +17,7 @@
 <script>try{var t=localStorage.getItem('readdy_theme_mode_v1')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.toggle('dark',t==='dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Material Symbols Outlined';src:url('./icons.woff2') format('woff2');font-weight:100 700;font-display:block}
 :root{--bg:#fbfbf7;--cv:#f3f5ed;--sheet:#fff;--s1:#fafbf5;--s2:#eff2e6;--bd:#dfe4d5;--tx:#10182b;--sub:#515c6c;--ac:#9bbf4e;--act:#4f6826;--ach:#7f9f39;--acs:#e7f0d1;--onac:#10182b;--onact:#293719;--ok:#78983b;--hl:#f1f5e5;--navy:#080e21;--sh:0 12px 32px rgba(0,0,0,.18);--hh:56px;--th:46px;--df:'Literata',Georgia,serif;--fs:18px}
@@ -1484,7 +1484,7 @@ function applyUiLanguage(){
  const root=document.documentElement,rtl=uiLang==='ar';
  root.lang=uiLang;root.dir=rtl?'rtl':'ltr';
  const sel=$('uiLangSelect');if(sel)sel.value=uiLang;
- document.body.style.fontFamily=rtl?"'Noto Sans Arabic',system-ui,sans-serif":"'Manrope',system-ui,sans-serif";
+ document.body.style.fontFamily=rtl?"'Noto Sans Arabic',system-ui,sans-serif":"'Space Grotesk',system-ui,sans-serif";
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
   const n=walker.currentNode,el=n.parentElement;
