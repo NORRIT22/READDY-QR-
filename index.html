@@ -2000,7 +2000,7 @@ function normalizeVocabulary(items){
  }
  return output;
 }
-const S={title:'',pages:[],recs:[],override:'auto',lang:'en',size:18,activeEl:null,toks:[],selIdx:-1,sel:null,req:0,cache:new Map(),saved:[],gem:loadSessionGemKey(),translationMode:store.get(K.mode,'balanced')==='local'?'local':'balanced',io:null,memoryId:null,memoryReady:false,memoryProgress:null,memoryToken:0,memoryTimer:0,memoryWrite:Promise.resolve(),memoryRestoring:false,lastAnchor:null};
+const S={title:'',pages:[],recs:[],override:(()=>{const v=store.get('readdy_document_language_v1','auto');return ['auto','en','fr','es'].includes(v)?v:'auto'})(),lang:'en',size:18,activeEl:null,toks:[],selIdx:-1,sel:null,req:0,cache:new Map(),saved:[],gem:loadSessionGemKey(),translationMode:store.get(K.mode,'balanced')==='local'?'local':'balanced',io:null,memoryId:null,memoryReady:false,memoryProgress:null,memoryToken:0,memoryTimer:0,memoryWrite:Promise.resolve(),memoryRestoring:false,lastAnchor:null};
 try{S.saved=normalizeVocabulary(JSON.parse(store.get(K.vocab,'[]')))}catch{}
 try{
  const savedCache=JSON.parse(store.get(K.cache,'{}'));
@@ -2263,7 +2263,7 @@ function detect(t){if(S.override!=='auto')return S.override;const s=t.slice(0,30
  const es=(s.match(/[áéíóúüñ¿¡]|\b(el|la|los|las|de|que|y|en|un|una|por|para|con|del|como|pero|porque|muy|está|son|ser|estar|tiene|tienen|fue|han|sus|sobre|entre)\b/g)||[]).length;
  const fr=(s.match(/[éèêëàâîïôùûüçœæ]|\b(le|la|les|des|une|dans|pour|avec|sur|est|sont|qui|que|pas|plus|cette|nous|vous|mais|ou|donc|aux|ces|mon|ma|mes)\b/g)||[]).length;
  const en=(s.match(/\b(the|and|that|have|for|not|with|you|this|but|his|from|they|which|their|would|about|there|into|could|were|been)\b/g)||[]).length;return es>Math.max(fr,en)?'es':fr>en?'fr':'en'}
-function setLang(v){S.override=['auto','en','fr','es'].includes(v)?v:'auto';S.lang=detect(S.pages.slice(0,5).flatMap(p=>p.blocks.map(b=>b.text)).join(' '));Speech.fill(S.lang);const names={fr:'الفرنسية (FR)',en:'الإنجليزية (EN)',es:'الإسبانية (ES)'};toast(`اللغة المختارة: ${names[S.lang]||names.en}`)}
+function setLang(v){S.override=['auto','en','fr','es'].includes(v)?v:'auto';store.set('readdy_document_language_v1',S.override);const select=$('langSel');if(select)select.value=S.override;S.lang=detect(S.pages.slice(0,5).flatMap(p=>p.blocks.map(b=>b.text)).join(' '));Speech.fill(S.lang);const names={fr:'الفرنسية (FR)',en:'الإنجليزية (EN)',es:'الإسبانية (ES)'};toast(`اللغة المختارة: ${names[S.lang]||names.en}`)}
 
 /* ---------- exact verbatim ingestion (zero text/punctuation/layout mutation) ---------- */
 const stripInvisible=t=>t.replace(/[\u200B-\u200D\uFEFF]/g,'');
@@ -2383,7 +2383,7 @@ async function readPDF(f){
     if(!window.Tesseract)await loadLibrary('tesseract').catch(()=>{});
     if(window.Tesseract){
      try{
-      if(!worker)worker=await Tesseract.createWorker(['eng','fra'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}});
+      if(!worker)worker=await Tesseract.createWorker(ocrLanguages(),1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}});
       const baseViewport=pg.getViewport({scale:1});
       const scale=Math.min(1.6,Math.sqrt(MAX_OCR_PIXELS/Math.max(1,baseViewport.width*baseViewport.height)));
       const viewport=pg.getViewport({scale}),canvas=document.createElement('canvas');
@@ -2462,8 +2462,9 @@ async function readDOCX(f){
  const r=await mammoth.extractRawText({arrayBuffer:arrayBuffer.slice(0)});
  openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(r.value||'')}]);
 }
+function ocrLanguages(){return S.override==='es'?['spa']:S.override==='fr'?['fra']:S.override==='en'?['eng']:['eng','fra','spa']}
 async function readImage(f){await loadLibrary('tesseract');progress(true,'تهيئة محرك التعرف الضوئي (OCR)...',10);
- const w=await Tesseract.createWorker(['eng','fra'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
+ const w=await Tesseract.createWorker(ocrLanguages(),1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
  let source=f;
  try{source=await prepareOCRImage(f);const{data:{text}}=await w.recognize(source);openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(text||'')}])}
  finally{if(source&&source.tagName==='CANVAS'){source.width=0;source.height=0}await w.terminate()}}
