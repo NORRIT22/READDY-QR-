@@ -601,7 +601,7 @@ assert.ok(topicTexts.length >= 40, 'Topic library needs a substantial reading co
 const topicIds = topicTexts.map(item => item.id);
 assert.equal(new Set(topicIds).size, topicIds.length, 'Topic text IDs must be unique');
 for (const item of topicTexts) {
-  assert.ok(item.title && item.text && item.text.trim().split(/\\s+/).length >= 340, 'Every reading must contain at least 340 words (approximately a full reading page)');
+  assert.ok(item.title && item.text && item.text.trim().split(/\s+/).length >= 340, 'Every reading must contain at least 340 words (approximately a full reading page)');
   assert.equal(item.translationComplete, false, 'Extended readings must not display an outdated partial translation as the complete text');
   assert.ok(['A1','A2','B1','B2','C1','C2'].includes(item.level), 'Every reading must use a valid CEFR level');
   assert.ok(['fr','en'].includes(item.language), 'Every reading must be French or English');
