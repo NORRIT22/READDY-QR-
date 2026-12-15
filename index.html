@@ -4451,14 +4451,28 @@ async function readFreeBook(url,title){
  try{
   const parsedUrl=new URL(url,location.href);
   if(parsedUrl.protocol!=='https:'||!/(^|\\.)gutenberg\\.org$/.test(parsedUrl.hostname))throw new Error('مصدر غير مسموح');
-  const response=await fetch(parsedUrl.href,{cache:'no-store',signal:controller.signal});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const raw=await response.text();let textContent='';
+  let response,raw='',directError=null;
+  try{
+   response=await fetch(parsedUrl.href,{cache:'no-store',signal:controller.signal});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   raw=await response.text();
+  }catch(error){
+   if(controller.signal.aborted)throw error;
+   directError=error;
+   // Gutenberg often blocks cross-origin browser reads. Use a text proxy, not a new browser tab.
+   const proxyUrl='https://r.jina.ai/'+parsedUrl.href;
+   response=await fetch(proxyUrl,{cache:'no-store',signal:controller.signal,headers:{'Accept':'text/plain'}});
+   if(!response.ok)throw new Error('تعذّر جلب الكتاب مباشرة أو عبر قارئ النصوص');
+   raw=await response.text();
+  }
+  let textContent='';
   if(/html/i.test(response.headers.get('content-type')||'')||/<\\s*(?:!doctype\\s+html|html|body)\\b/i.test(raw)){
    const doc=new DOMParser().parseFromString(raw,'text/html');
    doc.querySelectorAll('script,style,nav,header,footer,form,button,svg').forEach(n=>n.remove());
    textContent=(doc.body.innerText||doc.body.textContent||'').replace(/\\n{3,}/g,'\\n\\n').trim();
   }else textContent=raw.replace(/^\\uFEFF/,'').replace(/\\r/g,'').trim();
+  textContent=textContent.replace(/^Title:.*\\n(?:URL:.*\\n)?(?:Markdown Content:)?\\s*/i,'').trim();
+  if(!textContent&&directError)throw directError;
   if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
   if(!textContent)throw new Error('لا يوجد نص قابل للعرض');
   root.innerHTML='<div class="topic-inapp-reader"><div class="topic-inapp-reader-head"><button type="button" class="btn topic-reader-back" id="topicBookBack"><i class="ms">arrow_back</i> العودة إلى النتائج</button><h4>'+topicEsc(title)+'</h4><span>قراءة داخل Readdy</span></div><article class="topic-inapp-reader-text" dir="auto"></article></div>';
