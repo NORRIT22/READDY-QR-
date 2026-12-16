@@ -59,12 +59,12 @@ const failOnPageErrors = (page, label) => page.on('pageerror', error => pageErro
 async function isolateExternalRequests(page) {
   await page.route('https://**', async route => {
     const requestUrl = new URL(route.request().url());
-    console.log('[CATALOGUE TEST ROUTE]', requestUrl.hostname, requestUrl.pathname, requestUrl.search);
-    // Simulate the direct host being unreachable so the CORS fallback is actually exercised.
     if (requestUrl.hostname === 'gutendex.com') return route.abort();
-    if (requestUrl.hostname !== 'proxy.cors.dev' ||
-        !requestUrl.pathname.includes('gutendex.com/books/')) return route.abort();
-    const pageNumber = Math.max(1, Number(requestUrl.searchParams.get('page') || 1));
+    if (requestUrl.hostname !== 'proxy.cors.dev') return route.abort();
+    const target = requestUrl.searchParams.get('url');
+    if (!target || !target.startsWith('https://gutendex.com/books/')) return route.abort();
+    const upstream = new URL(target);
+    const pageNumber = Math.max(1, Number(upstream.searchParams.get('page') || 1));
     const total = 1056;
     const start = (pageNumber - 1) * 32;
     const results = Array.from({ length: Math.max(0, Math.min(32, total - start)) }, (_, offset) => {
