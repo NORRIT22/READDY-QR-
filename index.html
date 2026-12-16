@@ -5576,7 +5576,15 @@ Object.assign(UI_TEXT_ES,{
   const originalApply=window.applyUiLanguage;
   window.applyUiLanguage=function(){const result=originalApply.apply(this,arguments);renderShelf();ensureReaderTools();return result}
  }
- root.querySelector('.topic-books')?.insertAdjacentHTML('beforebegin','');
+ const bookResults=$('topicBookResults');
+ if(bookResults&&typeof window.applyUiLanguage==='function'){
+  let localizationFrame=0;
+  const bookLocalizationObserver=new MutationObserver(()=>{
+   if(localizationFrame)cancelAnimationFrame(localizationFrame);
+   localizationFrame=requestAnimationFrame(()=>{localizationFrame=0;window.applyUiLanguage()});
+  });
+  bookLocalizationObserver.observe(bookResults,{childList:true,subtree:true});
+ }
  renderShelf();ensureReaderTools();applyReaderSettings();
  window.addEventListener('resize',()=>{if(root.classList.contains('topic-focus-mode'))applyReaderSettings()},{passive:true});
 })();
