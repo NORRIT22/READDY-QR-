@@ -5236,14 +5236,16 @@ Object.assign(UI_TEXT,{
 "وجدنا نصوصاً تطابق بحثك. اختر نصاً لفتحه مباشرةً في مساحة القراءة.":["We found matching texts. Select one to open it directly in the reader.","Nous avons trouvé des textes correspondants. Sélectionnez-en un pour l’ouvrir directement dans le lecteur."],
 "لا توجد نصوص تطابق بحثك. جرّب كلمة أخرى أو غيّر اللغة والمستوى.":["No texts match your search. Try another term or change the language and level.","Aucun texte ne correspond à votre recherche. Essayez un autre terme ou modifiez la langue et le niveau."],
 "كلمة":["words","mots"],
-"دقيقة قراءة":["min read","min de lecture"]
+"دقيقة قراءة":["min read","min de lecture"],
+"نتيجة":["result","résultat"]
 });
 Object.assign(UI_TEXT_ES,{
 "اقرأ النص":"Leer texto",
 "وجدنا نصوصاً تطابق بحثك. اختر نصاً لفتحه مباشرةً في مساحة القراءة.":"Encontramos textos que coinciden. Selecciona uno para abrirlo directamente en el lector.",
 "لا توجد نصوص تطابق بحثك. جرّب كلمة أخرى أو غيّر اللغة والمستوى.":"No hay textos que coincidan. Prueba otra palabra o cambia el idioma y el nivel.",
 "كلمة":"palabras",
-"دقيقة قراءة":"min de lectura"
+"دقيقة قراءة":"min de lectura",
+"نتيجة":"resultado"
 });
 Object.assign(UI_TEXT,{
 "استكشف المجالات":["Explore categories","Explorer les domaines"],
@@ -5682,6 +5684,7 @@ Object.assign(UI_TEXT_ES,{
   const hits=groups.flatMap(group=>(group.texts||[]).map(t=>({category:group.c,text:t})));
   let meta=root.querySelector('.topic-results-meta');
   if(!meta){meta=document.createElement('div');meta.className='topic-results-meta';categories.insertAdjacentElement('beforebegin',meta)}
+  categories.classList.add('is-search-results');
   meta.innerHTML='<div><strong>نتائج البحث</strong><small>'+ (hits.length?'وجدنا نصوصاً تطابق بحثك. اختر نصاً لفتحه مباشرةً في مساحة القراءة.':'لا توجد نصوص تطابق بحثك. جرّب كلمة أخرى أو غيّر اللغة والمستوى.') +'</small></div><b>'+hits.length.toLocaleString()+' نتيجة</b>';
   meta.hidden=false;
   categories.innerHTML=hits.map(({category,text})=>{
@@ -5705,6 +5708,7 @@ Object.assign(UI_TEXT_ES,{
  const originalRenderCategories=window.renderTopicCategories;
  window.renderTopicCategories=function(){
   if(renderDirectSearchResults()){renderShelf();return}
+  $('topicCategories')?.classList.remove('is-search-results');
   const result=originalRenderCategories?.apply(this,arguments);
   addCategoryIcons();updateResultsMeta();renderShelf();applyReaderSettings();return result;
  };
@@ -5957,6 +5961,14 @@ html.dark #topicLibrary .topic-category-index{color:#0d1a12!important;box-shadow
  #topicLibrary .topic-search-result>strong{font-size:13px}
  #topicLibrary .topic-search-result>p{font-size:10px;line-height:1.8}
  #topicLibrary .topic-search-result-foot{font-size:8px}
+}
+</style>
+
+<style id="readdy-library-search-results-layout-v2">
+#topicLibrary #topicCategories.is-search-results{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch}
+#topicLibrary #topicCategories.is-search-results .topic-search-result{height:100%;align-content:start}
+@media(max-width:650px){
+ #topicLibrary #topicCategories.is-search-results{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
 </body>
