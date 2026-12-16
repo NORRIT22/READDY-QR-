@@ -149,7 +149,7 @@ try {
           {s:'يسار',x:260,y:100,w:30,fs:12},
           {s:'يمين',x:300,y:100,w:30,fs:12}
         ]);
-        const plainLines = verbatimLines('first line\\n\\nsecond line');
+        const plainLines = verbatimLines('first line\n\nsecond line');
         return {
           scripts,
           docxTexts: docxBlocks.map(block => block.text).filter(Boolean),
