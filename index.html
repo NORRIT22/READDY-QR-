@@ -4555,36 +4555,6 @@ function openBookInMainReader(title,author,raw,format='text'){
  toast('فُتح الكتاب في مساحة القراءة الرئيسية.');
  return true;
 }
-function openRestrictedBookInMainReader(title,author,archiveId,reason='borrow'){
- const message=reason==='borrow'
-  ?'هذه النسخة محمية وتتطلب استعارة رقمية من Internet Archive. لا يستطيع Readdy استخراج نصها قبل إتاحة الوصول المصرّح به. بعد استعارتها وتنزيل ملف PDF، يمكنك رفعه هنا ليُفتح في قارئ Readdy ويخضع للاستخراج وOCR.'
-  :'لم تتوفر نسخة رقمية عامة قابلة للاستخراج لهذا العنوان حالياً.';
- const pages=[{pageNumber:1,blocks:[
-  {type:'h1',text:title,indent:0},
-  {type:'line',text:author||'',indent:0},
-  {type:'gap',text:'',indent:0},
-  {type:'line',text:message,indent:0}
- ]}];
- closeTopicLibrary();
- S.memoryId=null;S.memoryProgress=null;S.memoryReady=false;
- openDoc([title,author].filter(Boolean).join(' — '),pages);
- requestAnimationFrame(()=>{
-  renderPage(0);
-  const body=document.querySelector('#doc-page-1 .body');
-  if(!body)return;
-  const link=document.createElement('a');
-  link.className='btn pri';
-  link.href='https://archive.org/details/'+encodeURIComponent(archiveId);
-  link.target='_blank';link.rel='noopener noreferrer';
-  link.textContent=reason==='borrow'?'فتح صفحة الاستعارة الرقمية':'فتح مصدر الكتاب';
-  link.style.display='inline-flex';link.style.marginTop='18px';
-  body.append(link);
- });
- toast(reason==='borrow'
-  ?'هذه النسخة تتطلب استعارة مصرحاً بها؛ لم يُفتح قارئ خارجي داخل Readdy.'
-  :'لم تتوفر نسخة عامة قابلة للاستخراج لهذا الكتاب.');
-}
-
 async function readFreeBook(url,title,author=''){
  const request=++topicBookSearchRequest;
  topicBookAbortController?.abort();
@@ -4624,197 +4594,75 @@ async function readFreeBook(url,title,author=''){
 }
 
 let topicLastSearchResults='';
-async function readOpenLibraryBook(archiveId,title,author=''){
- const request=++topicBookSearchRequest;
- if(!/^[A-Za-z0-9._-]{3,120}$/.test(String(archiveId||'')))throw new Error('معرّف النسخة الرقمية غير صالح.');
- topicBookAbortController?.abort();
- const controller=new AbortController();topicBookAbortController=controller;
- const signal=controller.signal;
- const isCurrent=()=>request===topicBookSearchRequest&&!$('topicLibrary').hidden;
- const previousPages=S.pages;
- let readerStarted=false;
- const timer=setTimeout(()=>controller.abort(),90000);
- try{
-  if(!navigator.onLine)throw new Error('يلزم الاتصال بالإنترنت لفتح النسخة الرقمية.');
-  const metaResponse=await fetch('https://archive.org/metadata/'+encodeURIComponent(archiveId),{
-   cache:'no-store',signal,headers:{'Accept':'application/json'}
-  });
-  if(!metaResponse.ok)throw new Error('تعذّر الوصول إلى بيانات النسخة الرقمية (HTTP '+metaResponse.status+').');
-  const item=await metaResponse.json();
-  if(!isCurrent())return false;
-  const metadata=item.metadata||{};
-  const language=metadata.language;
-  const languages=Array.isArray(language)?language:[language];
-  const hasLanguage=languages.some(value=>/^(fre|fra|fr|french|français)$/i.test(String(value||'')));
-  if(languages.some(Boolean)&&!hasLanguage)throw new Error('النسخة الرقمية المتاحة ليست بالفرنسية.');
-  const restricted=metadata['access-restricted-item']===true||String(metadata['access-restricted-item']).toLowerCase()==='true';
-  if(restricted){
-   openRestrictedBookInMainReader(title,author,archiveId,'borrow');
-   return true;
-  }
-  const files=Array.isArray(item.files)?item.files:[];
-  const textFiles=files.filter(file=>{
-   if(typeof file.name!=='string'||!(/_djvu\.txt$/i.test(file.name)||/\.txt$/i.test(file.name)))return false;
-   const size=Number(file.size||0);
-   return !size||size<=MAX_FILE_BYTES;
-  }).sort((a,b)=>{
-   const score=file=>/_djvu\.txt$/i.test(file.name)?0:1;
-   return score(a)-score(b);
-  });
-  for(const textFile of textFiles){
-   const textUrl='https://archive.org/download/'+encodeURIComponent(archiveId)+'/'+encodeURIComponent(textFile.name);
-   const textResponse=await fetch(textUrl,{cache:'no-store',signal});
-   if(textResponse.status===401||textResponse.status===403){
-    openRestrictedBookInMainReader(title,author,archiveId,'borrow');return true;
-   }
-   if(!textResponse.ok)continue;
-   const raw=await textResponse.text();
-   if(!isCurrent())return false;
-   const looksLikeHtml=/<\s*(?:!doctype\s+html|html|body)\b/i.test(raw);
-   if(raw.length>=350&&!looksLikeHtml){
-    openBookInMainReader(title,author,raw,'archive');
-    return true;
-   }
-  }
-
-  // No usable text layer? Download a public PDF and pass it through the exact
-  // same PDF extraction/OCR pipeline used for files uploaded by the user.
-  const pdfFiles=files.filter(file=>{
-   if(typeof file.name!=='string'||!/\.pdf$/i.test(file.name))return false;
-   const size=Number(file.size||0);
-   return !size||size<=MAX_FILE_BYTES;
-  }).sort((a,b)=>{
-   const score=file=>/_text\.pdf$/i.test(file.name)?0:1;
-   return score(a)-score(b);
-  });
-  for(const pdf of pdfFiles){
-   const pdfUrl='https://archive.org/download/'+encodeURIComponent(archiveId)+'/'+encodeURIComponent(pdf.name);
-   const response=await fetch(pdfUrl,{cache:'no-store',signal});
-   if(response.status===401||response.status===403){
-    openRestrictedBookInMainReader(title,author,archiveId,'borrow');return true;
-   }
-   if(!response.ok)continue;
-   const blob=await response.blob();
-   if(!isCurrent())return false;
-   if(!blob.size||blob.size>MAX_FILE_BYTES)continue;
-   const signature=new Uint8Array(await blob.slice(0,5).arrayBuffer());
-   if(signature[0]!==0x25||signature[1]!==0x50||signature[2]!==0x44||signature[3]!==0x46||signature[4]!==0x2D)continue;
-   const safeTitle=String(title||'Readdy book').replace(/[\\/:*?"<>|]/g,' ').trim().slice(0,100)||'Readdy book';
-   const pdfFile=new File([blob],safeTitle+'.pdf',{type:'application/pdf',lastModified:Date.now()});
-   closeTopicLibrary();
-   S.memoryId=null;S.memoryProgress=null;S.memoryReady=false;
-   readerStarted=true;
-   await readPDF(pdfFile);
-   if(S.pages!==previousPages)return true;
-   throw new Error('تم تنزيل ملف الكتاب، لكن لم يتمكن Readdy من استخراج صفحات قابلة للقراءة.');
-  }
-  throw new Error('لم نعثر على نص أو ملف PDF عام قابل للاستخراج لهذا العنوان.');
- }catch(error){
-  if(signal.aborted&&!readerStarted)return false;
-  if(!isCurrent()&&!readerStarted)return false;
-  if(readerStarted&&S.pages===previousPages){
-   $('topicLibrary').hidden=false;document.body.style.overflow='hidden';
-  }
-  console.warn('Internet Archive main-reader ingestion failed:',error);
-  toast(error.message||'تعذّر استخراج النص الرقمي لهذا الكتاب.');
-  return false;
- }finally{
-  clearTimeout(timer);
-  if(topicBookAbortController===controller)topicBookAbortController=null;
- }
-}
-window.readOpenLibraryBook=readOpenLibraryBook;
-
 async function searchFreeBooks(){
  const q=$('topicBookSearch').value.trim(),lang=$('topicBookLanguage').value,root=$('topicBookResults'),request=++topicBookSearchRequest;
  topicBookAbortController?.abort();
- if(!navigator.onLine){root.innerHTML='<div class="topic-empty" role="status">يلزم الاتصال بالإنترنت للبحث عن الكتب.</div>';return}
- const controller=new AbortController(),searchButton=document.querySelector('.topic-book-search button');
- topicBookAbortController=controller;
- let activeTimer=null;
- const withTimeout=async(url,ms)=>{
-  const localController=new AbortController();
-  const relayAbort=()=>localController.abort();
-  controller.signal.addEventListener('abort',relayAbort,{once:true});
-  activeTimer=setTimeout(()=>localController.abort(),ms);
-  try{
-   const response=await fetch(url,{cache:'no-store',signal:localController.signal,headers:{'Accept':'application/json'}});
-   if(!response.ok)throw new Error('HTTP '+response.status);
-   return await response.json();
-  }finally{
-   clearTimeout(activeTimer);activeTimer=null;
-   controller.signal.removeEventListener('abort',relayAbort);
-  }
+ if(!navigator.onLine){root.innerHTML='<div class="topic-empty" role="status">يلزم الاتصال بالإنترنت لتنزيل النسخة الرقمية.</div>';return}
+ const controller=new AbortController();topicBookAbortController=controller;
+ const searchButton=document.querySelector('.topic-book-search button');
+ const safeTextUrl=value=>{
+  try{const u=new URL(String(value||''));return u.protocol==='https:'&&(u.hostname==='gutenberg.org'||u.hostname.endsWith('.gutenberg.org'))?u.href:''}catch(_){return ''}
  };
- const renderGutenberg=books=>books.map(b=>{
-  const f=b.formats||{},u=f['text/html; charset=utf-8']||f['text/html']||f['text/plain; charset=utf-8']||f['text/plain']||'';
-  let safe='';try{const parsed=new URL(u);if(parsed.protocol==='https:'&&/(^|\.)gutenberg\.org$/.test(parsed.hostname))safe=parsed.href}catch(_){}
-  let cover='';try{const imageUrl=new URL(f['image/jpeg']||'');if(imageUrl.protocol==='https:'&&/(^|\.)gutenberg\.org$/.test(imageUrl.hostname))cover=imageUrl.href}catch(_){}
+ const renderBooks=books=>books.map(book=>{
+  const formats=book.formats||{};
+  const pair=Object.entries(formats).find(([mime,url])=>/^(text\\/html|text\\/plain)/i.test(mime)&&safeTextUrl(url));
+  const url=pair?safeTextUrl(pair[1]):'';
+  const cover=safeTextUrl(formats['image/jpeg']||'');
   const artwork=cover?'<img class="topic-book-cover" loading="lazy" decoding="async" src="'+topicEsc(cover)+'" alt="">':'<span class="topic-book-placeholder" aria-hidden="true"><i class="ms">menu_book</i></span>';
-  return '<article class="topic-book">'+artwork+'<div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc((b.authors||[]).map(a=>a.name).join('، ')||'مؤلف غير محدد')+' · '+topicEsc((b.languages||[]).join(', '))+' · Project Gutenberg</small></div>'+(safe?'<button type="button" class="btn pri topic-read-book" data-book-url="'+topicEsc(safe)+'" data-book-title="'+topicEsc(b.title)+'">اقرأ داخل Readdy <i class="ms">menu_book</i></button>':'<span class="topic-no-link">لا تتوفر نسخة نصية قابلة للقراءة</span>')+'</article>';
+  const authors=(book.authors||[]).map(a=>a.name).filter(Boolean).join('، ')||'مؤلف غير محدد';
+  return '<article class="topic-book">'+artwork+'<div><b>'+topicEsc(book.title||'')+'</b><small>'+topicEsc(authors)+' · '+topicEsc((book.languages||[]).join(', '))+' · Project Gutenberg</small></div>'+(url?'<button type="button" class="btn pri topic-read-book" data-book-url="'+topicEsc(url)+'" data-book-title="'+topicEsc(book.title||'كتاب')+'">اقرأ داخل Readdy <i class="ms">menu_book</i></button>':'<span class="topic-no-link">لا تتوفر طبعة نصية قابلة للفتح</span>')+'</article>';
  }).join('');
- const renderOpenLibrary=docs=>docs.map(b=>{
-  const archiveId=Array.isArray(b.ia)?b.ia.find(x=>typeof x==='string'&&/^[A-Za-z0-9._-]{3,120}$/.test(x)):'';
-  const authors=(b.author_name||[]).slice(0,3).join('، ')||'مؤلف غير محدد';
-  const languages=(b.language||[]).map(x=>({eng:'en',fre:'fr',fra:'fr',spa:'es'}[x]||x)).join(', ');
-  const cover=b.cover_i?'https://covers.openlibrary.org/b/id/'+encodeURIComponent(String(b.cover_i))+'-M.jpg':'';
-  const artwork=cover?'<img class="topic-book-cover" loading="lazy" decoding="async" src="'+topicEsc(cover)+'" alt="" onerror="this.hidden=true">':'<span class="topic-book-placeholder" aria-hidden="true"><i class="ms">menu_book</i></span>';
-  const access=archiveId?'<button type="button" class="btn pri topic-read-openlibrary" data-archive-id="'+topicEsc(archiveId)+'" data-book-title="'+topicEsc(b.title)+'">'+topicEsc(uiText('قراءة داخل Readdy'))+' <i class="ms">menu_book</i></button>':'<span class="topic-no-link">'+topicEsc(uiText('لا تتوفر نسخة رقمية عامة لهذا العنوان.'))+'</span>';
-  return '<article class="topic-book">'+artwork+'<div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc(authors)+' · '+topicEsc(languages||'اللغة غير محددة')+(b.first_publish_year?' · '+topicEsc(String(b.first_publish_year)):'')+' · Open Library</small></div>'+access+'</article>';
- }).join('');
-
-
  if(searchButton)searchButton.disabled=true;
  root.setAttribute('aria-busy','true');
- root.innerHTML='<div class="topic-empty" role="status">جارٍ البحث في فهرس الكتب المجانية…</div>';
+ root.innerHTML='<div class="topic-empty" role="status">جارٍ البحث عن طبعات نصية قابلة للقراءة…</div>';
  try{
-  const p=new URLSearchParams({page_size:'18'});if(q)p.set('search',q);if(lang!=='all')p.set('languages',lang);
-  let gutenbergError=null;
-  try{
-   const d=await withTimeout('https://gutendex.com/books/?'+p,25000);
-   if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
-   if(Array.isArray(d.results)&&d.results.length){
-    topicLastSearchResults=renderGutenberg(d.results);root.innerHTML=topicLastSearchResults;return;
-   }
-  }catch(error){gutenbergError=error;console.warn('Project Gutenberg search failed; trying Open Library:',error)}
-  if(controller.signal.aborted)return;
-  root.innerHTML='<div class="topic-empty" role="status">تعذّر الوصول إلى فهرس Project Gutenberg. جارٍ البحث في مكتبة بديلة…</div>';
-  const languageCode={en:'eng',fr:'fre',es:'spa'}[lang];
-  const query=[q||'*', 'ebook_access:public'].join(' AND ');
-  const fallbackParams=new URLSearchParams({q:query,limit:'18',fields:'key,title,author_name,language,first_publish_year,ebook_access,cover_i,ia,availability'});
-  if(languageCode)fallbackParams.set('q',query+' AND language:'+languageCode);
-  const fallback=await withTimeout('https://openlibrary.org/search.json?'+fallbackParams,15000);
-  if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
-  const publicDocs=(fallback.docs||[]).filter(b=>b.ebook_access==='public'&&b.key&&Array.isArray(b.ia)&&b.ia.length);
-  if(publicDocs.length){
-   topicLastSearchResults='<div class="topic-empty" role="status">نتائج فهرسة من Open Library؛ لا تتوفر قراءة داخل التطبيق لهذه النسخ.</div>'+renderOpenLibrary(publicDocs);root.innerHTML=topicLastSearchResults;
-   return;
+  const params=new URLSearchParams({mime_type:'text/'});
+  if(q)params.set('search',q);
+  if(lang!=='all')params.set('languages',lang);
+  const endpoint='https://gutendex.com/books/?'+params.toString();
+  const sources=[endpoint,'https://proxy.cors.dev/?url='+encodeURIComponent(endpoint)];
+  let result=null;
+  for(const source of sources){
+   const local=new AbortController();
+   const relayAbort=()=>local.abort();
+   controller.signal.addEventListener('abort',relayAbort,{once:true});
+   const timer=setTimeout(()=>local.abort(),source===endpoint?14000:28000);
+   try{
+    const response=await fetch(source,{cache:'no-store',signal:local.signal,headers:{'Accept':'application/json'}});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const payload=await response.json();
+    if(!Array.isArray(payload.results))throw new Error('Invalid catalogue response');
+    result=payload;break;
+   }catch(error){if(controller.signal.aborted)throw error}
+   finally{clearTimeout(timer);controller.signal.removeEventListener('abort',relayAbort)}
   }
-  root.innerHTML='<div class="topic-empty" role="status">لم نعثر على كتب متاحة للقراءة المجانية بهذا البحث. جرّب عنواناً آخر أو غيّر اللغة.</div>';
- }catch(e){
   if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
-  console.warn('Free-book search failed on both sources:',e);
+  const books=(result?.results||[]).filter(book=>(!lang||lang==='all'||(book.languages||[]).includes(lang))&&Object.entries(book.formats||{}).some(([mime,url])=>/^(text\\/html|text\\/plain)/i.test(mime)&&safeTextUrl(url)));
+  topicLastSearchResults=renderBooks(books);
+  root.innerHTML=books.length?topicLastSearchResults:'<div class="topic-empty" role="status">لم نعثر على نسخة نصية قابلة للفتح بهذا البحث. جرّب عنواناً آخر.</div>';
+ }catch(error){
+  if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
+  console.warn('Public text catalogue search failed:',error);
   root.innerHTML=controller.signal.aborted
    ?'<div class="topic-empty" role="status">أُلغيت عملية البحث. أعد المحاولة.</div>'
-   :'<div class="topic-empty" role="status">تعذّر الاتصال بمصادر الكتب حالياً. تحقق من الإنترنت ثم أعد المحاولة.</div>';
+   :'<div class="topic-empty" role="status">تعذّر الوصول إلى فهرس الطبعات النصية حالياً. تحقق من الإنترنت ثم أعد المحاولة.</div>';
  }finally{
-  if(activeTimer)clearTimeout(activeTimer);
   if(topicBookAbortController===controller)topicBookAbortController=null;
   if(request===topicBookSearchRequest){root.setAttribute('aria-busy','false');if(searchButton)searchButton.disabled=false}
  }
 }
 document.addEventListener('DOMContentLoaded',()=>{$('topicBookSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchFreeBooks()}})});
-document.addEventListener('click',e=>{const book=e.target.closest('.topic-read-book');if(book){readFreeBook(book.dataset.bookUrl||'',book.dataset.bookTitle||'كتاب');return}const open=e.target.closest('.topic-read-openlibrary');if(open)readOpenLibraryBook(open.dataset.archiveId||'',open.dataset.bookTitle||'كتاب')});
+document.addEventListener('click',e=>{const book=e.target.closest('.topic-read-book');if(book)readFreeBook(book.dataset.bookUrl||'',book.dataset.bookTitle||'كتاب')});
 document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const documentLanguage=$('langSel');if(documentLanguage)documentLanguage.value=S.override;});
 
 </script>
 
 <section id="topicLibrary" class="topic-overlay" hidden aria-label="مكتبة الكتب"><div class="topic-shell">
- <div class="topic-top"><button class="ibtn" onclick="closeTopicLibrary()" aria-label="العودة"><i class="ms">arrow_forward</i></button><div><h2>مكتبة Readdy للقراءة</h2><p>تصفّح الكتب الفرنسية وافتح النسخ الرقمية المتاحة مباشرة داخل قارئ Readdy.</p></div><span class="topic-online"><i class="ms">cloud</i> عبر الإنترنت</span></div>
- <section id="topicBooks" class="topic-books"><div class="topic-books-heading"><div><h3>مكتبة الكتب والقراءة الرقمية</h3><p>مجموعة موسّعة من الكتب الفرنسية، مع فتح النسخ النصية المتاحة داخل قارئ Readdy.</p></div><span class="topic-online">فهرس كتب فرنسية موسّع</span></div>
+ <div class="topic-top"><button class="ibtn" onclick="closeTopicLibrary()" aria-label="العودة"><i class="ms">arrow_forward</i></button><div><h2>مكتبة Readdy للقراءة</h2><p>تصفّح 50 طبعة فرنسية نصية وافتحها مباشرة داخل قارئ Readdy دون نظام استعارة.</p></div><span class="topic-online"><i class="ms">cloud</i> عبر الإنترنت</span></div>
+ <section id="topicBooks" class="topic-books"><div class="topic-books-heading"><div><h3>مكتبة الكتب والقراءة الرقمية</h3><p>مجموعة من 50 كتاباً فرنسياً بنصوص رقمية مباشرة، تفتح داخل قارئ Readdy.</p></div><span class="topic-online">فهرس كتب فرنسية موسّع</span></div>
  <section id="topicFrenchCollection" class="topic-french-collection" aria-label="مكتبة الكتب الفرنسية">
   <div class="topic-french-heading">
-   <div><span class="topic-french-kicker">READDY · FRENCH LIBRARY</span><h3>المكتبة الفرنسية</h3><p>كلاسيكيات الأدب الفرنسي ومجموعة واسعة من الكتب الرقمية القابلة للفتح داخل قارئ Readdy.</p></div>
+   <div><span class="topic-french-kicker">READDY · FRENCH LIBRARY</span><h3>المكتبة الفرنسية</h3><p>كلاسيكيات الأدب الفرنسي في طبعات نصية مباشرة قابلة للفتح داخل قارئ Readdy.</p></div>
    <div class="topic-french-total"><b id="topicFrenchTotal">50</b><span>عنواناً في المكتبة</span></div>
   </div>
   <div class="topic-french-tools">
@@ -6738,7 +6586,6 @@ Object.assign(UI_TEXT_ES,{
  }
  function cardHTML(book,index){
   const genre=tr(GENRE_LABELS[book.genre]||'أدب متنوع');
-  const borrow=book.access==='borrow';
   const meta=[];
   if(genre)meta.push('<span>'+esc(genre)+'</span>');
   if(book.level)meta.push('<span>'+esc(book.level)+'</span>');
@@ -6749,7 +6596,6 @@ Object.assign(UI_TEXT_ES,{
    '<span class="topic-french-author">'+esc(book.author)+'</span>'+
    '<div class="topic-french-meta">'+meta.join('')+'</div>'+
    '<button type="button" class="topic-french-open" data-french-open="'+esc(book.id)+'"><i class="ms">menu_book</i><span>'+esc(tr('افتح الكتاب'))+'</span></button>'+
-   (borrow?'<small class="topic-french-borrow-note">'+esc(tr('إعارة رقمية'))+'</small>':'')+
    '</div></article>';
  }
  function renderContinue(){
@@ -6799,6 +6645,9 @@ Object.assign(UI_TEXT_ES,{
    if(!response.ok)throw new Error('HTTP '+response.status);
    const data=await response.json();
    if(!Array.isArray(data.books)||data.books.length!==50)throw new Error('The curated catalogue must contain exactly 50 books.');
+   if(data.books.some(book=>book.source!=='gutenberg'||book.access!=='public'||!trustedGutenbergUrl(book.gutenbergUrl)||book.archiveIds?.length)){
+    throw new Error('Every curated book must have a direct public text edition; external lending is disabled.');
+   }
    catalogue=data.books;
    loaded=true;render();return true;
   }catch(error){
@@ -6842,26 +6691,15 @@ Object.assign(UI_TEXT_ES,{
    if(signal)signal.removeEventListener('abort',relayAbort);
   }
  }
- async function lookupArchiveId(book,signal){
-  const query='title:"'+book.title.replace(/"/g,'')+'" AND author:"'+book.author.replace(/"/g,'')+'" AND language:fre';
-  const params=new URLSearchParams({q:query,limit:'15',fields:'title,author_name,language,ebook_access,ia,cover_i'});
-  const found=await fetchJSON('https://openlibrary.org/search.json?'+params,signal,16000);
-  const docs=(found.docs||[]).filter(d=>Array.isArray(d.ia)&&d.ia.length&&languageIsFrench(d.language));
-  docs.sort((a,b)=>{
-   const aExact=normal(a.title)===normal(book.title),bExact=normal(b.title)===normal(book.title);
-   if(aExact!==bExact)return aExact?-1:1;
-   const rank=x=>x.ebook_access==='public'?0:x.ebook_access==='borrowable'?1:x.ebook_access==='printdisabled'?2:3;
-   return rank(a)-rank(b);
-  });
-  for(const doc of docs){
-   const id=doc.ia.find(x=>typeof x==='string'&&/^[A-Za-z0-9._-]{3,120}$/.test(x));
-   if(id)return id;
+  async function lookupGutenbergUrl(book,signal){
+  const params=new URLSearchParams({languages:'fr',mime_type:'text/',search:book.title+' '+book.author});
+  const endpoint='https://gutendex.com/books/?'+params.toString();
+  let result;
+  try{result=await fetchJSON(endpoint,signal,14000)}
+  catch(error){
+   if(signal?.aborted)throw error;
+   result=await fetchJSON('https://proxy.cors.dev/?url='+encodeURIComponent(endpoint),signal,28000);
   }
-  return '';
- }
- async function lookupGutenbergUrl(book,signal){
-  const params=new URLSearchParams({languages:'fr',search:book.title+' '+book.author});
-  const result=await fetchJSON('https://gutendex.com/books/?'+params,signal,18000);
   const items=(result.results||[]).filter(item=>Array.isArray(item.languages)&&item.languages.includes('fr'));
   const wanted=normal(book.title);
   items.sort((a,b)=>{
@@ -6871,15 +6709,18 @@ Object.assign(UI_TEXT_ES,{
    };
    return score(a)-score(b);
   });
-  const best=items[0];if(!best)return '';
-  const formats=best.formats||{};
-  return formats['text/html; charset=utf-8']||formats['text/html']||
-   formats['text/plain; charset=utf-8']||formats['text/plain']||'';
+  for(const item of items){
+   const formats=item.formats||{};
+   const candidate=formats['text/html; charset=utf-8']||formats['text/html']||
+    formats['text/plain; charset=utf-8']||formats['text/plain']||'';
+   const safe=trustedGutenbergUrl(candidate);
+   if(safe)return safe;
+  }
+  return '';
  }
  function showBookError(message,book){
   const results=$('topicBookResults');
-  const searchUrl='https://openlibrary.org/search?q='+encodeURIComponent(book.title+' '+book.author);
-  results.innerHTML='<div class="topic-empty" role="status">'+esc(message)+'</div><div style="display:flex;justify-content:center;margin-top:10px"><a class="btn" href="'+esc(searchUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(tr('عرض سجل الكتاب'))+'</a></div>';
+  results.innerHTML='<div class="topic-empty" role="status">'+esc(message)+'</div>';
   scrollToReader();
  }
  async function openBook(id){
@@ -6893,34 +6734,21 @@ Object.assign(UI_TEXT_ES,{
   results.innerHTML='<div class="topic-empty" role="status">'+esc(tr('جارٍ فتح الكتاب داخل Readdy…'))+'</div>';
   results.setAttribute('aria-busy','true');scrollToReader();
   try{
-   let opened=false;
-   if(book.gutenbergUrl){
-    if(typeof window.readFreeBook!=='function')throw new Error('قارئ النصوص غير جاهز.');
-    opened=await window.readFreeBook(book.gutenbergUrl,book.title,book.author);
-    if(!opened&&S.pages===previousPages){
-     const fallbackUrl=await lookupGutenbergUrl(book,signal);
-     if(signal.aborted||request!==openRequest)return;
-     if(fallbackUrl&&fallbackUrl!==book.gutenbergUrl)opened=await window.readFreeBook(fallbackUrl,book.title,book.author);
-    }
-   }else{
-    let archiveId=book.archiveIds?.[0]||'';
-    if(!archiveId)archiveId=await lookupArchiveId(book,signal);
+   let url=trustedGutenbergUrl(book.gutenbergUrl);
+   if(!url)url=await lookupGutenbergUrl(book,signal);
+   if(signal.aborted||request!==openRequest)return;
+   let opened=!!url&&typeof window.readFreeBook==='function'
+     ?await window.readFreeBook(url,book.title,book.author):false;
+   if(!opened&&S.pages===previousPages&&!signal.aborted){
+    const fallbackUrl=await lookupGutenbergUrl(book,signal);
     if(signal.aborted||request!==openRequest)return;
-    if(archiveId&&typeof window.readOpenLibraryBook==='function'){
-     opened=await window.readOpenLibraryBook(archiveId,book.title,book.author);
-    }
-    // A failed archive extraction must not silently leave the click doing nothing.
-    // Try a public-domain Gutenberg edition before reporting that the title is unavailable.
-    if(!opened&&S.pages===previousPages){
-     const url=await lookupGutenbergUrl(book,signal);
-     if(signal.aborted||request!==openRequest)return;
-     if(url)opened=await window.readFreeBook(url,book.title,book.author);
-    }
+    if(fallbackUrl&&fallbackUrl!==url)opened=await window.readFreeBook(fallbackUrl,book.title,book.author);
    }
    if(signal.aborted||request!==openRequest)return;
-   if(S.pages!==previousPages)return;
-   if(!opened)throw new Error(tr('لم نعثر على نسخة رقمية عامة قابلة للفتح داخل قارئ Readdy لهذا العنوان حالياً.'));
-   addReturnToCatalogue(book);scrollToReader();
+   if(S.pages!==previousPages){
+    addReturnToCatalogue(book);scrollToReader();return;
+   }
+   if(!opened)throw new Error('تعذّر تنزيل النسخة النصية لهذا الكتاب حالياً. أعد المحاولة.');
   }catch(error){
    if(signal.aborted||request!==openRequest)return;
    console.error('Could not open French book:',book.title,error);
@@ -6929,7 +6757,7 @@ Object.assign(UI_TEXT_ES,{
    if(request===openRequest)results.setAttribute('aria-busy','false');
   }
  }
- root.addEventListener('click',event=>{
+root.addEventListener('click',event=>{
   const open=event.target.closest('[data-french-open],[data-french-resume]');
   if(open){openBook(open.dataset.frenchOpen||open.dataset.frenchResume);return}
   const fav=event.target.closest('[data-french-fav]');
