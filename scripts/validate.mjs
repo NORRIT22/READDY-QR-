@@ -20,7 +20,7 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(swVersion, 'readdy-offline-v36', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(swVersion, 'readdy-offline-v37', 'Service-worker shell cache must advance when shell assets change');
 assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
 assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
@@ -120,7 +120,7 @@ assert.ok(downloader.indexOf("translateLocalText('Bonjour.','fr')") < downloader
 
 assert.ok(html.includes('function localHybrid'), 'Local contextual translation missing');
 assert.ok(html.includes('translateLocalText(phrase,lang)'), 'Context phrase must be translated locally');
-assert.ok(html.includes("translation_ar:known?.tr||'استنتج معنى الكلمة من ترجمة الجملة'"), 'Local result must not present a full sentence as the selected word');
+assert.ok(html.includes("translation_ar:known?.tr||'المعنى المفرد غير متاح دون اتصال'"), 'Local result must not present a full sentence as the selected word');
 assert.ok(html.includes('sentence_ar:sentenceTranslation'), 'Local full-sentence translation must remain available separately');
 assert.ok(html.includes('function localPhrase(sent,w,tokenIndex=-1)'), 'Clicked-occurrence phrase extraction missing');
 assert.ok(html.includes('occurrenceIndex=Math.max(0,toks.indexOf(el))'), 'Cache must distinguish repeated word positions');
@@ -678,7 +678,7 @@ assert.ok(phoneCss.includes('max(8px, env(safe-area-inset-top))'), 'Phone header
 
 
 /* Translation and extraction regression tests */
-assert.ok(html.includes("cache:'readdy_ai_cache_prod_v12'"), 'Translation cache must be invalidated after semantic fixes');
+assert.ok(html.includes("cache:'readdy_ai_cache_prod_v13'"), 'Translation cache must be invalidated after semantic fixes');
 assert.ok(html.includes('const focusPhrase=localPhrase(phrase,w,tokenIndex)||phrase;'), 'The selected word must be translated with its local phrase context');
 assert.ok(html.includes('lexMeta(w,lang)'), 'Contextual translation must enrich results with lexical metadata');
 assert.ok(html.includes('مرشح الترجمة المنفردة (غير معتمد وحده)'), 'Standalone machine translations must be labelled as candidates, not guaranteed contextual meanings');
