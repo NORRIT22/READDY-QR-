@@ -6626,7 +6626,7 @@ Object.assign(UI_TEXT_ES,{
   let lastError;
   for(const source of sources){
    try{
-    const data=await fetchJSON(source.url,null,30000);
+    const data=await fetchJSON(source.url,null,source.label==='Gutendex'?12000:30000);
     if(!data||!Array.isArray(data.results)||!Number.isFinite(Number(data.count)))throw new Error(source.label+' returned an invalid catalogue response.');
     return data;
    }catch(error){
