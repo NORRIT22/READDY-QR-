@@ -6364,7 +6364,7 @@ Object.assign(UI_TEXT_ES,{
   mystere:['#d0d8e1','#526576'],theatre:['#ead7c4','#996f4e']
  };
  let catalogue=[],loading=false,loaded=false,showFavorites=false,openRequest=0,openController=null;
- const EXTRA_BOOKS_CACHE_KEY='readdy_french_gutenberg_extra_1000_v1';
+ const EXTRA_BOOKS_CACHE_KEY='readdy_french_gutenberg_extra_1000_v2';
  const EXTRA_BOOKS_CACHE_TTL=7*24*60*60*1000;
  const EXTRA_BOOKS_TARGET=1000;
  let extraBooksLoaded=false,extraBooksPromise=null,visibleBookLimit=60;
@@ -6509,7 +6509,7 @@ Object.assign(UI_TEXT_ES,{
     const first=await fetchGutenbergCataloguePage(endpoint);
     if(!Array.isArray(first.results)||first.results.length===0)throw new Error('No French book editions were returned by Gutendex.');
 
-    const extra=catalogue.filter(book=>book.source==='gutenberg').slice(0,EXTRA_BOOKS_TARGET);
+    const extra=catalogue.filter(book=>String(book.id).startsWith('pg-')).slice(0,EXTRA_BOOKS_TARGET);
     const ids=new Set(extra.map(book=>String(book.id)));
     const names=new Set(catalogue.map(book=>normal(book.title+' '+book.author)));
     const collect=items=>{
@@ -6562,7 +6562,7 @@ Object.assign(UI_TEXT_ES,{
     return complete;
    }catch(error){
     console.warn('Could not expand the French book catalogue:',error);
-    const partialBooks=catalogue.filter(book=>book.source==='gutenberg').slice(0,EXTRA_BOOKS_TARGET);
+    const partialBooks=catalogue.filter(book=>String(book.id).startsWith('pg-')).slice(0,EXTRA_BOOKS_TARGET);
     const partialCount=partialBooks.length;
     saveExtraBooksCache(partialBooks,false);
     const reason=String(error?.message||error||'').replace(/\s+/g,' ').slice(0,140);
