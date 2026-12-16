@@ -138,6 +138,37 @@ try {
     await page.waitForFunction(() => typeof window.readPasted === 'function', null, { timeout: 10000 });
     await page.waitForTimeout(250);
 
+    if (size.label === '280x720') {
+      const extraction = await page.evaluate(() => {
+        const scripts = countScriptChars('مرحبا A');
+        const docxBlocks = docxHtmlBlocks(
+          '<h5>Heading five</h5><p>Body paragraph.</p><h6>Heading six</h6>' +
+          '<table><tbody><tr><th>Term</th><td>Definition</td></tr></tbody></table>'
+        );
+        const rtlBlocks = pdfBlocks([
+          {s:'يسار',x:260,y:100,w:30,fs:12},
+          {s:'يمين',x:300,y:100,w:30,fs:12}
+        ]);
+        const plainLines = verbatimLines('first line\\n\\nsecond line');
+        return {
+          scripts,
+          docxTexts: docxBlocks.map(block => block.text).filter(Boolean),
+          rtlText: rtlBlocks.map(block => block.text).filter(Boolean).join(''),
+          plainLines: plainLines.map(block => block.text)
+        };
+      });
+      assert.deepEqual(extraction.scripts, { ar: 5, latin: 1 },
+        'Arabic reader direction must count Arabic Unicode letters accurately');
+      assert.ok(extraction.docxTexts.includes('Heading five') && extraction.docxTexts.includes('Heading six'),
+        'DOCX heading levels five and six must be extracted');
+      assert.ok(extraction.docxTexts.some(text => text.includes('Term') && text.includes('Definition')),
+        'DOCX table cells must be retained');
+      assert.ok(extraction.rtlText.indexOf('يمين') < extraction.rtlText.indexOf('يسار'),
+        'Arabic PDF line items must be emitted in right-to-left order');
+      assert.deepEqual(extraction.plainLines, ['first line', '', 'second line'],
+        'Plain-text extraction must preserve paragraph gaps');
+    }
+
     const home = await layout(page, size.width, 'home');
     if (size.width <= 767 || (size.width <= 960 && size.height <= 500)) {
       const headerDisplay = await page.locator('.hdr').evaluate(el => getComputedStyle(el).display);
