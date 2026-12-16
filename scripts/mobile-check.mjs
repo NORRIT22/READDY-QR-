@@ -57,11 +57,13 @@ const pageErrors = [];
 const failOnPageErrors = (page, label) => page.on('pageerror', error => pageErrors.push(label + ': ' + error.message));
 
 async function isolateExternalRequests(page) {
-  // Abort all third-party requests by default, then mock only the Gutendex catalogue API.
-  await page.route('https://**', route => route.abort());
-  await page.route('https://gutendex.com/**', async route => {
-    const url = new URL(route.request().url());
-    const pageNumber = Math.max(1, Number(url.searchParams.get('page') || 1));
+  await page.route('https://**', async route => {
+    const requestUrl = new URL(route.request().url());
+    if (requestUrl.hostname === 'gutendex.com') return route.abort();
+    if (requestUrl.hostname !== 'proxy.cors.dev') return route.abort();
+    const upstream = new URL(requestUrl.pathname.slice(1) + requestUrl.search);
+    if (upstream.hostname !== 'gutendex.com' || !upstream.pathname.startsWith('/books/')) return route.abort();
+    const pageNumber = Math.max(1, Number(upstream.searchParams.get('page') || 1));
     const total = 1056;
     const start = (pageNumber - 1) * 32;
     const results = Array.from({ length: Math.max(0, Math.min(32, total - start)) }, (_, offset) => {
@@ -77,19 +79,11 @@ async function isolateExternalRequests(page) {
         }
       };
     });
-    const next = pageNumber < Math.ceil(total / 32)
-      ? 'https://gutendex.com/books/?languages=fr&copyright=false&mime_type=text&sort=popular&page=' + (pageNumber + 1)
-      : null;
-    console.log('[GUTENDEX MOCK] page=' + pageNumber + ' records=' + results.length);
     return route.fulfill({
       status: 200,
       contentType: 'application/json',
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, OPTIONS',
-        'Access-Control-Allow-Headers': '*'
-      },
-      body: JSON.stringify({ count: total, next, previous: null, results })
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: JSON.stringify({ count: total, results })
     });
   });
 };
