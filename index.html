@@ -4529,24 +4529,78 @@ async function readFreeBook(url,title){
  }finally{if(topicBookAbortController===controller)topicBookAbortController=null;if(request===topicBookSearchRequest)root.setAttribute('aria-busy','false')}
 }
 let topicLastSearchResults='';
-async function readOpenLibraryBook(archiveId,title){
+async function readOpenLibraryBook(archiveId,title,author=''){
  const root=$('topicBookResults'),request=++topicBookSearchRequest;
- if(!/^[A-Za-z0-9._-]{3,120}$/.test(String(archiveId||'')))return;
- topicBookAbortController?.abort();topicBookAbortController=null;
+ if(!/^[A-Za-z0-9._-]{3,120}$/.test(String(archiveId||'')))throw new Error('معرّف النسخة الرقمية غير صالح.');
+ topicBookAbortController?.abort();
+ const controller=new AbortController();topicBookAbortController=controller;
+ const signal=controller.signal;
+ let timeout=setTimeout(()=>controller.abort(),55000);
+ const isCurrent=()=>request===topicBookSearchRequest&&!$('topicLibrary').hidden;
+ const showArchiveViewer=(restricted=false)=>{
+  if(!isCurrent())return;
+  const note=restricted
+   ?'هذه النسخة محمية بالإعارة الرقمية. قد تحتاج إلى تسجيل الدخول إلى Internet Archive واستعارة النسخة قبل قراءتها.'
+   :'تعذّر استخراج النص القابل للقراءة؛ يمكنك فتح القارئ الرقمي المضمّن.';
+  root.innerHTML='<section class="topic-archive-reader"><header class="topic-archive-reader-head"><button type="button" class="btn topic-reader-back" id="topicArchiveBack"><i class="ms">arrow_back</i>'+topicEsc(uiText('العودة إلى النتائج'))+'</button><div class="topic-archive-title"><h4>'+topicEsc(title)+'</h4><span>'+topicEsc(uiText('المصدر: Internet Archive'))+'</span></div></header><p class="topic-archive-status" role="status">'+topicEsc(note)+'</p><iframe class="topic-archive-frame" title="'+topicEsc(title)+'" loading="eager" allow="fullscreen" referrerpolicy="no-referrer" src="https://archive.org/embed/'+encodeURIComponent(archiveId)+'"></iframe><p class="topic-archive-fallback"><a href="https://archive.org/details/'+encodeURIComponent(archiveId)+'" target="_blank" rel="noopener noreferrer">'+topicEsc(uiText('فتح صفحة الكتاب في Internet Archive'))+'</a></p></section>';
+  $('topicArchiveBack')?.addEventListener('click',()=>{if(request===topicBookSearchRequest)root.innerHTML=topicLastSearchResults||'<div class="topic-empty">'+topicEsc(uiText('اختر كتاباً من المجموعة الفرنسية لمتابعة القراءة.'))+'</div>'});
+ };
  root.setAttribute('aria-busy','true');
- root.innerHTML='<section class="topic-archive-reader"><header class="topic-inapp-reader-head"><button type="button" class="btn topic-reader-back" id="topicArchiveBack"><i class="ms">arrow_back</i>'+topicEsc(uiText('العودة إلى النتائج'))+'</button><div class="topic-archive-title"><h4>'+topicEsc(title)+'</h4><span>'+topicEsc(uiText('المصدر: Open Library / Internet Archive'))+'</span></div></header><p class="topic-archive-status" role="status">'+topicEsc(uiText('الكتاب متاح في قارئ Internet Archive داخل التطبيق.'))+'</p><iframe class="topic-archive-frame" title="'+topicEsc(title)+'" loading="eager" allow="fullscreen" referrerpolicy="no-referrer" src="https://archive.org/embed/'+encodeURIComponent(archiveId)+'"></iframe><p class="topic-archive-fallback"><a href="https://archive.org/details/'+encodeURIComponent(archiveId)+'" target="_blank" rel="noopener noreferrer">'+topicEsc(uiText('فتح القارئ الرقمي'))+'</a></p></section>';
- const back=$('topicArchiveBack');
- back?.addEventListener('click',()=>{if(request===topicBookSearchRequest)root.innerHTML=topicLastSearchResults||'<div class="topic-empty">أعد البحث لعرض الكتب.</div>'});
- const frame=root.querySelector('.topic-archive-frame'),status=root.querySelector('.topic-archive-status');
- let settled=false;
- const timer=setTimeout(()=>{
-  if(settled||request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
-  if(status)status.textContent=uiText('أعد المحاولة أو افتح نسخة المصدر.');
- },18000);
- frame?.addEventListener('load',()=>{settled=true;clearTimeout(timer);if(request===topicBookSearchRequest&&status)status.hidden=true},{once:true});
- frame?.addEventListener('error',()=>{settled=true;clearTimeout(timer);if(request===topicBookSearchRequest&&status)status.textContent=uiText('تعذّر تحميل القارئ المضمّن.')},{once:true});
- root.setAttribute('aria-busy','false');
+ root.innerHTML='<div class="topic-empty" role="status">'+topicEsc(uiText('جارٍ تحميل الكتاب وتهيئة النص للقراءة داخل Readdy…'))+'</div>';
+ try{
+  if(!navigator.onLine)throw new Error('يلزم الاتصال بالإنترنت لفتح النسخة الرقمية.');
+  const metaResponse=await fetch('https://archive.org/metadata/'+encodeURIComponent(archiveId),{cache:'no-store',signal,headers:{'Accept':'application/json'}});
+  if(!metaResponse.ok)throw new Error('تعذّر الوصول إلى بيانات النسخة الرقمية (HTTP '+metaResponse.status+').');
+  const item=await metaResponse.json();
+  if(!isCurrent())return;
+  const metadata=item.metadata||{};
+  const restricted=metadata['access-restricted-item']===true||String(metadata['access-restricted-item']).toLowerCase()==='true';
+  if(restricted){showArchiveViewer(true);return}
+  const files=Array.isArray(item.files)?item.files:[];
+  const textFile=files.find(file=>typeof file.name==='string'&&file.name.toLowerCase().endsWith('_djvu.txt'))
+   ||files.find(file=>typeof file.name==='string'&&/\.txt$/i.test(file.name)&&Number(file.size||0)>20000);
+  if(!textFile){showArchiveViewer(false);return}
+  if(Number(textFile.size||0)>24000000){showArchiveViewer(false);return}
+  const textUrl='https://archive.org/download/'+encodeURIComponent(archiveId)+'/'+encodeURIComponent(textFile.name);
+  const textResponse=await fetch(textUrl,{cache:'no-store',signal});
+  if(!textResponse.ok){
+   if(textResponse.status===403||textResponse.status===401){showArchiveViewer(true);return}
+   throw new Error('تعذّر تنزيل النص الرقمي (HTTP '+textResponse.status+').');
+  }
+  const raw=await textResponse.text();
+  if(!isCurrent())return;
+  const chunks=raw.replace(/^\uFEFF/,'').replace(/\r/g,'').replace(/\0/g,'').split(/\n[ \t]*\n+|\f+/);
+  const paragraphs=chunks.map(chunk=>chunk
+   .replace(/-\s*\n\s*(?=[\p{Ll}à-ÿ])/gu,'')
+   .replace(/[ \t]*\n[ \t]*/g,' ')
+   .replace(/[ \t]{2,}/g,' ')
+   .replace(/^\s*(?:\d{1,4}|page\s+\d+)\s*$/i,'')
+   .trim()
+  ).filter(chunk=>chunk.length>35&&!/^(internet archive|www\.archive\.org|digitized by)/i.test(chunk));
+  if(paragraphs.join(' ').length<350){showArchiveViewer(false);return}
+  const wordCount=paragraphs.join(' ').split(/\s+/).filter(Boolean).length;
+  topicLastSearchResults=root.innerHTML;
+  root.innerHTML='<div class="topic-inapp-reader"><div class="topic-inapp-reader-head"><button type="button" class="btn topic-reader-back" id="topicBookBack"><i class="ms">arrow_back</i> '+topicEsc(uiText('العودة إلى النتائج'))+'</button><div class="topic-archive-title"><h4>'+topicEsc(title)+'</h4><span>'+topicEsc(author||'')+' · '+wordCount.toLocaleString()+' '+topicEsc(uiText('كلمة'))+' · '+topicEsc(uiText('نسخة نصية رقمية'))+'</span></div></div><article class="topic-inapp-reader-text" dir="ltr" lang="fr"></article></div>';
+  const article=root.querySelector('.topic-inapp-reader-text');
+  const fragment=document.createDocumentFragment();
+  paragraphs.forEach(text=>{const p=document.createElement('p');p.textContent=text;fragment.appendChild(p)});
+  article.appendChild(fragment);
+  $('topicBookBack')?.addEventListener('click',()=>{if(request===topicBookSearchRequest)root.innerHTML=topicLastSearchResults||'<div class="topic-empty">'+topicEsc(uiText('اختر كتاباً من المجموعة الفرنسية لمتابعة القراءة.'))+'</div>'});
+ }catch(error){
+  if(!isCurrent())return;
+  if(signal.aborted){
+   root.innerHTML='<div class="topic-empty" role="status">'+topicEsc(uiText('استغرق تحميل النسخة الرقمية وقتاً أطول من المتوقع. حاول مرة أخرى.'))+'</div>';
+  }else{
+   console.warn('Internet Archive in-app text reader failed:',error);
+   showArchiveViewer(false);
+  }
+ }finally{
+  clearTimeout(timeout);
+  if(topicBookAbortController===controller)topicBookAbortController=null;
+  if(request===topicBookSearchRequest)root.setAttribute('aria-busy','false');
+ }
 }
+
 window.readOpenLibraryBook=readOpenLibraryBook;
 
 async function searchFreeBooks(){
@@ -6486,7 +6540,7 @@ Object.assign(UI_TEXT_ES,{
     if(!archiveId)archiveId=await lookupArchiveId(book,signal);
     if(signal.aborted||request!==openRequest)return;
     if(archiveId&&typeof window.readOpenLibraryBook==='function'){
-     await window.readOpenLibraryBook(archiveId,book.title);
+     await window.readOpenLibraryBook(archiveId,book.title,book.author);
     }else{
      const url=await lookupGutenbergUrl(book,signal);
      if(signal.aborted||request!==openRequest)return;
