@@ -4681,7 +4681,7 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
   <div class="topic-french-resultline"><span id="topicFrenchResultLabel">المجموعة الكاملة</span><b id="topicFrenchResultCount">50 كتاباً</b></div>
   <div id="topicFrenchGrid" class="topic-french-grid" aria-live="polite"></div>
   <button type="button" id="topicFrenchLoadMore" class="topic-french-load-more" hidden>عرض المزيد من الكتب</button>
-  <p class="topic-french-note"><i class="ms">info</i><span>«Le Petit Prince» و«Léon l’Africain» متاحان عبر نسخ إعارة رقمية عند توفرها، وقد يطلب قارئ Internet Archive تسجيل الدخول أو استعارة النسخة. بقية العناوين تُفتح من نسخ رقمية مفهرسة أو من Project Gutenberg، بحسب توفر الطبعة.</span></p>
+  <p class="topic-french-note"><i class="ms">info</i><span>جميع عناوين المجموعة الأساسية مرتبطة بطبعات نصية فرنسية مباشرة وتُفتح داخل قارئ Readdy؛ لا تُستخدم استعارة Internet Archive أو أي بوابة إعارة خارجية.</span></p>
   <div id="topicFrenchStatus" class="topic-empty" role="status" hidden></div>
  </section>
  <div class="topic-book-search"><input id="topicBookSearch" type="search" placeholder="عنوان الكتاب أو اسم المؤلف…" aria-label="البحث عن كتاب"><select id="topicBookLanguage" aria-label="لغة الكتاب"><option value="all">كل اللغات</option><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option><option value="es">الإسبانية</option></select><button class="btn pri" onclick="searchFreeBooks()"><i class="ms">search</i>بحث</button></div><div id="topicBookResults" class="topic-book-results"><div class="topic-empty">اكتب عنواناً أو اسماً، أو اترك البحث فارغاً لعرض كتب متاحة.</div></div></section>
@@ -5335,18 +5335,12 @@ Object.assign(UI_TEXT,{
 "المعنى والسياق":["Meaning in context","Sens en contexte"],
 "قراءة داخل Readdy":["Read inside Readdy","Lire dans Readdy"],
 "فتح القارئ الرقمي":["Open digital reader","Ouvrir le lecteur numérique"],
-"المصدر: Open Library / Internet Archive":["Source: Open Library / Internet Archive","Source : Open Library / Internet Archive"],
-"الكتاب متاح في قارئ Internet Archive داخل التطبيق.":["This book is available in the in-app Internet Archive reader.","Ce livre est disponible dans le lecteur Internet Archive intégré."],
-"تعذّر تحميل القارئ المضمّن.":["The embedded reader could not be loaded.","Le lecteur intégré n’a pas pu être chargé."],
-"أعد المحاولة أو افتح نسخة المصدر.":["Try again or open the source edition.","Réessayez ou ouvrez l’édition source."],
 "لا تتوفر نسخة رقمية عامة لهذا العنوان.":["No public digital edition is available for this title.","Aucune édition numérique publique n’est disponible pour ce titre."]
 });
 Object.assign(UI_TEXT_ES,{
 "المعنى والسياق":"Significado en contexto",
 "قراءة داخل Readdy":"Leer dentro de Readdy",
 "فتح القارئ الرقمي":"Abrir lector digital",
-"المصدر: Open Library / Internet Archive":"Fuente: Open Library / Internet Archive",
-"الكتاب متاح في قارئ Internet Archive داخل التطبيق.":"Este libro está disponible en el lector integrado de Internet Archive.",
 "تعذّر تحميل القارئ المضمّن.":"No se pudo cargar el lector integrado.",
 "أعد المحاولة أو افتح نسخة المصدر.":"Inténtalo de nuevo o abre la edición original.",
 "لا تتوفر نسخة رقمية عامة لهذا العنوان.":"No hay una edición digital pública disponible para este título."
@@ -6295,7 +6289,6 @@ html.dark #topicLibrary .topic-category-index{color:#0d1a12!important;box-shadow
 "كتاباً":["books","livres"],
 "إضافة إلى المفضلة":["Add to favourites","Ajouter aux favoris"],
 "افتح الكتاب":["Open book","Ouvrir le livre"],
-"إعارة رقمية":["Digital lending","Prêt numérique"],
 "تابع آخر كتاب فتحته":["Continue your last book","Reprendre votre dernier livre"],
 "متابعة القراءة":["Continue reading","Continuer la lecture"],
 "كل الكتب":["All books","Tous les livres"],
@@ -6345,7 +6338,6 @@ Object.assign(UI_TEXT_ES,{
 "عرض سجل الكتاب":"Ver ficha del libro","تعذّر فتح الكتاب داخل القارئ.":"No se pudo abrir el libro en el lector.",
 "العودة إلى مكتبة الكتب":"Volver a la biblioteca","اختر كتاباً من المجموعة الفرنسية لمتابعة القراءة.":"Elige un libro de la colección francesa para continuar leyendo.",
 "تُجلب العناوين الإضافية من فهرس Project Gutenberg. تُفتح النسخ النصية المتاحة داخل قارئ Readdy. تختلف حقوق الاستخدام حسب البلد؛ راجع القوانين المحلية قبل تنزيل أي كتاب أو إعادة توزيعه.":"Los títulos adicionales proceden del catálogo de Project Gutenberg. Las ediciones de texto disponibles se abren directamente en el lector principal de Readdy. Los derechos de uso varían según el país; comprueba la legislación local antes de descargar o redistribuir un título.",
-"تُفتح العناوين التي ما تزال محمية عبر قارئ الإعارة عند توفر نسخة استعارة؛ قد يُطلب تسجيل الدخول إلى Internet Archive.":"Readdy no extrae automáticamente textos protegidos; se necesita una copia descargada con autorización del titular de derechos."
 });
  const tr=value=>typeof window.uiText==='function'?window.uiText(value):value;
  const esc=value=>typeof window.topicEsc==='function'?window.topicEsc(value):String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6789,10 +6781,7 @@ root.addEventListener('click',event=>{
 })();
 </script>
 
-<style id="readdy-french-library-borrow-note-v1">
-#topicLibrary .topic-french-borrow-note{display:block;padding-top:1px;color:var(--sub);font-size:8px;line-height:1.5}
-@media(max-width:580px){#topicLibrary .topic-french-borrow-note{font-size:7px}}
-</style>
+
 
 
 
