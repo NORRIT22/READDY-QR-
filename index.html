@@ -4529,6 +4529,26 @@ async function readFreeBook(url,title){
  }finally{if(topicBookAbortController===controller)topicBookAbortController=null;if(request===topicBookSearchRequest)root.setAttribute('aria-busy','false')}
 }
 let topicLastSearchResults='';
+async function readOpenLibraryBook(archiveId,title){
+ const root=$('topicBookResults'),request=++topicBookSearchRequest;
+ if(!/^[A-Za-z0-9._-]{3,120}$/.test(String(archiveId||'')))return;
+ topicBookAbortController?.abort();topicBookAbortController=null;
+ root.setAttribute('aria-busy','true');
+ root.innerHTML='<section class="topic-archive-reader"><header class="topic-inapp-reader-head"><button type="button" class="btn topic-reader-back" id="topicArchiveBack"><i class="ms">arrow_back</i>'+topicEsc(uiText('العودة إلى النتائج'))+'</button><div class="topic-archive-title"><h4>'+topicEsc(title)+'</h4><span>'+topicEsc(uiText('المصدر: Open Library / Internet Archive'))+'</span></div></header><p class="topic-archive-status" role="status">'+topicEsc(uiText('الكتاب متاح في قارئ Internet Archive داخل التطبيق.'))+'</p><iframe class="topic-archive-frame" title="'+topicEsc(title)+'" loading="eager" allow="fullscreen" referrerpolicy="no-referrer" src="https://archive.org/embed/'+encodeURIComponent(archiveId)+'"></iframe><p class="topic-archive-fallback"><a href="https://archive.org/details/'+encodeURIComponent(archiveId)+'" target="_blank" rel="noopener noreferrer">'+topicEsc(uiText('فتح القارئ الرقمي'))+'</a></p></section>';
+ const back=$('topicArchiveBack');
+ back?.addEventListener('click',()=>{if(request===topicBookSearchRequest)root.innerHTML=topicLastSearchResults||'<div class="topic-empty">أعد البحث لعرض الكتب.</div>'});
+ const frame=root.querySelector('.topic-archive-frame'),status=root.querySelector('.topic-archive-status');
+ let settled=false;
+ const timer=setTimeout(()=>{
+  if(settled||request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
+  if(status)status.textContent=uiText('أعد المحاولة أو افتح نسخة المصدر.');
+ },18000);
+ frame?.addEventListener('load',()=>{settled=true;clearTimeout(timer);if(request===topicBookSearchRequest&&status)status.hidden=true},{once:true});
+ frame?.addEventListener('error',()=>{settled=true;clearTimeout(timer);if(request===topicBookSearchRequest&&status)status.textContent=uiText('تعذّر تحميل القارئ المضمّن.')},{once:true});
+ root.setAttribute('aria-busy','false');
+}
+window.readOpenLibraryBook=readOpenLibraryBook;
+
 async function searchFreeBooks(){
  const q=$('topicBookSearch').value.trim(),lang=$('topicBookLanguage').value,root=$('topicBookResults'),request=++topicBookSearchRequest;
  topicBookAbortController?.abort();
@@ -4567,24 +4587,7 @@ async function searchFreeBooks(){
   return '<article class="topic-book">'+artwork+'<div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc(authors)+' · '+topicEsc(languages||'اللغة غير محددة')+(b.first_publish_year?' · '+topicEsc(String(b.first_publish_year)):'')+' · Open Library</small></div>'+access+'</article>';
  }).join('');
 
-async function readOpenLibraryBook(archiveId,title){
- const root=$('topicBookResults'),request=++topicBookSearchRequest;
- if(!/^[A-Za-z0-9._-]{3,120}$/.test(String(archiveId||'')))return;
- topicBookAbortController?.abort();topicBookAbortController=null;
- root.setAttribute('aria-busy','true');
- root.innerHTML='<section class="topic-archive-reader"><header class="topic-inapp-reader-head"><button type="button" class="btn topic-reader-back" id="topicArchiveBack"><i class="ms">arrow_back</i>'+topicEsc(uiText('العودة إلى النتائج'))+'</button><div class="topic-archive-title"><h4>'+topicEsc(title)+'</h4><span>'+topicEsc(uiText('المصدر: Open Library / Internet Archive'))+'</span></div></header><p class="topic-archive-status" role="status">'+topicEsc(uiText('الكتاب متاح في قارئ Internet Archive داخل التطبيق.'))+'</p><iframe class="topic-archive-frame" title="'+topicEsc(title)+'" loading="eager" allow="fullscreen" referrerpolicy="no-referrer" src="https://archive.org/embed/'+encodeURIComponent(archiveId)+'"></iframe><p class="topic-archive-fallback"><a href="https://archive.org/details/'+encodeURIComponent(archiveId)+'" target="_blank" rel="noopener noreferrer">'+topicEsc(uiText('فتح القارئ الرقمي'))+'</a></p></section>';
- const back=$('topicArchiveBack');
- back?.addEventListener('click',()=>{if(request===topicBookSearchRequest)root.innerHTML=topicLastSearchResults||'<div class="topic-empty">أعد البحث لعرض الكتب.</div>'});
- const frame=root.querySelector('.topic-archive-frame'),status=root.querySelector('.topic-archive-status');
- let settled=false;
- const timer=setTimeout(()=>{
-  if(settled||request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
-  if(status)status.textContent=uiText('أعد المحاولة أو افتح نسخة المصدر.');
- },18000);
- frame?.addEventListener('load',()=>{settled=true;clearTimeout(timer);if(request===topicBookSearchRequest&&status)status.hidden=true},{once:true});
- frame?.addEventListener('error',()=>{settled=true;clearTimeout(timer);if(request===topicBookSearchRequest&&status)status.textContent=uiText('تعذّر تحميل القارئ المضمّن.')},{once:true});
- root.setAttribute('aria-busy','false');
-}
+
  if(searchButton)searchButton.disabled=true;
  root.setAttribute('aria-busy','true');
  root.innerHTML='<div class="topic-empty" role="status">جارٍ البحث في فهرس الكتب المجانية…</div>';
