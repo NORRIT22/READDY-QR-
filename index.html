@@ -4630,6 +4630,7 @@ async function readOpenLibraryBook(archiveId,title,author=''){
  const controller=new AbortController();topicBookAbortController=controller;
  const signal=controller.signal;
  const isCurrent=()=>request===topicBookSearchRequest&&!$('topicLibrary').hidden;
+ const previousPages=S.pages;
  let readerStarted=false;
  const timer=setTimeout(()=>controller.abort(),90000);
  try{
@@ -4703,14 +4704,14 @@ async function readOpenLibraryBook(archiveId,title,author=''){
    S.memoryId=null;S.memoryProgress=null;S.memoryReady=false;
    readerStarted=true;
    await readPDF(pdfFile);
-   if(document.body.classList.contains('has-doc'))return true;
+   if(S.pages!==previousPages)return true;
    throw new Error('تم تنزيل ملف الكتاب، لكن لم يتمكن Readdy من استخراج صفحات قابلة للقراءة.');
   }
   throw new Error('لم نعثر على نص أو ملف PDF عام قابل للاستخراج لهذا العنوان.');
  }catch(error){
   if(signal.aborted&&!readerStarted)return false;
   if(!isCurrent()&&!readerStarted)return false;
-  if(readerStarted&&!document.body.classList.contains('has-doc')){
+  if(readerStarted&&S.pages===previousPages){
    $('topicLibrary').hidden=false;document.body.style.overflow='hidden';
   }
   console.warn('Internet Archive main-reader ingestion failed:',error);
@@ -6644,6 +6645,7 @@ Object.assign(UI_TEXT_ES,{
  }
  async function openBook(id){
   const book=catalogue.find(x=>x.id===id);if(!book)return;
+  const previousPages=S.pages;
   const request=++openRequest;
   openController?.abort();openController=new AbortController();
   const signal=openController.signal;
@@ -6656,7 +6658,7 @@ Object.assign(UI_TEXT_ES,{
    if(book.gutenbergUrl){
     if(typeof window.readFreeBook!=='function')throw new Error('قارئ النصوص غير جاهز.');
     opened=await window.readFreeBook(book.gutenbergUrl,book.title,book.author);
-    if(!opened&&!document.body.classList.contains('has-doc')){
+    if(!opened&&S.pages===previousPages){
      const fallbackUrl=await lookupGutenbergUrl(book,signal);
      if(signal.aborted||request!==openRequest)return;
      if(fallbackUrl&&fallbackUrl!==book.gutenbergUrl)opened=await window.readFreeBook(fallbackUrl,book.title,book.author);
@@ -6670,14 +6672,14 @@ Object.assign(UI_TEXT_ES,{
     }
     // A failed archive extraction must not silently leave the click doing nothing.
     // Try a public-domain Gutenberg edition before reporting that the title is unavailable.
-    if(!opened&&!document.body.classList.contains('has-doc')){
+    if(!opened&&S.pages===previousPages){
      const url=await lookupGutenbergUrl(book,signal);
      if(signal.aborted||request!==openRequest)return;
      if(url)opened=await window.readFreeBook(url,book.title,book.author);
     }
    }
    if(signal.aborted||request!==openRequest)return;
-   if(document.body.classList.contains('has-doc'))return;
+   if(S.pages!==previousPages)return;
    if(!opened)throw new Error(tr('لم نعثر على نسخة رقمية عامة قابلة للفتح داخل قارئ Readdy لهذا العنوان حالياً.'));
    addReturnToCatalogue(book);scrollToReader();
   }catch(error){
