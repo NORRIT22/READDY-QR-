@@ -4996,5 +4996,474 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
 }
 </style>
 
+<style id="readdy-library-premium-v2">
+
+/* Readdy Library — editorial-grade discovery and reading system */
+#topicLibrary{
+  --lib-ink:#101a2b;--lib-accent:#c5e371;--lib-radius:22px;
+  color:var(--tx);
+}
+#topicLibrary .topic-shell{max-width:1420px!important;gap:24px!important;padding:clamp(14px,2.4vw,34px)!important}
+#topicLibrary .topic-top{
+  min-height:66px;padding:9px 2px 15px!important;border:0!important;border-bottom:1px solid var(--bd)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important
+}
+#topicLibrary .topic-top h2{font-size:clamp(20px,2.3vw,27px)!important;letter-spacing:0!important}
+#topicLibrary .topic-top p{font-size:12px!important;color:var(--sub)!important}
+#topicLibrary .topic-top>.ibtn{width:42px;height:42px;background:var(--s2)!important;color:var(--tx)!important;border:1px solid var(--bd)!important}
+#topicLibrary .topic-online{border-radius:10px;padding:7px 10px;font-size:10px}
+#topicLibrary .topic-hero{
+  min-height:245px;grid-template-columns:minmax(0,1.3fr) minmax(260px,.85fr)!important;
+  gap:clamp(20px,4vw,52px)!important;padding:clamp(24px,4.5vw,54px)!important;
+  border:1px solid rgba(197,227,113,.22)!important;border-radius:26px!important;
+  color:#f4f6ed!important;background:
+    radial-gradient(ellipse at 88% 12%,rgba(197,227,113,.17),transparent 34%),
+    radial-gradient(ellipse at 6% 100%,rgba(92,125,90,.22),transparent 45%),
+    linear-gradient(122deg,#0c1527 0%,#14243a 58%,#1a2d3a 100%)!important;
+  box-shadow:0 18px 48px rgba(7,15,29,.16)!important;isolation:isolate
+}
+#topicLibrary .topic-hero:before{content:"R";position:absolute;z-index:-1;inset:auto 4% -42% auto;font:700 clamp(180px,24vw,340px)/.9 "Plus Jakarta Sans",sans-serif;color:rgba(197,227,113,.055);pointer-events:none}
+#topicLibrary .topic-hero:after{width:310px;height:310px;inset:auto -90px -180px auto;background:radial-gradient(circle,rgba(197,227,113,.18),transparent 69%)}
+#topicLibrary .topic-eyebrow{background:rgba(197,227,113,.1)!important;border-color:rgba(197,227,113,.3)!important;color:#d9ed9b!important;letter-spacing:0!important}
+#topicLibrary .topic-hero h1{max-width:15em;font-size:clamp(27px,3.5vw,42px)!important;line-height:1.42!important;letter-spacing:0!important;color:#f7f8f1!important;margin:13px 0 9px!important}
+#topicLibrary .topic-hero p{max-width:550px;font-size:13px!important;line-height:2!important;color:#c8d1d2!important}
+#topicLibrary .topic-stats{gap:9px!important}
+#topicLibrary .topic-stats>div{
+  min-height:78px;padding:13px!important;border-radius:15px!important;
+  background:rgba(246,248,237,.065)!important;border:1px solid rgba(224,235,208,.15)!important;
+  backdrop-filter:blur(9px);align-content:center
+}
+#topicLibrary .topic-stats b{font-size:27px!important;color:#d8ee91!important}
+#topicLibrary .topic-stats small{font-size:10px!important;color:#c4cec5!important}
+#topicLibrary .topic-quicknav{
+  top:0!important;z-index:9;gap:6px!important;padding:0 0 11px!important;
+  border-bottom:1px solid var(--bd);background:var(--bg)!important
+}
+#topicLibrary .topic-quicknav button{min-height:39px;border-radius:10px!important;padding:7px 13px!important;background:transparent!important;border-color:transparent!important;color:var(--sub)!important;font-weight:650}
+#topicLibrary .topic-quicknav button[aria-current="page"]{background:var(--acs)!important;color:var(--act)!important;border-color:color-mix(in srgb,var(--ac) 32%,var(--bd))!important}
+#topicLibrary .topic-personal-shelf{display:grid;gap:12px}
+#topicLibrary .topic-shelf-heading{display:flex;align-items:end;justify-content:space-between;gap:12px}
+#topicLibrary .topic-shelf-heading h3{margin:0;font-size:16px;font-weight:750;color:var(--tx)}
+#topicLibrary .topic-shelf-heading p{margin:4px 0 0;color:var(--sub);font-size:11px;line-height:1.7}
+#topicLibrary .topic-shelf-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#topicLibrary .topic-shelf-group{min-width:0;padding:14px;border:1px solid var(--bd);border-radius:17px;background:var(--s1)}
+#topicLibrary .topic-shelf-group-title{display:flex;align-items:center;gap:7px;margin-bottom:10px;font-size:11px;font-weight:750;color:var(--act)}
+#topicLibrary .topic-shelf-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#topicLibrary .topic-shelf-card{min-width:0;display:flex;align-items:stretch;gap:7px;padding:0;border:1px solid var(--bd);border-radius:12px;background:var(--sheet);overflow:hidden}
+#topicLibrary .topic-shelf-open{flex:1;min-width:0;display:grid;gap:5px;text-align:start;padding:10px;border:0;background:transparent;color:var(--tx)}
+#topicLibrary .topic-shelf-open b{font-size:11px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#topicLibrary .topic-shelf-open small{font-size:9px;color:var(--sub);display:flex;gap:6px;flex-wrap:wrap}
+#topicLibrary .topic-shelf-open i{height:3px;border-radius:5px;background:var(--s2);overflow:hidden}
+#topicLibrary .topic-shelf-open i:after{content:"";display:block;height:100%;width:var(--shelf-progress,0%);background:var(--ac);border-radius:inherit}
+#topicLibrary .topic-shelf-remove{width:32px;flex:none;border:0;border-inline-start:1px solid var(--bd);background:transparent;color:var(--sub)}
+#topicLibrary .topic-shelf-remove:hover{background:var(--acs);color:var(--act)}
+#topicLibrary .topic-shelf-empty{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-height:52px;padding:9px 11px;border:1px dashed var(--bd);border-radius:11px;color:var(--sub);font-size:10px;line-height:1.7}
+#topicLibrary .topic-discovery{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);align-items:end;gap:6px 18px!important}
+#topicLibrary .topic-discovery>label{font-size:17px!important;font-weight:750}
+#topicLibrary .topic-discovery>p{grid-column:1/-1;font-size:11px!important;color:var(--sub)!important}
+#topicLibrary .topic-searchbox{min-height:51px;border-radius:13px!important;background:var(--sheet)!important}
+#topicLibrary .topic-searchbox input{font-size:13px!important}
+#topicLibrary .topic-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-radius:15px!important;padding:11px 13px!important;background:var(--s1)!important}
+#topicLibrary .topic-controls label{display:flex;align-items:center;gap:8px;min-width:0}
+#topicLibrary .topic-controls select{min-width:130px;background:var(--sheet);border:1px solid var(--bd);color:var(--tx);font-size:11px;border-radius:10px;padding:8px 10px}
+#topicLibrary .topic-controls #topicDoubleBtn{margin-inline-start:auto;background:var(--sheet);font-size:11px}
+#topicLibrary .topic-results-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--sub);font-size:10px}
+#topicLibrary .topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+#topicLibrary .topic-category{
+  min-height:118px!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;
+  align-items:center!important;gap:12px!important;padding:16px!important;border-radius:17px!important;
+  border:1px solid var(--bd)!important;background:var(--sheet)!important;box-shadow:0 4px 15px rgba(8,14,33,.025)!important
+}
+#topicLibrary .topic-category:after{width:110px;height:110px;inset:auto -40px -60px auto;opacity:.75}
+#topicLibrary .topic-category-index{display:grid;place-items:center;width:44px!important;height:44px!important;flex-basis:44px!important;border-radius:13px!important;background:var(--acs)!important;color:var(--act)!important}
+#topicLibrary .topic-category-index .ms{font-size:21px}
+#topicLibrary .topic-category-copy{min-width:0;display:grid;gap:3px}
+#topicLibrary .topic-category b{font-size:13px!important;line-height:1.65!important}
+#topicLibrary .topic-category small{font-size:10px!important;line-height:1.6!important;color:var(--sub)!important;margin:0!important}
+#topicLibrary .topic-category-count{display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border:1px solid var(--bd);border-radius:9px;background:var(--s1);color:var(--act);font:700 10px "Plus Jakarta Sans",sans-serif}
+#topicLibrary .topic-category.active{border-color:var(--ach)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 22%,transparent),0 9px 24px rgba(8,14,33,.06)!important}
+#topicLibrary .topic-content{grid-template-columns:minmax(235px,290px) minmax(0,1fr)!important;gap:15px!important}
+#topicLibrary .topic-list{position:sticky!important;top:12px!important;max-height:calc(100dvh - 170px)!important;padding:7px!important;border:1px solid var(--bd);border-radius:17px!important;background:var(--s1)!important}
+#topicLibrary .topic-pick{min-height:70px!important;padding:11px 12px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;box-shadow:none!important}
+#topicLibrary .topic-pick:hover{background:var(--sheet)!important;border-color:var(--bd)!important}
+#topicLibrary .topic-pick.active{background:var(--sheet)!important;border-color:var(--ach)!important;box-shadow:inset 3px 0 0 var(--ac)!important}
+#topicLibrary .topic-pick>span{font-size:12px!important;font-weight:700;line-height:1.55}
+#topicLibrary .topic-pick>small{display:flex;align-items:center;gap:7px;font-size:9px!important;color:var(--sub)!important}
+#topicLibrary .topic-pick-progress{height:3px;width:100%;border-radius:6px;background:var(--bd);overflow:hidden}
+#topicLibrary .topic-pick-progress i{display:block;height:100%;background:var(--ac);border-radius:inherit}
+#topicLibrary .topic-reader{position:relative;min-width:0;padding:clamp(18px,3vw,38px)!important;border:1px solid var(--bd)!important;border-radius:20px!important;background:var(--sheet)!important;box-shadow:0 10px 35px rgba(8,14,33,.035)!important}
+#topicLibrary .topic-reader-nav{margin-bottom:11px!important;padding-bottom:11px!important}
+#topicLibrary .topic-reading-progress{margin-bottom:20px!important}
+#topicLibrary .topic-reader-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 17px}
+#topicLibrary .topic-reader-tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--s1);color:var(--tx);font-size:10px;font-weight:700;transition:background .18s,border-color .18s,transform .18s}
+#topicLibrary .topic-reader-tools button:hover{border-color:var(--ach);background:var(--acs)}
+#topicLibrary .topic-reader-tools button[aria-pressed="true"]{background:var(--acs);border-color:var(--ach);color:var(--act)}
+#topicLibrary .topic-reader-tools .topic-save-btn{margin-inline-start:auto}
+#topicLibrary .topic-reader-tools .topic-save-btn.is-saved{background:var(--acs);color:var(--act);border-color:var(--ach)}
+#topicLibrary .topic-reading-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:13px;margin:-5px 0 18px;border:1px solid var(--bd);border-radius:14px;background:var(--s1)}
+#topicLibrary .topic-reading-settings[hidden]{display:none!important}
+#topicLibrary .topic-reading-settings label{display:grid;gap:7px;font-size:10px;font-weight:700;color:var(--sub)}
+#topicLibrary .topic-reading-settings input[type=range]{width:100%;accent-color:var(--ok)}
+#topicLibrary .topic-reading-settings output{font:700 11px "Plus Jakarta Sans",sans-serif;color:var(--tx)}
+#topicLibrary .topic-reader-meta{gap:6px!important;margin-bottom:13px!important}
+#topicLibrary .topic-reader-meta .topic-online{padding:5px 8px;font-size:9px}
+#topicLibrary .topic-reader h3{font-size:clamp(23px,2.6vw,31px)!important;line-height:1.5!important;margin:0 0 20px!important;letter-spacing:0!important}
+#topicLibrary .topic-reading-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+#topicLibrary .topic-reading-pane{min-width:0;border-radius:15px!important;background:var(--cv)!important;padding:clamp(14px,2.2vw,24px)!important}
+#topicLibrary .topic-reading-pane h4{font-family:'Dubai Arabic','Noto Sans Arabic',sans-serif!important;font-size:12px!important;letter-spacing:0!important;color:var(--act)!important}
+#topicLibrary .topic-reading-text{max-width:var(--reader-measure,72ch)!important;font-size:var(--reader-font,19px)!important;line-height:var(--reader-leading,2.02)!important;color:var(--tx)!important;text-align:start!important}
+#topicLibrary .topic-reading-text p{margin:0 0 1.15em!important}
+#topicLibrary .topic-inline-word{font:inherit;color:inherit;border:0;border-radius:3px;padding:0 1px;background:transparent;cursor:pointer;line-height:inherit;transition:background .14s,color .14s}
+#topicLibrary .topic-inline-word:hover{background:var(--hl);color:var(--act)}
+#topicLibrary .topic-inline-word.is-context{background:color-mix(in srgb,var(--ac) 17%,transparent);border-radius:3px}
+#topicLibrary .topic-inline-word.is-active{background:var(--acs)!important;color:var(--onact)!important;font-weight:800;outline:1px solid var(--ach);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 13%,transparent)}
+#topicLibrary .topic-translation{min-width:0;border:1px solid var(--bd)!important;border-radius:15px!important;background:var(--sheet)!important;box-shadow:0 8px 24px rgba(8,14,33,.06)!important}
+#topicLibrary .topic-context-word strong{font-family:'Literata',serif}
+#topicLibrary .topic-context-sentence p{line-height:1.9!important}
+#topicLibrary .topic-translated{background:var(--s1)!important}
+#topicLibrary .topic-reader-hint{font-size:10px!important;line-height:1.75;color:var(--sub)!important}
+#topicLibrary .topic-vocab{padding-top:15px;border-top:1px solid var(--bd)}
+#topicLibrary .topic-word{border-radius:10px!important;background:var(--s1)!important}
+#topicLibrary .topic-questions{background:var(--s1)!important;border:1px solid var(--bd)!important}
+#topicLibrary .topic-books{border:1px solid var(--bd)!important;border-radius:20px!important;background:var(--s1)!important;box-shadow:none!important}
+#topicLibrary .topic-books-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+#topicLibrary .topic-book-search{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:8px}
+#topicLibrary .topic-book-results{display:grid!important}
+#topicLibrary .topic-book{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--bd)!important}
+#topicLibrary .topic-book>div{min-width:0}
+#topicLibrary .topic-footnote{font-size:10px!important;color:var(--sub)!important}
+#topicLibrary .topic-empty{border:1px dashed var(--bd)!important;background:var(--s1)!important;color:var(--sub)!important}
+#topicLibrary.topic-focus-mode .topic-shell>.topic-hero,
+#topicLibrary.topic-focus-mode .topic-quicknav,
+#topicLibrary.topic-focus-mode .topic-personal-shelf,
+#topicLibrary.topic-focus-mode .topic-discovery,
+#topicLibrary.topic-focus-mode .topic-controls,
+#topicLibrary.topic-focus-mode #topicCategories,
+#topicLibrary.topic-focus-mode #topicStatus,
+#topicLibrary.topic-focus-mode .topic-books,
+#topicLibrary.topic-focus-mode .topic-footnote{display:none!important}
+#topicLibrary.topic-focus-mode .topic-shell{max-width:1120px!important;padding-top:18px!important}
+#topicLibrary.topic-focus-mode #topicContent{display:block!important}
+#topicLibrary.topic-focus-mode #topicTextList{display:none!important}
+#topicLibrary.topic-focus-mode .topic-reader{max-width:100%;margin:0 auto}
+@media(max-width:900px){
+ #topicLibrary .topic-hero{grid-template-columns:1fr!important}
+ #topicLibrary .topic-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #topicLibrary .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #topicLibrary .topic-content{grid-template-columns:minmax(0,1fr)!important}
+ #topicLibrary .topic-list{position:relative!important;top:auto!important;max-height:230px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+}
+@media(max-width:650px){
+ #topicLibrary .topic-shell{padding:10px 11px calc(25px + env(safe-area-inset-bottom))!important;gap:15px!important}
+ #topicLibrary .topic-top{gap:9px!important;padding-bottom:10px!important}
+ #topicLibrary .topic-top>.topic-online{display:none}
+ #topicLibrary .topic-hero{min-height:0;padding:24px 18px!important;border-radius:19px!important}
+ #topicLibrary .topic-hero h1{font-size:27px!important}
+ #topicLibrary .topic-hero p{font-size:12px!important}
+ #topicLibrary .topic-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #topicLibrary .topic-stats>div{min-height:65px;padding:9px 11px!important}
+ #topicLibrary .topic-stats b{font-size:22px!important}
+ #topicLibrary .topic-discovery{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ #topicLibrary .topic-discovery>p{grid-column:auto}
+ #topicLibrary .topic-searchbox{min-height:47px}
+ #topicLibrary .topic-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px!important}
+ #topicLibrary .topic-controls label{display:grid;gap:5px;font-size:10px}
+ #topicLibrary .topic-controls select{width:100%;min-width:0;min-height:42px}
+ #topicLibrary .topic-controls #topicDoubleBtn{grid-column:1/-1;margin:0;width:100%}
+ #topicLibrary .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #topicLibrary .topic-category{grid-template-columns:34px minmax(0,1fr) auto!important;min-height:91px!important;padding:10px!important;gap:8px!important;border-radius:13px!important}
+ #topicLibrary .topic-category-index{width:34px!important;height:34px!important;flex-basis:34px!important;border-radius:10px!important}
+ #topicLibrary .topic-category-index .ms{font-size:17px}
+ #topicLibrary .topic-category b{font-size:11px!important}
+ #topicLibrary .topic-category small{font-size:9px!important}
+ #topicLibrary .topic-category-count{min-width:23px;height:23px;font-size:9px}
+ #topicLibrary .topic-personal-shelf{gap:9px}
+ #topicLibrary .topic-shelf-columns{grid-template-columns:1fr}
+ #topicLibrary .topic-shelf-group{padding:11px}
+ #topicLibrary .topic-shelf-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #topicLibrary .topic-reader{padding:14px 12px!important;border-radius:17px!important}
+ #topicLibrary .topic-reader-tools{gap:6px}
+ #topicLibrary .topic-reader-tools button{min-height:39px;padding:7px 9px;font-size:9px}
+ #topicLibrary .topic-reading-settings{grid-template-columns:1fr;gap:10px}
+ #topicLibrary .topic-reader h3{font-size:22px!important}
+ #topicLibrary .topic-reading-pane{padding:13px 11px!important}
+ #topicLibrary .topic-reading-text{font-size:var(--reader-font,18px)!important;line-height:var(--reader-leading,1.95)!important}
+ #topicLibrary .topic-reading-grid.double{grid-template-columns:1fr!important}
+ #topicLibrary .topic-books{padding:14px!important}
+ #topicLibrary .topic-books-heading{align-items:flex-start}
+ #topicLibrary .topic-book-search{grid-template-columns:minmax(0,1fr) minmax(90px,.55fr)}
+ #topicLibrary .topic-book-search input{grid-column:1/-1}
+ #topicLibrary .topic-book-search select,#topicLibrary .topic-book-search button{width:100%;min-width:0}
+ #topicLibrary .topic-book{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:370px){
+ #topicLibrary .topic-grid,#topicLibrary .topic-list{grid-template-columns:minmax(0,1fr)!important}
+ #topicLibrary .topic-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #topicLibrary .topic-shelf-items{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #topicLibrary .topic-category,#topicLibrary .topic-book,#topicLibrary .topic-reader-tools button{transition:none!important}
+}
+
+</style>
+<script id="readdy-library-premium-v2-script">
+
+(()=> {
+ const root=document.getElementById('topicLibrary');
+ if(!root||root.dataset.premiumLibrary==='1')return;
+ root.dataset.premiumLibrary='1';
+ const $=id=>document.getElementById(id);
+ const KEY='readdy_library_personal_v2';
+ const defaults={favorites:[],recent:[],progress:{},settings:{font:19,leading:2.02,measure:'72ch'}};
+ function readState(){
+  try{
+   const v=JSON.parse(localStorage.getItem(KEY)||'{}');
+   return {favorites:Array.isArray(v.favorites)?v.favorites:[],recent:Array.isArray(v.recent)?v.recent:[],progress:v.progress&&typeof v.progress==='object'?v.progress:{},settings:Object.assign({},defaults.settings,v.settings||{})};
+  }catch(_){return JSON.parse(JSON.stringify(defaults))}
+ }
+ let state=readState(),progressTimer=0;
+ const tx=s=>typeof window.uiText==='function'?window.uiText(s):s;
+ const esc=s=>typeof window.topicEsc==='function'?window.topicEsc(s):String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const all=()=>typeof window.allTopicCategories==='function'?window.allTopicCategories():[];
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){console.warn('Library shelf could not be saved',e)}}
+ function getById(id){
+  for(let ci=0;ci<all().length;ci++){
+   const c=all()[ci],ti=(c.texts||[]).findIndex(t=>String(t.id)===String(id));
+   if(ti>=0)return {category:c,categoryIndex:ci,text:c.texts[ti],textIndex:ti};
+  }
+  return null;
+ }
+ function activeText(){try{return window.currentTopicTexts()?.[window.topicTextIndex]||null}catch(_){return null}}
+ function percent(id){return Math.round(Math.max(0,Math.min(1,Number(state.progress[id]||0)))*100)}
+ function shelfCard(id,remove){
+  const found=getById(id);if(!found)return '';
+  const t=found.text,lang=(t.language||'fr').toUpperCase(),p=percent(id);
+  return '<article class="topic-shelf-card"><button type="button" class="topic-shelf-open" data-open-topic="'+esc(id)+'"><b>'+esc(t.title)+'</b><small><span>'+esc(t.level||'A1')+'</span><span>'+lang+'</span><span>'+p+'%</span></small><i style="--shelf-progress:'+p+'%"></i></button>'+(remove?'<button type="button" class="topic-shelf-remove" data-remove-topic="'+esc(id)+'" aria-label="'+esc(tx('إزالة من مكتبتي'))+'" title="'+esc(tx('إزالة من مكتبتي'))+'"><i class="ms">close</i></button>':'')+'</article>';
+ }
+ function renderShelf(){
+  let shelf=$('topicPersonalShelf');
+  if(!shelf){
+   shelf=document.createElement('section');shelf.id='topicPersonalShelf';shelf.className='topic-personal-shelf';
+   const hero=root.querySelector('.topic-hero'),discovery=root.querySelector('.topic-discovery');
+   if(hero&&discovery)hero.insertAdjacentElement('afterend',shelf);
+  }
+  if(!shelf)return;
+  const recent=state.recent.filter(id=>getById(id)).slice(0,2);
+  const favorites=state.favorites.filter(id=>getById(id)).slice(0,4);
+  shelf.innerHTML='<div class="topic-shelf-heading"><div><h3>'+esc(tx('مساحتك الشخصية'))+'</h3><p>'+esc(tx('تابع قراءتك واحتفظ بالنصوص التي تريد العودة إليها.'))+'</p></div></div>'+
+   '<div class="topic-shelf-columns">'+
+   '<section class="topic-shelf-group"><div class="topic-shelf-group-title"><i class="ms">history</i>'+esc(tx('تابع القراءة'))+'</div><div class="topic-shelf-items">'+(recent.length?recent.map(id=>shelfCard(id,false)).join(''):'<div class="topic-shelf-empty"><i class="ms">menu_book</i>'+esc(tx('ستظهر هنا النصوص التي تفتحها لمتابعة قراءتها.'))+'</div>')+'</div></section>'+
+   '<section class="topic-shelf-group"><div class="topic-shelf-group-title"><i class="ms">bookmark</i>'+esc(tx('قائمة القراءة المحفوظة'))+'</div><div class="topic-shelf-items">'+(favorites.length?favorites.map(id=>shelfCard(id,true)).join(''):'<div class="topic-shelf-empty"><i class="ms">bookmark_add</i>'+esc(tx('احفظ النصوص المهمة لتجدها هنا بسهولة.'))+'</div>')+'</div></section></div>';
+ }
+ function setToast(message){
+  const el=$('toast');if(!el)return;
+  el.textContent=message;el.classList.add('show');clearTimeout(setToast.timer);setToast.timer=setTimeout(()=>el.classList.remove('show'),2200);
+ }
+ function updateSaveButton(){
+  const t=activeText(),b=root.querySelector('[data-library-save]');if(!b)return;
+  const saved=!!t&&state.favorites.includes(String(t.id));
+  b.classList.toggle('is-saved',saved);b.setAttribute('aria-pressed',String(saved));
+  b.innerHTML='<i class="ms">'+(saved?'bookmark_added':'bookmark_add')+'</i><span>'+(saved?esc(tx('محفوظ في مكتبتي')):esc(tx('حفظ في مكتبتي')))+'</span>';
+ }
+ function applyReaderSettings(){
+  const reader=root.querySelector('.topic-reader');if(!reader)return;
+  reader.style.setProperty('--reader-font',Number(state.settings.font||19)+'px');
+  reader.style.setProperty('--reader-leading',String(state.settings.leading||2.02));
+  reader.style.setProperty('--reader-measure',state.settings.measure||'72ch');
+  const size=root.querySelector('[data-reader-font]'),leading=root.querySelector('[data-reader-leading]'),width=root.querySelector('[data-reader-measure]');
+  if(size){size.value=String(state.settings.font||19);const o=root.querySelector('[data-reader-font-output]');if(o)o.textContent=size.value+' px'}
+  if(leading){leading.value=String(state.settings.leading||2.02);const o=root.querySelector('[data-reader-leading-output]');if(o)o.textContent=Number(leading.value).toFixed(2)}
+  if(width)width.value=state.settings.measure||'72ch';
+ }
+ function ensureReaderTools(){
+  const reader=root.querySelector('.topic-reader'),meta=reader?.querySelector('.topic-reader-meta');
+  if(!reader||!meta)return;
+  if(!reader.querySelector('.topic-reader-tools')){
+   const tools=document.createElement('div');tools.className='topic-reader-tools';
+   tools.innerHTML='<button type="button" data-reader-settings aria-expanded="false"><i class="ms">tune</i>'+esc(tx('إعدادات النص'))+'</button><button type="button" data-reader-focus aria-pressed="false"><i class="ms">center_focus_strong</i>'+esc(tx('قراءة مركزة'))+'</button><button type="button" class="topic-save-btn" data-library-save aria-pressed="false"><i class="ms">bookmark_add</i><span>'+esc(tx('حفظ في مكتبتي'))+'</span></button>';
+   meta.insertAdjacentElement('beforebegin',tools);
+   const panel=document.createElement('div');panel.className='topic-reading-settings';panel.hidden=true;
+   panel.innerHTML='<label>'+esc(tx('حجم النص'))+'<span><output data-reader-font-output>19 px</output><input data-reader-font type="range" min="15" max="27" step="1" value="19"></span></label><label>'+esc(tx('تباعد الأسطر'))+'<span><output data-reader-leading-output>2.02</output><input data-reader-leading type="range" min="1.55" max="2.5" step=".05" value="2.02"></span></label><label>'+esc(tx('عرض السطر'))+'<select data-reader-measure><option value="58ch">'+esc(tx('مضغوط'))+'</option><option value="72ch">'+esc(tx('متوازن'))+'</option><option value="86ch">'+esc(tx('واسع'))+'</option></select></label>';
+   tools.insertAdjacentElement('afterend',panel);
+  }
+  updateSaveButton();applyReaderSettings();
+ }
+ function updateTextList(){
+  const picks=root.querySelectorAll('.topic-pick');
+  picks.forEach((pick,i)=>{
+   const t=window.currentTopicTexts?.()[i];if(!t)return;
+   let bar=pick.querySelector('.topic-pick-progress');
+   if(!bar){bar=document.createElement('span');bar.className='topic-pick-progress';pick.appendChild(bar)}
+   let inner=bar.querySelector('i');if(!inner){inner=document.createElement('i');bar.appendChild(inner)}
+   inner.style.width=percent(t.id)+'%';
+   pick.setAttribute('aria-current',pick.classList.contains('active')?'true':'false');
+  });
+ }
+ function updateResultsMeta(){
+  const categories=$('topicCategories');if(!categories)return;
+  let meta=root.querySelector('.topic-results-meta');
+  if(!meta){meta=document.createElement('div');meta.className='topic-results-meta';categories.insertAdjacentElement('beforebegin',meta)}
+  const filtered=window.filteredTopicCategories?.()||[];
+  const count=filtered.reduce((n,x)=>n+x.texts.length,0);
+  meta.innerHTML='<span>'+esc(tx('نتائج المكتبة'))+'</span><b>'+count.toLocaleString()+' '+esc(tx('نص'))+' · '+filtered.length.toLocaleString()+' '+esc(tx('مجال'))+'</b>';
+  meta.hidden=!filtered.length;
+ }
+ function addCategoryIcons(){
+  root.querySelectorAll('.topic-category').forEach(card=>{
+   const m=(card.getAttribute('onclick')||'').match(/\((\d+)\)/),category=m?all()[Number(m[1])]:null;
+   const slot=card.querySelector('.topic-category-index');if(!slot||slot.dataset.iconReady==='1')return;
+   slot.dataset.iconReady='1';slot.textContent='';
+   const icon=document.createElement('i');icon.className='ms';icon.textContent=(category?.icon&&/^[a-z_]+$/.test(category.icon))?category.icon:'auto_stories';slot.appendChild(icon);
+   const count=card.querySelector('.topic-category-count');if(count)count.textContent=String(category?.texts?.length??count.textContent);
+  });
+ }
+ function openById(id){
+  const found=getById(id);if(!found){setToast(tx('هذا النص لم يعد متاحاً في الفهرس الحالي.'));return}
+  root.classList.remove('topic-focus-mode');
+  const level=$('topicLevelFilter'),language=$('topicLanguageFilter'),search=$('topicSearch');
+  if(level)level.value='all';if(language)language.value='all';if(search)search.value='';
+  window.topicLevelFilter='all';window.topicLanguageFilter='all';window.topicSearchQuery='';
+  window.topicCategoryIndex=found.categoryIndex;
+  window.renderTopicCategories?.();
+  window.selectTopicCategory?.(found.categoryIndex);
+  const texts=window.currentTopicTexts?.()||[];
+  const index=texts.findIndex(t=>String(t.id)===String(id));
+  if(index>=0)window.selectTopicText?.(index);
+  const settingsButton=root.querySelector('[data-reader-settings]');
+  if(settingsButton){const panel=root.querySelector('.topic-reading-settings');if(panel)panel.hidden=true;settingsButton.setAttribute('aria-expanded','false')}
+  requestAnimationFrame(()=>{
+   const reader=root.querySelector('.topic-reader');
+   if(!reader)return;
+   const p=percent(id)/100;
+   const target=reader.getBoundingClientRect().top+root.scrollTop+Math.max(0,reader.offsetHeight*p)-36;
+   root.scrollTo({top:Math.max(0,target),behavior:'smooth'});
+  });
+ }
+ function markRecent(id){
+  id=String(id);state.recent=[id,...state.recent.filter(x=>String(x)!==id)].slice(0,12);save();renderShelf();
+ }
+ function toggleFavorite(){
+  const t=activeText();if(!t)return;
+  const id=String(t.id),i=state.favorites.indexOf(id);
+  if(i>=0){state.favorites.splice(i,1);setToast(tx('أزيل النص من قائمتك.'))}
+  else{state.favorites.unshift(id);state.favorites=state.favorites.slice(0,100);setToast(tx('أضيف النص إلى قائمتك.'))}
+  save();updateSaveButton();renderShelf();
+ }
+ function recordProgress(){
+  const t=activeText(),reader=root.querySelector('.topic-reader'),body=$('topicTextBody');if(!t||!reader||!body||root.hidden)return;
+  const top=body.getBoundingClientRect().top+root.scrollTop;
+  const bottom=body.getBoundingClientRect().bottom+root.scrollTop;
+  const visible=Math.max(0,Math.min(bottom-top,root.scrollTop+root.clientHeight-top));
+  const p=Math.max(0,Math.min(1,visible/Math.max(1,bottom-top)));
+  const old=percent(t.id);state.progress[String(t.id)]=p;
+  if(Math.abs(old-Math.round(p*100))>=4||p>=.98){
+   save();updateTextList();renderShelf();
+  }
+ }
+ function patchPassage(source){
+  window.topicInlineWordEntries=[];
+  return String(source||'').trim().split(/\n\s*\n/).map(paragraph=>{
+   const pattern=/[\p{L}\p{M}]+(?:[’'’-][\p{L}\p{M}]+)*/gu;
+   let last=0,html='',m;const sentenceIds=new Map();
+   while((m=pattern.exec(paragraph))){
+    html+=esc(paragraph.slice(last,m.index));
+    const sentence=window.topicSentenceAt(paragraph,m.index);
+    if(!sentenceIds.has(sentence))sentenceIds.set(sentence,sentenceIds.size);
+    const sentenceId=sentenceIds.get(sentence);
+    const index=window.topicInlineWordEntries.push({word:m[0],sentence:sentence,sentenceId:sentenceId})-1;
+    html+='<button type="button" class="topic-inline-word" data-topic-word="'+index+'" data-topic-sentence="'+sentenceId+'" onclick="translateTopicInlineWord('+index+')" aria-label="'+esc(tx('ترجمة'))+' '+esc(m[0])+'">'+esc(m[0])+'</button>';
+    last=m.index+m[0].length;
+   }
+   html+=esc(paragraph.slice(last));return '<p>'+html+'</p>';
+  }).join('');
+ }
+ const originalPassage=window.renderTopicPassage;
+ window.renderTopicPassage=patchPassage;
+ const originalFiltered=window.filteredTopicCategories;
+ window.filteredTopicCategories=function(){
+  const q=String($('topicSearch')?.value||window.topicSearchQuery||'').trim().toLocaleLowerCase();
+  if(!q||!window.topicCatalogue)return originalFiltered?.()||[];
+  return all().map((c,i)=>{
+   const categoryMatch=[c.title,c.subtitle,tx(c.title),tx(c.subtitle)].join(' ').toLocaleLowerCase().includes(q);
+   const texts=(c.texts||[]).filter(t=>{
+    const level=window.topicLevelFilter||'all',language=window.topicLanguageFilter||'all';
+    if(level!=='all'&&(t.level||'A1')!==level)return false;
+    if(language!=='all'&&(t.language||'fr')!==language)return false;
+    if(categoryMatch)return true;
+    const vocabulary=(t.vocabulary||[]).flat().join(' ');
+    return [t.title,t.text,vocabulary,t.level,t.language].join(' ').toLocaleLowerCase().includes(q);
+   });
+   return {c:c,i:i,texts:texts};
+  }).filter(x=>x.texts.length);
+ };
+ const originalRenderCategories=window.renderTopicCategories;
+ window.renderTopicCategories=function(){
+  const result=originalRenderCategories?.apply(this,arguments);
+  addCategoryIcons();updateResultsMeta();renderShelf();applyReaderSettings();return result;
+ };
+ const originalRenderList=window.renderTopicTextList;
+ window.renderTopicTextList=function(){
+  const result=originalRenderList?.apply(this,arguments);updateTextList();return result;
+ };
+ const originalRenderText=window.renderTopicText;
+ window.renderTopicText=function(){
+  const result=originalRenderText?.apply(this,arguments);
+  ensureReaderTools();updateTextList();return result;
+ };
+ const originalSelectText=window.selectTopicText;
+ window.selectTopicText=function(i){
+  const result=originalSelectText?.apply(this,arguments);
+  const t=activeText();if(t)markRecent(t.id);
+  ensureReaderTools();updateTextList();return result;
+ };
+ const originalTranslateSelection=window.translateTopicSelection;
+ window.translateTopicSelection=async function(word,sentence,activeIndex){
+  root.querySelectorAll('.topic-inline-word.is-context').forEach(e=>e.classList.remove('is-context'));
+  if(Number.isInteger(activeIndex)){
+   const entry=window.topicInlineWordEntries?.[activeIndex];
+   if(entry)root.querySelectorAll('[data-topic-sentence="'+entry.sentenceId+'"]').forEach(e=>e.classList.add('is-context'));
+  }
+  return originalTranslateSelection?.apply(this,arguments);
+ };
+ root.addEventListener('click',e=>{
+  const open=e.target.closest('[data-open-topic]');
+  if(open){openById(open.dataset.openTopic);return}
+  const remove=e.target.closest('[data-remove-topic]');
+  if(remove){e.preventDefault();e.stopPropagation();state.favorites=state.favorites.filter(x=>x!==remove.dataset.removeTopic);save();renderShelf();updateSaveButton();return}
+  if(e.target.closest('[data-library-save]')){toggleFavorite();return}
+  const settings=e.target.closest('[data-reader-settings]');
+  if(settings){const panel=root.querySelector('.topic-reading-settings');if(panel){panel.hidden=!panel.hidden;settings.setAttribute('aria-expanded',String(!panel.hidden))}return}
+  if(e.target.closest('[data-reader-focus]')){
+   root.classList.toggle('topic-focus-mode');
+   const b=root.querySelector('[data-reader-focus]'),active=root.classList.contains('topic-focus-mode');
+   if(b){b.setAttribute('aria-pressed',String(active));b.innerHTML='<i class="ms">'+(active?'fullscreen_exit':'center_focus_strong')+'</i>'+(active?esc(tx('إنهاء التركيز')):esc(tx('قراءة مركزة')))}
+   root.scrollTo({top:0,behavior:'smooth'});return;
+  }
+ });
+ root.addEventListener('input',e=>{
+  if(e.target.matches('[data-reader-font]')){state.settings.font=Number(e.target.value);applyReaderSettings();save()}
+  if(e.target.matches('[data-reader-leading]')){state.settings.leading=Number(e.target.value);applyReaderSettings();save()}
+ });
+ root.addEventListener('change',e=>{if(e.target.matches('[data-reader-measure]')){state.settings.measure=e.target.value;applyReaderSettings();save()}});
+ root.addEventListener('scroll',()=>{
+  if(progressTimer)return;
+  progressTimer=setTimeout(()=>{progressTimer=0;recordProgress()},450);
+ },{passive:true});
+ const originalOpen=window.openTopicLibrary;
+ window.openTopicLibrary=function(){
+  const result=originalOpen?.apply(this,arguments);
+  setTimeout(()=>{renderShelf();applyReaderSettings();addCategoryIcons();updateResultsMeta()},0);
+  return result;
+ };
+ if(typeof window.applyUiLanguage==='function'){
+  const originalApply=window.applyUiLanguage;
+  window.applyUiLanguage=function(){const result=originalApply.apply(this,arguments);renderShelf();ensureReaderTools();return result}
+ }
+ root.querySelector('.topic-books')?.insertAdjacentHTML('beforebegin','');
+ renderShelf();ensureReaderTools();applyReaderSettings();
+ window.addEventListener('resize',()=>{if(root.classList.contains('topic-focus-mode'))applyReaderSettings()},{passive:true});
+})();
+
+</script>
 </body>
 </html>
