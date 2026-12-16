@@ -5,6 +5,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
+const frenchBooks = JSON.parse(readFileSync(new URL('../content/french-books.json', import.meta.url), 'utf8'));
 
 const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1]).filter(source => source.trim());
@@ -20,7 +21,7 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(swVersion, 'readdy-offline-v55', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(swVersion, 'readdy-offline-v56', 'Service-worker shell cache must advance when shell assets change');
 assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
 assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
@@ -643,7 +644,18 @@ assert.ok(html.includes('id="topicBooks" class="topic-books"'), 'The permanent b
 assert.ok(html.includes('id="topicFrenchCollection"'), 'The curated French book collection must remain available');
 assert.ok(html.includes('id="topicFrenchGrid"'), 'The French book catalogue grid must remain available');
 assert.ok(html.includes('id="topicFrenchExpandButton"'), 'The expanded French catalogue loader must remain available');
-assert.ok(html.includes('const EXTRA_BOOKS_TARGET=1000'), 'The French library must still support up to 1,000 additional books');
+assert.equal(frenchBooks.count, 50, 'The curated French library must declare 50 direct editions');
+assert.equal(frenchBooks.books.length, 50, 'The curated French library must contain 50 entries');
+assert.ok(frenchBooks.books.every(book =>
+  book.source === 'gutenberg' && book.access === 'public' &&
+  /^https:\/\/www\.gutenberg\.org\/cache\/epub\/\d+\/pg\d+-images\.html$/.test(book.gutenbergUrl || '') &&
+  !book.archiveIds?.length
+), 'Every curated title must have a direct readable Gutenberg edition and no external-loan identifier');
+assert.ok(!html.includes('async function readOpenLibraryBook('), 'The library must not depend on Internet Archive borrowing');
+assert.ok(!html.includes('async function lookupArchiveId('), 'The library must not resolve loaned archive copies');
+assert.ok(!html.includes('openRestrictedBookInMainReader('), 'The library must never replace a book with an external-loan notice');
+assert.ok(!html.includes('topic-read-openlibrary'), 'Search results must not route readers to Internet Archive lending');
+assert.ok(html.includes("const EXTRA_BOOKS_TARGET=1000"), 'The French library must still support up to 1,000 additional books');
 assert.ok(html.includes("mime_type:'text/'"), 'French catalogue must ask Gutendex for text-readable editions');
 assert.ok(html.includes("https://proxy.cors.dev/?url='+encodeURIComponent(target.href)"), 'French catalogue must have a CORS relay fallback');
 assert.ok(html.includes('saveExtraBooksCache(extra,false)'), 'Partially loaded French books must be persisted after each batch');
