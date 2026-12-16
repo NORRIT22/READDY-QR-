@@ -74,7 +74,7 @@ assert.ok(html.includes('جارٍ تهيئة التطبيق'), 'Splash progress 
 assert.ok(html.includes('app-splash-art') && html.includes('app-splash-logo') && html.includes('splash-art-halo'), 'Current branded splash artwork is missing');
 assert.ok(html.includes('app-splash-backdrop') && html.includes('splash-grain'), 'Current splash backdrop treatment is missing');
 assert.ok(html.includes('app-splash-progress') && html.includes('readdyProgress'), 'Animated splash progress sequence missing');
-assert.ok(html.includes('appSplashTimer=setTimeout(closeAppSplash,4200)'), 'Intro timing must allow the full animation sequence.');
+assert.ok(html.includes('appSplashTimer=setTimeout(closeAppSplash,3200)'), 'Intro timing must match the current splash animation.');
 assert.ok(html.includes('createConvolver()') && html.includes('readdyHaloIn'), 'Splash sound design and halo motion are missing.');
 assert.ok(html.includes('if(isInstalledApp())showAppSplash();'), 'Splash must only appear on installed-app launch');
 assert.ok(!html.includes('openAppLaunchModal') && !html.includes('appWel:'), 'Old welcome popup must not be used as the app splash');
