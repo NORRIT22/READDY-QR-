@@ -4982,5 +4982,77 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
 }
 </style>
 
+
+<style id="readdy-library-experience-refinement">
+/* Reading library: stronger hierarchy, calmer density, and usable discovery results. */
+#topicLibrary .topic-shell{width:min(100%,1440px);margin-inline:auto}
+#topicLibrary .topic-discovery{padding:clamp(15px,2vw,22px);border:1px solid var(--bd);border-radius:18px;background:var(--s1)}
+#topicLibrary .topic-discovery>label{font-size:15px;letter-spacing:-.01em}
+#topicLibrary .topic-searchbox{min-height:54px}
+#topicLibrary .topic-searchbox input{min-height:42px}
+#topicLibrary .topic-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+#topicLibrary .topic-controls label{display:grid;gap:6px;min-width:150px;flex:1;color:var(--sub);font-size:11px;font-weight:650}
+#topicLibrary .topic-controls select{width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sheet);color:var(--tx)}
+#topicLibrary .topic-category{position:relative;min-width:0;min-height:116px;padding:17px;display:flex;align-items:center;gap:13px;text-align:start;border:1px solid var(--bd);background:var(--s1)}
+#topicLibrary .topic-category.active{border-color:var(--ach);background:linear-gradient(135deg,var(--s1),var(--acs));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 16%,transparent)}
+#topicLibrary .topic-category-copy{display:grid;gap:5px;min-width:0;flex:1}
+#topicLibrary .topic-category-copy small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#topicLibrary .topic-category-count{flex:none;min-width:28px;height:28px;padding:0 7px;display:grid;place-items:center;border:1px solid var(--bd);border-radius:9px;background:var(--sheet);color:var(--act);font-size:11px;font-weight:750}
+#topicLibrary .topic-content{grid-template-columns:minmax(245px,300px) minmax(0,1fr);gap:20px}
+#topicLibrary .topic-list{gap:5px}
+#topicLibrary .topic-pick{display:grid;gap:6px;text-align:start;border:1px solid transparent}
+#topicLibrary .topic-pick.active{border-color:var(--ach);background:var(--acs);box-shadow:inset 3px 0 0 var(--ac)}
+#topicLibrary .topic-pick small{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--sub);font-size:10px}
+#topicLibrary .topic-reader{min-width:0}
+#topicLibrary .topic-reading-pane{min-width:0}
+#topicLibrary .topic-reading-text{max-width:78ch;margin-inline:auto;overflow-wrap:anywhere}
+#topicLibrary .topic-inline-word{border-radius:4px;padding:0 1px;transition:background .16s,color .16s,box-shadow .16s}
+#topicLibrary .topic-inline-word:hover{background:var(--acs);color:var(--act)}
+#topicLibrary .topic-inline-word.is-active{background:var(--ac);color:var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 17%,transparent);font-weight:750}
+#topicLibrary #topicTranslation{border:1px solid var(--ach);background:var(--s1);border-radius:16px}
+#topicLibrary .topic-context-word strong{font-size:clamp(18px,2vw,23px);letter-spacing:.01em}
+#topicLibrary .topic-context-word>b{font-size:15px;line-height:1.8}
+#topicLibrary .topic-context-sentence p{line-height:1.9}
+#topicLibrary .topic-books{border:1px solid var(--bd);background:var(--s1)}
+#topicLibrary .topic-books-heading{align-items:flex-start;gap:14px}
+#topicLibrary .topic-books-heading p{max-width:620px;line-height:1.8}
+#topicLibrary .topic-book-search{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.28fr) auto;gap:9px;margin:16px 0}
+#topicLibrary .topic-book-search input,#topicLibrary .topic-book-search select{min-width:0;min-height:46px;border:1px solid var(--bd);border-radius:11px;background:var(--sheet);color:var(--tx);padding:9px 12px}
+#topicLibrary .topic-book-search button{min-height:46px}
+#topicLibrary .topic-book-results{display:grid;gap:9px}
+#topicLibrary .topic-book{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;border:1px solid var(--bd);background:var(--sheet)}
+#topicLibrary .topic-book>div{min-width:0;display:grid;gap:5px}
+#topicLibrary .topic-book b{font-size:14px;line-height:1.65}
+#topicLibrary .topic-book small{color:var(--sub);font-size:11px;overflow-wrap:anywhere}
+#topicLibrary .topic-no-link{max-width:270px;color:var(--sub);font-size:11px;line-height:1.7}
+#topicLibrary .topic-empty{padding:18px;border:1px dashed var(--bd);border-radius:13px;color:var(--sub)}
+#topicLibrary .topic-inapp-reader-text{max-width:900px;min-height:55vh;padding:clamp(24px,5vw,58px);font-size:clamp(17px,1.35vw,19px);line-height:2.05;box-shadow:0 10px 32px rgba(8,14,33,.05)}
+#topicLibrary .topic-inapp-reader-text p{margin-bottom:1.5em}
+#topicLibrary :where(button,input,select):focus-visible{outline:2px solid var(--ach);outline-offset:3px}
+@media(max-width:900px){
+ #topicLibrary .topic-content{grid-template-columns:minmax(0,1fr)}
+ #topicLibrary .topic-list{position:relative;top:auto;max-height:230px;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ #topicLibrary .topic-discovery{padding:13px;border-radius:15px}
+ #topicLibrary .topic-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ #topicLibrary .topic-controls label{min-width:0}
+ #topicLibrary .topic-controls #topicDoubleBtn{grid-column:1/-1}
+ #topicLibrary .topic-category{min-height:94px;padding:12px!important}
+ #topicLibrary .topic-list{max-height:250px;grid-template-columns:minmax(0,1fr);gap:4px}
+ #topicLibrary .topic-pick{padding:11px}
+ #topicLibrary .topic-book-search{grid-template-columns:minmax(0,1fr) minmax(105px,.55fr)}
+ #topicLibrary .topic-book-search input{grid-column:1/-1}
+ #topicLibrary .topic-book-search button{grid-column:1/-1;width:100%}
+ #topicLibrary .topic-book{align-items:flex-start;flex-direction:column;gap:10px}
+ #topicLibrary .topic-book .topic-read-book{width:100%;justify-content:center}
+ #topicLibrary .topic-no-link{max-width:none}
+ #topicLibrary .topic-inapp-reader-text{min-height:60vh;padding:18px;font-size:16px;line-height:1.95}
+}
+@media(prefers-reduced-motion:reduce){
+ #topicLibrary *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+
 </body>
 </html>
