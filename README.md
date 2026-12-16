@@ -18,7 +18,7 @@ Readdy automatically saves the extracted content of opened documents and the rea
 
 ## French book library
 
-The French library starts with 50 curated titles and can add up to 1,000 more French-language works from the Gutendex catalogue. It requests entries marked as not restricted by U.S. copyright status and keeps the additional catalogue in the current browser for seven days. The library fetches metadata and opens available HTML or plain-text editions directly in Readdy's main reader; it does not package 1,000 full-text books in the app download. If a title is not available as a readable text edition, it is not added to the expanded reader catalogue.
+The French library starts with 50 curated French books, each linked to a directly readable public text edition hosted by Project Gutenberg. Readdy opens the text in its own main reader; the seeded collection does not use Internet Archive lending or an external loan workflow. It can add up to 1,000 additional French-language text editions from Gutendex, retaining catalogue metadata in the current browser for seven days. Full book texts are fetched when opened and are not bundled into the offline app package.
 
 Project Gutenberg determines copyright status under U.S. law only. Users outside the United States must check their own country's rules before downloading, reusing, or redistributing a title. See [Project Gutenberg's copyright policy](https://www.gutenberg.org/policy/permission.html).
 
