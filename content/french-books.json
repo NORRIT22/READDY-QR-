@@ -125,7 +125,9 @@
       "genre": "aventure",
       "level": "B2",
       "coverId": 11929973,
-      "archiveIds": [],
+      "archiveIds": [
+        "lestroismousque00duma"
+      ],
       "gutenbergUrl": "",
       "access": "catalogue"
     },
@@ -151,7 +153,9 @@
       "genre": "historique",
       "level": "C1",
       "coverId": 14557277,
-      "archiveIds": [],
+      "archiveIds": [
+        "lareinemargot00duma"
+      ],
       "gutenbergUrl": "",
       "access": "catalogue"
     },
@@ -163,7 +167,9 @@
       "genre": "aventure",
       "level": "C1",
       "coverId": 2132494,
-      "archiveIds": [],
+      "archiveIds": [
+        "levicomtedebra01duma"
+      ],
       "gutenbergUrl": "",
       "access": "catalogue"
     },
@@ -175,7 +181,9 @@
       "genre": "aventure",
       "level": "A2",
       "coverId": 6976035,
-      "archiveIds": [],
+      "archiveIds": [
+        "letourdumondeenq00vernuoft"
+      ],
       "gutenbergUrl": "",
       "access": "catalogue"
     },
@@ -327,7 +335,9 @@
       "genre": "roman",
       "level": "C1",
       "coverId": 104382,
-      "archiveIds": [],
+      "archiveIds": [
+        "lachartreusedep00sten"
+      ],
       "gutenbergUrl": "",
       "access": "catalogue"
     },
@@ -601,7 +611,9 @@
       "genre": "philosophie",
       "level": "C1",
       "coverId": 6371045,
-      "archiveIds": [],
+      "archiveIds": [
+        "lesconfessions02rous"
+      ],
       "gutenbergUrl": "",
       "access": "catalogue"
     },
@@ -655,7 +667,9 @@
       "genre": "mystere",
       "level": "B2",
       "coverId": 8245407,
-      "archiveIds": [],
+      "archiveIds": [
+        "lefantomedeloper0000lero"
+      ],
       "gutenbergUrl": "",
       "access": "catalogue"
     },
@@ -667,7 +681,9 @@
       "genre": "aventure",
       "level": "B2",
       "coverId": 1861457,
-      "archiveIds": [],
+      "archiveIds": [
+        "captainfracasse0000gaut"
+      ],
       "gutenbergUrl": "",
       "access": "catalogue"
     },
