@@ -6945,5 +6945,23 @@ Object.assign(UI_TEXT_ES,{
 </style>
 
 
+
+<style id="readdy-french-expanded-catalogue-style">
+#topicLibrary .topic-french-import-row{display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding:10px 0}
+#topicLibrary .topic-french-expand{min-height:40px;padding:8px 15px;font-size:10px}
+#topicLibrary .topic-french-expand:disabled{opacity:.7;cursor:wait}
+#topicLibrary .topic-french-import-progress{display:grid;gap:7px;flex:1;min-width:180px;color:var(--sub);font-size:9px}
+#topicLibrary .topic-french-import-track{height:4px;overflow:hidden;border-radius:5px;background:var(--bd)}
+#topicLibrary .topic-french-import-track i{display:block;width:0;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--ac),var(--ach));transition:width .25s ease}
+#topicLibrary .topic-french-load-more{display:flex;align-items:center;justify-content:center;min-width:190px;min-height:42px;margin:5px auto 0;padding:8px 18px;border:1px solid var(--ach);border-radius:11px;background:var(--acs);color:var(--act);font-size:10px;font-weight:700;line-height:1.5;font-family:inherit;cursor:pointer}
+#topicLibrary .topic-french-load-more[hidden]{display:none!important}
+#topicLibrary .topic-french-load-more:hover{background:var(--ac);color:var(--onact)}
+@media(max-width:580px){
+ #topicLibrary .topic-french-import-row{align-items:stretch;gap:8px}
+ #topicLibrary .topic-french-expand{width:100%;justify-content:center}
+ #topicLibrary .topic-french-import-progress{min-width:0;width:100%}
+ #topicLibrary .topic-french-load-more{width:100%;min-width:0}
+}
+</style>
 </body>
 </html>
