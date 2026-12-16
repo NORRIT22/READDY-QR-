@@ -20,7 +20,7 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(swVersion, 'readdy-offline-v31', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(swVersion, 'readdy-offline-v33', 'Service-worker shell cache must advance when shell assets change');
 assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
 assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
@@ -675,5 +675,33 @@ assert.ok(phoneCss.includes('overflow-x: clip'), 'Phone page must clip accidenta
 assert.ok(phoneCss.includes('.topic-book-results { grid-template-columns: minmax(0, 1fr) !important; }'), 'Topic book cards must collapse to a single phone column');
 assert.ok(/\.topic-reading-grid,\s*\.topic-reading-grid\.double/.test(phoneCss), 'Optional parallel reading must remain within the phone viewport');
 assert.ok(phoneCss.includes('max(8px, env(safe-area-inset-top))'), 'Phone header must respect the top safe area');
+
+
+/* Translation and extraction regression tests */
+assert.ok(html.includes("cache:'readdy_ai_cache_prod_v9'"), 'Translation cache must be invalidated after semantic fixes');
+assert.ok(html.includes('const focusPhrase=localPhrase(phrase,w,tokenIndex)||phrase;'), 'The selected word must be translated with its local phrase context');
+assert.ok(html.includes('lexMeta(w,lang)'), 'Contextual translation must enrich results with lexical metadata');
+assert.ok(html.includes('مقابل آلي للكلمة منفردة'), 'Standalone machine translations must be labelled as candidates, not guaranteed contextual meanings');
+assert.ok(html.includes("if(!a.translation_ar&&hit)a.translation_ar=hit.tr"), 'A local dictionary fallback must never overwrite Gemini contextual output');
+assert.ok(!html.includes('if(hit)a.translation_ar=hit.tr'), 'The old Gemini-overwrite defect must stay removed');
+assert.ok(html.includes("const contextLang=S.override==='auto'?S.lang:S.override"), 'Word lookup must use the detected document language, not re-detect one short sentence');
+assert.ok(html.includes('selectableChars<60||garbledText'), 'Hybrid/scanned PDF pages must trigger OCR fallback');
+assert.ok(html.includes('confidence>=35'), 'Low-confidence OCR must not silently replace selectable PDF text');
+assert.ok(html.includes('selectableChars<15'), 'OCR must still be accepted for fully scanned pages with little or no text layer');
+assert.ok(html.includes('rtlLine?b.x-a.x:a.x-b.x'), 'PDF line ordering must support right-to-left Arabic text');
+assert.ok(html.includes("tag==='h5'||tag==='h6'"), 'DOCX extraction must retain level-five and level-six headings');
+assert.ok(html.includes('result.data?.confidence'), 'Image OCR must inspect confidence and report low-quality recognition');
+
+const scriptCounter = new Function('return (' + extractFunction(html, 'function countScriptChars(value)') + ');')();
+assert.deepEqual(scriptCounter('مرحبا A'), {ar:5,latin:1}, 'Arabic and Latin text direction must count actual Unicode letters');
+const contextualOverride = new Function('return (' + extractFunction(html, 'function applyContextualLexicalOverride(d)') + ');')();
+const nauticalResult = contextualOverride({
+  word:'galée', lang:'fr', target_lang:'ar',
+  sentence_original:"ton père, habillé en Napolitain sur cette galée qu'il ramène vers la côte africaine",
+  translation_ar:'المطبخ'
+});
+assert.equal(nauticalResult.translation_ar, 'سفينة قادس قديمة صغيرة (من السفن التي تسير بالمجاديف والأشرعة)', 'Historical nautical sense must override unrelated standalone MT output');
+const untouchedResult = contextualOverride({word:'maison',lang:'fr',target_lang:'ar',sentence_original:'La maison est grande.',translation_ar:'منزل'});
+assert.equal(untouchedResult.translation_ar, 'منزل', 'Lexical override must not affect unrelated words');
 
 console.log('Readdy validation passed: ' + scripts.length + ' inline scripts, ' + ids.length + ' unique element IDs, cache ' + swVersion + ', ' + remoteUrls.length + ' offline resources.');
