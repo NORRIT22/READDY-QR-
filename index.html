@@ -2362,7 +2362,7 @@ function setUiLanguage(value){
 }
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v10',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
+const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v11',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 
 /* ---------- restrained tactile UI sound design ---------- */
@@ -2869,7 +2869,7 @@ async function readPDF(f){
    const garbledText=extractedText.length>0&&replacementCount/Math.max(1,extractedText.length)>.025;
    // Hybrid PDFs often contain a few selectable labels over scanned page images.
    // OCR them too; the old 15-character threshold silently missed those pages.
-   if(selectableChars<60||garbledText){
+   if(selectableChars<120||garbledText){
     if(!window.Tesseract)await loadLibrary('tesseract').catch(()=>{});
     if(window.Tesseract){
      try{
@@ -2898,8 +2898,14 @@ async function readPDF(f){
   if(worker)try{await worker.terminate()}catch{}
   try{await pdf.destroy()}catch{}
  }
+ const emptyPages=pages.filter(page=>!page.blocks.some(block=>String(block.text||'').trim())).map(page=>page.pageNumber);
+ const extractedChars=pages.reduce((sum,page)=>sum+page.blocks.reduce((n,block)=>n+String(block.text||'').length,0),0);
  openDoc(f.name,pages);
- if(ocrDone||ocrSkipped)toast(ocrSkipped?`اكتمل OCR لـ ${ocrDone} صفحة، وتعذّر على ${ocrSkipped} صفحة.`:`اكتمل OCR لـ ${ocrDone} صفحة ممسوحة ضوئياً.`);
+ const notices=[];
+ if(ocrDone||ocrSkipped)notices.push(ocrSkipped?`اكتمل OCR لـ ${ocrDone} صفحة؛ تعذّر التعرف بثقة كافية على ${ocrSkipped} صفحة.`:`اكتمل OCR لـ ${ocrDone} صفحة ممسوحة ضوئياً.`);
+ if(emptyPages.length)notices.push('لم يُستخرج نص من الصفحات: '+emptyPages.slice(0,12).join('، ')+(emptyPages.length>12?'…':'')+'.');
+ if(pdf.numPages>=3&&extractedChars<pdf.numPages*45)notices.push('النص المستخرج قليل مقارنة بعدد الصفحات؛ قد يحتوي الملف على صور ممسوحة أو طبقة نص غير قابلة للاستخراج.');
+ if(notices.length)toast(notices.join(' '));
 }
 function docxTextOf(node){
  const copy=node.cloneNode(true);
