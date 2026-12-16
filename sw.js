@@ -1,8 +1,9 @@
 /* Readdy offline-first service worker */
-const VERSION = "readdy-offline-v38";
+const VERSION = "readdy-offline-v39";
 const SHELL = [
   "./",
   "./index.html",
+  "./content/french-books.json",
   "./manifest.webmanifest",
   "./icon-192.webp",
   "./icon-512.webp",
