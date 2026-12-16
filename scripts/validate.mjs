@@ -20,7 +20,7 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(swVersion, 'readdy-offline-v48', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(swVersion, 'readdy-offline-v49', 'Service-worker shell cache must advance when shell assets change');
 assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
 assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
@@ -635,40 +635,17 @@ assert.ok(html.includes('style="--item-index:${Math.min(i,8)}"'), 'Vocabulary mo
 assert.ok(html.includes('.wt{display:inline-block;vertical-align:baseline;'), 'Selected-word motion must work on an animatable inline box');
 assert.ok(html.includes('@media(prefers-reduced-motion:reduce)'), 'Reduced-motion override missing');
 assert.ok(html.includes("behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'"), 'Programmatic scrolling must respect reduced-motion preferences');
-/* Topic reading library: catalogue integrity, CEFR coverage, mobile layout and race guards */
-const topicCatalogue = JSON.parse(readFileSync(new URL('../content/topic-texts.json', import.meta.url), 'utf8'));
-assert.ok(Array.isArray(topicCatalogue.categories) && topicCatalogue.categories.length >= 10, 'Topic library must contain a broad set of subject categories');
-const topicTexts = topicCatalogue.categories.flatMap(category => {
-  assert.ok(category.id && category.title && Array.isArray(category.texts), 'Every topic category needs an id, title and text list');
-  return category.texts;
-});
-assert.ok(topicTexts.length >= 40, 'Topic library needs a substantial reading collection');
-const topicIds = topicTexts.map(item => item.id);
-assert.equal(new Set(topicIds).size, topicIds.length, 'Topic text IDs must be unique');
-for (const item of topicTexts) {
-  assert.ok(item.title && item.text && item.text.trim().split(/\s+/).length >= 340, 'Every reading must contain at least 340 words (approximately a full reading page)');
-  assert.equal(item.translationComplete, false, 'Extended readings must not display an outdated partial translation as the complete text');
-  assert.ok(['A1','A2','B1','B2','C1','C2'].includes(item.level), 'Every reading must use a valid CEFR level');
-  assert.ok(['fr','en','es'].includes(item.language), 'Every reading must be French, English or Spanish');
-}
-for (const level of ['A1','A2','B1','B2','C1','C2']) {
-  assert.ok(topicTexts.some(item => item.level === level), 'The topic library must include level ' + level);
-}
-for (const feature of [
-  'const topicEsc=', 'topicTranslationRequest=0', 'topicLibraryLoadRequest',
-  'request===topicTranslationRequest', 'request!==topicBookSearchRequest',
-  'rel="noopener noreferrer"', '.topic-reading-grid.double',
-  '@media(max-width:650px)', '@media(max-width:360px)',
-  'env(safe-area-inset-bottom)', '.topic-book-search{display:grid'
-]) assert.ok(html.includes(feature), 'Topic library regression guard missing: ' + feature);
-assert.ok(html.includes("replace(/[&<>\"']/g"), 'Dynamic topic content must be HTML-escaped');
-assert.ok(html.includes("if(request!==topicLibraryLoadRequest||$('topicLibrary').hidden)return"), 'Late catalogue responses must not update a closed library');
-assert.ok(html.includes('topicTranslationRequest++;topicInlineRequest++;topicTextIndex=i'), 'Changing texts must invalidate stale full-text and inline-word translation requests');
-assert.ok(html.includes('t.translation&&t.translationComplete!==false'), 'The reader must not display an old partial translation as a complete translation of an expanded text');
-assert.ok(html.includes('class="topic-category-index" aria-hidden="true"'), 'Topic categories must use stable editorial number badges instead of unsupported font glyphs');
-assert.ok(!html.includes('<i class="ms">\'+topicEsc(c.icon||\'menu_book\')'), 'Topic category cards must not render icons absent from the self-hosted font subset');
-
-
+/* Reading library: remove the standalone sample-text catalogue and retain the book collection */
+assert.ok(!html.includes('content/topic-texts.json'), 'The retired sample-text catalogue must not be requested');
+assert.ok(!html.includes('<section class="topic-hero">'), 'The retired sample-text discovery view must stay removed');
+assert.ok(!html.includes('id="topicCategories"') && !html.includes('id="topicContent"'), 'The retired topic-text browser must stay removed');
+assert.ok(html.includes('id="topicBooks" class="topic-books"'), 'The permanent book library must remain the main library destination');
+assert.ok(html.includes('id="topicFrenchCollection"'), 'The curated French book collection must remain available');
+assert.ok(html.includes('id="topicFrenchGrid"'), 'The French book catalogue grid must remain available');
+assert.ok(html.includes('id="topicFrenchExpandButton"'), 'The expanded French catalogue loader must remain available');
+assert.ok(html.includes('const EXTRA_BOOKS_TARGET=1000'), 'The French library must still support up to 1,000 additional books');
+assert.ok(html.includes("['topicBooks','menu_book',uiText('الكتب المجانية')]"), 'Library navigation must lead directly to books');
+assert.ok(html.includes("const books=$('topicBooks')||library.querySelector('.topic-books')"), 'Opening the library must reveal the book collection directly');
 /* Phone layout regression guards */
 const phoneCss = html.slice(html.lastIndexOf('/* Readdy QR — definitive phone layout pass'));
 assert.ok(phoneCss.length > 5000, 'Definitive mobile layout layer is missing');
