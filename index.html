@@ -6675,6 +6675,10 @@ Object.assign(UI_TEXT_ES,{
      }
     };
     collect(first.results);
+    // Show the first additional page immediately; do not wait for three more pages to finish.
+    mergeAdditionalBooks(extra);
+    saveExtraBooksCache(extra,false);
+    updateExtraBooksProgress(extra.length,tr('جارٍ تجهيز الكتب الفرنسية…'),Math.round(extra.length/EXTRA_BOOKS_TARGET*100));
     const pageSize=Math.max(1,(first.results||[]).length||32);
     const count=Math.max(pageSize,Number(first.count)||pageSize);
     const maxPage=Math.min(100,Math.ceil(count/pageSize));
