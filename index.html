@@ -4605,7 +4605,7 @@ async function searchFreeBooks(){
  };
  const renderBooks=books=>books.map(book=>{
   const formats=book.formats||{};
-  const pair=Object.entries(formats).find(([mime,url])=>/^(text\\/html|text\\/plain)/i.test(mime)&&safeTextUrl(url));
+  const pair=Object.entries(formats).find(([mime,url])=>/^(text\/html|text\/plain)/i.test(mime)&&safeTextUrl(url));
   const url=pair?safeTextUrl(pair[1]):'';
   const cover=safeTextUrl(formats['image/jpeg']||'');
   const artwork=cover?'<img class="topic-book-cover" loading="lazy" decoding="async" src="'+topicEsc(cover)+'" alt="">':'<span class="topic-book-placeholder" aria-hidden="true"><i class="ms">menu_book</i></span>';
@@ -4637,7 +4637,7 @@ async function searchFreeBooks(){
    finally{clearTimeout(timer);controller.signal.removeEventListener('abort',relayAbort)}
   }
   if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
-  const books=(result?.results||[]).filter(book=>(!lang||lang==='all'||(book.languages||[]).includes(lang))&&Object.entries(book.formats||{}).some(([mime,url])=>/^(text\\/html|text\\/plain)/i.test(mime)&&safeTextUrl(url)));
+  const books=(result?.results||[]).filter(book=>(!lang||lang==='all'||(book.languages||[]).includes(lang))&&Object.entries(book.formats||{}).some(([mime,url])=>/^(text\/html|text\/plain)/i.test(mime)&&safeTextUrl(url)));
   topicLastSearchResults=renderBooks(books);
   root.innerHTML=books.length?topicLastSearchResults:'<div class="topic-empty" role="status">لم نعثر على نسخة نصية قابلة للفتح بهذا البحث. جرّب عنواناً آخر.</div>';
  }catch(error){
