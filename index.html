@@ -4556,8 +4556,8 @@ function openBookInMainReader(title,author,raw,format='text'){
 }
 function openRestrictedBookInMainReader(title,author,archiveId,reason='borrow'){
  const message=reason==='borrow'
-  ?'هذه النسخة تتطلب إعارة رقمية من Internet Archive. يمكنك تسجيل الدخول واستعارة النسخة داخل القارئ أدناه. لن يستخرج Readdy النص المحمي قبل إتاحة الوصول المصرّح به.'
-  :'لم تتوفر نسخة نصية قابلة للاستخراج. يمكنك معاينة سجل الكتاب في القارئ المضمّن أدناه.';
+  ?'هذه النسخة محمية وتتطلب استعارة رقمية من Internet Archive. لا يستطيع Readdy استخراج نصها قبل إتاحة الوصول المصرّح به. بعد استعارتها وتنزيل ملف PDF، يمكنك رفعه هنا ليُفتح في قارئ Readdy ويخضع للاستخراج وOCR.'
+  :'لم تتوفر نسخة رقمية عامة قابلة للاستخراج لهذا العنوان حالياً.';
  const pages=[{pageNumber:1,blocks:[
   {type:'h1',text:title,indent:0},
   {type:'line',text:author||'',indent:0},
@@ -4571,20 +4571,18 @@ function openRestrictedBookInMainReader(title,author,archiveId,reason='borrow'){
   renderPage(0);
   const body=document.querySelector('#doc-page-1 .body');
   if(!body)return;
-  const box=document.createElement('section');box.className='readdy-book-archive-embed';
-  const heading=document.createElement('div');heading.className='readdy-book-archive-heading';
-  heading.textContent=reason==='borrow'?'قارئ الإعارة الرقمية':'نسخة الكتاب على Internet Archive';
-  const frame=document.createElement('iframe');
-  frame.title=title;frame.loading='eager';frame.allow='fullscreen';frame.referrerPolicy='no-referrer';
-  frame.src='https://archive.org/embed/'+encodeURIComponent(archiveId);
   const link=document.createElement('a');
+  link.className='btn pri';
   link.href='https://archive.org/details/'+encodeURIComponent(archiveId);
-  link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح صفحة الكتاب في Internet Archive';
-  box.append(heading,frame,link);body.append(box);
+  link.target='_blank';link.rel='noopener noreferrer';
+  link.textContent=reason==='borrow'?'فتح صفحة الاستعارة الرقمية':'فتح مصدر الكتاب';
+  link.style.display='inline-flex';link.style.marginTop='18px';
+  body.append(link);
  });
- toast(reason==='borrow'?'يتطلب هذا العنوان استعارة رقمية؛ فُتح قارئ Internet Archive داخل مساحة Readdy.':'فُتحت معاينة سجل الكتاب داخل مساحة القراءة.');
+ toast(reason==='borrow'
+  ?'هذه النسخة تتطلب استعارة مصرحاً بها؛ لم يُفتح قارئ خارجي داخل Readdy.'
+  :'لم تتوفر نسخة عامة قابلة للاستخراج لهذا الكتاب.');
 }
-
 
 async function readFreeBook(url,title,author=''){
  const request=++topicBookSearchRequest;
@@ -4632,7 +4630,8 @@ async function readOpenLibraryBook(archiveId,title,author=''){
  const controller=new AbortController();topicBookAbortController=controller;
  const signal=controller.signal;
  const isCurrent=()=>request===topicBookSearchRequest&&!$('topicLibrary').hidden;
- const timer=setTimeout(()=>controller.abort(),60000);
+ let readerStarted=false;
+ const timer=setTimeout(()=>controller.abort(),90000);
  try{
   if(!navigator.onLine)throw new Error('يلزم الاتصال بالإنترنت لفتح النسخة الرقمية.');
   const metaResponse=await fetch('https://archive.org/metadata/'+encodeURIComponent(archiveId),{
@@ -4652,39 +4651,76 @@ async function readOpenLibraryBook(archiveId,title,author=''){
    return true;
   }
   const files=Array.isArray(item.files)?item.files:[];
-  const textFile=files.find(file=>typeof file.name==='string'&&file.name.toLowerCase().endsWith('_djvu.txt'))
-   ||files.find(file=>typeof file.name==='string'&&/\.txt$/i.test(file.name)&&Number(file.size||0)>20000);
-  if(!textFile)throw new Error('لا تحتوي هذه النسخة على طبقة نصية قابلة للاستخراج.');
-  const fileSize=Number(textFile.size||0);
-  if(fileSize>25000000)throw new Error('حجم النص المستخرج يتجاوز الحد الآمن للمعالجة داخل المتصفح.');
-  const textUrl='https://archive.org/download/'+encodeURIComponent(archiveId)+'/'+encodeURIComponent(textFile.name);
-  const textResponse=await fetch(textUrl,{cache:'no-store',signal});
-  if(!textResponse.ok){
+  const textFiles=files.filter(file=>{
+   if(typeof file.name!=='string'||!(/_djvu\.txt$/i.test(file.name)||/\.txt$/i.test(file.name)))return false;
+   const size=Number(file.size||0);
+   return !size||size<=MAX_FILE_BYTES;
+  }).sort((a,b)=>{
+   const score=file=>/_djvu\.txt$/i.test(file.name)?0:1;
+   return score(a)-score(b);
+  });
+  for(const textFile of textFiles){
+   const textUrl='https://archive.org/download/'+encodeURIComponent(archiveId)+'/'+encodeURIComponent(textFile.name);
+   const textResponse=await fetch(textUrl,{cache:'no-store',signal});
    if(textResponse.status===401||textResponse.status===403){
     openRestrictedBookInMainReader(title,author,archiveId,'borrow');return true;
    }
-   throw new Error('تعذّر تنزيل النص الرقمي (HTTP '+textResponse.status+').');
+   if(!textResponse.ok)continue;
+   const raw=await textResponse.text();
+   if(!isCurrent())return false;
+   const looksLikeHtml=/<\s*(?:!doctype\s+html|html|body)\b/i.test(raw);
+   if(raw.length>=350&&!looksLikeHtml){
+    openBookInMainReader(title,author,raw,'archive');
+    return true;
+   }
   }
-  const raw=await textResponse.text();
-  if(!isCurrent())return false;
-  if(raw.length<350)throw new Error('النص المستخرج قصير أو غير مكتمل.');
-  openBookInMainReader(title,author,raw,'archive');
-  return true;
+
+  // No usable text layer? Download a public PDF and pass it through the exact
+  // same PDF extraction/OCR pipeline used for files uploaded by the user.
+  const pdfFiles=files.filter(file=>{
+   if(typeof file.name!=='string'||!/\.pdf$/i.test(file.name))return false;
+   const size=Number(file.size||0);
+   return !size||size<=MAX_FILE_BYTES;
+  }).sort((a,b)=>{
+   const score=file=>/_text\.pdf$/i.test(file.name)?0:1;
+   return score(a)-score(b);
+  });
+  for(const pdf of pdfFiles){
+   const pdfUrl='https://archive.org/download/'+encodeURIComponent(archiveId)+'/'+encodeURIComponent(pdf.name);
+   const response=await fetch(pdfUrl,{cache:'no-store',signal});
+   if(response.status===401||response.status===403){
+    openRestrictedBookInMainReader(title,author,archiveId,'borrow');return true;
+   }
+   if(!response.ok)continue;
+   const blob=await response.blob();
+   if(!isCurrent())return false;
+   if(!blob.size||blob.size>MAX_FILE_BYTES)continue;
+   const signature=new Uint8Array(await blob.slice(0,5).arrayBuffer());
+   if(signature[0]!==0x25||signature[1]!==0x50||signature[2]!==0x44||signature[3]!==0x46||signature[4]!==0x2D)continue;
+   const safeTitle=String(title||'Readdy book').replace(/[\\/:*?"<>|]/g,' ').trim().slice(0,100)||'Readdy book';
+   const pdfFile=new File([blob],safeTitle+'.pdf',{type:'application/pdf',lastModified:Date.now()});
+   closeTopicLibrary();
+   S.memoryId=null;S.memoryProgress=null;S.memoryReady=false;
+   readerStarted=true;
+   await readPDF(pdfFile);
+   if(document.body.classList.contains('has-doc'))return true;
+   throw new Error('تم تنزيل ملف الكتاب، لكن لم يتمكن Readdy من استخراج صفحات قابلة للقراءة.');
+  }
+  throw new Error('لم نعثر على نص أو ملف PDF عام قابل للاستخراج لهذا العنوان.');
  }catch(error){
-  if(!isCurrent())return false;
-  if(signal.aborted){
-   toast('استغرق تحميل الكتاب وقتاً أطول من المتوقع. حاول مرة أخرى.');
-  }else{
-   console.warn('Internet Archive main-reader ingestion failed:',error);
-   toast(error.message||'تعذّر استخراج النص الرقمي لهذا الكتاب.');
+  if(signal.aborted)return false;
+  if(!isCurrent()&&!readerStarted)return false;
+  if(readerStarted&&!document.body.classList.contains('has-doc')){
+   $('topicLibrary').hidden=false;document.body.style.overflow='hidden';
   }
+  console.warn('Internet Archive main-reader ingestion failed:',error);
+  toast(error.message||'تعذّر استخراج النص الرقمي لهذا الكتاب.');
   return false;
  }finally{
   clearTimeout(timer);
   if(topicBookAbortController===controller)topicBookAbortController=null;
  }
 }
-
 window.readOpenLibraryBook=readOpenLibraryBook;
 
 async function searchFreeBooks(){
@@ -6616,24 +6652,28 @@ Object.assign(UI_TEXT_ES,{
   results.innerHTML='<div class="topic-empty" role="status">'+esc(tr('جارٍ فتح الكتاب داخل Readdy…'))+'</div>';
   results.setAttribute('aria-busy','true');scrollToReader();
   try{
+   let opened=false;
    if(book.gutenbergUrl){
     if(typeof window.readFreeBook!=='function')throw new Error('قارئ النصوص غير جاهز.');
-    await window.readFreeBook(book.gutenbergUrl,book.title);
+    opened=await window.readFreeBook(book.gutenbergUrl,book.title,book.author);
    }else{
     let archiveId=book.archiveIds?.[0]||'';
     if(!archiveId)archiveId=await lookupArchiveId(book,signal);
     if(signal.aborted||request!==openRequest)return;
     if(archiveId&&typeof window.readOpenLibraryBook==='function'){
-     await window.readOpenLibraryBook(archiveId,book.title,book.author);
-    }else{
+     opened=await window.readOpenLibraryBook(archiveId,book.title,book.author);
+    }
+    // A failed archive extraction must not silently leave the click doing nothing.
+    // Try a public-domain Gutenberg edition before reporting that the title is unavailable.
+    if(!opened&&!document.body.classList.contains('has-doc')){
      const url=await lookupGutenbergUrl(book,signal);
      if(signal.aborted||request!==openRequest)return;
-     if(!url)throw new Error(tr('لم نعثر على نسخة رقمية قابلة للقراءة لهذا العنوان حالياً.'));
-     await window.readFreeBook(url,book.title);
+     if(url)opened=await window.readFreeBook(url,book.title,book.author);
     }
    }
    if(signal.aborted||request!==openRequest)return;
    if(document.body.classList.contains('has-doc'))return;
+   if(!opened)throw new Error(tr('لم نعثر على نسخة رقمية عامة قابلة للفتح داخل قارئ Readdy لهذا العنوان حالياً.'));
    addReturnToCatalogue(book);scrollToReader();
   }catch(error){
    if(signal.aborted||request!==openRequest)return;
@@ -6674,12 +6714,6 @@ Object.assign(UI_TEXT_ES,{
 @media(max-width:580px){#topicLibrary .topic-french-borrow-note{font-size:7px}}
 </style>
 
-<style id="readdy-main-reader-digital-books-v1">
-.readdy-book-archive-embed{display:grid;gap:12px;margin:22px 0;padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--sheet)}
-.readdy-book-archive-heading{font-weight:750;color:var(--tx);font-size:13px}
-.readdy-book-archive-embed iframe{display:block;width:100%;height:min(76vh,850px);min-height:540px;border:1px solid var(--bd);border-radius:12px;background:#111}
-.readdy-book-archive-embed a{font-size:11px;color:var(--act);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:650px){.readdy-book-archive-embed{padding:9px;margin:14px 0}.readdy-book-archive-embed iframe{height:70vh;min-height:420px}}
-</style>
+
 </body>
 </html>
