@@ -71,11 +71,11 @@ assert.ok(html.includes('async function playAppSplashSound()'), 'Intro sound gen
 assert.ok(html.includes('new AudioContextClass()'), 'Intro sound must use Web Audio');
 for (const slogan of ['YOUR PERSONAL READING SPACE','A NEW WAY TO GET LOST IN WORDS','PREPARING YOUR SPACE','EST. FOR THE CURIOUS','MADE FOR THE LOVE OF READING','افتح عالماً','بين السطور.','كل صفحة بداية. وكل كلمة تفتح أفقاً جديداً.']) assert.ok(!html.includes(slogan), 'Promotional splash slogan must stay removed: ' + slogan);
 assert.ok(html.includes('جارٍ تهيئة التطبيق'), 'Splash progress label must remain functional and Arabic.');
-assert.ok(html.includes('splash-book-cover') && html.includes('splash-book-pages'), 'Layered 3D book artwork missing');
-assert.ok(html.includes('splash-light-beam') && html.includes('splash-ghost-type'), 'Cinematic background composition missing');
-assert.ok(html.includes('app-splash-progress') && html.includes('splashProgress 3.65s'), 'Animated progress sequence missing');
+assert.ok(html.includes('app-splash-art') && html.includes('app-splash-logo') && html.includes('splash-art-halo'), 'Current branded splash artwork is missing');
+assert.ok(html.includes('app-splash-backdrop') && html.includes('splash-grain'), 'Current splash backdrop treatment is missing');
+assert.ok(html.includes('app-splash-progress') && html.includes('readdyProgress'), 'Animated splash progress sequence missing');
 assert.ok(html.includes('appSplashTimer=setTimeout(closeAppSplash,4200)'), 'Intro timing must allow the full animation sequence.');
-assert.ok(html.includes('createConvolver()') && html.includes('splashLogoShine'), 'Layered audio sting and logo light sweep missing.');
+assert.ok(html.includes('createConvolver()') && html.includes('readdyHaloIn'), 'Splash sound design and halo motion are missing.');
 assert.ok(html.includes('if(isInstalledApp())showAppSplash();'), 'Splash must only appear on installed-app launch');
 assert.ok(!html.includes('openAppLaunchModal') && !html.includes('appWel:'), 'Old welcome popup must not be used as the app splash');
 assert.ok(html.includes("window.matchMedia('(display-mode: standalone)').matches"), 'Standalone PWA display-mode check missing');
