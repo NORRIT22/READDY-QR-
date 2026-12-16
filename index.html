@@ -5223,8 +5223,8 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  }
  let state=readState(),progressTimer=0;
  const tx=s=>typeof window.uiText==='function'?window.uiText(s):s;
- const esc=s=>typeof window.topicEsc==='function'?window.topicEsc(s):String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const all=()=>typeof window.allTopicCategories==='function'?window.allTopicCategories():[];
+ const esc=s=>typeof topicEsc==='function'?topicEsc(s):String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const all=()=>allTopicCategories();
  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){console.warn('Library shelf could not be saved',e)}}
  function getById(id){
   for(let ci=0;ci<all().length;ci++){
@@ -5233,7 +5233,7 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
   }
   return null;
  }
- function activeText(){try{return window.currentTopicTexts()?.[window.topicTextIndex]||null}catch(_){return null}}
+ function activeText(){try{return currentTopicTexts()?.[topicTextIndex]||null}catch(_){return null}}
  function percent(id){return Math.round(Math.max(0,Math.min(1,Number(state.progress[id]||0)))*100)}
  function shelfCard(id,remove){
   const found=getById(id);if(!found)return '';
@@ -5291,7 +5291,7 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  function updateTextList(){
   const picks=root.querySelectorAll('.topic-pick');
   picks.forEach((pick,i)=>{
-   const t=window.currentTopicTexts?.()[i];if(!t)return;
+   const t=currentTopicTexts?.()[i];if(!t)return;
    let bar=pick.querySelector('.topic-pick-progress');
    if(!bar){bar=document.createElement('span');bar.className='topic-pick-progress';pick.appendChild(bar)}
    let inner=bar.querySelector('i');if(!inner){inner=document.createElement('i');bar.appendChild(inner)}
@@ -5322,11 +5322,11 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
   root.classList.remove('topic-focus-mode');
   const level=$('topicLevelFilter'),language=$('topicLanguageFilter'),search=$('topicSearch');
   if(level)level.value='all';if(language)language.value='all';if(search)search.value='';
-  window.topicLevelFilter='all';window.topicLanguageFilter='all';window.topicSearchQuery='';
-  window.topicCategoryIndex=found.categoryIndex;
+  topicLevelFilter='all';topicLanguageFilter='all';topicSearchQuery='';
+  topicCategoryIndex=found.categoryIndex;
   window.renderTopicCategories?.();
   window.selectTopicCategory?.(found.categoryIndex);
-  const texts=window.currentTopicTexts?.()||[];
+  const texts=currentTopicTexts?.()||[];
   const index=texts.findIndex(t=>String(t.id)===String(id));
   if(index>=0)window.selectTopicText?.(index);
   const settingsButton=root.querySelector('[data-reader-settings]');
@@ -5361,16 +5361,16 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
   }
  }
  function patchPassage(source){
-  window.topicInlineWordEntries=[];
+  topicInlineWordEntries=[];
   return String(source||'').trim().split(/\n\s*\n/).map(paragraph=>{
    const pattern=/[\p{L}\p{M}]+(?:[’'’-][\p{L}\p{M}]+)*/gu;
    let last=0,html='',m;const sentenceIds=new Map();
    while((m=pattern.exec(paragraph))){
     html+=esc(paragraph.slice(last,m.index));
-    const sentence=window.topicSentenceAt(paragraph,m.index);
+    const sentence=topicSentenceAt(paragraph,m.index);
     if(!sentenceIds.has(sentence))sentenceIds.set(sentence,sentenceIds.size);
     const sentenceId=sentenceIds.get(sentence);
-    const index=window.topicInlineWordEntries.push({word:m[0],sentence:sentence,sentenceId:sentenceId})-1;
+    const index=topicInlineWordEntries.push({word:m[0],sentence:sentence,sentenceId:sentenceId})-1;
     html+='<button type="button" class="topic-inline-word" data-topic-word="'+index+'" data-topic-sentence="'+sentenceId+'" onclick="translateTopicInlineWord('+index+')" aria-label="'+esc(tx('ترجمة'))+' '+esc(m[0])+'">'+esc(m[0])+'</button>';
     last=m.index+m[0].length;
    }
@@ -5382,11 +5382,11 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  const originalFiltered=window.filteredTopicCategories;
  window.filteredTopicCategories=function(){
   const q=String($('topicSearch')?.value||window.topicSearchQuery||'').trim().toLocaleLowerCase();
-  if(!q||!window.topicCatalogue)return originalFiltered?.()||[];
+  if(!q||!topicCatalogue)return originalFiltered?.()||[];
   return all().map((c,i)=>{
    const categoryMatch=[c.title,c.subtitle,tx(c.title),tx(c.subtitle)].join(' ').toLocaleLowerCase().includes(q);
    const texts=(c.texts||[]).filter(t=>{
-    const level=window.topicLevelFilter||'all',language=window.topicLanguageFilter||'all';
+    const level=topicLevelFilter||'all',language=topicLanguageFilter||'all';
     if(level!=='all'&&(t.level||'A1')!==level)return false;
     if(language!=='all'&&(t.language||'fr')!==language)return false;
     if(categoryMatch)return true;
@@ -5420,7 +5420,7 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  window.translateTopicSelection=async function(word,sentence,activeIndex){
   root.querySelectorAll('.topic-inline-word.is-context').forEach(e=>e.classList.remove('is-context'));
   if(Number.isInteger(activeIndex)){
-   const entry=window.topicInlineWordEntries?.[activeIndex];
+   const entry=topicInlineWordEntries?.[activeIndex];
    if(entry)root.querySelectorAll('[data-topic-sentence="'+entry.sentenceId+'"]').forEach(e=>e.classList.add('is-context'));
   }
   return originalTranslateSelection?.apply(this,arguments);
