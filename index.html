@@ -4811,7 +4811,7 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
 
 <section id="topicLibrary" class="topic-overlay" hidden aria-label="مكتبة الكتب"><div class="topic-shell">
  <div class="topic-top"><button class="ibtn" onclick="closeTopicLibrary()" aria-label="العودة"><i class="ms">arrow_forward</i></button><div><h2>مكتبة Readdy للقراءة</h2><p>تصفّح الكتب الفرنسية وافتح النسخ الرقمية المتاحة مباشرة داخل قارئ Readdy.</p></div><span class="topic-online"><i class="ms">cloud</i> عبر الإنترنت</span></div>
- <section id="topicBooks" class="topic-books"><div class="topic-books-heading"><div><h3>مكتبة الكتب والقراءة الرقمية</h3><p>مجموعة موسّعة من الكتب الفرنسية، مع فتح النسخ النصية المتاحة داخل قارئ Readdy.</p></div><span class="topic-online">أكثر من 1000 كتاب فرنسي</span></div>
+ <section id="topicBooks" class="topic-books"><div class="topic-books-heading"><div><h3>مكتبة الكتب والقراءة الرقمية</h3><p>مجموعة موسّعة من الكتب الفرنسية، مع فتح النسخ النصية المتاحة داخل قارئ Readdy.</p></div><span class="topic-online">فهرس كتب فرنسية موسّع</span></div>
  <section id="topicFrenchCollection" class="topic-french-collection" aria-label="مكتبة الكتب الفرنسية">
   <div class="topic-french-heading">
    <div><span class="topic-french-kicker">READDY · FRENCH LIBRARY</span><h3>المكتبة الفرنسية</h3><p>كلاسيكيات الأدب الفرنسي ومجموعة واسعة من الكتب الرقمية القابلة للفتح داخل قارئ Readdy.</p></div>
@@ -5099,7 +5099,6 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  if(!root||root.dataset.uxReady==='1')return;
  root.dataset.uxReady='1';
  const $=id=>document.getElementById(id);
- const booksSection=root.querySelector('.topic-books');if(booksSection&&!booksSection.id)booksSection.id='topicBooks';
  const nav=document.createElement('nav');
  nav.className='topic-quicknav';nav.setAttribute('aria-label','التنقل داخل المكتبة');
  nav.innerHTML=[
@@ -6418,7 +6417,7 @@ html.dark #topicLibrary .topic-category-index{color:#0d1a12!important;box-shadow
 "مجموعة موسّعة من الكتب الفرنسية، مع فتح النسخ النصية المتاحة داخل قارئ Readdy.":["An expanded collection of French books, with available text editions opening directly in Readdy's main reader.","Une collection élargie de livres français, dont les éditions textuelles disponibles s’ouvrent directement dans le lecteur principal de Readdy."],
 "كلاسيكيات الأدب الفرنسي ومجموعة واسعة من الكتب الرقمية القابلة للفتح داخل قارئ Readdy.":["French literary classics and a broad selection of digital books that can be opened in Readdy's main reader.","Les classiques de la littérature française et une large sélection de livres numériques pouvant être ouverts dans le lecteur principal de Readdy."],
 "عنواناً في المكتبة":["titles in the library","titres dans la bibliothèque"],
-"أكثر من 1000 كتاب فرنسي":["1,000+ French books","Plus de 1 000 livres en français"],
+"فهرس كتب فرنسية موسّع":["Expanded French book catalogue","Catalogue élargi de livres français"],
 "50 كتاباً بالفرنسية":["50 books in French","50 livres en français"],
 "تحميل 1000 كتاب إضافي":["Load 1,000 more books","Charger 1 000 livres supplémentaires"],
 "جارٍ تجهيز الكتب الفرنسية…":["Loading French books…","Chargement des livres français…"],
@@ -6644,7 +6643,7 @@ Object.assign(UI_TEXT_ES,{
      return true;
     }
 
-    const params=new URLSearchParams({languages:'fr',copyright:'false',sort:'popular'});
+    const params=new URLSearchParams({languages:'fr',copyright:'false',mime_type:'text',sort:'popular'});
     const endpoint='https://gutendex.com/books/?'+params.toString();
     const first=await fetchGutenbergCataloguePage(endpoint);
     if(!Array.isArray(first.results)||first.results.length===0)throw new Error('No French book editions were returned by Gutendex.');
@@ -6697,7 +6696,7 @@ Object.assign(UI_TEXT_ES,{
     return complete;
    }catch(error){
     console.warn('Could not expand the French book catalogue:',error);
-    updateExtraBooksProgress(0,tr('تعذّر تحميل الكتب الإضافية. تحقق من الاتصال ثم حاول مجدداً.'),null);
+    updateExtraBooksProgress(catalogue.filter(book=>book.source==='gutenberg').length,tr('تعذّر تحميل الكتب الإضافية. تحقق من الاتصال ثم حاول مجدداً.'),null);
     if(button){button.disabled=false;button.querySelector('span').textContent=tr('إعادة المحاولة')}
     return false;
    }finally{extraBooksPromise=null}
