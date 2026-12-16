@@ -5211,6 +5211,35 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
 <script id="readdy-library-premium-v2-script">
 
 Object.assign(UI_TEXT,{
+"كلمات بارزة من النص":["Words worth noticing","Mots à retenir"],
+"اختيرت آلياً؛ انقر على كلمة لترجمتها في سياقها.":["Automatically selected; select a word to translate it in context.","Sélection automatique ; sélectionnez un mot pour le traduire en contexte."],
+"تطبيق الفهم":["Reading comprehension","Compréhension du texte"],
+"اكتب إجابتك هنا…":["Write your answer here…","Rédigez votre réponse ici…"],
+"إجاباتك محفوظة تلقائياً على هذا الجهاز.":["Your answers are saved automatically on this device.","Vos réponses sont enregistrées automatiquement sur cet appareil."],
+"تمت الإجابة عن":["Answered","Répondu à"],
+"من":["of","sur"],
+"إجابات":["answers","réponses"],
+"ما الفكرة الرئيسة التي يعرضها النص؟":["What is the main idea of the text?","Quelle est l’idée principale du texte ?"],
+"اذكر معلومتين أو مثالين يدعمان الفكرة الرئيسة.":["Give two details or examples that support the main idea.","Donnez deux informations ou exemples qui soutiennent l’idée principale."],
+"ما السؤال الذي أثاره النص لديك؟":["What question did the text raise for you?","Quelle question ce texte a-t-il soulevée chez vous ?"],
+"ما الفكرة الرئيسة التي يعرضها النص؟":["What is the main idea of the text?","Quelle est l’idée principale du texte ?"],
+"اذكر معلومتين أو مثالين يدعمان الفكرة الرئيسة.":["Give two details or examples that support the main idea.","Donnez deux informations ou exemples qui soutiennent l’idée principale."],
+"ما السؤال الذي أثاره النص لديك؟":["What question did the text raise for you?","Quelle question ce texte a-t-il soulevée chez vous ?"]
+});
+Object.assign(UI_TEXT_ES,{
+"كلمات بارزة من النص":"Palabras destacadas del texto",
+"اختيرت آلياً؛ انقر على كلمة لترجمتها في سياقها.":"Selección automática; elige una palabra para traducirla en contexto.",
+"تطبيق الفهم":"Comprensión lectora",
+"اكتب إجابتك هنا…":"Escribe tu respuesta aquí…",
+"إجاباتك محفوظة تلقائياً على هذا الجهاز.":"Tus respuestas se guardan automáticamente en este dispositivo.",
+"تمت الإجابة عن":"Respondidas",
+"من":"de",
+"إجابات":"respuestas",
+"ما الفكرة الرئيسة التي يعرضها النص؟":"¿Cuál es la idea principal del texto?",
+"اذكر معلومتين أو مثالين يدعمان الفكرة الرئيسة.":"Menciona dos datos o ejemplos que apoyen la idea principal.",
+"ما السؤال الذي أثاره النص لديك؟":"¿Qué pregunta te ha planteado el texto?"
+});
+Object.assign(UI_TEXT,{
 "مجموعة قراءة متعددة اللغات، من النصوص السهلة إلى الأفكار المتقدمة.":["A multilingual reading collection, from accessible texts to advanced ideas.","Une collection de lecture multilingue, des textes accessibles aux idées avancées."],
 "مساحة للقراءة والاكتشاف":["A space for reading and discovery","Un espace de lecture et de découverte"],
 "اختر موضوعاً يثير فضولك، اقرأ بلغتك المستهدفة، وافتح أي مفردة لترى معناها داخل الجملة.":["Choose a topic that sparks your curiosity, read in your target language, and select any word to understand it in context.","Choisissez un sujet qui éveille votre curiosité, lisez dans la langue cible et sélectionnez un mot pour comprendre son sens en contexte."],
@@ -5333,7 +5362,8 @@ Object.assign(UI_TEXT_ES,{
    return {favorites:Array.isArray(v.favorites)?v.favorites:[],recent:Array.isArray(v.recent)?v.recent:[],progress:v.progress&&typeof v.progress==='object'?v.progress:{},settings:Object.assign({},defaults.settings,v.settings||{})};
   }catch(_){return JSON.parse(JSON.stringify(defaults))}
  }
- let state=readState(),progressTimer=0;
+ let state=readState(),progressTimer=0,currentDerivedVocabulary=[],studyAnswers={};
+ try{studyAnswers=JSON.parse(localStorage.getItem('readdy_library_study_answers_v1')||'{}')||{}}catch(_){studyAnswers={}}
  const tx=s=>typeof window.uiText==='function'?window.uiText(s):s;
  const esc=s=>typeof topicEsc==='function'?topicEsc(s):String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const all=()=>allTopicCategories();
@@ -5494,6 +5524,68 @@ Object.assign(UI_TEXT_ES,{
    html+=esc(paragraph.slice(last));return '<p>'+html+'</p>';
   }).join('');
  }
+
+ const STOP_WORDS={
+  fr:new Set(('alors après assez aujourd’hui autre autres avec avoir beaucoup bien chaque cela celle celles ceux chez comme comment dans depuis des deux donc dont elle elles encore entre est et être eux faire fois font grande grands leurs leur mais même mêmes moins mon ma mes notre nos nous par parce parmi pas plus pour pourtant quand que quelle quelles quel quels qui sa se ses sont sous sur ta te tes toi ton toute toutes tout tous très tu un une vous vos votre ainsi donc aussi avait avait été étant être peut peuvent sans sera sont cette ces cet notamment cependant tandis lorsque pendant seulement leurs lequel laquelle lesquels lesquelles déjà ici là souvent toujours presque avant après autour').split(/\s+/)),
+  en:new Set(('about above across after again against all also although am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most my myself no nor not of off on once only or other our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with you your yours yourself yourselves').split(/\s+/)),
+  es:new Set(('a al algo algunas algunos ante antes como con contra cual cuales cuando de del desde donde durante e el ella ellas ello ellos en entre era es esa esas ese eso esos esta estaba están estar este esto estos fue ha hacia han hasta hay la las le les lo los más me mi mis mucha muchas mucho muchos muy nada ni no nos o otra otras otro otros para pero poco por porque que quien quienes se sin sobre su sus también tan tanto te tener tiene tu tus un una unas uno unos y ya').split(/\s+/))
+ };
+ function extractKeyTerms(text,language){
+  const stop=STOP_WORDS[language]||STOP_WORDS.fr,counts=new Map();
+  const pattern=/[\p{L}\p{M}]{4,}/gu;let match;
+  while((match=pattern.exec(String(text||'')))){
+   const word=match[0],normalized=word.toLocaleLowerCase();
+   if(stop.has(normalized)||/^\d+$/.test(normalized))continue;
+   const item=counts.get(normalized)||{word,index:match.index,count:0};
+   item.count++;counts.set(normalized,item);
+  }
+  return [...counts.values()].filter(x=>x.count>=2).sort((a,b)=>b.count-a.count||a.index-b.index).slice(0,8).map(x=>({...x,sentence:topicSentenceAt(text,x.index)}));
+ }
+ function promptsForText(t){
+  const lang=t.language||'fr';
+  if(Array.isArray(t.questions)&&t.questions.length)return t.questions.map(String);
+  if(lang==='en')return ['What is the main idea of the text?','Give two details or examples that support the main idea.','What question did the text raise for you?'];
+  if(lang==='es')return ['¿Cuál es la idea principal del texto?','Menciona dos datos o ejemplos que apoyen la idea principal.','¿Qué pregunta te ha planteado el texto?'];
+  return [uiText('ما الفكرة الرئيسة التي يعرضها النص؟'),uiText('اذكر معلومتين أو مثالين يدعمان الفكرة الرئيسة.'),uiText('ما السؤال الذي أثاره النص لديك؟')];
+ }
+ function renderStudyVocabulary(t){
+  const box=$('topicVocabulary');if(!box||!t)return;
+  if(Array.isArray(t.vocabulary)&&t.vocabulary.length){currentDerivedVocabulary=[];return;}
+  currentDerivedVocabulary=extractKeyTerms(t.text,t.language||'fr');
+  if(!currentDerivedVocabulary.length){box.innerHTML='<div class="topic-vocab-heading"><b>'+esc(tx('مفردات النص'))+'</b><small>'+esc(tx('لم تُحدد مفردات آلياً لهذا النص؛ يمكنك اختيار أي كلمة من المتن.'))+'</small></div>';return;}
+  box.innerHTML='<div class="topic-vocab-heading"><b>'+esc(tx('كلمات بارزة من النص'))+'</b><small>'+esc(tx('اختيرت آلياً؛ انقر على كلمة لترجمتها في سياقها.'))+'</small></div>'+
+   currentDerivedVocabulary.map((item,i)=>'<button type="button" class="topic-word topic-derived-word" data-derived-vocab="'+i+'"><b dir="ltr" lang="'+esc(t.language||'fr')+'">'+esc(item.word)+'</b><small>'+esc(tx('معنى وسياق'))+'</small></button>').join('');
+ }
+ function renderStudyQuestions(t){
+  const section=$('topicQuestions'),list=$('topicQuestionsList');if(!section||!list||!t)return;
+  const questions=promptsForText(t),answers=Array.isArray(studyAnswers[t.id])?studyAnswers[t.id]:[];
+  section.hidden=false;section.classList.add('topic-study-workbook');
+  const head=section.querySelector('.topic-quiz-meta');
+  const meta=head||document.createElement('div');meta.className='topic-quiz-meta';
+  meta.innerHTML='<p>'+esc(tx('إجاباتك محفوظة تلقائياً على هذا الجهاز.'))+'</p><strong data-answer-progress></strong>';
+  if(!head)section.insertBefore(meta,list);
+  list.innerHTML='';
+  list.dir='ltr';list.lang=t.language||'fr';
+  questions.forEach((question,index)=>{
+   const li=document.createElement('li');li.className='topic-question-card';
+   const prompt=document.createElement('p');prompt.className='topic-question-prompt';prompt.textContent=question;
+   const label=document.createElement('label');label.className='topic-answer-label';label.textContent=tx('إجابتك');
+   const area=document.createElement('textarea');area.className='topic-answer-textarea';area.rows=3;area.dir='auto';area.lang=t.language||'fr';area.placeholder=tx('اكتب إجابتك هنا…');area.value=answers[index]||'';area.dataset.studyAnswer=String(index);area.setAttribute('aria-label',tx('إجابتك')+' '+(index+1));
+   li.append(prompt,label,area);list.appendChild(li);
+  });
+  updateStudyAnswerProgress(t.id,questions.length);
+ }
+ function updateStudyAnswerProgress(id,total){
+  const out=root.querySelector('[data-answer-progress]');if(!out)return;
+  const answers=Array.isArray(studyAnswers[id])?studyAnswers[id]:[];
+  const answered=answers.slice(0,total).filter(x=>String(x||'').trim()).length;
+  out.textContent=tx('تمت الإجابة عن')+' '+answered+' '+tx('من')+' '+total+' '+tx('إجابات');
+ }
+ function enhanceStudyTools(){
+  const t=activeText();if(!t)return;
+  renderStudyVocabulary(t);
+  renderStudyQuestions(t);
+ }
  const originalPassage=window.renderTopicPassage;
  window.renderTopicPassage=patchPassage;
  const originalFiltered=window.filteredTopicCategories;
@@ -5525,7 +5617,7 @@ Object.assign(UI_TEXT_ES,{
  const originalRenderText=window.renderTopicText;
  window.renderTopicText=function(){
   const result=originalRenderText?.apply(this,arguments);
-  ensureReaderTools();updateTextList();return result;
+  ensureReaderTools();updateTextList();enhanceStudyTools();return result;
  };
  const originalSelectText=window.selectTopicText;
  window.selectTopicText=function(i){
@@ -5543,6 +5635,15 @@ Object.assign(UI_TEXT_ES,{
   return originalTranslateSelection?.apply(this,arguments);
  };
  root.addEventListener('click',e=>{
+  const derived=e.target.closest('[data-derived-vocab]');
+  if(derived){
+   const item=currentDerivedVocabulary[Number(derived.dataset.derivedVocab)];
+   if(item){
+    const activeIndex=topicInlineWordEntries.findIndex(entry=>entry.word.toLocaleLowerCase()===item.word.toLocaleLowerCase()&&entry.sentence===item.sentence);
+    window.translateTopicSelection?.(item.word,item.sentence,activeIndex>=0?activeIndex:null);
+   }
+   return;
+  }
   const open=e.target.closest('[data-open-topic]');
   if(open){openById(open.dataset.openTopic);return}
   const remove=e.target.closest('[data-remove-topic]');
@@ -5558,6 +5659,15 @@ Object.assign(UI_TEXT_ES,{
   }
  });
  root.addEventListener('input',e=>{
+  if(e.target.matches('[data-study-answer]')){
+   const t=activeText();if(t){
+    const index=Number(e.target.dataset.studyAnswer);
+    if(!Array.isArray(studyAnswers[t.id]))studyAnswers[t.id]=[];
+    studyAnswers[t.id][index]=e.target.value;
+    try{localStorage.setItem('readdy_library_study_answers_v1',JSON.stringify(studyAnswers))}catch(_){}
+    updateStudyAnswerProgress(t.id,promptsForText(t).length);
+   }
+  }
   if(e.target.matches('[data-reader-font]')){state.settings.font=Number(e.target.value);applyReaderSettings();save()}
   if(e.target.matches('[data-reader-leading]')){state.settings.leading=Number(e.target.value);applyReaderSettings();save()}
  });
@@ -5602,6 +5712,31 @@ Object.assign(UI_TEXT_ES,{
  #topicLibrary .topic-book-cover,#topicLibrary .topic-book-placeholder{width:48px;height:67px;grid-row:1 / span 2}
  #topicLibrary .topic-book>div{grid-column:2}
  #topicLibrary .topic-book .topic-read-book,#topicLibrary .topic-book .topic-no-link{grid-column:2;justify-self:start}
+}
+</style>
+
+<style id="readdy-library-study-workbook-v1">
+#topicLibrary .topic-vocab-heading{flex:0 0 100%;display:grid;gap:4px;margin:0 0 4px}
+#topicLibrary .topic-vocab-heading b{font-size:13px;color:var(--tx)}
+#topicLibrary .topic-vocab-heading small{font-size:10px;line-height:1.7;color:var(--sub)}
+#topicLibrary .topic-derived-word{border-radius:10px!important}
+#topicLibrary .topic-derived-word small{font-size:9px!important}
+#topicLibrary .topic-study-workbook{display:grid!important;gap:12px}
+#topicLibrary .topic-study-workbook h4{margin:0!important}
+#topicLibrary .topic-quiz-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border-radius:11px;background:var(--acs)}
+#topicLibrary .topic-quiz-meta p{margin:0;font-size:10px;line-height:1.7;color:var(--act)}
+#topicLibrary .topic-quiz-meta strong{font-size:10px;color:var(--act);white-space:nowrap}
+#topicLibrary #topicQuestionsList{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+#topicLibrary .topic-question-card{display:grid;gap:8px;padding:13px;border:1px solid var(--bd);border-radius:13px;background:var(--sheet)}
+#topicLibrary .topic-question-prompt{margin:0!important;font-size:13px;line-height:1.8;color:var(--tx);font-weight:650;direction:ltr;text-align:left}
+#topicLibrary .topic-answer-label{font-size:10px;font-weight:700;color:var(--sub)}
+#topicLibrary .topic-answer-textarea{width:100%;min-height:78px;resize:vertical;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--s1);color:var(--tx);font:400 13px/1.8 'Literata','Dubai Arabic',serif;outline:0;transition:border-color .18s,box-shadow .18s}
+#topicLibrary .topic-answer-textarea:focus{border-color:var(--ach);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 15%,transparent)}
+html.dark #topicLibrary .topic-answer-textarea{background:var(--cv)}
+@media(max-width:650px){
+ #topicLibrary .topic-quiz-meta{align-items:flex-start;flex-direction:column;gap:3px}
+ #topicLibrary .topic-question-card{padding:11px}
+ #topicLibrary .topic-answer-textarea{min-height:70px}
 }
 </style>
 </body>
