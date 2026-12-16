@@ -4529,12 +4529,33 @@ async function searchFreeBooks(){
   return '<article class="topic-book">'+artwork+'<div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc((b.authors||[]).map(a=>a.name).join('، ')||'مؤلف غير محدد')+' · '+topicEsc((b.languages||[]).join(', '))+' · Project Gutenberg</small></div>'+(safe?'<button type="button" class="btn pri topic-read-book" data-book-url="'+topicEsc(safe)+'" data-book-title="'+topicEsc(b.title)+'">اقرأ داخل Readdy <i class="ms">menu_book</i></button>':'<span class="topic-no-link">لا تتوفر نسخة نصية قابلة للقراءة</span>')+'</article>';
  }).join('');
  const renderOpenLibrary=docs=>docs.map(b=>{
-  const key=typeof b.key==='string'&&/^\/works\/OL[0-9]+W$/.test(b.key)?b.key:'';
-  const href=key?'https://openlibrary.org'+key:'';
+  const archiveId=Array.isArray(b.ia)?b.ia.find(x=>typeof x==='string'&&/^[A-Za-z0-9._-]{3,120}$/.test(x)):'';
   const authors=(b.author_name||[]).slice(0,3).join('، ')||'مؤلف غير محدد';
   const languages=(b.language||[]).map(x=>({eng:'en',fre:'fr',fra:'fr',spa:'es'}[x]||x)).join(', ');
-  return '<article class="topic-book"><div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc(authors)+' · '+topicEsc(languages||'اللغة غير محددة')+(b.first_publish_year?' · '+topicEsc(String(b.first_publish_year)):'')+' · Open Library</small></div><span class="topic-no-link">نتيجة فهرسة فقط؛ لا تتوفر لها حالياً نسخة نصية للقراءة داخل التطبيق.</span></article>';
+  const cover=b.cover_i?'https://covers.openlibrary.org/b/id/'+encodeURIComponent(String(b.cover_i))+'-M.jpg':'';
+  const artwork=cover?'<img class="topic-book-cover" loading="lazy" decoding="async" src="'+topicEsc(cover)+'" alt="" onerror="this.hidden=true">':'<span class="topic-book-placeholder" aria-hidden="true"><i class="ms">menu_book</i></span>';
+  const access=archiveId?'<button type="button" class="btn pri topic-read-openlibrary" data-archive-id="'+topicEsc(archiveId)+'" data-book-title="'+topicEsc(b.title)+'">'+topicEsc(uiText('قراءة داخل Readdy'))+' <i class="ms">menu_book</i></button>':'<span class="topic-no-link">'+topicEsc(uiText('لا تتوفر نسخة رقمية عامة لهذا العنوان.'))+'</span>';
+  return '<article class="topic-book">'+artwork+'<div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc(authors)+' · '+topicEsc(languages||'اللغة غير محددة')+(b.first_publish_year?' · '+topicEsc(String(b.first_publish_year)):'')+' · Open Library</small></div>'+access+'</article>';
  }).join('');
+
+async function readOpenLibraryBook(archiveId,title){
+ const root=$('topicBookResults'),request=++topicBookSearchRequest;
+ if(!/^[A-Za-z0-9._-]{3,120}$/.test(String(archiveId||'')))return;
+ topicBookAbortController?.abort();topicBookAbortController=null;
+ root.setAttribute('aria-busy','true');
+ root.innerHTML='<section class="topic-archive-reader"><header class="topic-inapp-reader-head"><button type="button" class="btn topic-reader-back" id="topicArchiveBack"><i class="ms">arrow_back</i>'+topicEsc(uiText('العودة إلى النتائج'))+'</button><div class="topic-archive-title"><h4>'+topicEsc(title)+'</h4><span>'+topicEsc(uiText('المصدر: Open Library / Internet Archive'))+'</span></div></header><p class="topic-archive-status" role="status">'+topicEsc(uiText('الكتاب متاح في قارئ Internet Archive داخل التطبيق.'))+'</p><iframe class="topic-archive-frame" title="'+topicEsc(title)+'" loading="eager" allow="fullscreen" referrerpolicy="no-referrer" src="https://archive.org/embed/'+encodeURIComponent(archiveId)+'"></iframe><p class="topic-archive-fallback"><a href="https://archive.org/details/'+encodeURIComponent(archiveId)+'" target="_blank" rel="noopener noreferrer">'+topicEsc(uiText('فتح القارئ الرقمي'))+'</a></p></section>';
+ const back=$('topicArchiveBack');
+ back?.addEventListener('click',()=>{if(request===topicBookSearchRequest)root.innerHTML=topicLastSearchResults||'<div class="topic-empty">أعد البحث لعرض الكتب.</div>'});
+ const frame=root.querySelector('.topic-archive-frame'),status=root.querySelector('.topic-archive-status');
+ let settled=false;
+ const timer=setTimeout(()=>{
+  if(settled||request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
+  if(status)status.textContent=uiText('أعد المحاولة أو افتح نسخة المصدر.');
+ },18000);
+ frame?.addEventListener('load',()=>{settled=true;clearTimeout(timer);if(request===topicBookSearchRequest&&status)status.hidden=true},{once:true});
+ frame?.addEventListener('error',()=>{settled=true;clearTimeout(timer);if(request===topicBookSearchRequest&&status)status.textContent=uiText('تعذّر تحميل القارئ المضمّن.')},{once:true});
+ root.setAttribute('aria-busy','false');
+}
  if(searchButton)searchButton.disabled=true;
  root.setAttribute('aria-busy','true');
  root.innerHTML='<div class="topic-empty" role="status">جارٍ البحث في فهرس الكتب المجانية…</div>';
@@ -4552,11 +4573,11 @@ async function searchFreeBooks(){
   root.innerHTML='<div class="topic-empty" role="status">تعذّر الوصول إلى فهرس Project Gutenberg. جارٍ البحث في مكتبة بديلة…</div>';
   const languageCode={en:'eng',fr:'fre',es:'spa'}[lang];
   const query=[q||'*', 'ebook_access:public'].join(' AND ');
-  const fallbackParams=new URLSearchParams({q:query,limit:'18',fields:'key,title,author_name,language,first_publish_year,ebook_access'});
+  const fallbackParams=new URLSearchParams({q:query,limit:'18',fields:'key,title,author_name,language,first_publish_year,ebook_access,cover_i,ia,availability'});
   if(languageCode)fallbackParams.set('q',query+' AND language:'+languageCode);
   const fallback=await withTimeout('https://openlibrary.org/search.json?'+fallbackParams,15000);
   if(request!==topicBookSearchRequest||$('topicLibrary').hidden)return;
-  const publicDocs=(fallback.docs||[]).filter(b=>b.ebook_access==='public'&&b.key);
+  const publicDocs=(fallback.docs||[]).filter(b=>b.ebook_access==='public'&&b.key&&Array.isArray(b.ia)&&b.ia.length);
   if(publicDocs.length){
    topicLastSearchResults='<div class="topic-empty" role="status">نتائج فهرسة من Open Library؛ لا تتوفر قراءة داخل التطبيق لهذه النسخ.</div>'+renderOpenLibrary(publicDocs);root.innerHTML=topicLastSearchResults;
    return;
@@ -4575,7 +4596,7 @@ async function searchFreeBooks(){
  }
 }
 document.addEventListener('DOMContentLoaded',()=>{$('topicBookSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchFreeBooks()}})});
-document.addEventListener('click',e=>{const button=e.target.closest('.topic-read-book');if(button)readFreeBook(button.dataset.bookUrl||'',button.dataset.bookTitle||'كتاب')});
+document.addEventListener('click',e=>{const book=e.target.closest('.topic-read-book');if(book){readFreeBook(book.dataset.bookUrl||'',book.dataset.bookTitle||'كتاب');return}const open=e.target.closest('.topic-read-openlibrary');if(open)readOpenLibraryBook(open.dataset.archiveId||'',open.dataset.bookTitle||'كتاب')});
 document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const documentLanguage=$('langSel');if(documentLanguage)documentLanguage.value=S.override;});
 
 </script>
@@ -5211,6 +5232,26 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
 <script id="readdy-library-premium-v2-script">
 
 Object.assign(UI_TEXT,{
+"المعنى والسياق":["Meaning in context","Sens en contexte"],
+"قراءة داخل Readdy":["Read inside Readdy","Lire dans Readdy"],
+"فتح القارئ الرقمي":["Open digital reader","Ouvrir le lecteur numérique"],
+"المصدر: Open Library / Internet Archive":["Source: Open Library / Internet Archive","Source : Open Library / Internet Archive"],
+"الكتاب متاح في قارئ Internet Archive داخل التطبيق.":["This book is available in the in-app Internet Archive reader.","Ce livre est disponible dans le lecteur Internet Archive intégré."],
+"تعذّر تحميل القارئ المضمّن.":["The embedded reader could not be loaded.","Le lecteur intégré n’a pas pu être chargé."],
+"أعد المحاولة أو افتح نسخة المصدر.":["Try again or open the source edition.","Réessayez ou ouvrez l’édition source."],
+"لا تتوفر نسخة رقمية عامة لهذا العنوان.":["No public digital edition is available for this title.","Aucune édition numérique publique n’est disponible pour ce titre."]
+});
+Object.assign(UI_TEXT_ES,{
+"المعنى والسياق":"Significado en contexto",
+"قراءة داخل Readdy":"Leer dentro de Readdy",
+"فتح القارئ الرقمي":"Abrir lector digital",
+"المصدر: Open Library / Internet Archive":"Fuente: Open Library / Internet Archive",
+"الكتاب متاح في قارئ Internet Archive داخل التطبيق.":"Este libro está disponible en el lector integrado de Internet Archive.",
+"تعذّر تحميل القارئ المضمّن.":"No se pudo cargar el lector integrado.",
+"أعد المحاولة أو افتح نسخة المصدر.":"Inténtalo de nuevo o abre la edición original.",
+"لا تتوفر نسخة رقمية عامة لهذا العنوان.":"No hay una edición digital pública disponible para este título."
+});
+Object.assign(UI_TEXT,{
 "كلمات بارزة من النص":["Words worth noticing","Mots à retenir"],
 "اختيرت آلياً؛ انقر على كلمة لترجمتها في سياقها.":["Automatically selected; select a word to translate it in context.","Sélection automatique ; sélectionnez un mot pour le traduire en contexte."],
 "تطبيق الفهم":["Reading comprehension","Compréhension du texte"],
@@ -5546,7 +5587,7 @@ Object.assign(UI_TEXT_ES,{
   if(Array.isArray(t.questions)&&t.questions.length)return t.questions.map(String);
   if(lang==='en')return ['What is the main idea of the text?','Give two details or examples that support the main idea.','What question did the text raise for you?'];
   if(lang==='es')return ['¿Cuál es la idea principal del texto?','Menciona dos datos o ejemplos que apoyen la idea principal.','¿Qué pregunta te ha planteado el texto?'];
-  return [uiText('ما الفكرة الرئيسة التي يعرضها النص؟'),uiText('اذكر معلومتين أو مثالين يدعمان الفكرة الرئيسة.'),uiText('ما السؤال الذي أثاره النص لديك؟')];
+  return ['Quelle est l’idée principale du texte ?','Donnez deux informations ou exemples qui soutiennent cette idée.','Quelle question ce texte a-t-il soulevée chez vous ?'];
  }
  function renderStudyVocabulary(t){
   const box=$('topicVocabulary');if(!box||!t)return;
@@ -5738,6 +5779,18 @@ html.dark #topicLibrary .topic-answer-textarea{background:var(--cv)}
  #topicLibrary .topic-question-card{padding:11px}
  #topicLibrary .topic-answer-textarea{min-height:70px}
 }
+</style>
+
+<style id="readdy-library-archive-reader-v1">
+#topicLibrary .topic-archive-reader{display:grid;gap:12px;margin-top:14px}
+#topicLibrary .topic-archive-reader-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--s1)}
+#topicLibrary .topic-archive-title{min-width:0;display:grid;gap:3px;flex:1}
+#topicLibrary .topic-archive-title h4{margin:0;font-size:14px;line-height:1.6;color:var(--tx)}
+#topicLibrary .topic-archive-title span,#topicLibrary .topic-archive-status{margin:0;font-size:10px;line-height:1.7;color:var(--sub)}
+#topicLibrary .topic-archive-frame{display:block;width:100%;height:min(78vh,900px);min-height:520px;border:1px solid var(--bd);border-radius:15px;background:#101820}
+#topicLibrary .topic-archive-fallback{margin:0;text-align:center;font-size:11px}
+#topicLibrary .topic-archive-fallback a{color:var(--act);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px){#topicLibrary .topic-archive-frame{height:72vh;min-height:420px}#topicLibrary .topic-archive-reader-head{align-items:flex-start;flex-wrap:wrap}}
 </style>
 </body>
 </html>
