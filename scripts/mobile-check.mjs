@@ -57,36 +57,40 @@ const pageErrors = [];
 const failOnPageErrors = (page, label) => page.on('pageerror', error => pageErrors.push(label + ': ' + error.message));
 
 async function isolateExternalRequests(page) {
-  await page.route('https://**', async route => {
+  // Abort all third-party requests by default, then mock only the Gutendex catalogue API.
+  await page.route('https://**', route => route.abort());
+  await page.route('https://gutendex.com/**', async route => {
     const url = new URL(route.request().url());
-    if (url.hostname === 'gutendex.com' && url.pathname.startsWith('/books')) {
-      const pageNumber = Math.max(1, Number(url.searchParams.get('page') || 1));
-      const total = 1056;
-      const start = (pageNumber - 1) * 32;
-      const results = Array.from({ length: Math.max(0, Math.min(32, total - start)) }, (_, offset) => {
-        const id = 800000 + start + offset + 1;
-        return {
-          id,
-          title: 'Édition française de test ' + id,
-          authors: [{ name: 'Auteur, Test ' + id }],
-          languages: ['fr'],
-          copyright: false,
-          formats: {
-            'text/html; charset=utf-8': 'https://www.gutenberg.org/cache/epub/' + id + '/pg' + id + '-images.html'
-          }
-        };
-      });
-      const next = pageNumber < Math.ceil(total / 32)
-        ? 'https://gutendex.com/books/?languages=fr&copyright=false&mime_type=text&sort=popular&page=' + (pageNumber + 1)
-        : null;
-      return route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        headers: { 'Access-Control-Allow-Origin': '*' },
-        body: JSON.stringify({ count: total, next, previous: null, results })
-      });
-    }
-    return route.abort();
+    const pageNumber = Math.max(1, Number(url.searchParams.get('page') || 1));
+    const total = 1056;
+    const start = (pageNumber - 1) * 32;
+    const results = Array.from({ length: Math.max(0, Math.min(32, total - start)) }, (_, offset) => {
+      const id = 800000 + start + offset + 1;
+      return {
+        id,
+        title: 'Édition française de test ' + id,
+        authors: [{ name: 'Auteur, Test ' + id }],
+        languages: ['fr'],
+        copyright: false,
+        formats: {
+          'text/html; charset=utf-8': 'https://www.gutenberg.org/cache/epub/' + id + '/pg' + id + '-images.html'
+        }
+      };
+    });
+    const next = pageNumber < Math.ceil(total / 32)
+      ? 'https://gutendex.com/books/?languages=fr&copyright=false&mime_type=text&sort=popular&page=' + (pageNumber + 1)
+      : null;
+    console.log('[GUTENDEX MOCK] page=' + pageNumber + ' records=' + results.length);
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, OPTIONS',
+        'Access-Control-Allow-Headers': '*'
+      },
+      body: JSON.stringify({ count: total, next, previous: null, results })
+    });
   });
 };
 
