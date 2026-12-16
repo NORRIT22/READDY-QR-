@@ -6705,7 +6705,8 @@ Object.assign(UI_TEXT_ES,{
  }
  function coverHTML(book,index){
   const colors=GENRE_COLORS[book.genre]||['#dce4d1','#60755a'];
-  const url=book.coverId?'https://covers.openlibrary.org/b/id/'+encodeURIComponent(String(book.coverId))+'-M.jpg':'';
+  const safeCover=trustedGutenbergUrl(book.coverUrl);
+  const url=safeCover||(book.coverId?'https://covers.openlibrary.org/b/id/'+encodeURIComponent(String(book.coverId))+'-M.jpg':'');
   return '<div class="topic-french-cover" style="--book-tint:'+colors[0]+';--book-deep:'+colors[1]+'">'+
    '<div class="topic-french-cover-art"><small>READDY · BIBLIOTHÈQUE FRANÇAISE</small><strong>'+esc(book.title)+'</strong><span>'+esc(book.author)+'</span></div>'+
    (url?'<img loading="lazy" decoding="async" src="'+esc(url)+'" alt="" onerror="this.hidden=true">':'')+
@@ -6714,12 +6715,17 @@ Object.assign(UI_TEXT_ES,{
   '</div>';
  }
  function cardHTML(book,index){
-  const genre=tr(GENRE_LABELS[book.genre]||'رواية');
+  const genre=tr(GENRE_LABELS[book.genre]||'أدب متنوع');
   const borrow=book.access==='borrow';
+  const meta=[];
+  if(genre)meta.push('<span>'+esc(genre)+'</span>');
+  if(book.level)meta.push('<span>'+esc(book.level)+'</span>');
+  if(book.year)meta.push('<span>'+esc(String(book.year))+'</span>');
+  if(book.source==='gutenberg')meta.push('<span>Project Gutenberg</span>');
   return '<article class="topic-french-card" data-french-book-card="'+esc(book.id)+'">'+coverHTML(book,index)+
    '<div class="topic-french-card-copy"><strong class="topic-french-card-title">'+esc(book.title)+'</strong>'+
    '<span class="topic-french-author">'+esc(book.author)+'</span>'+
-   '<div class="topic-french-meta"><span>'+esc(genre)+'</span><span>'+esc(book.level)+'</span><span>'+esc(String(book.year))+'</span></div>'+
+   '<div class="topic-french-meta">'+meta.join('')+'</div>'+
    '<button type="button" class="topic-french-open" data-french-open="'+esc(book.id)+'"><i class="ms">menu_book</i><span>'+esc(tr('افتح الكتاب'))+'</span></button>'+
    (borrow?'<small class="topic-french-borrow-note">'+esc(tr('إعارة رقمية'))+'</small>':'')+
    '</div></article>';
@@ -6739,19 +6745,29 @@ Object.assign(UI_TEXT_ES,{
    if(query&&!normal(book.title+' '+book.author+' '+(GENRE_LABELS[book.genre]||'')).includes(query))return false;
    return true;
   });
-  $('topicFrenchGrid').innerHTML=visible.map(book=>cardHTML(book,catalogue.indexOf(book))).join('');
+  const shown=visible.slice(0,visibleBookLimit);
+  $('topicFrenchGrid').innerHTML=shown.map(book=>cardHTML(book,catalogue.indexOf(book))).join('');
   $('topicFrenchGrid').hidden=!visible.length;
   $('topicFrenchStatus').hidden=!!visible.length;
   $('topicFrenchStatus').textContent=tr('لا توجد كتب تطابق عوامل البحث الحالية.');
   $('topicFrenchResultLabel').textContent=showFavorites?tr('قائمة كتبك المفضلة'):query||genre!=='all'?tr('نتائج التصفية'):tr('المجموعة الكاملة');
   $('topicFrenchResultCount').textContent=visible.length+' / '+catalogue.length+' '+tr('كتاباً');
   $('topicFrenchTotal').textContent=String(catalogue.length);
+  const more=$('topicFrenchLoadMore');
+  if(more){
+   more.hidden=shown.length>=visible.length;
+   more.textContent=tr('عرض المزيد من الكتب')+' ('+Math.max(0,visible.length-shown.length)+')';
+  }
   const fav=$('topicFrenchFavorites');fav.setAttribute('aria-pressed',String(showFavorites));
   fav.innerHTML='<i class="ms">'+(showFavorites?'bookmark_added':'bookmark')+'</i><span>'+esc(showFavorites?tr('كل الكتب'):tr('المفضلة'))+'</span>';
   renderContinue();
  }
  async function loadCatalogue(){
-  if(loaded||loading)return;
+  if(loaded)return true;
+  if(loading){
+   while(loading)await new Promise(resolve=>setTimeout(resolve,80));
+   return loaded;
+  }
   loading=true;
   $('topicFrenchStatus').hidden=false;
   $('topicFrenchStatus').textContent=tr('جارٍ تحميل فهرس الكتب الفرنسية…');
@@ -6760,13 +6776,14 @@ Object.assign(UI_TEXT_ES,{
    const response=await fetch(url.href,{cache:'default'});
    if(!response.ok)throw new Error('HTTP '+response.status);
    const data=await response.json();
-   if(!Array.isArray(data.books)||data.books.length!==50)throw new Error('The French catalogue must contain exactly 50 books.');
+   if(!Array.isArray(data.books)||data.books.length!==50)throw new Error('The curated catalogue must contain exactly 50 books.');
    catalogue=data.books;
-   loaded=true;render();
+   loaded=true;render();return true;
   }catch(error){
    console.error('French reading catalogue could not be loaded:',error);
    $('topicFrenchStatus').hidden=false;
    $('topicFrenchStatus').textContent=tr('تعذّر تحميل فهرس الكتب. تحقق من الاتصال ثم أعد فتح المكتبة.');
+   return false;
   }finally{loading=false}
  }
  function scrollToReader(){
@@ -6899,18 +6916,24 @@ Object.assign(UI_TEXT_ES,{
    if(favorites.has(id))favorites.delete(id);else favorites.add(id);
    saveFavorites();render();
   }
-  if(event.target.closest('#topicFrenchFavorites')){showFavorites=!showFavorites;render()}
-  if(event.target.closest('#topicFrenchClear')){$('topicFrenchSearch').value='';render()}
+  if(event.target.closest('#topicFrenchFavorites')){showFavorites=!showFavorites;visibleBookLimit=60;render()}
+  if(event.target.closest('#topicFrenchClear')){$('topicFrenchSearch').value='';visibleBookLimit=60;render()}
+  if(event.target.closest('#topicFrenchLoadMore')){visibleBookLimit+=60;render()}
+  if(event.target.closest('#topicFrenchExpandButton'))loadExtendedFrenchCatalogue();
  });
- section.addEventListener('input',event=>{if(event.target.id==='topicFrenchSearch')render()});
- section.addEventListener('change',event=>{if(event.target.id==='topicFrenchGenre')render()});
+ section.addEventListener('input',event=>{if(event.target.id==='topicFrenchSearch'){visibleBookLimit=60;render()}});
+ section.addEventListener('change',event=>{if(event.target.id==='topicFrenchGenre'){visibleBookLimit=60;render()}});
  if(typeof window.applyUiLanguage==='function'){
   const originalApply=window.applyUiLanguage;
   window.applyUiLanguage=function(){const result=originalApply.apply(this,arguments);if(loaded)render();return result};
  }
  const originalOpen=window.openTopicLibrary;
  if(typeof originalOpen==='function'){
-  window.openTopicLibrary=function(){const result=originalOpen.apply(this,arguments);loadCatalogue();return result};
+  window.openTopicLibrary=function(){
+   const result=originalOpen.apply(this,arguments);
+   loadCatalogue().then(ok=>{if(ok)loadExtendedFrenchCatalogue()});
+   return result;
+  };
  }
  loadCatalogue();
 })();
