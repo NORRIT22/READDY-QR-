@@ -6518,6 +6518,10 @@ Object.assign(UI_TEXT_ES,{
   mystere:['#d0d8e1','#526576'],theatre:['#ead7c4','#996f4e']
  };
  let catalogue=[],loading=false,loaded=false,showFavorites=false,openRequest=0,openController=null;
+ const EXTRA_BOOKS_CACHE_KEY='readdy_french_gutenberg_extra_1000_v1';
+ const EXTRA_BOOKS_CACHE_TTL=7*24*60*60*1000;
+ const EXTRA_BOOKS_TARGET=1000;
+ let extraBooksLoaded=false,extraBooksPromise=null,visibleBookLimit=60;
  let favorites=(()=>{try{return new Set(JSON.parse(localStorage.getItem(FAV_KEY)||'[]').map(String))}catch(_){return new Set()}})();
  let lastBook=(()=>{try{return JSON.parse(localStorage.getItem(LAST_KEY)||'null')}catch(_){return null}})();
  const normal=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'").toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -6527,6 +6531,178 @@ Object.assign(UI_TEXT_ES,{
  };
  function saveFavorites(){try{localStorage.setItem(FAV_KEY,JSON.stringify([...favorites]))}catch(e){console.warn('Could not save French book favourites',e)}}
  function rememberLast(book){lastBook={id:book.id,title:book.title,author:book.author};try{localStorage.setItem(LAST_KEY,JSON.stringify(lastBook))}catch(_){};renderContinue()}
+
+ function trustedGutenbergUrl(value){
+  try{
+   const url=new URL(String(value||''));
+   const host=url.hostname.toLowerCase();
+   return url.protocol==='https:'&&(host==='gutenberg.org'||host.endsWith('.gutenberg.org'))?url.href:'';
+  }catch(_){return ''}
+ }
+ function displayGutenbergAuthor(name){
+  const value=String(name||'').trim();
+  if(!value)return 'Auteur inconnu';
+  const comma=value.indexOf(',');
+  return comma>0?(value.slice(comma+1).trim()+' '+value.slice(0,comma).trim()):value;
+ }
+ function classifyGutenbergGenre(book){
+  const source=normal([...(book.subjects||[]),...(book.bookshelves||[])].join(' '));
+  if(source.includes('children')||source.includes('juvenile')||source.includes('young readers'))return 'jeunesse';
+  if(source.includes('theatre')||source.includes('drama')||source.includes('plays')||source.includes('tragedy')||source.includes('comedy'))return 'theatre';
+  if(source.includes('fable')||source.includes('folktale')||source.includes('fairy tale'))return 'fables';
+  if(source.includes('philosophy')||source.includes('ethics')||source.includes('metaphysics')||source.includes('political science'))return 'philosophie';
+  if(source.includes('mystery')||source.includes('detective')||source.includes('crime fiction'))return 'mystere';
+  if(source.includes('fantasy')||source.includes('supernatural')||source.includes('ghost'))return 'fantastique';
+  if(source.includes('history')||source.includes('historical')||source.includes('biography'))return 'historique';
+  if(source.includes('adventure')||source.includes('travel')||source.includes('voyage')||source.includes('exploration')||source.includes('sea stories'))return 'aventure';
+  if(source.includes('short stories')||source.includes('short story')||source.includes('tales'))return 'nouvelles';
+  return 'roman';
+ }
+ function normaliseGutenbergBook(book){
+  if(!book||book.copyright!==false||!Array.isArray(book.languages)||!book.languages.includes('fr'))return null;
+  const formats=book.formats||{};
+  const textEntry=Object.entries(formats).find(([mime,url])=>
+   (mime.toLowerCase().startsWith('text/html')||mime.toLowerCase().startsWith('text/plain'))&&trustedGutenbergUrl(url)
+  );
+  if(!textEntry)return null;
+  const title=String(book.title||'').trim();
+  if(!title)return null;
+  const authors=(book.authors||[]).map(person=>displayGutenbergAuthor(person?.name)).filter(Boolean);
+  return {
+   id:'pg-'+String(book.id),
+   title,
+   author:authors.slice(0,2).join(' & ')||'Auteur inconnu',
+   genre:classifyGutenbergGenre(book),
+   level:'',
+   year:'',
+   gutenbergUrl:textEntry[1],
+   coverUrl:trustedGutenbergUrl(formats['image/jpeg']||''),
+   access:'public',
+   source:'gutenberg'
+  };
+ }
+ function mergeAdditionalBooks(books){
+  const ids=new Set(catalogue.map(book=>String(book.id)));
+  const names=new Set(catalogue.map(book=>normal(book.title+' '+book.author)));
+  let added=0;
+  for(const book of books){
+   if(!book||ids.has(String(book.id)))continue;
+   const key=normal(book.title+' '+book.author);
+   if(!key||names.has(key))continue;
+   ids.add(String(book.id));names.add(key);
+   catalogue.push(book);added++;
+  }
+  if(added)render();
+  return added;
+ }
+ function updateExtraBooksProgress(count,message,percent=null){
+  const status=$('topicFrenchImportStatus'),track=$('topicFrenchImportTrack'),bar=$('topicFrenchImportBar');
+  if(status){status.hidden=false;status.textContent=message+' '+count.toLocaleString()+' / '+EXTRA_BOOKS_TARGET.toLocaleString()}
+  if(track)track.hidden=percent===null;
+  if(bar&&percent!==null)bar.style.width=Math.max(0,Math.min(100,percent))+'%';
+ }
+ function readExtraBooksCache(){
+  try{
+   const cached=JSON.parse(localStorage.getItem(EXTRA_BOOKS_CACHE_KEY)||'null');
+   if(cached?.version===1&&cached.complete===true&&Array.isArray(cached.books)&&
+      cached.books.length>0&&Date.now()-Number(cached.savedAt||0)<EXTRA_BOOKS_CACHE_TTL)return cached.books;
+  }catch(_){}
+  return null;
+ }
+ function saveExtraBooksCache(books){
+  try{
+   localStorage.setItem(EXTRA_BOOKS_CACHE_KEY,JSON.stringify({
+    version:1,complete:true,savedAt:Date.now(),books
+   }));
+  }catch(error){console.warn('Could not cache the extended French catalogue:',error)}
+ }
+ async function fetchGutenbergCataloguePage(url){
+  let lastError;
+  for(let attempt=0;attempt<2;attempt++){
+   try{return await fetchJSON(url,null,24000)}
+   catch(error){
+    lastError=error;
+    if(attempt===0)await new Promise(resolve=>setTimeout(resolve,850));
+   }
+  }
+  throw lastError||new Error('Gutendex request failed');
+ }
+ async function loadExtendedFrenchCatalogue(){
+  if(extraBooksLoaded)return true;
+  if(extraBooksPromise)return extraBooksPromise;
+  extraBooksPromise=(async()=>{
+   const button=$('topicFrenchExpandButton');
+   const status=$('topicFrenchImportStatus');
+   if(button){button.disabled=true;button.querySelector('span').textContent=tr('جارٍ تجهيز الكتب الفرنسية…')}
+   if(status){status.hidden=false;status.textContent=tr('جارٍ تجهيز الكتب الفرنسية…')}
+   try{
+    const cached=readExtraBooksCache();
+    if(cached){
+     mergeAdditionalBooks(cached);
+     extraBooksLoaded=true;
+     updateExtraBooksProgress(cached.length,tr('تم تحميل الكتب الإضافية'),100);
+     if(button){button.disabled=true;button.querySelector('span').textContent=tr('تم تحميل الكتب الإضافية')}
+     return true;
+    }
+
+    const params=new URLSearchParams({languages:'fr',copyright:'false',sort:'popular'});
+    const endpoint='https://gutendex.com/books/?'+params.toString();
+    const first=await fetchGutenbergCataloguePage(endpoint);
+    if(!Array.isArray(first.results))throw new Error('Unexpected Gutendex response');
+
+    const extra=[],ids=new Set(),names=new Set(catalogue.map(book=>normal(book.title+' '+book.author)));
+    const collect=items=>{
+     for(const raw of items||[]){
+      if(extra.length>=EXTRA_BOOKS_TARGET)break;
+      const book=normaliseGutenbergBook(raw);
+      if(!book||ids.has(book.id))continue;
+      const key=normal(book.title+' '+book.author);
+      if(!key||names.has(key))continue;
+      ids.add(book.id);names.add(key);extra.push(book);
+     }
+    };
+    collect(first.results);
+    const pageSize=Math.max(1,(first.results||[]).length||32);
+    const count=Math.max(pageSize,Number(first.count)||pageSize);
+    const maxPage=Math.min(100,Math.ceil(count/pageSize));
+    updateExtraBooksProgress(extra.length,tr('جارٍ تجهيز الكتب الفرنسية…'),Math.round(extra.length/EXTRA_BOOKS_TARGET*100));
+    let page=2,failedPages=0;
+    while(extra.length<EXTRA_BOOKS_TARGET&&page<=maxPage){
+     const batch=[];
+     while(batch.length<3&&page<=maxPage){batch.push(page);page++}
+     const results=await Promise.allSettled(batch.map(number=>{
+      const url=new URL(endpoint);url.searchParams.set('page',String(number));
+      return fetchGutenbergCataloguePage(url.href);
+     }));
+     for(const result of results){
+      if(result.status==='fulfilled')collect(result.value.results);
+      else failedPages++;
+     }
+     mergeAdditionalBooks(extra);
+     updateExtraBooksProgress(extra.length,tr('جارٍ تجهيز الكتب الفرنسية…'),Math.round(extra.length/EXTRA_BOOKS_TARGET*100));
+     if(extra.length>=EXTRA_BOOKS_TARGET)break;
+    }
+    mergeAdditionalBooks(extra);
+    const complete=extra.length>=EXTRA_BOOKS_TARGET||(page>maxPage&&failedPages===0);
+    if(complete){
+     saveExtraBooksCache(extra);
+     extraBooksLoaded=true;
+     updateExtraBooksProgress(extra.length,tr('تم تحميل الكتب الإضافية'),100);
+     if(button){button.disabled=true;button.querySelector('span').textContent=tr('تم تحميل الكتب الإضافية')}
+    }else{
+     updateExtraBooksProgress(extra.length,tr('تعذّر تحميل الكتب الإضافية. تحقق من الاتصال ثم حاول مجدداً.'),Math.round(extra.length/EXTRA_BOOKS_TARGET*100));
+     if(button){button.disabled=false;button.querySelector('span').textContent=tr('إعادة المحاولة')}
+    }
+    return complete;
+   }catch(error){
+    console.warn('Could not expand the French book catalogue:',error);
+    updateExtraBooksProgress(0,tr('تعذّر تحميل الكتب الإضافية. تحقق من الاتصال ثم حاول مجدداً.'),null);
+    if(button){button.disabled=false;button.querySelector('span').textContent=tr('إعادة المحاولة')}
+    return false;
+   }finally{extraBooksPromise=null}
+  })();
+  return extraBooksPromise;
+ }
  function coverHTML(book,index){
   const colors=GENRE_COLORS[book.genre]||['#dce4d1','#60755a'];
   const url=book.coverId?'https://covers.openlibrary.org/b/id/'+encodeURIComponent(String(book.coverId))+'-M.jpg':'';
