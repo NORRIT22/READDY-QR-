@@ -2702,7 +2702,7 @@ function setTranslationMode(value){
 }
  
 /* ---------- speech ---------- */
-const Speech={voices:[],uri:'',rate:1,playing:false,paused:false,idx:0,loop:null,timer:null,sid:0,
+const Speech={voices:[],uri:'',rate:1,playing:false,paused:false,idx:0,loop:null,timer:null,sid:0,remoteAudio:null,remoteUrl:'',
 init(){if(!('speechSynthesis' in window))return;const l=()=>{const v=speechSynthesis.getVoices()||[];if(v.length){this.voices=v;this.fill(S.lang)}};l();speechSynthesis.onvoiceschanged=l;setTimeout(l,600)},
 rank(v,p){const n=v.name.toLowerCase(),tag=v.lang.toLowerCase().replace('_','-');if(!tag.startsWith(p))return -1;let s=10;if(p==='en'&&tag.startsWith('en-gb'))s+=35;if(n.includes('google'))s+=45;if(/natural|neural|online/.test(n))s+=35;if(/premium|enhanced/.test(n))s+=30;if(/aria|denise|henri|samantha|thomas|am[ée]lie/.test(n))s+=25;return s},
 ranked(l){const p=l==='fr'?'fr':l==='es'?'es':'en';return this.voices.map(v=>[v,this.rank(v,p)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0])},
@@ -2712,9 +2712,10 @@ best(l){const r=this.ranked(l);return r.find(v=>v.voiceURI===this.uri)||r[0]||nu
 utter(t,l,rate){const u=new SpeechSynthesisUtterance(t);u.lang=l==='fr'?'fr-FR':l==='es'?'es-ES':'en-GB';u.rate=rate;const v=this.best(l);if(v)u.voice=v;return u},
 setRate(r){this.rate=r;if(this.playing&&!this.paused)this.playFrom(this.idx)},
 wave(a){$('wave').classList.toggle('on',a)},
-speak(text,lang,rate=1,loop=null){if(!('speechSynthesis' in window)||!text)return;this.stop(false);this.loop=loop;const sid=this.sid;
- const run=()=>{if(sid!==this.sid)return;speechSynthesis.cancel();const u=this.utter(text,lang,rate);u.onstart=()=>this.wave(true);
-  u.onend=()=>{if(sid!==this.sid)return;this.wave(false);if(loop)this.timer=setTimeout(run,650)};u.onerror=()=>{if(sid===this.sid)this.wave(false)};speechSynthesis.speak(u)};run()},
+speak(text,lang,rate=1,loop=null){if(!text)return;this.stop(false);this.loop=loop;const sid=this.sid;
+ const fallback=()=>{if(sid!==this.sid||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=this.utter(text,lang,rate);u.onstart=()=>this.wave(true);u.onend=()=>{if(sid!==this.sid)return;this.wave(false);if(loop)this.timer=setTimeout(run,650)};u.onerror=()=>{if(sid===this.sid)this.wave(false)};speechSynthesis.speak(u)};
+ const run=async()=>{if(sid!==this.sid)return;try{const response=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:String(text).slice(0,1800),lang:['fr','en','es'].includes(lang)?lang:'en',rate})});if(!response.ok)throw new Error('ElevenLabs unavailable');const blob=await response.blob();if(sid!==this.sid)return;this.remoteUrl=URL.createObjectURL(blob);const audio=new Audio(this.remoteUrl);this.remoteAudio=audio;audio.playbackRate=1;audio.onplay=()=>this.wave(true);audio.onended=()=>{if(sid!==this.sid)return;this.wave(false);this.releaseRemote();if(loop)this.timer=setTimeout(run,650)};audio.onerror=()=>{if(sid!==this.sid)return;this.wave(false);this.releaseRemote();fallback()};await audio.play()}catch{fallback()}};run()},
+releaseRemote(){if(this.remoteAudio){this.remoteAudio.pause();this.remoteAudio.onended=this.remoteAudio.onerror=null;this.remoteAudio=null}if(this.remoteUrl){URL.revokeObjectURL(this.remoteUrl);this.remoteUrl=''}},
 playFrom(i=0){if(!('speechSynthesis' in window)||!S.recs.length)return;this.stop(false);this.playing=true;this.paused=false;this.idx=Math.max(0,Math.min(i,S.recs.length-1));this.ui();const sid=this.sid;
  const next=()=>{if(sid!==this.sid||!this.playing||this.paused)return;if(this.idx>=S.recs.length){this.stop();return}
   const r=S.recs[this.idx];renderPage(r.page);hl(r.tokens);r.tokens[0]?.scrollIntoView({behavior:'smooth',block:'center'});
@@ -2722,9 +2723,8 @@ playFrom(i=0){if(!('speechSynthesis' in window)||!S.recs.length)return;this.stop
   const adv=()=>{if(sid!==this.sid||!this.playing||this.paused)return;this.idx++;next()};u.onend=adv;u.onerror=adv;speechSynthesis.speak(u)};next()},
 pause(){if(!this.playing)return;this.paused=true;speechSynthesis.cancel();this.wave(false);this.ui()},
 resume(){if(this.playing&&this.paused)this.playFrom(this.idx)},
-stop(ui=true){this.sid++;clearTimeout(this.timer);this.loop=null;this.playing=false;this.paused=false;if('speechSynthesis' in window)speechSynthesis.cancel();this.wave(false);if(ui){this.ui();repeatUI()}},
-ui(){const on=this.playing&&!this.paused;$('playIcon').textContent=on?'pause':'play_arrow';$('playLbl').textContent=on?'إيقاف مؤقت':this.playing?'متابعة الاستماع':'استماع للمستند';$('stopBtn').hidden=!this.playing}};
-function toggleDocAudio(){Speech.playing?(Speech.paused?Speech.resume():Speech.pause()):Speech.playFrom(Math.max(0,S.selIdx))}
+stop(ui=true){this.sid++;clearTimeout(this.timer);this.loop=null;this.playing=false;this.paused=false;this.releaseRemote();if('speechSynthesis' in window)speechSynthesis.cancel();this.wave(false);if(ui){this.ui();repeatUI()}},
+ui(){const on=this.playing&&!this.paused;$('playIcon').textContent=on?'pause':'play_arrow';$('playLbl').textContent=on?'إيقاف مؤقت':this.playing?'متابعة الاستماع':'استماع للمستند';$('stopBtn').hidden=!this.playing}};function toggleDocAudio(){Speech.playing?(Speech.paused?Speech.resume():Speech.pause()):Speech.playFrom(Math.max(0,S.selIdx))}
 
 /* ---------- language ---------- */
 function detect(t){
