@@ -1,5 +1,5 @@
 /* Readdy offline-first service worker */
-const VERSION = "readdy-offline-v48";
+const VERSION = "readdy-offline-v49";
 const SHELL = [
   "./",
   "./index.html",
@@ -87,11 +87,6 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
-  // The thematic reading library is intentionally online-only: never precache or runtime-cache its text catalogue.
-  if (sameOrigin && url.pathname.endsWith("/content/topic-texts.json")) {
-    event.respondWith(fetch(req, { cache: "no-store" }));
-    return;
-  }
   if (!sameOrigin && !cacheableRemote(url)) return;
   event.respondWith((async () => {
     const cached = await caches.match(req, { ignoreSearch: false });
