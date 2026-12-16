@@ -6233,6 +6233,72 @@ html.dark #topicLibrary .topic-category-index{color:#0d1a12!important;box-shadow
  if(!root||!section||section.dataset.ready==='1')return;
  section.dataset.ready='1';
  const $=id=>document.getElementById(id);
+ Object.assign(UI_TEXT,{
+"مكتبة الكتب والقراءة الرقمية":["Books & digital reading library","Bibliothèque de livres et de lecture numérique"],
+"مجموعة ثابتة من الكتب الفرنسية، مع فتح النص داخل قارئ Readdy متى توفرت نسخة رقمية مناسبة.":["A permanent collection of French books. Open a title in Readdy's reader whenever a suitable digital edition is available.","Une collection permanente de livres français. Ouvrez un titre dans le lecteur Readdy lorsqu’une édition numérique adaptée est disponible."],
+"50 كتاباً بالفرنسية":["50 books in French","50 livres en français"],
+"المكتبة الفرنسية":["French library","Bibliothèque française"],
+"خمسون عملاً أدبياً من الرواية والمغامرة والفلسفة إلى الأدب اليافع.":["Fifty literary works, from novels and adventure to philosophy and young readers' literature.","Cinquante œuvres littéraires, du roman et de l’aventure à la philosophie et à la littérature jeunesse."],
+"عنواناً دائماً":["permanent titles","titres permanents"],
+"ابحث عن كتاب أو مؤلف…":["Search by book or author…","Rechercher un livre ou un auteur…"],
+"كل الأنواع":["All genres","Tous les genres"],
+"أدب اليافعين":["Young readers","Littérature jeunesse"],
+"رواية تاريخية":["Historical novel","Roman historique"],
+"مغامرة":["Adventure","Aventure"],
+"رواية":["Novel","Roman"],
+"قصص قصيرة":["Short stories","Nouvelles"],
+"فلسفة وفكر":["Philosophy & ideas","Philosophie et idées"],
+"حكايات وأمثال":["Fables & tales","Fables et contes"],
+"خيال وغرائبي":["Fantastic","Fantastique"],
+"غموض":["Mystery","Mystère"],
+"مسرح":["Theatre","Théâtre"],
+"المجموعة الكاملة":["Full collection","Collection complète"],
+"قائمة كتبك المفضلة":["Your favourites","Vos favoris"],
+"50 كتاباً":["50 books","50 livres"],
+"كتاباً":["books","livres"],
+"إضافة إلى المفضلة":["Add to favourites","Ajouter aux favoris"],
+"افتح الكتاب":["Open book","Ouvrir le livre"],
+"إعارة رقمية":["Digital lending","Prêt numérique"],
+"تابع آخر كتاب فتحته":["Continue your last book","Reprendre votre dernier livre"],
+"متابعة القراءة":["Continue reading","Continuer la lecture"],
+"كل الكتب":["All books","Tous les livres"],
+"المفضلة":["Favourites","Favoris"],
+"جارٍ تحميل فهرس الكتب الفرنسية…":["Loading the French book catalogue…","Chargement du catalogue de livres français…"],
+"تعذّر تحميل فهرس الكتب. تحقق من الاتصال ثم أعد فتح المكتبة.":["The book catalogue could not be loaded. Check your connection and reopen the library.","Impossible de charger le catalogue. Vérifiez votre connexion puis rouvrez la bibliothèque."],
+"لا توجد كتب تطابق عوامل البحث الحالية.":["No books match the current filters.","Aucun livre ne correspond aux filtres actuels."],
+"جارٍ فتح الكتاب داخل Readdy…":["Opening the book inside Readdy…","Ouverture du livre dans Readdy…"],
+"لم نعثر على نسخة رقمية قابلة للقراءة لهذا العنوان حالياً.":["No readable digital edition was found for this title right now.","Aucune édition numérique lisible n’a été trouvée pour ce titre pour le moment."],
+"عرض سجل الكتاب":["View book catalogue record","Voir la notice du livre"],
+"تعذّر فتح الكتاب داخل القارئ.":["The book could not be opened in the reader.","Impossible d’ouvrir le livre dans le lecteur."],
+"العودة إلى مكتبة الكتب":["Back to the book library","Retour à la bibliothèque"],
+"اختر كتاباً من المجموعة الفرنسية لمتابعة القراءة.":["Choose a book from the French collection to continue reading.","Choisissez un livre de la collection française pour poursuivre votre lecture."],
+"تُفتح العناوين التي ما تزال محمية عبر قارئ الإعارة عند توفر نسخة استعارة؛ قد يُطلب تسجيل الدخول إلى Internet Archive.":["Copyrighted titles open through the lending reader when a loanable copy is available; Internet Archive sign-in may be required.","Les titres encore protégés s’ouvrent via le lecteur de prêt lorsqu’un exemplaire est disponible ; une connexion à Internet Archive peut être demandée."]
+});
+Object.assign(UI_TEXT_ES,{
+"مكتبة الكتب والقراءة الرقمية":"Biblioteca de libros y lectura digital",
+"مجموعة ثابتة من الكتب الفرنسية، مع فتح النص داخل قارئ Readdy متى توفرت نسخة رقمية مناسبة.":"Una colección permanente de libros franceses. Abre el título en el lector de Readdy cuando haya una edición digital adecuada.",
+"50 كتاباً بالفرنسية":"50 libros en francés",
+"المكتبة الفرنسية":"Biblioteca francesa",
+"خمسون عملاً أدبياً من الرواية والمغامرة والفلسفة إلى الأدب اليافع.":"Cincuenta obras literarias: novelas, aventuras, filosofía y literatura juvenil.",
+"عنواناً دائماً":"títulos permanentes",
+"ابحث عن كتاب أو مؤلف…":"Busca un libro o autor…",
+"كل الأنواع":"Todos los géneros",
+"أدب اليافعين":"Literatura juvenil","رواية تاريخية":"Novela histórica","مغامرة":"Aventura","رواية":"Novela",
+"قصص قصيرة":"Relatos","فلسفة وفكر":"Filosofía e ideas","حكايات وأمثال":"Fábulas y cuentos",
+"خيال وغرائبي":"Fantástico","غموض":"Misterio","مسرح":"Teatro",
+"المجموعة الكاملة":"Colección completa","قائمة كتبك المفضلة":"Tus favoritos","50 كتاباً":"50 libros","كتاباً":"libros",
+"إضافة إلى المفضلة":"Añadir a favoritos","افتح الكتاب":"Abrir libro","إعارة رقمية":"Préstamo digital",
+"تابع آخر كتاب فتحته":"Continúa tu último libro","متابعة القراءة":"Continuar leyendo",
+"كل الكتب":"Todos los libros","المفضلة":"Favoritos",
+"جارٍ تحميل فهرس الكتب الفرنسية…":"Cargando el catálogo de libros franceses…",
+"تعذّر تحميل فهرس الكتب. تحقق من الاتصال ثم أعد فتح المكتبة.":"No se pudo cargar el catálogo. Comprueba la conexión y vuelve a abrir la biblioteca.",
+"لا توجد كتب تطابق عوامل البحث الحالية.":"No hay libros que coincidan con los filtros actuales.",
+"جارٍ فتح الكتاب داخل Readdy…":"Abriendo el libro dentro de Readdy…",
+"لم نعثر على نسخة رقمية قابلة للقراءة لهذا العنوان حالياً.":"No se encontró una edición digital legible para este título en este momento.",
+"عرض سجل الكتاب":"Ver ficha del libro","تعذّر فتح الكتاب داخل القارئ.":"No se pudo abrir el libro en el lector.",
+"العودة إلى مكتبة الكتب":"Volver a la biblioteca","اختر كتاباً من المجموعة الفرنسية لمتابعة القراءة.":"Elige un libro de la colección francesa para continuar leyendo.",
+"تُفتح العناوين التي ما تزال محمية عبر قارئ الإعارة عند توفر نسخة استعارة؛ قد يُطلب تسجيل الدخول إلى Internet Archive.":"Los títulos protegidos se abren mediante el lector de préstamo cuando hay una copia disponible; puede ser necesario iniciar sesión en Internet Archive."
+});
  const tr=value=>typeof window.uiText==='function'?window.uiText(value):value;
  const esc=value=>typeof window.topicEsc==='function'?window.topicEsc(value):String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const FAV_KEY='readdy_permanent_french_books_favorites_v1';
@@ -6453,5 +6519,10 @@ html.dark #topicLibrary .topic-category-index{color:#0d1a12!important;box-shadow
  loadCatalogue();
 })();
 </script>
+
+<style id="readdy-french-library-borrow-note-v1">
+#topicLibrary .topic-french-borrow-note{display:block;padding-top:1px;color:var(--sub);font-size:8px;line-height:1.5}
+@media(max-width:580px){#topicLibrary .topic-french-borrow-note{font-size:7px}}
+</style>
 </body>
 </html>
