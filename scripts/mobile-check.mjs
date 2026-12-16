@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+const frenchCatalogue = JSON.parse(readFileSync(new URL('../content/french-books.json', import.meta.url), 'utf8'));
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdir } from 'node:fs/promises';
@@ -52,6 +54,13 @@ const sizes = [
   { width: 1024, height: 768, label: '1024x768-tablet' }
 ];
 
+assert.equal(frenchCatalogue.books.length, 50, 'The curated reader must expose 50 books');
+assert.ok(frenchCatalogue.books.every(book =>
+  book.source === 'gutenberg' && book.access === 'public' &&
+  /^https:\/\/www\.gutenberg\.org\/cache\/epub\/\d+\/pg\d+-images\.html$/.test(book.gutenbergUrl || '') &&
+  !book.archiveIds?.length
+), 'Every seeded library card must open a direct public edition without borrowing');
+
 const results = [];
 const pageErrors = [];
 const failOnPageErrors = (page, label) => page.on('pageerror', error => pageErrors.push(label + ': ' + error.message));
@@ -59,6 +68,14 @@ const failOnPageErrors = (page, label) => page.on('pageerror', error => pageErro
 async function isolateExternalRequests(page) {
   await page.route('https://**', async route => {
     const requestUrl = new URL(route.request().url());
+    if (requestUrl.hostname === 'www.gutenberg.org' && requestUrl.pathname.startsWith('/cache/epub/')) {
+      return route.fulfill({
+        status: 200,
+        contentType: 'text/html; charset=utf-8',
+        headers: { 'Access-Control-Allow-Origin': '*' },
+        body: '<!doctype html><html><body><h1>Mock Gutenberg edition</h1><p>READDY_MOCK_GUTENBERG_TEXT_OPENED_SUCCESSFULLY</p></body></html>'
+      });
+    }
     if (requestUrl.hostname !== 'gutendex.com' || !requestUrl.pathname.startsWith('/books/')) return route.abort();
     const pageNumber = Math.max(1, Number(requestUrl.searchParams.get('page') || 1));
     const total = 1056;
@@ -353,6 +370,15 @@ try {
     }
     const library = await layout(page, size.width, 'library');
     await page.screenshot({ path: resolve(ROOT, 'test-results', `library-${size.label}.png`), fullPage: true });
+
+    if (size.label === sizes[0].label) {
+      await page.locator('#topicFrenchGrid [data-french-open]').first().click();
+      await page.waitForFunction(() => {
+        const content = [...document.querySelectorAll('.sheet .body')].map(node => node.innerText).join(' ');
+        return document.getElementById('topicLibrary')?.hidden && content.includes('READDY_MOCK_GUTENBERG_TEXT_OPENED_SUCCESSFULLY');
+      }, null, { timeout: 12000 });
+      await page.evaluate(() => goHome());
+    }
 
     results.push({
       viewport: size.label,
