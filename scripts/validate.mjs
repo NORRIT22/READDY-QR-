@@ -399,7 +399,7 @@ assert.equal(libraryAppendCount, 1, 'Loaded libraries must not be injected twice
 /* OCR pixel-budget and resource release */
 assert.ok(html.includes('MAX_OCR_PIXELS=12*1024*1024'), 'OCR pixel budget missing');
 assert.ok(html.includes('Math.sqrt(MAX_OCR_PIXELS/Math.max(1,width*height))'), 'Large image OCR must be downscaled before canvas allocation');
-assert.ok(html.includes('Math.sqrt(MAX_OCR_PIXELS/Math.max(1,baseViewport.width*baseViewport.height))'), 'Scanned PDF OCR must use bounded rendering dimensions');
+assert.ok(html.includes('Math.sqrt(MAX_OCR_PIXELS/Math.max(1,base.width*base.height))'), 'Scanned PDF OCR must use bounded rendering dimensions');
 assert.ok(html.includes("finally{canvas.width=0;canvas.height=0}"), 'PDF OCR canvases must be released after each page');
 const prepareImageSource = extractFunction(html, 'async function prepareOCRImage(file)');
 const bitmap = { width: 12000, height: 8000, closed: false, close() { this.closed = true; } };
