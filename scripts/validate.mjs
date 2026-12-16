@@ -20,7 +20,7 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(swVersion, 'readdy-offline-v37', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(swVersion, 'readdy-offline-v38', 'Service-worker shell cache must advance when shell assets change');
 assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
 assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
@@ -718,7 +718,7 @@ assert.ok(html.includes('مثال من المصدر المعجمي:'), 'Explanat
 assert.ok(html.includes('selectableChars<220||garbledText'), 'Sparse and hybrid PDF pages must trigger OCR fallback');
 assert.ok(html.includes('pageErrors++'), 'A single damaged PDF page must not abort extraction of the remaining pages');
 
-const phrasePicker = new Function('WORD', 'return (' + extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)') + ');')(/[\\p{L}\\p{N}]+(?:['’'-][\\p{L}\\p{N}]+)*/gu);
+const phrasePicker = new Function('WORD', 'return (' + extractFunction(html, 'function localPhrase(sent,w,tokenIndex=-1)') + ');')(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu);
 const clause = phrasePicker("ton père, habillé en Napolitain sur cette galée qu'il ramène vers la côte africaine, en train de griffonner", 'galée', 7);
 assert.ok(clause.includes('ramène vers la côte africaine'), 'Context phrase must extend to clause boundaries so the selected word receives its decisive collocations');
 assert.ok(!clause.includes('en train de griffonner'), 'Context phrase must stop at the clause boundary instead of taking an unrelated continuation');
@@ -743,7 +743,7 @@ assert.ok(pdfOutput.some(block=>block.text==='بداية'&&block.indent===20), '
 const decodeText = new Function('stripInvisible', 'return (' + extractFunction(html, 'async function readTextFile(file)') + ');')(value=>value.replace(/[\\u200B-\\u200D\\uFEFF]/g,''));
 const utf8Bytes = new TextEncoder().encode('Bonjour — café');
 assert.equal(await decodeText({arrayBuffer:async()=>utf8Bytes.buffer}), 'Bonjour — café', 'UTF-8 TXT input must remain intact');
-const utf16Bytes = new Uint8Array([0xFF,0xFE,0x42,0x00,0x6F,0x00,0x6E,0x00,0x6A,0x00,0x00,0x00]);
+const utf16Bytes = new Uint8Array([0xFF,0xFE,0x42,0x00,0x6F,0x00,0x6E,0x00,0x6A,0x00]);
 assert.equal(await decodeText({arrayBuffer:async()=>utf16Bytes.buffer}), 'Bonj', 'UTF-16LE TXT input with BOM must decode without mojibake');
 const latinBytes = new Uint8Array([0x63,0x61,0x66,0xE9]);
 assert.equal(await decodeText({arrayBuffer:async()=>latinBytes.buffer}), 'café', 'Legacy Windows-1252 TXT input must decode without replacement characters');
