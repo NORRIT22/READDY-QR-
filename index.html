@@ -4708,7 +4708,7 @@ async function readOpenLibraryBook(archiveId,title,author=''){
   }
   throw new Error('لم نعثر على نص أو ملف PDF عام قابل للاستخراج لهذا العنوان.');
  }catch(error){
-  if(signal.aborted)return false;
+  if(signal.aborted&&!readerStarted)return false;
   if(!isCurrent()&&!readerStarted)return false;
   if(readerStarted&&!document.body.classList.contains('has-doc')){
    $('topicLibrary').hidden=false;document.body.style.overflow='hidden';
