@@ -644,6 +644,12 @@ assert.ok(html.includes('id="topicFrenchCollection"'), 'The curated French book 
 assert.ok(html.includes('id="topicFrenchGrid"'), 'The French book catalogue grid must remain available');
 assert.ok(html.includes('id="topicFrenchExpandButton"'), 'The expanded French catalogue loader must remain available');
 assert.ok(html.includes('const EXTRA_BOOKS_TARGET=1000'), 'The French library must still support up to 1,000 additional books');
+assert.ok(html.includes("mime_type:'text/'"), 'French catalogue must ask Gutendex for text-readable editions');
+assert.ok(html.includes("https://proxy.cors.dev/?url='+encodeURIComponent(target.href)"), 'French catalogue must have a CORS relay fallback');
+assert.ok(html.includes('saveExtraBooksCache(extra,false)'), 'Partially loaded French books must be persisted after each batch');
+assert.ok(html.includes('mergeAdditionalBooks(cached.books)'), 'Partially cached French books must be restored before retrying');
+assert.ok(html.includes("source.label==='Gutendex'?12000:30000"), 'The primary API timeout must fall back promptly to the relay');
+
 assert.ok(html.includes("['topicBooks','menu_book',uiText('الكتب المجانية')]"), 'Library navigation must lead directly to books');
 assert.ok(html.includes("const books=$('topicBooks')||library.querySelector('.topic-books')"), 'Opening the library must reveal the book collection directly');
 /* Phone layout regression guards */
