@@ -5208,6 +5208,60 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
 </style>
 <script id="readdy-library-premium-v2-script">
 
+Object.assign(UI_TEXT,{
+"مساحتك الشخصية":["Your space","Votre espace"],
+"تابع قراءتك واحتفظ بالنصوص التي تريد العودة إليها.":["Resume reading and keep the texts you want to return to.","Reprenez votre lecture et conservez les textes auxquels vous souhaitez revenir."],
+"تابع القراءة":["Continue reading","Continuer la lecture"],
+"قائمة القراءة المحفوظة":["Saved reading list","Liste de lecture enregistrée"],
+"ستظهر هنا النصوص التي تفتحها لمتابعة قراءتها.":["Texts you open will appear here so you can continue reading.","Les textes que vous ouvrez apparaîtront ici pour reprendre la lecture."],
+"احفظ النصوص المهمة لتجدها هنا بسهولة.":["Save important texts to find them here easily.","Enregistrez les textes importants pour les retrouver facilement."],
+"حفظ في مكتبتي":["Save to my library","Enregistrer dans ma bibliothèque"],
+"محفوظ في مكتبتي":["Saved to my library","Enregistré dans ma bibliothèque"],
+"إزالة من مكتبتي":["Remove from my library","Retirer de ma bibliothèque"],
+"إعدادات النص":["Reading settings","Paramètres de lecture"],
+"قراءة مركزة":["Focus reading","Lecture concentrée"],
+"إنهاء التركيز":["Exit focus","Quitter le mode concentré"],
+"حجم النص":["Text size","Taille du texte"],
+"تباعد الأسطر":["Line spacing","Interligne"],
+"عرض السطر":["Text width","Largeur du texte"],
+"مضغوط":["Narrow","Étroit"],
+"متوازن":["Comfortable","Confortable"],
+"واسع":["Wide","Large"],
+"نتائج المكتبة":["Library results","Résultats de la bibliothèque"],
+"نص":["texts","textes"],
+"مجال":["categories","domaines"],
+"هذا النص لم يعد متاحاً في الفهرس الحالي.":["This text is no longer available in the current catalogue.","Ce texte n’est plus disponible dans le catalogue actuel."],
+"أزيل النص من قائمتك.":["Text removed from your list.","Texte retiré de votre liste."],
+"أضيف النص إلى قائمتك.":["Text added to your list.","Texte ajouté à votre liste."],
+"الفرنسية والإنجليزية والإسبانية":["French, English and Spanish","Français, anglais et espagnol"]
+});
+Object.assign(UI_TEXT_ES,{
+"مساحتك الشخصية":"Tu espacio",
+"تابع قراءتك واحتفظ بالنصوص التي تريد العودة إليها.":"Continúa leyendo y guarda los textos a los que quieras volver.",
+"تابع القراءة":"Seguir leyendo",
+"قائمة القراءة المحفوظة":"Lista de lectura guardada",
+"ستظهر هنا النصوص التي تفتحها لمتابعة قراءتها.":"Aquí aparecerán los textos que abras para continuar leyendo.",
+"احفظ النصوص المهمة لتجدها هنا بسهولة.":"Guarda textos importantes para encontrarlos fácilmente.",
+"حفظ في مكتبتي":"Guardar en mi biblioteca",
+"محفوظ في مكتبتي":"Guardado en mi biblioteca",
+"إزالة من مكتبتي":"Quitar de mi biblioteca",
+"إعدادات النص":"Ajustes de lectura",
+"قراءة مركزة":"Lectura enfocada",
+"إنهاء التركيز":"Salir del enfoque",
+"حجم النص":"Tamaño del texto",
+"تباعد الأسطر":"Interlineado",
+"عرض السطر":"Ancho del texto",
+"مضغوط":"Estrecho",
+"متوازن":"Cómodo",
+"واسع":"Amplio",
+"نتائج المكتبة":"Resultados de la biblioteca",
+"نص":"textos",
+"مجال":"categorías",
+"هذا النص لم يعد متاحاً في الفهرس الحالي.":"Este texto ya no está disponible en el catálogo actual.",
+"أزيل النص من قائمتك.":"Texto eliminado de tu lista.",
+"أضيف النص إلى قائمتك.":"Texto añadido a tu lista.",
+"الفرنسية والإنجليزية والإسبانية":"Francés, inglés y español"
+});
 (()=> {
  const root=document.getElementById('topicLibrary');
  if(!root||root.dataset.premiumLibrary==='1')return;
@@ -5286,6 +5340,12 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
    panel.innerHTML='<label>'+esc(tx('حجم النص'))+'<span><output data-reader-font-output>19 px</output><input data-reader-font type="range" min="15" max="27" step="1" value="19"></span></label><label>'+esc(tx('تباعد الأسطر'))+'<span><output data-reader-leading-output>2.02</output><input data-reader-leading type="range" min="1.55" max="2.5" step=".05" value="2.02"></span></label><label>'+esc(tx('عرض السطر'))+'<select data-reader-measure><option value="58ch">'+esc(tx('مضغوط'))+'</option><option value="72ch">'+esc(tx('متوازن'))+'</option><option value="86ch">'+esc(tx('واسع'))+'</option></select></label>';
    tools.insertAdjacentElement('afterend',panel);
   }
+  const settingsButton=root.querySelector('[data-reader-settings]');
+  if(settingsButton)settingsButton.innerHTML='<i class="ms">tune</i>'+esc(tx('إعدادات النص'));
+  const focusButton=root.querySelector('[data-reader-focus]');
+  if(focusButton){const focused=root.classList.contains('topic-focus-mode');focusButton.innerHTML='<i class="ms">'+(focused?'fullscreen_exit':'center_focus_strong')+'</i>'+(focused?esc(tx('إنهاء التركيز')):esc(tx('قراءة مركزة')));focusButton.setAttribute('aria-pressed',String(focused))}
+  const settingsPanel=root.querySelector('.topic-reading-settings');
+  if(settingsPanel)settingsPanel.innerHTML='<label>'+esc(tx('حجم النص'))+'<span><output data-reader-font-output>19 px</output><input data-reader-font type="range" min="15" max="27" step="1" value="19"></span></label><label>'+esc(tx('تباعد الأسطر'))+'<span><output data-reader-leading-output>2.02</output><input data-reader-leading type="range" min="1.55" max="2.5" step=".05" value="2.02"></span></label><label>'+esc(tx('عرض السطر'))+'<select data-reader-measure><option value="58ch">'+esc(tx('مضغوط'))+'</option><option value="72ch">'+esc(tx('متوازن'))+'</option><option value="86ch">'+esc(tx('واسع'))+'</option></select></label>';
   updateSaveButton();applyReaderSettings();
  }
  function updateTextList(){
