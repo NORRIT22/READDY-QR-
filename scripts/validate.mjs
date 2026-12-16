@@ -20,7 +20,7 @@ assert.deepEqual([...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))], [],
 const swVersion = sw.match(/const VERSION = ["']([^"']+)["']/)?.[1];
 const htmlVersion = html.match(/const OFFLINE_ASSET_CACHE=["']([^"']+)["']/)?.[1];
 assert.ok(swVersion, 'Missing service-worker cache version');
-assert.equal(swVersion, 'readdy-offline-v45', 'Service-worker shell cache must advance when shell assets change');
+assert.equal(swVersion, 'readdy-offline-v46', 'Service-worker shell cache must advance when shell assets change');
 assert.equal(htmlVersion, 'readdy-offline-v13-assets', 'The user-managed offline-resource cache must keep its stable name');
 assert.ok(sw.includes('new Set(["readdy-offline-v13-assets"])'), 'Service-worker upgrades must preserve the dedicated offline-resource cache');
 const remoteBlock = sw.match(/const REMOTE = \[([\s\S]*?)\];/)?.[1] ?? '';
@@ -60,6 +60,13 @@ assert.ok(html.includes("document.addEventListener('pointerdown',event=>"), 'Aud
 assert.ok(html.includes("if(!appProgressSoundArmed){appProgressSoundArmed=true;playAppSound('wait')}"), 'Wait cue must play once per processing operation');
 assert.ok(html.includes('new URL(asset,location.href).href'), 'Relative offline assets must be resolved to the app base URL');
 assert.equal(new URL('./index.html', 'https://example.github.io/READDY-QR-/').href, 'https://example.github.io/READDY-QR-/index.html');
+
+
+assert.ok(html.includes('const EXTRA_BOOKS_TARGET=1000'), 'French library must support importing 1,000 additional titles');
+assert.ok(html.includes("copyright:'false'"), 'French library must request books cleared under Project Gutenberg US copyright status');
+assert.ok(html.includes('function loadExtendedFrenchCatalogue()'), 'Expanded French catalogue loader missing');
+assert.ok(html.includes('id="topicFrenchLoadMore"'), 'Large catalogue must paginate book cards instead of rendering all titles at once');
+assert.ok(html.includes('const EXTRA_BOOKS_CACHE_TTL=7*24*60*60*1000'), 'Expanded catalogue should be cached locally for seven days');
 
 assert.ok(html.includes("addEventListener('beforeinstallprompt'"), 'PWA install prompt handler missing');
 assert.ok(html.includes("addEventListener('appinstalled'"), 'PWA installed handler missing');
