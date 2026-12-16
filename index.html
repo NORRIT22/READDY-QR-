@@ -2566,7 +2566,7 @@ function setUiLanguage(value){
 }
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v8',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
+const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v9',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 
 /* ---------- restrained tactile UI sound design ---------- */
@@ -3000,7 +3000,13 @@ async function ingest(f){
  if(!isPDF&&!isDOCX&&!isImage&&!isText){toast('صيغة الملف غير مدعومة. استخدم PDF أو DOCX أو TXT أو صورة.');return}
  Speech.stop();
  try{if(isPDF)await readPDF(f);else if(isDOCX)await readDOCX(f);else if(isImage)await readImage(f);else openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(await f.text())}])}
- catch(e){console.error('File import failed:',e);progress(false);toast(e.message==='lib'?'تعذر تحميل مكتبة القراءة، تحقق من الاتصال.':e.name==='PasswordException'?'ملف PDF محمي بكلمة مرور.':'تعذر استخراج محتوى الملف؛ جرّب ملفاً آخر أو نسخة غير محمية.')}}
+ catch(e){
+  console.error('File import failed:',e);progress(false);
+  const message=e?.name==='PasswordException'?'ملف PDF محمي بكلمة مرور.':
+   e?.message==='lib'?'تعذر تحميل مكتبة القراءة؛ تحقق من الاتصال ثم أعد المحاولة.':
+   (e?.message&&e.message!=='Failed to fetch'?'تعذر استخراج المحتوى: '+String(e.message).slice(0,150):'تعذر استخراج محتوى الملف؛ جرّب نسخة أخرى غير محمية وتأكد من سلامة الملف.');
+  toast(message);
+ }}
 
 /* Preserves exact line breaks, punctuation, horizontal spacing, and left indentation like an OCR scan */
 function pdfBlocks(items){
@@ -3061,22 +3067,30 @@ async function readPDF(f){
    const items=ct.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0,fs:Math.round(Math.hypot(i.transform[0],i.transform[1])*10)/10}));
    let blocks=items.length?pdfBlocks(items):[];
    const selectableChars=items.reduce((sum,item)=>sum+item.s.trim().length,0);
-   if(selectableChars<15){
+   const extractedText=items.map(item=>item.s).join(' ');
+   const replacementCount=(extractedText.match(/\uFFFD/g)||[]).length;
+   const garbledText=extractedText.length>0&&replacementCount/Math.max(1,extractedText.length)>.025;
+   // Hybrid PDFs often contain a few selectable labels over scanned page images.
+   // OCR them too; the old 15-character threshold silently missed those pages.
+   if(selectableChars<60||garbledText){
     if(!window.Tesseract)await loadLibrary('tesseract').catch(()=>{});
     if(window.Tesseract){
      try{
       if(!worker)worker=await Tesseract.createWorker(ocrLanguages(),1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}});
       const baseViewport=pg.getViewport({scale:1});
-      const scale=Math.min(1.6,Math.sqrt(MAX_OCR_PIXELS/Math.max(1,baseViewport.width*baseViewport.height)));
+      const scale=Math.min(1.8,Math.sqrt(MAX_OCR_PIXELS/Math.max(1,baseViewport.width*baseViewport.height)));
       const viewport=pg.getViewport({scale}),canvas=document.createElement('canvas');
       canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
       try{
        const ctx=canvas.getContext('2d',{willReadFrequently:true});
        if(!ctx)throw new Error('تعذر إنشاء مساحة OCR للصفحة.');
        await pg.render({canvasContext:ctx,viewport}).promise;
-       const result=await worker.recognize(canvas),ocrText=result.data.text||'';
-       if(ocrText.trim().length>selectableChars)blocks=verbatimLines(ocrText);
-       ocrDone++;
+       const result=await worker.recognize(canvas),ocrText=String(result.data.text||'').trim();
+       const confidence=Number(result.data.confidence||0);
+       const ocrIsUsable=ocrText.length>=12&&confidence>=35;
+       const ocrClearlyBetter=ocrIsUsable&&(garbledText||ocrText.length>Math.max(35,selectableChars*1.25));
+       if(ocrClearlyBetter)blocks=verbatimLines(ocrText);
+       if(ocrIsUsable)ocrDone++;else ocrSkipped++;
       }finally{canvas.width=0;canvas.height=0}
      }catch(ocrError){console.warn(`OCR skipped on PDF page ${n}:`,ocrError);ocrSkipped++}
     }else ocrSkipped++;
@@ -3144,12 +3158,22 @@ async function readDOCX(f){
  const r=await mammoth.extractRawText({arrayBuffer:arrayBuffer.slice(0)});
  openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(r.value||'')}]);
 }
-function ocrLanguages(){return S.override==='es'?['spa']:S.override==='fr'?['fra']:S.override==='en'?['eng']:['eng','fra','spa']}
+function ocrLanguages(){
+ if(S.override==='es')return ['spa'];
+ if(S.override==='fr')return ['fra'];
+ if(S.override==='en')return ['eng'];
+ return ['eng','fra','spa'];
+}
 async function readImage(f){await loadLibrary('tesseract');progress(true,'تهيئة محرك التعرف الضوئي (OCR)...',10);
  const w=await Tesseract.createWorker(ocrLanguages(),1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
  let source=f;
- try{source=await prepareOCRImage(f);const{data:{text}}=await w.recognize(source);openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(text||'')}])}
- finally{if(source&&source.tagName==='CANVAS'){source.width=0;source.height=0}await w.terminate()}}
+ try{
+  source=await prepareOCRImage(f);
+  const result=await w.recognize(source),text=String(result.data?.text||'').trim(),confidence=Number(result.data?.confidence||0);
+  if(!text){toast('لم يتمكن OCR من قراءة نص واضح في الصورة. جرّب صورة أوضح أو ارفع الدقة.');return}
+  openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(text)}]);
+  if(confidence>0&&confidence<40)toast('تم استخراج النص، لكن ثقة التعرّف منخفضة؛ راجع الكلمات وعلامات الترقيم.');
+ }finally{if(source&&source.tagName==='CANVAS'){source.width=0;source.height=0}await w.terminate()}}
 function readPasted(){const t=$('pasteInput').value;if(!t.trim())return;$('pasteInput').value='';show('pasteModal',0);openDoc('مستند نصي',[{pageNumber:1,blocks:verbatimLines(t)}])}
 
 /* ---------- document model & lazy rendering ---------- */
@@ -3205,8 +3229,10 @@ function buildSheets(){const c=$('pages');S.io?.disconnect();c.replaceChildren()
 const WORD=/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
 function countScriptChars(value){
  const text=String(value||'');
- return {ar:(text.match(/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/g)||[]).length,
-  latin:(text.match(/[A-Za-z]/g)||[]).length};
+ return {
+  ar:(text.match(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g)||[]).length,
+  latin:(text.match(/[A-Za-z]/g)||[]).length
+ };
 }
 function applyReaderTextDirection(element,value,fallback='ltr'){
  const counts=countScriptChars(value);
@@ -3512,23 +3538,46 @@ async function hybrid(word,sent,lang,tokenIndex=-1,targetLang='ar'){
  const w=String(word||'').replace(/^['’-]+|['’-]+$/g,'').trim();
  const phrase=String(sent||w).trim();
  if(!w||!phrase)throw new Error('لا توجد كلمة أو جملة لترجمتها.');
+ // Translate the selected word's local phrase as well as the full sentence.
+ // The standalone machine-translation result is only a candidate, never proof
+ // that the word has that meaning in this particular sentence.
+ const focusPhrase=localPhrase(phrase,w,tokenIndex)||phrase;
  const results=await Promise.allSettled([
   translate(w,lang,targetLang,180),
-  translate(phrase,lang,targetLang,Math.max(1100,phrase.length+20))
+  translate(focusPhrase,lang,targetLang,Math.max(260,focusPhrase.length+30)),
+  translate(phrase,lang,targetLang,Math.max(1100,phrase.length+30)),
+  lexMeta(w,lang)
  ]);
  const wordResult=results[0].status==='fulfilled'?results[0].value:null;
- const sentenceResult=results[1].status==='fulfilled'?results[1].value:null;
+ const focusResult=results[1].status==='fulfilled'?results[1].value:null;
+ const sentenceResult=results[2].status==='fulfilled'?results[2].value:null;
+ const meta=results[3].status==='fulfilled'?results[3].value:{};
  const known=LEX[lang]?.[w.toLowerCase()];
- const wordTranslation=wordResult?.primary||((targetLang==='ar')?known?.tr:'')||'';
+ const wordTranslation=(targetLang==='ar'?known?.tr:'')||wordResult?.primary||'';
+ const focusTranslation=focusResult?.primary||'';
  const sentenceTranslation=sentenceResult?.primary||'';
- if(!wordTranslation&&!sentenceTranslation)throw new Error('لم تُرجع خدمات الترجمة نتيجة صالحة.');
+ if(!wordTranslation&&!focusTranslation&&!sentenceTranslation)throw new Error('لم تُرجع خدمات الترجمة نتيجة صالحة.');
  const notes=[];
- if(wordTranslation)notes.push('معنى الكلمة في هذا السياق: '+wordTranslation+(wordResult?.provider?' · '+wordResult.provider:''));
+ if(known?.tr)notes.push('مقابل معجمي مدمج: '+known.tr+'؛ هذا مدخل قاموسي أساسي وليس حكماً نهائياً على معنى الكلمة في كل سياق.');
+ else if(wordResult?.primary)notes.push('مقابل آلي للكلمة منفردة: '+wordResult.primary+'؛ قد يكون غير دقيق وحده، لذلك لا نعتمده دون قرائن العبارة.');
+ if(focusPhrase&&focusTranslation)notes.push('العبارة المحيطة بالكلمة («'+focusPhrase+'»): '+focusTranslation);
  if(sentenceTranslation)notes.push('ترجمة الجملة كاملة: '+sentenceTranslation);
- if(wordResult?.alternatives?.length)notes.push('معانٍ أخرى محتملة: '+wordResult.alternatives.slice(0,4).join('، '));
- if(!sentenceTranslation)notes.push('تعذرت ترجمة الجملة كاملة؛ المعنى المعروض للكلمة منفردة.');
+ if(meta.def)notes.push('تعريف معجمي باللغة الأصلية: '+meta.def);
+ if(wordResult?.alternatives?.length)notes.push('بدائل معجمية محتملة: '+wordResult.alternatives.slice(0,4).join('، '));
+ if(!sentenceTranslation)notes.push('لم تتوفر ترجمة موثوقة للجملة كاملة؛ لا تستنتج معنى الكلمة من المقابل المنفرد فقط.');
  const pos=lang==='ar'?'مفردة عربية':lang==='fr'?'مفردة فرنسية':lang==='es'?'مفردة إسبانية':'مفردة إنجليزية';
- return {source_label:(wordResult?.provider||sentenceResult?.provider||'خدمة الترجمة')+' — ترجمة سياقية',translation_ar:wordTranslation||'تعذرت ترجمة الكلمة منفردة',explanation_ar:notes.join('\n'),ipa:'',pos_ar:known?.pos||pos,lemma:w.toLowerCase(),example_original:'',example_ar:'',sentence_ar:sentenceTranslation};
+ const provider=wordResult?.provider||focusResult?.provider||sentenceResult?.provider||'خدمة الترجمة';
+ return {
+  source_label:provider+' — ترجمة آلية مع قرائن السياق',
+  translation_ar:wordTranslation||'لا يتوفر مقابل منفرد موثوق؛ راجع شرح العبارة والسياق',
+  explanation_ar:notes.join('\n'),
+  ipa:meta.ipa||'',
+  pos_ar:known?.pos||meta.pos_ar||pos,
+  lemma:meta.lemma||known?.lemma||w.toLowerCase(),
+  example_original:meta.ex||'',
+  example_ar:'',
+  sentence_ar:sentenceTranslation
+ };
 }
 async function gemini(word,sent,lang,key){
  const sl=lang==='fr'?'French':lang==='es'?'Spanish':'English',str={type:'STRING'};
@@ -3865,7 +3914,7 @@ async function onWord(el,word,sent,toks,sIdx){
  S.activeEl?.classList.remove('act');hl(toks);el.classList.add('act');S.activeEl=el;S.selIdx=sIdx;if(Speech.loop)Speech.stop();openPanel();
  if(innerWidth<1024){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.36||r.top<110)scrollBy({top:r.top-innerHeight*.2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
  const low=word.toLowerCase().replace(/^['’-]+|['’-]+$/g,'');
- const contextLang=S.override==='auto'?detect(sent):S.lang;
+ const contextLang=S.override==='auto'?S.lang:S.override;
  const sourceLang=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(word)?'ar':contextLang;
  const targetLang=sourceLang==='ar'?(contextLang==='fr'?'fr':contextLang==='es'?'es':'en'):'ar';
  const lang=sourceLang,req=++S.req,hit=LEX[lang]?.[low],occurrenceIndex=Math.max(0,toks.indexOf(el));
@@ -3903,7 +3952,7 @@ async function onWord(el,word,sent,toks,sIdx){
  try{
   let a;
   if(sourceLang==='ar')a=await hybrid(word,sent,sourceLang,toks.indexOf(el),targetLang);
-  else if(S.gem.trim().length>10){try{a=await gemini(word,sent,lang,S.gem.trim());if(hit)a.translation_ar=hit.tr;a.source_label='Gemini AI'}catch{a=await hybrid(word,sent,lang,toks.indexOf(el),'ar')}}
+  else if(S.gem.trim().length>10){try{a=await gemini(word,sent,lang,S.gem.trim());if(!a.translation_ar&&hit)a.translation_ar=hit.tr;a.source_label='Gemini AI'}catch{a=await hybrid(word,sent,lang,toks.indexOf(el),'ar')}}
   else a=await hybrid(word,sent,lang,toks.indexOf(el),'ar');
   if(req!==S.req)return;
   const rec={word,lang,target_lang:targetLang,sentence_original:sent,...a};
