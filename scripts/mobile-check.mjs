@@ -167,6 +167,56 @@ try {
         'Arabic PDF line items must be emitted in right-to-left order');
       assert.deepEqual(extraction.plainLines, ['first line', '', 'second line'],
         'Plain-text extraction must preserve paragraph gaps');
+
+      const ingestion = await page.evaluate(async () => {
+        window.mammoth = {
+          convertToHtml: async () => ({
+            value: '<h5>DOCX heading</h5><p>DOCX body paragraph.</p>' +
+              '<ul><li>First item</li><li>Second item</li></ul>' +
+              '<table><tbody><tr><th>Field</th><td>Value</td></tr></tbody></table>'
+          }),
+          extractRawText: async () => ({ value: 'DOCX fallback text.' })
+        };
+        await readDOCX(new File(['mock-docx'], 'sample.docx', {
+          type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        }));
+        const docxText = S.pages.flatMap(page => page.blocks.map(block => block.text)).filter(Boolean).join(' ');
+        goHome();
+
+        const mockPage = {
+          getTextContent: async () => ({ items: [] }),
+          getViewport: ({scale}) => ({ width: 300 * scale, height: 400 * scale }),
+          render: () => ({ promise: Promise.resolve() }),
+          cleanup: () => {}
+        };
+        const mockPdf = {
+          numPages: 1,
+          getPage: async () => mockPage,
+          destroy: async () => {}
+        };
+        window.pdfjsLib = {
+          GlobalWorkerOptions: {},
+          getDocument: () => ({ promise: Promise.resolve(mockPdf) })
+        };
+        window.Tesseract = {
+          createWorker: async () => ({
+            recognize: async () => ({
+              data: { text: 'OCR recovered words from scanned page.', confidence: 92 }
+            }),
+            terminate: async () => {}
+          })
+        };
+        await readPDF(new File(['mock-pdf'], 'scanned.pdf', { type: 'application/pdf' }));
+        const pdfText = S.pages.flatMap(page => page.blocks.map(block => block.text)).filter(Boolean).join(' ');
+        goHome();
+        return { docxText, pdfText };
+      });
+      assert.ok(ingestion.docxText.includes('DOCX heading') &&
+        ingestion.docxText.includes('First item') &&
+        ingestion.docxText.includes('Field') && ingestion.docxText.includes('Value'),
+        'DOCX ingestion must extract headings, list items and table cells');
+      assert.ok(ingestion.pdfText.includes('OCR recovered words from scanned page'),
+        'Scanned PDF ingestion must use OCR when its text layer is empty');
     }
 
     const home = await layout(page, size.width, 'home');
