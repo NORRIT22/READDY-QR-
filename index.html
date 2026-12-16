@@ -4524,7 +4524,9 @@ async function searchFreeBooks(){
  const renderGutenberg=books=>books.map(b=>{
   const f=b.formats||{},u=f['text/html; charset=utf-8']||f['text/html']||f['text/plain; charset=utf-8']||f['text/plain']||'';
   let safe='';try{const parsed=new URL(u);if(parsed.protocol==='https:'&&/(^|\\.)gutenberg\\.org$/.test(parsed.hostname))safe=parsed.href}catch(_){}
-  return '<article class="topic-book"><div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc((b.authors||[]).map(a=>a.name).join('، ')||'مؤلف غير محدد')+' · '+topicEsc((b.languages||[]).join(', '))+' · Project Gutenberg</small></div>'+(safe?'<button type="button" class="btn pri topic-read-book" data-book-url="'+topicEsc(safe)+'" data-book-title="'+topicEsc(b.title)+'">اقرأ داخل Readdy <i class="ms">menu_book</i></button>':'<span class="topic-no-link">لا تتوفر نسخة نصية قابلة للقراءة</span>')+'</article>';
+  let cover='';try{const imageUrl=new URL(f['image/jpeg']||'');if(imageUrl.protocol==='https:'&&/(^|\\.)gutenberg\\.org$/.test(imageUrl.hostname))cover=imageUrl.href}catch(_){}
+  const artwork=cover?'<img class="topic-book-cover" loading="lazy" decoding="async" src="'+topicEsc(cover)+'" alt="">':'<span class="topic-book-placeholder" aria-hidden="true"><i class="ms">menu_book</i></span>';
+  return '<article class="topic-book">'+artwork+'<div><b>'+topicEsc(b.title)+'</b><small>'+topicEsc((b.authors||[]).map(a=>a.name).join('، ')||'مؤلف غير محدد')+' · '+topicEsc((b.languages||[]).join(', '))+' · Project Gutenberg</small></div>'+(safe?'<button type="button" class="btn pri topic-read-book" data-book-url="'+topicEsc(safe)+'" data-book-title="'+topicEsc(b.title)+'">اقرأ داخل Readdy <i class="ms">menu_book</i></button>':'<span class="topic-no-link">لا تتوفر نسخة نصية قابلة للقراءة</span>')+'</article>';
  }).join('');
  const renderOpenLibrary=docs=>docs.map(b=>{
   const key=typeof b.key==='string'&&/^\/works\/OL[0-9]+W$/.test(b.key)?b.key:'';
@@ -5374,7 +5376,6 @@ Object.assign(UI_TEXT_ES,{
    const slot=card.querySelector('.topic-category-index');if(!slot||slot.dataset.iconReady==='1')return;
    slot.dataset.iconReady='1';slot.textContent='';
    const icon=document.createElement('i');icon.className='ms';icon.textContent=(category?.icon&&/^[a-z_]+$/.test(category.icon))?category.icon:'auto_stories';slot.appendChild(icon);
-   const count=card.querySelector('.topic-category-count');if(count)count.textContent=String(category?.texts?.length??count.textContent);
   });
  }
  function openById(id){
@@ -5525,5 +5526,19 @@ Object.assign(UI_TEXT_ES,{
 })();
 
 </script>
+
+<style id="readdy-library-book-artwork-v1">
+#topicLibrary .topic-book-cover,#topicLibrary .topic-book-placeholder{width:58px;height:78px;flex:none;object-fit:cover;border-radius:7px;background:linear-gradient(145deg,var(--acs),var(--s2));box-shadow:0 5px 12px rgba(8,14,33,.12);border:1px solid var(--bd)}
+#topicLibrary .topic-book-placeholder{display:grid;place-items:center;color:var(--act)}
+#topicLibrary .topic-book-placeholder .ms{font-size:25px}
+#topicLibrary .topic-book>div{flex:1;min-width:0}
+#topicLibrary .topic-book small{display:block;margin-top:4px}
+@media(max-width:650px){
+ #topicLibrary .topic-book{display:grid!important;grid-template-columns:48px minmax(0,1fr);align-items:start!important;gap:9px!important}
+ #topicLibrary .topic-book-cover,#topicLibrary .topic-book-placeholder{width:48px;height:67px;grid-row:1 / span 2}
+ #topicLibrary .topic-book>div{grid-column:2}
+ #topicLibrary .topic-book .topic-read-book,#topicLibrary .topic-book .topic-no-link{grid-column:2;justify-self:start}
+}
+</style>
 </body>
 </html>
