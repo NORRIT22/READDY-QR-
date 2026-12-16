@@ -740,7 +740,7 @@ const pdfOutput = pdfBlocks(pdfItems);
 assert.equal(pdfItems.map(item=>item.s).join('|'), originalPdfOrder, 'PDF layout reconstruction must not mutate PDF.js source order');
 assert.ok(pdfOutput.some(block=>block.text==='بداية'&&block.indent===20), 'RTL PDF indentation must be measured from the right text edge');
 
-const decodeText = new Function('stripInvisible', 'return (' + extractFunction(html, 'async function readTextFile(file)') + ');')(value=>value.replace(/[\\u200B-\\u200D\\uFEFF]/g,''));
+const decodeText = new Function('stripInvisible', 'return (' + extractFunction(html, 'async function readTextFile(file)') + ');')(value=>String(value).replaceAll(String.fromCharCode(0x200B),'').replaceAll(String.fromCharCode(0x200C),'').replaceAll(String.fromCharCode(0x200D),'').replaceAll(String.fromCharCode(0xFEFF),''));
 const utf8Bytes = new TextEncoder().encode('Bonjour — café');
 assert.equal(await decodeText({arrayBuffer:async()=>utf8Bytes.buffer}), 'Bonjour — café', 'UTF-8 TXT input must remain intact');
 const utf16Bytes = new Uint8Array([0xFF,0xFE,0x42,0x00,0x6F,0x00,0x6E,0x00,0x6A,0x00]);
