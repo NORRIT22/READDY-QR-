@@ -6653,9 +6653,11 @@ Object.assign(UI_TEXT_ES,{
     const params=new URLSearchParams({languages:'fr',copyright:'false',sort:'popular'});
     const endpoint='https://gutendex.com/books/?'+params.toString();
     const first=await fetchGutenbergCataloguePage(endpoint);
-    if(!Array.isArray(first.results))throw new Error('Unexpected Gutendex response');
+    if(!Array.isArray(first.results)||first.results.length===0)throw new Error('No French book editions were returned by Gutendex.');
 
-    const extra=[],ids=new Set(),names=new Set(catalogue.map(book=>normal(book.title+' '+book.author)));
+    const extra=catalogue.filter(book=>book.source==='gutenberg').slice(0,EXTRA_BOOKS_TARGET);
+    const ids=new Set(extra.map(book=>String(book.id)));
+    const names=new Set(catalogue.map(book=>normal(book.title+' '+book.author)));
     const collect=items=>{
      for(const raw of items||[]){
       if(extra.length>=EXTRA_BOOKS_TARGET)break;
