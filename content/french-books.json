@@ -1,0 +1,694 @@
+{
+  "version": 1,
+  "language": "fr",
+  "count": 50,
+  "title": "Bibliothèque française Readdy",
+  "note": "Catalogue de métadonnées. Les textes protégés sont ouverts via les mécanismes de prêt d'Internet Archive lorsqu'une édition empruntable est disponible; les œuvres du domaine public peuvent être lues depuis des éditions numériques référencées.",
+  "books": [
+    {
+      "id": "fr-01",
+      "title": "Le Petit Prince",
+      "author": "Antoine de Saint-Exupéry",
+      "year": 1943,
+      "genre": "jeunesse",
+      "level": "A2",
+      "coverId": 10708272,
+      "archiveIds": [
+        "lepetitprince00sain_0"
+      ],
+      "gutenbergUrl": "",
+      "access": "borrow"
+    },
+    {
+      "id": "fr-02",
+      "title": "Léon l’Africain",
+      "author": "Amin Maalouf",
+      "year": 1986,
+      "genre": "historique",
+      "level": "B2",
+      "coverId": 3221890,
+      "archiveIds": [
+        "lonlafricain0000amin"
+      ],
+      "gutenbergUrl": "",
+      "access": "borrow"
+    },
+    {
+      "id": "fr-03",
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "year": 1862,
+      "genre": "historique",
+      "level": "C1",
+      "coverId": 12721865,
+      "archiveIds": [
+        "lesmisrables1903hugo"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-04",
+      "title": "Notre-Dame de Paris",
+      "author": "Victor Hugo",
+      "year": 1831,
+      "genre": "historique",
+      "level": "B2",
+      "coverId": 2626880,
+      "archiveIds": [
+        "notredamedeparis0000hugo_h5i8"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-05",
+      "title": "Le Dernier Jour d’un condamné",
+      "author": "Victor Hugo",
+      "year": 1829,
+      "genre": "historique",
+      "level": "B2",
+      "coverId": 998791,
+      "archiveIds": [
+        "ledernierjourdun00hugouoft"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-06",
+      "title": "Les Travailleurs de la mer",
+      "author": "Victor Hugo",
+      "year": 1866,
+      "genre": "aventure",
+      "level": "C1",
+      "coverId": 9627270,
+      "archiveIds": [
+        "lestravailleur00hugo"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-07",
+      "title": "Quatrevingt-treize",
+      "author": "Victor Hugo",
+      "year": 1874,
+      "genre": "historique",
+      "level": "C1",
+      "coverId": 8245196,
+      "archiveIds": [
+        "ninetythree01hugo"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-08",
+      "title": "Le Comte de Monte-Cristo",
+      "author": "Alexandre Dumas",
+      "year": 1844,
+      "genre": "aventure",
+      "level": "B2",
+      "coverId": 14566393,
+      "archiveIds": [
+        "isbn_9781145233584"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-09",
+      "title": "Les Trois Mousquetaires",
+      "author": "Alexandre Dumas",
+      "year": 1844,
+      "genre": "aventure",
+      "level": "B2",
+      "coverId": 11929973,
+      "archiveIds": [],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-10",
+      "title": "Vingt ans après",
+      "author": "Alexandre Dumas",
+      "year": 1845,
+      "genre": "aventure",
+      "level": "B2",
+      "coverId": 14564526,
+      "archiveIds": [
+        "vingtansaprs0103duma"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-11",
+      "title": "La Reine Margot",
+      "author": "Alexandre Dumas",
+      "year": 1845,
+      "genre": "historique",
+      "level": "C1",
+      "coverId": 14557277,
+      "archiveIds": [],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-12",
+      "title": "Le Vicomte de Bragelonne",
+      "author": "Alexandre Dumas",
+      "year": 1847,
+      "genre": "aventure",
+      "level": "C1",
+      "coverId": 2132494,
+      "archiveIds": [],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-13",
+      "title": "Le Tour du monde en quatre-vingts jours",
+      "author": "Jules Verne",
+      "year": 1873,
+      "genre": "aventure",
+      "level": "A2",
+      "coverId": 6976035,
+      "archiveIds": [],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-14",
+      "title": "Vingt mille lieues sous les mers",
+      "author": "Jules Verne",
+      "year": 1870,
+      "genre": "aventure",
+      "level": "B2",
+      "coverId": 6573517,
+      "archiveIds": [
+        "cihm_77498"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-15",
+      "title": "Voyage au centre de la Terre",
+      "author": "Jules Verne",
+      "year": 1864,
+      "genre": "aventure",
+      "level": "B2",
+      "coverId": 5890987,
+      "archiveIds": [
+        "voyageaucentrede0000vern_k5b6"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-16",
+      "title": "L’Île mystérieuse",
+      "author": "Jules Verne",
+      "year": 1874,
+      "genre": "aventure",
+      "level": "B2",
+      "coverId": 1277096,
+      "archiveIds": [
+        "llemystrieus00vern"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-17",
+      "title": "De la Terre à la Lune",
+      "author": "Jules Verne",
+      "year": 1865,
+      "genre": "aventure",
+      "level": "B1",
+      "coverId": 5943556,
+      "archiveIds": [
+        "delaterrelalunet9720vern"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-18",
+      "title": "Cinq semaines en ballon",
+      "author": "Jules Verne",
+      "year": 1863,
+      "genre": "aventure",
+      "level": "B1",
+      "coverId": 8179189,
+      "archiveIds": [
+        "cinqsemainesenba00vernuoft"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-19",
+      "title": "Madame Bovary",
+      "author": "Gustave Flaubert",
+      "year": 1857,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 12993424,
+      "archiveIds": [
+        "oeuvrescomplt01flauuoft"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-20",
+      "title": "Salammbô",
+      "author": "Gustave Flaubert",
+      "year": 1862,
+      "genre": "historique",
+      "level": "C1",
+      "coverId": 3078356,
+      "archiveIds": [
+        "bwb_P9-AQU-720"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-21",
+      "title": "Trois Contes",
+      "author": "Gustave Flaubert",
+      "year": 1877,
+      "genre": "nouvelles",
+      "level": "B2",
+      "coverId": 6874862,
+      "archiveIds": [
+        "threetales0000flau"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-22",
+      "title": "L’Éducation sentimentale",
+      "author": "Gustave Flaubert",
+      "year": 1869,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 10507050,
+      "archiveIds": [
+        "oeuvrescompl02flau"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-23",
+      "title": "Le Rouge et le Noir",
+      "author": "Stendhal",
+      "year": 1830,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 8231413,
+      "archiveIds": [
+        "bwb_W9-CHC-174"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-24",
+      "title": "La Chartreuse de Parme",
+      "author": "Stendhal",
+      "year": 1839,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 104382,
+      "archiveIds": [],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-25",
+      "title": "Le Père Goriot",
+      "author": "Honoré de Balzac",
+      "year": 1835,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 8237944,
+      "archiveIds": [
+        "lepregoriot00balzuoft"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-26",
+      "title": "Eugénie Grandet",
+      "author": "Honoré de Balzac",
+      "year": 1833,
+      "genre": "roman",
+      "level": "B2",
+      "coverId": 8237025,
+      "archiveIds": [
+        "eugeniegrandet00balz"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-27",
+      "title": "La Peau de chagrin",
+      "author": "Honoré de Balzac",
+      "year": 1831,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 8230685,
+      "archiveIds": [
+        "lapeaudechagrin02balz"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-28",
+      "title": "Le Colonel Chabert",
+      "author": "Honoré de Balzac",
+      "year": 1832,
+      "genre": "roman",
+      "level": "B2",
+      "coverId": 974685,
+      "archiveIds": [
+        "lecolonelchabert00balzuoft"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-29",
+      "title": "Illusions perdues",
+      "author": "Honoré de Balzac",
+      "year": 1837,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 5752320,
+      "archiveIds": [
+        "illusionsperdues01balzuoft"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-30",
+      "title": "Germinal",
+      "author": "Émile Zola",
+      "year": 1885,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 8236935,
+      "archiveIds": [
+        "germinalzola190000zola"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-31",
+      "title": "L’Assommoir",
+      "author": "Émile Zola",
+      "year": 1877,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 8243261,
+      "archiveIds": [
+        "lassommoir00zola_1"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-32",
+      "title": "Au Bonheur des Dames",
+      "author": "Émile Zola",
+      "year": 1883,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 8246183,
+      "archiveIds": [
+        "aubonheurdesdame0000zola_d4k6"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-33",
+      "title": "Nana",
+      "author": "Émile Zola",
+      "year": 1880,
+      "genre": "roman",
+      "level": "C1",
+      "coverId": 8237804,
+      "archiveIds": [
+        "nanazola00zolauoft"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-34",
+      "title": "Thérèse Raquin",
+      "author": "Émile Zola",
+      "year": 1867,
+      "genre": "roman",
+      "level": "B2",
+      "coverId": 7069762,
+      "archiveIds": [
+        "thrseraquin00zolauoft"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-35",
+      "title": "Bel-Ami",
+      "author": "Guy de Maupassant",
+      "year": 1885,
+      "genre": "roman",
+      "level": "B2",
+      "coverId": 997432,
+      "archiveIds": [
+        "ahs5319.0001.001.umich.edu"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-36",
+      "title": "Une vie",
+      "author": "Guy de Maupassant",
+      "year": 1883,
+      "genre": "roman",
+      "level": "B2",
+      "coverId": 6866195,
+      "archiveIds": [
+        "unevielhumble00maupuoft"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-37",
+      "title": "Pierre et Jean",
+      "author": "Guy de Maupassant",
+      "year": 1888,
+      "genre": "roman",
+      "level": "B2",
+      "coverId": 8245172,
+      "archiveIds": [
+        "pierreetjeantwob00maup"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-38",
+      "title": "Le Horla",
+      "author": "Guy de Maupassant",
+      "year": 1887,
+      "genre": "fantastique",
+      "level": "B1",
+      "coverId": 4859675,
+      "archiveIds": [
+        "lehorlam00maup"
+      ],
+      "gutenbergUrl": "https://www.gutenberg.org/cache/epub/10775/pg10775-images.html",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-39",
+      "title": "Boule de Suif",
+      "author": "Guy de Maupassant",
+      "year": 1880,
+      "genre": "nouvelles",
+      "level": "B1",
+      "coverId": 979880,
+      "archiveIds": [
+        "bouledesuif00maup"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-40",
+      "title": "Candide",
+      "author": "Voltaire",
+      "year": 1759,
+      "genre": "philosophie",
+      "level": "B2",
+      "coverId": 12736044,
+      "archiveIds": [],
+      "gutenbergUrl": "https://www.gutenberg.org/files/4650/4650-h/4650-h.htm",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-41",
+      "title": "Zadig",
+      "author": "Voltaire",
+      "year": 1748,
+      "genre": "philosophie",
+      "level": "B1",
+      "coverId": 12736044,
+      "archiveIds": [],
+      "gutenbergUrl": "https://www.gutenberg.org/cache/epub/4647/pg4647.html",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-42",
+      "title": "Les Fables",
+      "author": "Jean de La Fontaine",
+      "year": 1668,
+      "genre": "fables",
+      "level": "B1",
+      "coverId": 976209,
+      "archiveIds": [
+        "fablesdelafonta02lafo"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-43",
+      "title": "Les Lettres persanes",
+      "author": "Montesquieu",
+      "year": 1721,
+      "genre": "philosophie",
+      "level": "C1",
+      "coverId": 9630632,
+      "archiveIds": [
+        "leslettrespersan00mont"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-44",
+      "title": "Les Confessions",
+      "author": "Jean-Jacques Rousseau",
+      "year": 1782,
+      "genre": "philosophie",
+      "level": "C1",
+      "coverId": 6371045,
+      "archiveIds": [],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-45",
+      "title": "Du contrat social",
+      "author": "Jean-Jacques Rousseau",
+      "year": 1762,
+      "genre": "philosophie",
+      "level": "C1",
+      "coverId": 6581958,
+      "archiveIds": [
+        "ducontratsocial00rousuoft"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-46",
+      "title": "Le Petit Chose",
+      "author": "Alphonse Daudet",
+      "year": 1868,
+      "genre": "jeunesse",
+      "level": "B1",
+      "coverId": 8235352,
+      "archiveIds": [
+        "lepetitchosehist00daud"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-47",
+      "title": "Tartarin de Tarascon",
+      "author": "Alphonse Daudet",
+      "year": 1872,
+      "genre": "aventure",
+      "level": "B1",
+      "coverId": 5257859,
+      "archiveIds": [
+        "tartarindetar00daud"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-48",
+      "title": "Le Fantôme de l’Opéra",
+      "author": "Gaston Leroux",
+      "year": 1910,
+      "genre": "mystere",
+      "level": "B2",
+      "coverId": 8245407,
+      "archiveIds": [],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-49",
+      "title": "Le Capitaine Fracasse",
+      "author": "Théophile Gautier",
+      "year": 1863,
+      "genre": "aventure",
+      "level": "B2",
+      "coverId": 1861457,
+      "archiveIds": [],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    },
+    {
+      "id": "fr-50",
+      "title": "Cyrano de Bergerac",
+      "author": "Edmond Rostand",
+      "year": 1897,
+      "genre": "theatre",
+      "level": "B2",
+      "coverId": 8236320,
+      "archiveIds": [
+        "cyranodeb00rost"
+      ],
+      "gutenbergUrl": "",
+      "access": "catalogue"
+    }
+  ],
+  "sources": [
+    "Open Library",
+    "Internet Archive",
+    "Project Gutenberg"
+  ]
+}
