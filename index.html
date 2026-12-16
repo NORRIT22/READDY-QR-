@@ -6621,7 +6621,7 @@ Object.assign(UI_TEXT_ES,{
   if(target.protocol!=='https:'||target.hostname!=='gutendex.com')throw new Error('Invalid Gutendex catalogue endpoint.');
   const sources=[
    {label:'Gutendex',url:target.href},
-   {label:'CORS relay',url:'https://proxy.cors.dev/'+target.href}
+   {label:'CORS relay',url:'https://proxy.cors.dev/?url='+encodeURIComponent(target.href)}
   ];
   let lastError;
   for(const source of sources){
