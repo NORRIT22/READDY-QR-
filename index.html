@@ -2140,6 +2140,20 @@ html body #empty > #readingMemory{
 .sound-switch input:focus-visible+.sound-switch-track{outline:3px solid color-mix(in srgb,var(--ac) 35%,transparent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.sound-switch-track,.sound-switch-track:after{transition:none}}
 </style>
+
+<style id="readdy-readable-landing-text-v1">
+/* Fix low-contrast landing instructions in both themes without changing layout. */
+html body #empty>.hero>div:nth-child(3)>p,
+html body #empty>.hero>div:last-child>p{
+  color:var(--sub)!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+html body #empty>.hero>div:nth-child(3)>p{
+  color:var(--tx)!important;
+}
+</style>
 </head>
 <body>
 <div id="appSplash" class="app-splash" hidden role="status" aria-label="Readdy">
