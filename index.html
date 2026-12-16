@@ -2364,7 +2364,7 @@ function setUiLanguage(value){
 }
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v13',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
+const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v14',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 
 /* ---------- restrained tactile UI sound design ---------- */
@@ -2791,13 +2791,35 @@ async function prepareOCRImage(file){
  bitmap.close?.();
  return canvas;
 }
+async function readTextFile(file){
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ let encoding='utf-8',offset=0;
+ if(bytes.length>=2&&bytes[0]===0xFF&&bytes[1]===0xFE){encoding='utf-16le';offset=2}
+ else if(bytes.length>=2&&bytes[0]===0xFE&&bytes[1]===0xFF){encoding='utf-16be';offset=2}
+ else if(bytes.length>=3&&bytes[0]===0xEF&&bytes[1]===0xBB&&bytes[2]===0xBF)offset=3;
+ else{
+  const sample=bytes.subarray(0,Math.min(bytes.length,4096));
+  let oddNull=0,evenNull=0;
+  for(let i=0;i<sample.length;i++)if(sample[i]===0){if(i%2)oddNull++;else evenNull++}
+  if(oddNull>sample.length*.12&&evenNull<sample.length*.02)encoding='utf-16le';
+  else if(evenNull>sample.length*.12&&oddNull<sample.length*.02)encoding='utf-16be';
+ }
+ let decoded='';
+ try{decoded=new TextDecoder(encoding,{fatal:true}).decode(bytes.subarray(offset))}
+ catch(error){
+  if(encoding!=='utf-8')throw new Error('ترميز ملف النص غير مدعوم أو تالف.');
+  try{decoded=new TextDecoder('windows-1252').decode(bytes.subarray(offset))}
+  catch{decoded=new TextDecoder().decode(bytes.subarray(offset))}
+ }
+ return stripInvisible(decoded).replace(/\r\n?/g,'\n');
+}
 async function ingest(f){
  if(!f)return;
  if(f.size>MAX_FILE_BYTES){toast('حجم الملف أكبر من الحد المسموح (25 ميغابايت).');return}
  const n=f.name.toLowerCase(),isPDF=n.endsWith('.pdf')||f.type==='application/pdf',isDOCX=n.endsWith('.docx'),isImage=/\.(png|jpe?g|webp|bmp)$/.test(n)||/^image\/(png|jpeg|webp|bmp)$/.test(f.type),isText=n.endsWith('.txt')||f.type==='text/plain';
  if(!isPDF&&!isDOCX&&!isImage&&!isText){toast('صيغة الملف غير مدعومة. استخدم PDF أو DOCX أو TXT أو صورة.');return}
  Speech.stop();
- try{if(isPDF)await readPDF(f);else if(isDOCX)await readDOCX(f);else if(isImage)await readImage(f);else openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(await f.text())}])}
+ try{if(isPDF)await readPDF(f);else if(isDOCX)await readDOCX(f);else if(isImage)await readImage(f);else openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(await readTextFile(f))}])}
  catch(e){
   console.error('File import failed:',e);progress(false);
   const message=e?.name==='PasswordException'?'ملف PDF محمي بكلمة مرور.':
@@ -2808,104 +2830,131 @@ async function ingest(f){
 
 /* Preserves exact line breaks, punctuation, horizontal spacing, and left indentation like an OCR scan */
 function pdfBlocks(items){
- const sz=items.map(i=>i.fs).sort((a,b)=>a-b),med=sz[sz.length>>1]||12;
- items.sort((a,b)=>b.y-a.y||a.x-b.x);
- const lines=[];let cur=[items[0]];
- for(let i=1;i<items.length;i++){
-  const it=items[i];
-  if(Math.abs(it.y-cur[0].y)<=Math.max(3,cur[0].fs*.35))cur.push(it);
+ const source=(Array.isArray(items)?items:[]).filter(i=>i&&String(i.s||'').trim());
+ if(!source.length)return [];
+ const sizes=source.map(i=>Number(i.fs)||12).filter(Number.isFinite).sort((a,b)=>a-b);
+ const med=sizes[sizes.length>>1]||12;
+ const ordered=[...source].sort((a,b)=>b.y-a.y||a.x-b.x);
+ const minX=Math.min(...ordered.map(i=>i.x));
+ const maxX=Math.max(...ordered.map(i=>i.x+(Number(i.w)||0)));
+ const lines=[];let cur=[ordered[0]];
+ for(let i=1;i<ordered.length;i++){
+  const it=ordered[i],baseline=cur.reduce((sum,item)=>sum+item.y,0)/cur.length;
+  const tolerance=Math.max(2.5,Math.min(6,((Number(it.fs)||med)*.32)));
+  if(Math.abs(it.y-baseline)<=tolerance)cur.push(it);
   else{lines.push(cur);cur=[it]}
  }
  lines.push(cur);
- const minX=items.reduce((m,i)=>Math.min(m,i.x),Infinity);
- const blocks=[];
- let prevY=null,prevFs=med;
- lines.forEach(l=>{
-  const rtlLine=l.some(item=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(item.s));
-  l.sort((a,b)=>rtlLine?b.x-a.x:a.x-b.x);
-  const lineFs=l.reduce((a,i)=>a+i.fs,0)/l.length;
-  const lineY=l[0].y;
-  if(prevY!==null && (prevY-lineY)>Math.max(lineFs,prevFs)*1.55){
-   blocks.push({type:'gap',text:''});
-  }
-  let t='';
-  l.forEach((it,j)=>{
-   if(j){
-    const p=l[j-1];
-    const gap=rtlLine?p.x-(it.x+it.w):it.x-(p.x+p.w);
-    const spaceW=Math.max(2.5,lineFs*.26);
-    if(gap>spaceW && !t.endsWith(' ') && !it.s.startsWith(' ')){
-     const extraSpaces=Math.min(12,Math.max(1,Math.round(gap/(spaceW*1.6))));
-     t+=' '.repeat(extraSpaces);
+ const blocks=[];let prevY=null,prevFs=med;
+ lines.forEach(line=>{
+  const rtlLine=line.some(item=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(item.s));
+  line.sort((a,b)=>rtlLine?b.x-a.x:a.x-b.x);
+  const lineFs=line.reduce((sum,item)=>sum+(Number(item.fs)||med),0)/line.length;
+  const lineY=line.reduce((sum,item)=>sum+item.y,0)/line.length;
+  if(prevY!==null&&(prevY-lineY)>Math.max(lineFs,prevFs)*1.65)blocks.push({type:'gap',text:''});
+  let textLine='';
+  line.forEach((item,index)=>{
+   if(index){
+    const prev=line[index-1];
+    const gap=rtlLine?prev.x-(item.x+(Number(item.w)||0)):item.x-(prev.x+(Number(prev.w)||0));
+    const spaceW=Math.max(2.2,lineFs*.24);
+    if(gap>spaceW&&!textLine.endsWith(' ')&&!String(item.s).startsWith(' ')){
+     const spaces=Math.min(4,Math.max(1,Math.round(gap/(spaceW*2.1))));
+     textLine+=' '.repeat(spaces);
     }
    }
-   t+=stripInvisible(it.s);
+   textLine+=stripInvisible(String(item.s||''));
   });
-  const ind=Math.max(0,Math.round(l[0].x-minX));
-  const isH1=lineFs>=med*1.45 && t.trim().length<120;
-  const isH2=!isH1 && lineFs>=med*1.22 && t.trim().length<140;
-  blocks.push({
-   type:isH1?'h1':isH2?'h2':'line',
-   text:t,
-   indent:ind>6?Math.min(ind,320):0
-  });
+  const lineLeft=Math.min(...line.map(item=>item.x));
+  const lineRight=Math.max(...line.map(item=>item.x+(Number(item.w)||0)));
+  const indent=rtlLine?maxX-lineRight:lineLeft-minX;
+  const normalizedIndent=Math.max(0,Math.min(320,Math.round(indent)));
+  const short=textLine.trim().length<140;
+  const isH1=short&&lineFs>=med*1.5;
+  const isH2=!isH1&&short&&lineFs>=med*1.25;
+  blocks.push({type:isH1?'h1':isH2?'h2':'line',text:textLine,indent:normalizedIndent>6?normalizedIndent:0});
   prevY=lineY;prevFs=lineFs;
  });
  return blocks;
 }
 
 async function readPDF(f){
- await loadLibrary('pdfjs');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ await loadLibrary('pdfjs');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
  progress(true,'جاري فتح ملف PDF...',5);
- const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,pages=[];
- let worker=null,ocrDone=0,ocrSkipped=0;
+ const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer(),useSystemFonts:true}).promise;
+ const pages=[];
+ let worker=null,ocrDone=0,ocrSkipped=0,pageErrors=0;
  try{
   for(let n=1;n<=pdf.numPages;n++){
    progress(true,`استخراج الصفحة ${n} من ${pdf.numPages}...`,8+n/pdf.numPages*70);
-   const pg=await pdf.getPage(n),ct=await pg.getTextContent();
-   const items=ct.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0,fs:Math.round(Math.hypot(i.transform[0],i.transform[1])*10)/10}));
-   let blocks=items.length?pdfBlocks(items):[];
-   const selectableChars=items.reduce((sum,item)=>sum+item.s.trim().length,0);
-   const extractedText=items.map(item=>item.s).join(' ');
-   const replacementCount=(extractedText.match(/\uFFFD/g)||[]).length;
-   const garbledText=extractedText.length>0&&replacementCount/Math.max(1,extractedText.length)>.025;
-   // Hybrid PDFs often contain a few selectable labels over scanned page images.
-   // OCR them too; the old 15-character threshold silently missed those pages.
-   if(selectableChars<120||garbledText){
-    if(!window.Tesseract)await loadLibrary('tesseract').catch(()=>{});
-    if(window.Tesseract){
-     try{
-      if(!worker)worker=await Tesseract.createWorker(ocrLanguages(),1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}});
-      const baseViewport=pg.getViewport({scale:1});
-      const scale=Math.min(1.8,Math.sqrt(MAX_OCR_PIXELS/Math.max(1,baseViewport.width*baseViewport.height)));
-      const viewport=pg.getViewport({scale}),canvas=document.createElement('canvas');
-      canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+   let pg=null,blocks=[],selectableChars=0,extractionError=null;
+   try{
+    pg=await pdf.getPage(n);
+    let items=[];
+    try{
+     const content=await pg.getTextContent({includeMarkedContent:false});
+     items=content.items.filter(item=>item.str&&item.str.trim()).map(item=>({
+      s:item.str,x:item.transform[4],y:item.transform[5],w:item.width||0,
+      fs:Math.round(Math.hypot(item.transform[0],item.transform[1])*10)/10,
+      dir:item.dir||'ltr',hasEOL:!!item.hasEOL
+     }));
+    }catch(error){extractionError=error;console.warn('PDF text layer failed on page '+n,error)}
+    selectableChars=items.reduce((sum,item)=>sum+item.s.trim().length,0);
+    const extractedText=items.map(item=>item.s).join(' ');
+    const replacementCount=(extractedText.match(/\uFFFD/g)||[]).length;
+    const garbledText=extractedText.length>0&&replacementCount/Math.max(1,extractedText.length)>.01;
+    blocks=pdfBlocks(items);
+    // Very sparse selectable text is often just a page number or a few labels
+    // over a scanned page image. OCR those hybrid pages instead of trusting it.
+    const needsOCR=!!extractionError||selectableChars<220||garbledText;
+    if(needsOCR){
+     if(!window.Tesseract)await loadLibrary('tesseract').catch(error=>console.warn('Tesseract unavailable:',error));
+     if(window.Tesseract){
       try{
-       const ctx=canvas.getContext('2d',{willReadFrequently:true});
-       if(!ctx)throw new Error('تعذر إنشاء مساحة OCR للصفحة.');
-       await pg.render({canvasContext:ctx,viewport}).promise;
-       const result=await worker.recognize(canvas),ocrText=String(result.data.text||'').trim();
-       const confidence=Number(result.data.confidence||0);
-       const ocrIsUsable=ocrText.length>=12&&confidence>=35;
-       const ocrClearlyBetter=ocrIsUsable&&(garbledText||selectableChars<15||ocrText.length>Math.max(35,selectableChars*1.25));
-       if(ocrClearlyBetter)blocks=verbatimLines(ocrText);
-       if(ocrIsUsable)ocrDone++;else ocrSkipped++;
-      }finally{canvas.width=0;canvas.height=0}
-     }catch(ocrError){console.warn(`OCR skipped on PDF page ${n}:`,ocrError);ocrSkipped++}
-    }else ocrSkipped++;
-   }
-   pages.push({pageNumber:n,blocks});pg.cleanup();
+       if(!worker)worker=await Tesseract.createWorker(ocrLanguages(),1,{
+        workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+        corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',
+        langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',
+        logger:m=>{if(m.status==='recognizing text')progress(true,`التعرّف الضوئي على الصفحة ${n}...`,78+((n-1)/Math.max(1,pdf.numPages))*18+m.progress*3)}
+       });
+       const base=pg.getViewport({scale:1});
+       const scale=Math.min(2,Math.sqrt(MAX_OCR_PIXELS/Math.max(1,base.width*base.height)));
+       const viewport=pg.getViewport({scale}),canvas=document.createElement('canvas');
+       canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+       try{
+        const context=canvas.getContext('2d',{willReadFrequently:true});
+        if(!context)throw new Error('تعذر إنشاء مساحة OCR للصفحة.');
+        await pg.render({canvasContext:context,viewport}).promise;
+        const result=await worker.recognize(canvas);
+        const ocrText=String(result.data?.text||'').trim();
+        const confidence=Number(result.data?.confidence||0);
+        const ocrUsable=ocrText.length>=12&&(selectableChars===0?confidence>=25:confidence>=42);
+        const ocrBetter=ocrUsable&&(selectableChars<220||garbledText||ocrText.length>Math.max(80,selectableChars*1.2));
+        if(ocrBetter){blocks=verbatimLines(ocrText);ocrDone++}
+        else if(ocrUsable)ocrDone++;
+        else ocrSkipped++;
+       }finally{canvas.width=0;canvas.height=0}
+      }catch(error){console.warn('OCR failed on PDF page '+n,error);ocrSkipped++}
+     }else ocrSkipped++;
+    }
+    if(extractionError&&!blocks.some(block=>String(block.text||'').trim()))pageErrors++;
+   }catch(error){
+    pageErrors++;console.warn('PDF page '+n+' could not be processed:',error);
+   }finally{try{pg?.cleanup()}catch{}}
+   pages.push({pageNumber:n,blocks});
   }
  }finally{
   if(worker)try{await worker.terminate()}catch{}
   try{await pdf.destroy()}catch{}
  }
  const emptyPages=pages.filter(page=>!page.blocks.some(block=>String(block.text||'').trim())).map(page=>page.pageNumber);
- const extractedChars=pages.reduce((sum,page)=>sum+page.blocks.reduce((n,block)=>n+String(block.text||'').length,0),0);
+ const extractedChars=pages.reduce((sum,page)=>sum+page.blocks.reduce((count,block)=>count+String(block.text||'').length,0),0);
  openDoc(f.name,pages);
  const notices=[];
- if(ocrDone||ocrSkipped)notices.push(ocrSkipped?`اكتمل OCR لـ ${ocrDone} صفحة؛ تعذّر التعرف بثقة كافية على ${ocrSkipped} صفحة.`:`اكتمل OCR لـ ${ocrDone} صفحة ممسوحة ضوئياً.`);
+ if(ocrDone||ocrSkipped)notices.push(ocrSkipped?`اكتمل OCR لـ ${ocrDone} صفحة؛ تعذّر التعرف بثقة كافية على ${ocrSkipped} صفحة.`:`اكتمل OCR لـ ${ocrDone} صفحة ممسوحة أو ضعيفة الطبقة النصية.`);
  if(emptyPages.length)notices.push('لم يُستخرج نص من الصفحات: '+emptyPages.slice(0,12).join('، ')+(emptyPages.length>12?'…':'')+'.');
+ if(pageErrors)notices.push('تعذّرت معالجة '+pageErrors+' صفحة بالكامل؛ بقيت الصفحات الأخرى متاحة.');
  if(pdf.numPages>=3&&extractedChars<pdf.numPages*45)notices.push('النص المستخرج قليل مقارنة بعدد الصفحات؛ قد يحتوي الملف على صور ممسوحة أو طبقة نص غير قابلة للاستخراج.');
  if(notices.length)toast(notices.join(' '));
 }
@@ -2958,10 +3007,17 @@ async function readDOCX(f){
  try{
   const converted=await mammoth.convertToHtml({arrayBuffer:arrayBuffer.slice(0)});
   const blocks=docxHtmlBlocks(converted.value||'');
-  if(blocks.some(b=>b.text.trim())){openDoc(f.name,[{pageNumber:1,blocks}]);return}
+  const warnings=(converted.messages||[]).filter(message=>message.type==='warning'||message.type==='error');
+  if(blocks.some(block=>block.text.trim())){
+   openDoc(f.name,[{pageNumber:1,blocks}]);
+   if(warnings.length)toast('اكتمل استخراج Word مع '+warnings.length+' تنبيه تنسيقي؛ قد لا تكون بعض العناصر غير النصية ممثلة.');
+   return;
+  }
  }catch(error){console.warn('DOCX structure conversion failed; using plain text:',error)}
- const r=await mammoth.extractRawText({arrayBuffer:arrayBuffer.slice(0)});
- openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(r.value||'')}]);
+ const raw=await mammoth.extractRawText({arrayBuffer:arrayBuffer.slice(0)});
+ const value=String(raw.value||'');
+ if(!value.trim())throw new Error('لم يعثر Readdy على نص داخل مستند Word.');
+ openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(value)}]);
 }
 function ocrLanguages(){
  if(S.override==='es')return ['spa'];
@@ -2969,16 +3025,29 @@ function ocrLanguages(){
  if(S.override==='en')return ['eng'];
  return ['eng','fra','spa'];
 }
-async function readImage(f){await loadLibrary('tesseract');progress(true,'تهيئة محرك التعرف الضوئي (OCR)...',10);
- const w=await Tesseract.createWorker(ocrLanguages(),1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}});
+async function readImage(f){
+ await loadLibrary('tesseract');progress(true,'تهيئة محرك التعرف الضوئي (OCR)...',10);
+ const worker=await Tesseract.createWorker(ocrLanguages(),1,{
+  workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+  corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0',
+  langPath:'https://tessdata.projectnaptha.com/4.0.0_best',gzip:true,cacheMethod:'write',
+  logger:m=>{if(m.status==='recognizing text')progress(true,'جاري استخراج النص من الصورة...',15+m.progress*80)}
+ });
  let source=f;
  try{
   source=await prepareOCRImage(f);
-  const result=await w.recognize(source),text=String(result.data?.text||'').trim(),confidence=Number(result.data?.confidence||0);
-  if(!text){toast('لم يتمكن OCR من قراءة نص واضح في الصورة. جرّب صورة أوضح أو ارفع الدقة.');return}
+  const result=await worker.recognize(source);
+  const text=String(result.data?.text||'').trim(),confidence=Number(result.data?.confidence||0);
+  if(!text||(confidence>0&&confidence<15)){
+   toast('لم يتمكن OCR من قراءة نص موثوق في الصورة. جرّب صورة أوضح أو اضبط اتجاهها وإضاءتها.');
+   return;
+  }
   openDoc(f.name,[{pageNumber:1,blocks:verbatimLines(text)}]);
-  if(confidence>0&&confidence<40)toast('تم استخراج النص، لكن ثقة التعرّف منخفضة؛ راجع الكلمات وعلامات الترقيم.');
- }finally{if(source&&source.tagName==='CANVAS'){source.width=0;source.height=0}await w.terminate()}}
+  if(confidence>0&&confidence<45)toast('استُخرج النص، لكن دقة التعرّف منخفضة؛ راجع الكلمات والأسماء وعلامات الترقيم قبل الاعتماد عليه.');
+ }finally{
+  if(source&&source.tagName==='CANVAS'){source.width=0;source.height=0}
+  await worker.terminate();
+ }}
 function readPasted(){const t=$('pasteInput').value;if(!t.trim())return;$('pasteInput').value='';show('pasteModal',0);openDoc('مستند نصي',[{pageNumber:1,blocks:verbatimLines(t)}])}
 
 /* ---------- document model & lazy rendering ---------- */
