@@ -3390,35 +3390,93 @@ very|جداً|ظرف
 much|كثير|ظرف
 little|قليل|صفة`);
 
-const POS_MAP={noun:'اسم',verb:'فعل',adjective:'صفة',adverb:'ظرف / حال',pronoun:'ضمير',preposition:'حرف جر',conjunction:'أداة ربط',interjection:'تعجب',nom:'اسم',verbe:'فعل',adjectif:'صفة',adverbe:'ظرف','préposition':'حرف جر',pronom:'ضمير'};
+const POS_MAP={
+ noun:'اسم',verb:'فعل',adjective:'صفة',adverb:'ظرف / حال',pronoun:'ضمير',preposition:'حرف جر',conjunction:'أداة ربط',interjection:'تعجب',
+ nom:'اسم', 'nom commun':'اسم', 'nom propre':'اسم علم', verbe:'فعل', adjectif:'صفة', adverbe:'ظرف / حال',
+ 'préposition':'حرف جر', pronom:'ضمير', déterminant:'محدد / أداة تعريف', article:'أداة تعريف',
+ sustantivo:'اسم', nombre:'اسم', verbo:'فعل', adjetivo:'صفة', adverbio:'ظرف / حال', pronombre:'ضمير',
+ 'preposición':'حرف جر', preposicion:'حرف جر', conjunción:'أداة ربط', conjuncion:'أداة ربط',
+ interjección:'تعجب', interjeccion:'تعجب', determinante:'محدد / أداة تعريف', artículo:'أداة تعريف', articulo:'أداة تعريف'
+};
+function lexicalPOS(value){
+ const raw=String(value||'').toLocaleLowerCase().trim();
+ return POS_MAP[raw]||POS_MAP[raw.replace(/\s+/g,' ')]||'';
+}
 
-async function lexMeta(w,lang){const o={ipa:'',pos_ar:'',lemma:w.toLowerCase(),def:'',ex:''};
- try{if(lang==='en'){const e=(await jfetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(w.toLowerCase())}`,3200))[0],m=e.meanings?.[0],d=m?.definitions?.[0],pr=(m?.partOfSpeech||'').toLowerCase();
-   Object.assign(o,{ipa:e.phonetic||(e.phonetics||[]).find(p=>p.text)?.text||'',pos_ar:POS_MAP[pr]||pr,lemma:e.word||o.lemma,def:d?.definition||'',ex:d?.example||''})}
-  else{const host=lang==='es'?'es.wiktionary.org':'fr.wiktionary.org';const d=(await jfetch(`https://${host}/api/rest_v1/page/definition/${encodeURIComponent(w.toLowerCase())}`,3200))[lang]?.[0],i=d?.definitions?.[0],pr=(d?.partOfSpeech||'').toLowerCase(),st=s=>(s||'').replace(/<[^>]+>/g,'').trim().slice(0,180);
-   Object.assign(o,{pos_ar:POS_MAP[pr]||pr,def:st(i?.definition),ex:st(i?.examples?.[0])})}}catch{}return o}
+async function lexMeta(w,lang){
+ const word=String(w||'').trim(),normalized=word.toLocaleLowerCase();
+ const result={ipa:'',pos_ar:'',lemma:normalized,def:'',ex:''};
+ const clean=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;/gi,"'").replace(/\s+/g,' ').trim();
+ try{
+  if(lang==='en'){
+   const entries=await jfetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(normalized)}`,4200);
+   const entry=Array.isArray(entries)?entries[0]:null;
+   if(!entry)return result;
+   const meanings=Array.isArray(entry.meanings)?entry.meanings:[];
+   const senses=meanings.flatMap(meaning=>(meaning.definitions||[]).slice(0,2).map(definition=>({
+    pos:meaning.partOfSpeech||'',definition:clean(definition.definition),example:clean(definition.example)
+   }))).filter(sense=>sense.definition);
+   const firstMeaning=meanings.find(meaning=>(meaning.definitions||[]).length);
+   const phonetic=entry.phonetic||(entry.phonetics||[]).find(item=>item.text)?.text||'';
+   Object.assign(result,{
+    ipa:phonetic,
+    pos_ar:lexicalPOS(firstMeaning?.partOfSpeech),
+    lemma:entry.word||normalized,
+    def:senses.slice(0,4).map(sense=>(sense.pos?'‎'+sense.pos+': ':'')+sense.definition).join(' | ').slice(0,850),
+    ex:senses.find(sense=>sense.example)?.example||''
+   });
+  }else if(lang==='fr'||lang==='es'){
+   const host=lang==='es'?'es.wiktionary.org':'fr.wiktionary.org';
+   const payload=await jfetch(`https://${host}/api/rest_v1/page/definition/${encodeURIComponent(normalized)}`,4200);
+   const entries=Array.isArray(payload?.[lang])?payload[lang]:(Array.isArray(payload)?payload:[]);
+   const entry=entries[0];
+   if(!entry)return result;
+   const definitions=Array.isArray(entry.definitions)?entry.definitions:[];
+   const senses=definitions.slice(0,5).map(item=>({
+    definition:clean(item.definition||item.text||''),
+    example:clean((item.examples||[])[0]||item.example||'')
+   })).filter(item=>item.definition);
+   Object.assign(result,{
+    ipa:clean(entry.pronunciation?.[0]?.ipa||entry.pronunciation?.ipa||''),
+    pos_ar:lexicalPOS(entry.partOfSpeech),
+    lemma:entry.word||entry.lemma||normalized,
+    def:senses.map(item=>item.definition).join(' | ').slice(0,850),
+    ex:senses.find(item=>item.example)?.example||''
+   });
+  }
+ }catch(error){console.debug('Lexical metadata unavailable for '+word+':',error?.message||error)}
+ return result;
+}
 
 function localPhrase(sent,w,tokenIndex=-1){
- const matches=[...String(sent).matchAll(WORD)];
- if(!matches.length)return w;
- let i=Number.isInteger(tokenIndex)&&tokenIndex>=0&&tokenIndex<matches.length?tokenIndex:-1;
- if(i<0||matches[i][0].toLowerCase()!==w.toLowerCase())i=matches.findIndex(m=>m[0].toLowerCase()===w.toLowerCase());
- if(i<0)return w;
- const first=matches[Math.max(0,i-2)],last=matches[Math.min(matches.length-1,i+2)];
- return String(sent).slice(first.index,last.index+last[0].length);
+ const source=String(sent||''),target=String(w||'').replace(/^['’'’-]+|['’'’-]+$/g,'').trim();
+ const matches=[...source.matchAll(WORD)];
+ if(!matches.length||!target)return target;
+ let index=Number.isInteger(tokenIndex)&&tokenIndex>=0&&tokenIndex<matches.length?tokenIndex:-1;
+ const same=(value)=>String(value||'').toLocaleLowerCase()===target.toLocaleLowerCase();
+ if(index<0||!same(matches[index][0]))index=matches.findIndex(match=>same(match[0]));
+ if(index<0)return target;
+ const selected=matches[index],breaks=new Set([',',';',';',':','—','–','(',')','[',']','{','}','«','»']);
+ let start=0,end=source.length;
+ for(let p=selected.index-1;p>=0;p--)if(breaks.has(source[p])){start=p+1;break}
+ const selectedEnd=selected.index+selected[0].length;
+ for(let p=selectedEnd;p<source.length;p++)if(breaks.has(source[p])){end=p;break}
+ let clause=source.slice(start,end).trim();
+ const tokenCount=(clause.match(WORD)||[]).length;
+ if(clause.length<=320&&tokenCount>=3)return clause;
+ // In long unpunctuated clauses, keep up to ten tokens on either side.
+ const first=matches[Math.max(0,index-10)],last=matches[Math.min(matches.length-1,index+10)];
+ return source.slice(first.index,last.index+last[0].length).trim()||target;
 }
 
 async function hybrid(word,sent,lang,tokenIndex=-1,targetLang='ar'){
  const w=String(word||'').replace(/^['’-]+|['’-]+$/g,'').trim();
  const phrase=String(sent||w).trim();
  if(!w||!phrase)throw new Error('لا توجد كلمة أو جملة لترجمتها.');
- // Translate the selected word's local phrase as well as the full sentence.
- // A standalone MT result is only a candidate and must not be displayed as
- // a certain Arabic meaning when no contextual model/dictionary confirms it.
  const focusPhrase=localPhrase(phrase,w,tokenIndex)||phrase;
  const results=await Promise.allSettled([
-  translate(w,lang,targetLang,180),
-  translate(focusPhrase,lang,targetLang,Math.max(260,focusPhrase.length+30)),
+  translate(w,lang,targetLang,220),
+  translate(focusPhrase,lang,targetLang,Math.max(320,focusPhrase.length+30)),
   translate(phrase,lang,targetLang,Math.max(1100,phrase.length+30)),
   lang==='ar'?Promise.resolve({}):lexMeta(w,lang)
  ]);
@@ -3426,35 +3484,43 @@ async function hybrid(word,sent,lang,tokenIndex=-1,targetLang='ar'){
  const focusResult=results[1].status==='fulfilled'?results[1].value:null;
  const sentenceResult=results[2].status==='fulfilled'?results[2].value:null;
  const meta=results[3].status==='fulfilled'?results[3].value:{};
- const known=LEX[lang]?.[w.toLowerCase()];
+ const known=LEX[lang]?.[w.toLocaleLowerCase()];
  const focusTranslation=focusResult?.primary||'';
  const sentenceTranslation=sentenceResult?.primary||'';
- let definitionArabic='';
+ let definitionArabic='',exampleArabic='';
  if(targetLang==='ar'&&meta.def){
-  try{definitionArabic=(await translate(String(meta.def).slice(0,500),lang,'ar',560)).primary||''}catch{}
+  try{definitionArabic=(await translate(meta.def.slice(0,820),lang,'ar',900)).primary||''}catch{}
  }
- const verifiedMeaning=targetLang==='ar'?(known?.tr||''):(wordResult?.primary||'');
+ if(targetLang==='ar'&&meta.ex){
+  try{exampleArabic=(await translate(meta.ex.slice(0,360),lang,'ar',430)).primary||''}catch{}
+ }
+ // Multi-option built-in glosses are candidates, not a resolved contextual sense.
+ const builtinGloss=String(known?.tr||'').trim();
+ const unambiguousBuiltin=builtinGloss&&!/[\/،,;]|\s+أو\s+/.test(builtinGloss);
+ const verifiedMeaning=targetLang==='ar'?(unambiguousBuiltin?builtinGloss:''):(wordResult?.primary||'');
  if(!verifiedMeaning&&!definitionArabic&&!focusTranslation&&!sentenceTranslation)throw new Error('لم تُرجع خدمات الترجمة نتيجة صالحة.');
  const notes=[];
- if(known?.tr)notes.push('مقابل معجمي مدمج: '+known.tr+'؛ قد يتغير المعنى الدقيق بحسب السياق.');
- else if(wordResult?.primary)notes.push('مرشح الترجمة المنفردة (غير معتمد وحده): '+wordResult.primary+'؛ قد يخلط المحرك بين معانٍ متعددة للكلمة.');
- if(definitionArabic)notes.push('تعريف قاموسي مترجم: '+definitionArabic);
- if(meta.def)notes.push('التعريف في المصدر المعجمي: '+meta.def);
- if(focusPhrase&&focusTranslation)notes.push('العبارة المحيطة بالكلمة («'+focusPhrase+'»): '+focusTranslation);
+ if(verifiedMeaning)notes.push('مقابل معجمي مدمج: '+verifiedMeaning+'؛ راجع بقية قرائن السياق أدناه.');
+ else if(builtinGloss)notes.push('بدائل القاموس المدمج: '+builtinGloss+'؛ لم يُحسم أيّها المقصود في هذه الجملة.');
+ if(wordResult?.primary)notes.push('ترجمة الكلمة منفردة (مرشح فقط وليست حكماً سياقياً): '+wordResult.primary);
+ if(wordResult?.alternatives?.length)notes.push('بدائل معجمية محتملة: '+wordResult.alternatives.slice(0,5).join('، '));
+ if(definitionArabic)notes.push('تعريف قاموسي بالعربية: '+definitionArabic);
+ if(meta.def)notes.push('تعريفات المصدر المعجمي: '+meta.def);
+ if(meta.ex)notes.push('مثال من المصدر المعجمي: '+meta.ex+(exampleArabic?' — '+exampleArabic:''));
+ if(focusTranslation)notes.push('العبارة المحيطة بالمفردة («'+focusPhrase+'»): '+focusTranslation);
  if(sentenceTranslation)notes.push('ترجمة الجملة كاملة: '+sentenceTranslation);
- if(wordResult?.alternatives?.length)notes.push('بدائل معجمية محتملة: '+wordResult.alternatives.slice(0,4).join('، '));
- if(targetLang==='ar'&&!verifiedMeaning&&!definitionArabic)notes.push('لم يتوفر قاموس أو تحليل دلالي يحسم مقابل المفردة؛ لا نعتمد ترجمة الكلمة المنفردة باعتبارها معنى سياقياً مؤكداً.');
+ if(targetLang==='ar'&&!verifiedMeaning)notes.push('تنبيه دقة: لم يتوفر تطابق موثوق يربط معنىً واحداً بالمفردة داخل هذا السياق؛ لذلك لا نعرض ترجمة الكلمة المنفردة كأنها مؤكدة.');
  const pos=lang==='ar'?'مفردة عربية':lang==='fr'?'مفردة فرنسية':lang==='es'?'مفردة إسبانية':'مفردة إنجليزية';
  const provider=wordResult?.provider||focusResult?.provider||sentenceResult?.provider||'خدمة الترجمة';
  return {
-  source_label:provider+' — ترجمة آلية مع قرائن السياق',
+  source_label:provider+' — ترجمة آلية مع سياق الجملة والقرائن المعجمية',
   translation_ar:verifiedMeaning||'المعنى المفرد غير محسوم آلياً',
   explanation_ar:notes.join('\n'),
   ipa:meta.ipa||'',
-  pos_ar:known?.pos||meta.pos_ar||pos,
+  pos_ar:known?.pos||meta.pos_ar||lexicalPOS(wordResult?.posHint)||pos,
   lemma:meta.lemma||known?.lemma||w.toLowerCase(),
-  example_original:'',
-  example_ar:'',
+  example_original:meta.ex||'',
+  example_ar:exampleArabic,
   sentence_ar:sentenceTranslation
  };
 }
