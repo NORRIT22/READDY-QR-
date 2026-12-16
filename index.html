@@ -4815,10 +4815,10 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  <div class="topic-controls"><label>المستوى <select id="topicLevelFilter" onchange="topicFilterChanged()"><option value="all">كل المستويات</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label>لغة النص <select id="topicLanguageFilter" onchange="topicFilterChanged()"><option value="all">الفرنسية والإنجليزية والإسبانية</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select></label><button id="topicDoubleBtn" class="btn" onclick="toggleTopicDoublePage()" aria-pressed="false"><i class="ms">vertical_split</i>عرض الصفحة المزدوجة</button></div>
  <div id="topicStatus" class="topic-empty" role="status">جارٍ تحميل المكتبة…</div><div id="topicCategories" class="topic-grid" hidden></div>
  <div id="topicContent" class="topic-content" hidden><nav id="topicTextList" class="topic-list" aria-label="نصوص الحقل"></nav><article class="topic-reader"><div class="topic-reader-meta"><span id="topicLevel" class="topic-online">A1</span><span id="topicLanguageBadge" class="topic-online">FR</span><span id="topicCount" class="topic-online"></span><span class="topic-online"><b id="topicWordCount">—</b> <span>كلمة</span></span><span class="topic-online"><b id="topicReadingTime">—</b> <span>دقائق قراءة</span></span></div><h3 id="topicTextTitle"></h3><div id="topicReadingGrid" class="topic-reading-grid"><section class="topic-reading-pane"><h4>النص الأصلي</h4><div id="topicTextBody" class="topic-reading-text" lang="fr"></div><p class="topic-reader-hint">انقر على أي كلمة في النص لترى ترجمتها وترجمة الجملة المحيطة بها.</p></section><section id="topicTranslationPane" class="topic-reading-pane topic-translated" hidden><h4>الترجمة المقابلة <button id="topicTranslateBtn" class="mini" onclick="requestTopicTranslation()">ترجمة النص</button></h4><p id="topicTranslationBody" dir="rtl" lang="ar"></p></section><aside id="topicTranslation" class="topic-translation" hidden aria-live="polite" aria-label="الترجمة السياقية"></aside></div><div class="topic-vocab" id="topicVocabulary" aria-label="مفردات النص"></div><section id="topicQuestions" class="topic-questions" hidden aria-label="أسئلة الفهم"><h4>اختبر فهمك</h4><ol id="topicQuestionsList"></ol></section></article></div>
- <section class="topic-books"><div class="topic-books-heading"><div><h3>مكتبة الكتب والقراءة الرقمية</h3><p>مجموعة ثابتة من الكتب الفرنسية، مع فتح النص داخل قارئ Readdy متى توفرت نسخة رقمية مناسبة.</p></div><span class="topic-online">50 كتاباً بالفرنسية</span></div>
+ <section class="topic-books"><div class="topic-books-heading"><div><h3>مكتبة الكتب والقراءة الرقمية</h3><p>مجموعة ثابتة من الكتب الفرنسية، مع فتح النص داخل قارئ Readdy متى توفرت نسخة رقمية مناسبة.</p></div><span class="topic-online">أكثر من 1000 كتاب فرنسي</span></div>
  <section id="topicFrenchCollection" class="topic-french-collection" aria-label="مكتبة الكتب الفرنسية">
   <div class="topic-french-heading">
-   <div><span class="topic-french-kicker">READDY · FRENCH LIBRARY</span><h3>المكتبة الفرنسية</h3><p>خمسون عملاً أدبياً من الرواية والمغامرة والفلسفة إلى الأدب اليافع.</p></div>
+   <div><span class="topic-french-kicker">READDY · FRENCH LIBRARY</span><h3>المكتبة الفرنسية</h3><p>كلاسيكيات الأدب الفرنسي ومجموعة واسعة من الكتب الرقمية القابلة للفتح داخل قارئ Readdy.</p></div>
    <div class="topic-french-total"><b id="topicFrenchTotal">50</b><span>عنواناً دائماً</span></div>
   </div>
   <div class="topic-french-tools">
@@ -4827,8 +4827,16 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
    <button type="button" class="topic-french-favorites" id="topicFrenchFavorites" aria-pressed="false"><i class="ms">bookmark</i><span>المفضلة</span></button>
   </div>
   <div class="topic-french-continue" id="topicFrenchContinue" hidden></div>
+  <div class="topic-french-import-row">
+   <button type="button" id="topicFrenchExpandButton" class="btn pri topic-french-expand"><i class="ms">library_add</i><span>تحميل 1000 كتاب إضافي</span></button>
+   <div class="topic-french-import-progress" aria-live="polite">
+    <span id="topicFrenchImportStatus" hidden></span>
+    <div class="topic-french-import-track" id="topicFrenchImportTrack" hidden><i id="topicFrenchImportBar"></i></div>
+   </div>
+  </div>
   <div class="topic-french-resultline"><span id="topicFrenchResultLabel">المجموعة الكاملة</span><b id="topicFrenchResultCount">50 كتاباً</b></div>
   <div id="topicFrenchGrid" class="topic-french-grid" aria-live="polite"></div>
+  <button type="button" id="topicFrenchLoadMore" class="topic-french-load-more" hidden>عرض المزيد من الكتب</button>
   <p class="topic-french-note"><i class="ms">info</i><span>«Le Petit Prince» و«Léon l’Africain» متاحان عبر نسخ إعارة رقمية عند توفرها، وقد يطلب قارئ Internet Archive تسجيل الدخول أو استعارة النسخة. بقية العناوين تُفتح من نسخ رقمية مفهرسة أو من Project Gutenberg، بحسب توفر الطبعة.</span></p>
   <div id="topicFrenchStatus" class="topic-empty" role="status" hidden></div>
  </section>
@@ -6414,7 +6422,15 @@ html.dark #topicLibrary .topic-category-index{color:#0d1a12!important;box-shadow
  Object.assign(UI_TEXT,{
 "مكتبة الكتب والقراءة الرقمية":["Books & digital reading library","Bibliothèque de livres et de lecture numérique"],
 "مجموعة ثابتة من الكتب الفرنسية، مع فتح النص داخل قارئ Readdy متى توفرت نسخة رقمية مناسبة.":["A permanent collection of French books. Open a title in Readdy's reader whenever a suitable digital edition is available.","Une collection permanente de livres français. Ouvrez un titre dans le lecteur Readdy lorsqu’une édition numérique adaptée est disponible."],
+"أكثر من 1000 كتاب فرنسي":["1,000+ French books","Plus de 1 000 livres en français"],
 "50 كتاباً بالفرنسية":["50 books in French","50 livres en français"],
+"تحميل 1000 كتاب إضافي":["Load 1,000 more books","Charger 1 000 livres supplémentaires"],
+"جارٍ تجهيز الكتب الفرنسية…":["Loading French books…","Chargement des livres français…"],
+"تم تحميل الكتب الإضافية":["Additional books loaded","Livres supplémentaires chargés"],
+"إعادة المحاولة":["Try again","Réessayer"],
+"تعذّر تحميل الكتب الإضافية. تحقق من الاتصال ثم حاول مجدداً.":["Could not load the additional books. Check your connection and try again.","Impossible de charger les livres supplémentaires. Vérifiez votre connexion et réessayez."],
+"عرض المزيد من الكتب":["Show more books","Afficher plus de livres"],
+"أدب متنوع":["Miscellaneous literature","Littérature diverse"],
 "المكتبة الفرنسية":["French library","Bibliothèque française"],
 "خمسون عملاً أدبياً من الرواية والمغامرة والفلسفة إلى الأدب اليافع.":["Fifty literary works, from novels and adventure to philosophy and young readers' literature.","Cinquante œuvres littéraires, du roman et de l’aventure à la philosophie et à la littérature jeunesse."],
 "عنواناً دائماً":["permanent titles","titres permanents"],
@@ -6450,12 +6466,20 @@ html.dark #topicLibrary .topic-category-index{color:#0d1a12!important;box-shadow
 "تعذّر فتح الكتاب داخل القارئ.":["The book could not be opened in the reader.","Impossible d’ouvrir le livre dans le lecteur."],
 "العودة إلى مكتبة الكتب":["Back to the book library","Retour à la bibliothèque"],
 "اختر كتاباً من المجموعة الفرنسية لمتابعة القراءة.":["Choose a book from the French collection to continue reading.","Choisissez un livre de la collection française pour poursuivre votre lecture."],
-"تُفتح العناوين التي ما تزال محمية عبر قارئ الإعارة عند توفر نسخة استعارة؛ قد يُطلب تسجيل الدخول إلى Internet Archive.":["Copyrighted titles open through the lending reader when a loanable copy is available; Internet Archive sign-in may be required.","Les titres encore protégés s’ouvrent via le lecteur de prêt lorsqu’un exemplaire est disponible ; une connexion à Internet Archive peut être demandée."]
+"تُجلب العناوين الإضافية من فهرس Project Gutenberg. تُفتح النسخ النصية المتاحة داخل قارئ Readdy. تختلف حقوق الاستخدام حسب البلد؛ راجع القوانين المحلية قبل تنزيل أي كتاب أو إعادة توزيعه.":["Copyrighted titles open through the lending reader when a loanable copy is available; Internet Archive sign-in may be required.","Les titres encore protégés s’ouvrent via le lecteur de prêt lorsqu’un exemplaire est disponible ; une connexion à Internet Archive peut être demandée."]
 });
 Object.assign(UI_TEXT_ES,{
 "مكتبة الكتب والقراءة الرقمية":"Biblioteca de libros y lectura digital",
 "مجموعة ثابتة من الكتب الفرنسية، مع فتح النص داخل قارئ Readdy متى توفرت نسخة رقمية مناسبة.":"Una colección permanente de libros franceses. Abre el título en el lector de Readdy cuando haya una edición digital adecuada.",
+"أكثر من 1000 كتاب فرنسي":"Más de 1.000 libros en francés",
 "50 كتاباً بالفرنسية":"50 libros en francés",
+"تحميل 1000 كتاب إضافي":"Cargar 1.000 libros más",
+"جارٍ تجهيز الكتب الفرنسية…":"Cargando libros franceses…",
+"تم تحميل الكتب الإضافية":"Libros adicionales cargados",
+"إعادة المحاولة":"Reintentar",
+"تعذّر تحميل الكتب الإضافية. تحقق من الاتصال ثم حاول مجدداً.":"No se pudieron cargar los libros adicionales. Comprueba la conexión y vuelve a intentarlo.",
+"عرض المزيد من الكتب":"Mostrar más libros",
+"أدب متنوع":"Literatura variada",
 "المكتبة الفرنسية":"Biblioteca francesa",
 "خمسون عملاً أدبياً من الرواية والمغامرة والفلسفة إلى الأدب اليافع.":"Cincuenta obras literarias: novelas, aventuras, filosofía y literatura juvenil.",
 "عنواناً دائماً":"títulos permanentes",
