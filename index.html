@@ -4854,10 +4854,10 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
  const nav=document.createElement('nav');
  nav.className='topic-quicknav';nav.setAttribute('aria-label','التنقل داخل المكتبة');
  nav.innerHTML=[
-  ['topicDiscovery','search','اكتشف'],
-  ['topicCategories','grid_view','المجالات'],
-  ['topicContent','auto_stories','مساحة القراءة'],
-  ['topicBooks','menu_book','الكتب المجانية']
+  ['topicDiscovery','search',uiText('اكتشف')],
+  ['topicCategories','grid_view',uiText('المجالات')],
+  ['topicContent','auto_stories',uiText('مساحة القراءة')],
+  ['topicBooks','menu_book',uiText('الكتب المجانية')]
  ].map(([id,icon,label])=>'<button type="button" data-library-target="'+id+'"><i class="ms">'+icon+'</i>'+label+'</button>').join('');
  const top=root.querySelector('.topic-top');
  if(top)top.insertAdjacentElement('afterend',nav);
@@ -5210,6 +5210,62 @@ document.addEventListener('DOMContentLoaded',()=>{applyUiLanguage();const docume
 </style>
 <script id="readdy-library-premium-v2-script">
 
+Object.assign(UI_TEXT,{
+"مجموعة قراءة متعددة اللغات، من النصوص السهلة إلى الأفكار المتقدمة.":["A multilingual reading collection, from accessible texts to advanced ideas.","Une collection de lecture multilingue, des textes accessibles aux idées avancées."],
+"مساحة للقراءة والاكتشاف":["A space for reading and discovery","Un espace de lecture et de découverte"],
+"اختر موضوعاً يثير فضولك، اقرأ بلغتك المستهدفة، وافتح أي مفردة لترى معناها داخل الجملة.":["Choose a topic that sparks your curiosity, read in your target language, and select any word to understand it in context.","Choisissez un sujet qui éveille votre curiosité, lisez dans la langue cible et sélectionnez un mot pour comprendre son sens en contexte."],
+"نصوص":["Texts","Textes"],
+"مجالات":["Categories","Domaines"],
+"لغات":["Languages","Langues"],
+"مستويات CEFR":["CEFR levels","Niveaux du CECR"],
+"اكتشف موضوعاً أو ابحث عن نص":["Discover a topic or search for a text","Découvrez un thème ou recherchez un texte"],
+"ابحث بالعنوان أو الموضوع أو كلمة من النص…":["Search by title, topic, or a word in the text…","Recherchez par titre, thème ou mot du texte…"],
+"تصفّح المجالات، أو صفِّ النتائج حسب المستوى واللغة.":["Browse categories or filter results by level and language.","Parcourez les domaines ou filtrez les résultats par niveau et langue."],
+"عرض الصفحة المزدوجة":["Dual-page view","Affichage en double page"],
+"انقر على أي كلمة في النص لترى ترجمتها وترجمة الجملة المحيطة بها.":["Select any word to see its translation and the translation of its surrounding sentence.","Sélectionnez un mot pour voir sa traduction ainsi que celle de la phrase qui l’entoure."],
+"ابحث في فهرس Project Gutenberg وافتح الكتاب مباشرةً.":["Search the Project Gutenberg catalogue and open books directly in Readdy.","Recherchez dans le catalogue Project Gutenberg et ouvrez les livres directement dans Readdy."],
+"كتب الملكية العامة":["Public-domain books","Livres du domaine public"],
+"عنوان الكتاب أو اسم المؤلف…":["Book title or author…","Titre du livre ou nom de l’auteur…"],
+"اقرأ داخل Readdy":["Read in Readdy","Lire dans Readdy"],
+"قراءة داخل Readdy":["Reading in Readdy","Lecture dans Readdy"],
+"العودة إلى النتائج":["Back to results","Retour aux résultats"],
+"أعد البحث لعرض الكتب.":["Search again to display books.","Relancez la recherche pour afficher les livres."],
+"لا تتوفر نسخة نصية قابلة للقراءة":["No readable text version available","Aucune version texte lisible disponible"],
+"نتيجة فهرسة فقط؛ لا تتوفر لها حالياً نسخة نصية للقراءة داخل التطبيق.":["Catalogue result only; an in-app readable text version is not currently available.","Résultat du catalogue uniquement ; aucune version texte lisible dans l’application n’est disponible pour le moment."],
+"جارٍ البحث في فهرس الكتب المجانية…":["Searching free-book catalogues…","Recherche dans les catalogues de livres gratuits…"],
+"تعذّر الوصول إلى فهرس Project Gutenberg. جارٍ البحث في مكتبة بديلة…":["Project Gutenberg is unavailable. Searching an alternative catalogue…","Project Gutenberg est inaccessible. Recherche dans un catalogue alternatif…"],
+"لم نعثر على كتب متاحة للقراءة المجانية بهذا البحث. جرّب عنواناً آخر أو غيّر اللغة.":["No freely readable books matched this search. Try another title or language.","Aucun livre gratuit à lire ne correspond à cette recherche. Essayez un autre titre ou une autre langue."],
+"تعذّر الاتصال بمصادر الكتب حالياً. تحقق من الإنترنت ثم أعد المحاولة.":["Book catalogues are temporarily unavailable. Check your connection and try again.","Les catalogues de livres sont temporairement indisponibles. Vérifiez votre connexion et réessayez."],
+"هذه المكتبة تعمل بالإنترنت فقط. اتصل بالإنترنت ثم أعد المحاولة.":["This library requires an internet connection. Connect and try again.","Cette bibliothèque nécessite une connexion Internet. Connectez-vous et réessayez."],
+"تحتاج المكتبة والبحث إلى الإنترنت. تختلف إتاحة الكتب حسب قوانين بلدك؛ تحقق من وضع الملكية العامة محلياً.":["The library and book search require internet access. Book availability depends on local copyright law; check public-domain status in your country.","La bibliothèque et la recherche de livres nécessitent Internet. La disponibilité dépend du droit d’auteur local ; vérifiez le statut du domaine public dans votre pays."],
+"اكتشف":["Discover","Découvrir"],
+"المجالات":["Categories","Domaines"],
+"مساحة القراءة":["Reading","Lecture"],
+"الكتب المجانية":["Free books","Livres gratuits"],
+"النصوص في هذا المجال":["Texts in this category","Textes de ce domaine"]
+});
+Object.assign(UI_TEXT_ES,{
+"مجموعة قراءة متعددة اللغات، من النصوص السهلة إلى الأفكار المتقدمة.":"Una colección de lectura multilingüe, desde textos accesibles hasta ideas avanzadas.",
+"مساحة للقراءة والاكتشاف":"Un espacio para leer y descubrir",
+"اختر موضوعاً يثير فضولك، اقرأ بلغتك المستهدفة، وافتح أي مفردة لترى معناها داخل الجملة.":"Elige un tema que despierte tu curiosidad, lee en el idioma que estudias y selecciona cualquier palabra para entenderla en contexto.",
+"نصوص":"Textos","مجالات":"Categorías","لغات":"Idiomas","مستويات CEFR":"Niveles MCER",
+"اكتشف موضوعاً أو ابحث عن نص":"Descubre un tema o busca un texto",
+"ابحث بالعنوان أو الموضوع أو كلمة من النص…":"Busca por título, tema o una palabra del texto…",
+"تصفّح المجالات، أو صفِّ النتائج حسب المستوى واللغة.":"Explora categorías o filtra los resultados por nivel e idioma.",
+"انقر على أي كلمة في النص لترى ترجمتها وترجمة الجملة المحيطة بها.":"Selecciona cualquier palabra para ver su traducción y la de la oración que la rodea.",
+"ابحث في فهرس Project Gutenberg وافتح الكتاب مباشرةً.":"Busca en el catálogo de Project Gutenberg y abre libros directamente en Readdy.",
+"كتب الملكية العامة":"Libros de dominio público","عنوان الكتاب أو اسم المؤلف…":"Título del libro o autor…",
+"اقرأ داخل Readdy":"Leer en Readdy","قراءة داخل Readdy":"Lectura en Readdy","العودة إلى النتائج":"Volver a los resultados",
+"لا تتوفر نسخة نصية قابلة للقراءة":"No hay una versión de texto legible",
+"نتيجة فهرسة فقط؛ لا تتوفر لها حالياً نسخة نصية للقراءة داخل التطبيق.":"Solo resultado de catálogo; actualmente no hay una versión de texto disponible para leer en la aplicación.",
+"جارٍ البحث في فهرس الكتب المجانية…":"Buscando en catálogos de libros gratuitos…",
+"تعذّر الوصول إلى فهرس Project Gutenberg. جارٍ البحث في مكتبة بديلة…":"Project Gutenberg no está disponible. Buscando en un catálogo alternativo…",
+"لم نعثر على كتب متاحة للقراءة المجانية بهذا البحث. جرّب عنواناً آخر أو غيّر اللغة.":"No se encontraron libros gratuitos para leer. Prueba otro título o idioma.",
+"تعذّر الاتصال بمصادر الكتب حالياً. تحقق من الإنترنت ثم أعد المحاولة.":"Los catálogos de libros no están disponibles temporalmente. Comprueba tu conexión e inténtalo de nuevo.",
+"هذه المكتبة تعمل بالإنترنت فقط. اتصل بالإنترنت ثم أعد المحاولة.":"Esta biblioteca requiere conexión a Internet. Conéctate e inténtalo de nuevo.",
+"تحتاج المكتبة والبحث إلى الإنترنت. تختلف إتاحة الكتب حسب قوانين بلدك؛ تحقق من وضع الملكية العامة محلياً.":"La biblioteca y la búsqueda requieren Internet. La disponibilidad depende de las leyes de derechos de autor locales; comprueba el dominio público en tu país.",
+"اكتشف":"Descubrir","المجالات":"Categorías","مساحة القراءة":"Lectura","الكتب المجانية":"Libros gratuitos"
+});
 Object.assign(UI_TEXT,{
 "مساحتك الشخصية":["Your space","Votre espace"],
 "تابع قراءتك واحتفظ بالنصوص التي تريد العودة إليها.":["Resume reading and keep the texts you want to return to.","Reprenez votre lecture et conservez les textes auxquels vous souhaitez revenir."],
