@@ -272,16 +272,14 @@ try {
 
     await page.evaluate(() => window.openTopicLibrary());
     await page.waitForFunction(
-      () => document.querySelectorAll('#topicCategories .topic-category').length > 0,
+      () => {
+        const total = Number(document.getElementById('topicFrenchTotal')?.textContent || 0);
+        const cards = document.querySelectorAll('#topicFrenchGrid .topic-french-card').length;
+        return total >= 50 && cards >= 50;
+      },
       null,
       { timeout: 10000 }
     );
-    await page.locator('#topicCategories .topic-category').first().click();
-    await page.waitForTimeout(150);
-    await page.evaluate(() => {
-      const button = document.getElementById('topicDoubleBtn');
-      if (button && !button.classList.contains('active')) button.click();
-    });
     const library = await layout(page, size.width, 'library');
     await page.screenshot({ path: resolve(ROOT, 'test-results', `library-${size.label}.png`), fullPage: true });
 
