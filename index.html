@@ -3023,7 +3023,8 @@ function pdfBlocks(items){
  const blocks=[];
  let prevY=null,prevFs=med;
  lines.forEach(l=>{
-  l.sort((a,b)=>a.x-b.x);
+  const rtlLine=l.some(item=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(item.s));
+  l.sort((a,b)=>rtlLine?b.x-a.x:a.x-b.x);
   const lineFs=l.reduce((a,i)=>a+i.fs,0)/l.length;
   const lineY=l[0].y;
   if(prevY!==null && (prevY-lineY)>Math.max(lineFs,prevFs)*1.55){
@@ -3033,7 +3034,7 @@ function pdfBlocks(items){
   l.forEach((it,j)=>{
    if(j){
     const p=l[j-1];
-    const gap=it.x-(p.x+p.w);
+    const gap=rtlLine?p.x-(it.x+it.w):it.x-(p.x+p.w);
     const spaceW=Math.max(2.5,lineFs*.26);
     if(gap>spaceW && !t.endsWith(' ') && !it.s.startsWith(' ')){
      const extraSpaces=Math.min(12,Math.max(1,Math.round(gap/(spaceW*1.6))));
@@ -3088,7 +3089,7 @@ async function readPDF(f){
        const result=await worker.recognize(canvas),ocrText=String(result.data.text||'').trim();
        const confidence=Number(result.data.confidence||0);
        const ocrIsUsable=ocrText.length>=12&&confidence>=35;
-       const ocrClearlyBetter=ocrIsUsable&&(garbledText||ocrText.length>Math.max(35,selectableChars*1.25));
+       const ocrClearlyBetter=ocrIsUsable&&(garbledText||selectableChars<15||ocrText.length>Math.max(35,selectableChars*1.25));
        if(ocrClearlyBetter)blocks=verbatimLines(ocrText);
        if(ocrIsUsable)ocrDone++;else ocrSkipped++;
       }finally{canvas.width=0;canvas.height=0}
@@ -3129,7 +3130,7 @@ function docxHtmlBlocks(markup){
   [...parent.children].forEach(el=>{
    const tag=el.tagName.toLowerCase();
    if(tag==='h1')add('h1',docxTextOf(el));
-   else if(tag==='h2'||tag==='h3'||tag==='h4')add('h2',docxTextOf(el));
+   else if(tag==='h2'||tag==='h3'||tag==='h4'||tag==='h5'||tag==='h6')add('h2',docxTextOf(el));
    else if(tag==='p')add('line',docxTextOf(el));
    else if(tag==='ul'||tag==='ol')walkList(el);
    else if(tag==='table'){
@@ -3551,7 +3552,7 @@ async function hybrid(word,sent,lang,tokenIndex=-1,targetLang='ar'){
  const wordResult=results[0].status==='fulfilled'?results[0].value:null;
  const focusResult=results[1].status==='fulfilled'?results[1].value:null;
  const sentenceResult=results[2].status==='fulfilled'?results[2].value:null;
- const meta=results[3].status==='fulfilled'?results[3].value:{};
+ const meta=lang==='ar'?{}:(results[3].status==='fulfilled'?results[3].value:{});
  const known=LEX[lang]?.[w.toLowerCase()];
  const wordTranslation=(targetLang==='ar'?known?.tr:'')||wordResult?.primary||'';
  const focusTranslation=focusResult?.primary||'';
