@@ -6409,14 +6409,21 @@ Object.assign(UI_TEXT_ES,{
   head.appendChild(button);
  }
  async function fetchJSON(url,signal,timeoutMs=15000){
-  const controller=signal?null:new AbortController();
-  const activeSignal=signal||controller.signal;
-  const timer=controller?setTimeout(()=>controller.abort(),timeoutMs):null;
+  const controller=new AbortController();
+  const relayAbort=()=>controller.abort();
+  if(signal){
+   if(signal.aborted)controller.abort();
+   else signal.addEventListener('abort',relayAbort,{once:true});
+  }
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
-   const response=await fetch(url,{cache:'no-store',signal:activeSignal});
+   const response=await fetch(url,{cache:'no-store',signal:controller.signal});
    if(!response.ok)throw new Error('HTTP '+response.status);
    return await response.json();
-  }finally{if(timer)clearTimeout(timer)}
+  }finally{
+   clearTimeout(timer);
+   if(signal)signal.removeEventListener('abort',relayAbort);
+  }
  }
  async function lookupArchiveId(book,signal){
   const query='title:"'+book.title.replace(/"/g,'')+'" AND author:"'+book.author.replace(/"/g,'')+'" AND language:fre';
