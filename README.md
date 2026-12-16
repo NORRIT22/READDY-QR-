@@ -16,6 +16,12 @@ Readdy is installable as a Progressive Web App on supported browsers. When the b
 
 Readdy automatically saves the extracted content of opened documents and the reading position in browser IndexedDB on the current device. It records the current page and relative position, and may also save the last selected word as a navigation anchor. Scroll checkpoints are written automatically; **حفظ المكان** saves immediately. The home screen lists the six most recent documents for resuming. Up to 15 documents are retained, and each can be deleted individually or the entire local history cleared. The original uploaded file is not retained; only extracted reading content is stored. This data stays in the current browser profile and is not synchronized or uploaded to a server. Clearing browser data, private browsing, or storage eviction may remove it.
 
+## French book library
+
+The French library starts with 50 curated titles and can add up to 1,000 more French-language works from the Gutendex catalogue. It requests entries marked as not restricted by U.S. copyright status and keeps the additional catalogue in the current browser for seven days. The library fetches metadata and opens available HTML or plain-text editions directly in Readdy's main reader; it does not package 1,000 full-text books in the app download. If a title is not available as a readable text edition, it is not added to the expanded reader catalogue.
+
+Project Gutenberg determines copyright status under U.S. law only. Users outside the United States must check their own country's rules before downloading, reusing, or redistributing a title. See [Project Gutenberg's copyright policy](https://www.gutenberg.org/policy/permission.html).
+
 ## Offline setup
 
 1. Open the published site while connected to the internet.
