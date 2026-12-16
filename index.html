@@ -3919,14 +3919,14 @@ function openPanel(){$('panel').hidden=false;document.body.classList.add('panel-
 function closePanel(){const trigger=S.activeEl;S.req++;$('panel').hidden=true;document.body.classList.remove('panel-open');trigger?.classList.remove('act');S.activeEl=null;hl([]);S.selIdx=-1;if(trigger?.isConnected)try{trigger.focus({preventScroll:true})}catch{trigger.focus()}}
 function applyContextualLexicalOverride(d){
  if(!d||typeof d!=='object')return d;
- const word=String(d.word||'').toLocaleLowerCase('fr').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ const word=String(d.word||'').toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const sentence=String(d.sentence_original||'');
- const context=sentence.toLocaleLowerCase('fr').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ const context=sentence.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  // "galée" is a historical nautical term. In a sentence about bringing it
  // towards the African coast, the marine sense is unambiguous; reject unrelated
  // standalone MT output (e.g. "المطبخ").
  if((d.lang||'')==='fr'&&word==='galee'&&(d.target_lang||'ar')==='ar'&&
-    /\\b(ramene|ramener|cote|africaine|navire|bateau|mer|marin|voile|rame|port)\\b/.test(context)){
+    /\b(ramene|ramener|cote|africaine|navire|bateau|mer|marin|voile|rame|port)\b/.test(context)){
   return {...d,
    translation_ar:'سفينة قادس قديمة صغيرة (من السفن التي تسير بالمجاديف والأشرعة)',
    explanation_ar:'المعنى هنا بحريّ تاريخي، وليس «المطبخ». يعرّف قاموس الأكاديمية الفرنسية «galée» بأنها نوع من galère أصغر حجماً وحمولةً من galéasse. وقرائن الجملة «qu’il ramène vers la côte africaine» تؤكد أنها سفينة يُبحر بها نحو الساحل الإفريقي.',
