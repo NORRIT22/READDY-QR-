@@ -6656,6 +6656,11 @@ Object.assign(UI_TEXT_ES,{
    if(book.gutenbergUrl){
     if(typeof window.readFreeBook!=='function')throw new Error('قارئ النصوص غير جاهز.');
     opened=await window.readFreeBook(book.gutenbergUrl,book.title,book.author);
+    if(!opened&&!document.body.classList.contains('has-doc')){
+     const fallbackUrl=await lookupGutenbergUrl(book,signal);
+     if(signal.aborted||request!==openRequest)return;
+     if(fallbackUrl&&fallbackUrl!==book.gutenbergUrl)opened=await window.readFreeBook(fallbackUrl,book.title,book.author);
+    }
    }else{
     let archiveId=book.archiveIds?.[0]||'';
     if(!archiveId)archiveId=await lookupArchiveId(book,signal);
