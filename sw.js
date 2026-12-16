@@ -1,5 +1,5 @@
 /* Readdy offline-first service worker */
-const VERSION = "readdy-offline-v47";
+const VERSION = "readdy-offline-v48";
 const SHELL = [
   "./",
   "./index.html",
