@@ -2362,7 +2362,7 @@ function setUiLanguage(value){
 }
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v11',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
+const K={vocab:'readdy_saved_vocabulary_prod_v5',cache:'readdy_ai_cache_prod_v12',gem:'readdy_user_gemini_api_key',wel:'readdy_hide_welcome_modal_saj_v1',theme:'readdy_theme_mode_v1',mode:'readdy_translation_engine_preference_v1'};
 const store={get(k,d=null){try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 
 /* ---------- restrained tactile UI sound design ---------- */
@@ -3377,7 +3377,7 @@ async function hybrid(word,sent,lang,tokenIndex=-1,targetLang='ar'){
  const provider=wordResult?.provider||focusResult?.provider||sentenceResult?.provider||'خدمة الترجمة';
  return {
   source_label:provider+' — ترجمة آلية مع قرائن السياق',
-  translation_ar:verifiedMeaning||definitionArabic||'المعنى المفرد غير محسوم آلياً',
+  translation_ar:verifiedMeaning||'المعنى المفرد غير محسوم آلياً',
   explanation_ar:notes.join('\n'),
   ipa:meta.ipa||'',
   pos_ar:known?.pos||meta.pos_ar||pos,
