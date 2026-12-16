@@ -280,6 +280,48 @@ try {
       null,
       { timeout: 10000 }
     );
+
+    if (size.label === sizes[0].label) {
+      // Exercise the real public-catalogue import once, not just the 50-book seed.
+      await page.waitForFunction(
+        () => {
+          const total = Number(document.getElementById('topicFrenchTotal')?.textContent || 0);
+          const status = document.getElementById('topicFrenchImportStatus')?.textContent || '';
+          const button = document.getElementById('topicFrenchExpandButton');
+          const label = button?.textContent || '';
+          return total > 50 || /تعذّر تحميل|Could not load|Try again|إعادة المحاولة/i.test(status + ' ' + label);
+        },
+        null,
+        { timeout: 90000 }
+      );
+      let catalogueState = await page.evaluate(() => ({
+        total: Number(document.getElementById('topicFrenchTotal')?.textContent || 0),
+        status: document.getElementById('topicFrenchImportStatus')?.textContent || '',
+        button: document.getElementById('topicFrenchExpandButton')?.textContent || ''
+      }));
+      if (catalogueState.total <= 50) {
+        const retry = page.locator('#topicFrenchExpandButton');
+        if (await retry.isEnabled()) {
+          await retry.click();
+          await page.waitForFunction(
+            () => {
+              const total = Number(document.getElementById('topicFrenchTotal')?.textContent || 0);
+              const status = document.getElementById('topicFrenchImportStatus')?.textContent || '';
+              return total > 50 || /تعذّر تحميل|Could not load|Try again|إعادة المحاولة/i.test(status);
+            },
+            null,
+            { timeout: 90000 }
+          );
+          catalogueState = await page.evaluate(() => ({
+            total: Number(document.getElementById('topicFrenchTotal')?.textContent || 0),
+            status: document.getElementById('topicFrenchImportStatus')?.textContent || '',
+            button: document.getElementById('topicFrenchExpandButton')?.textContent || ''
+          }));
+        }
+      }
+      assert.ok(catalogueState.total > 50,
+        'The expanded French catalogue did not add books beyond the 50 curated titles: ' + JSON.stringify(catalogueState));
+    }
     const library = await layout(page, size.width, 'library');
     await page.screenshot({ path: resolve(ROOT, 'test-results', `library-${size.label}.png`), fullPage: true });
 
