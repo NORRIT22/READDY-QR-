@@ -6696,7 +6696,9 @@ Object.assign(UI_TEXT_ES,{
     return complete;
    }catch(error){
     console.warn('Could not expand the French book catalogue:',error);
-    updateExtraBooksProgress(catalogue.filter(book=>book.source==='gutenberg').length,tr('تعذّر تحميل الكتب الإضافية. تحقق من الاتصال ثم حاول مجدداً.'),null);
+    const partialCount=catalogue.filter(book=>book.source==='gutenberg').length;
+    const reason=String(error?.message||error||'').replace(/\s+/g,' ').slice(0,140);
+    updateExtraBooksProgress(partialCount,tr('تعذّر تحميل الكتب الإضافية. تحقق من الاتصال ثم حاول مجدداً.')+(reason?' — '+reason:''),null);
     if(button){button.disabled=false;button.querySelector('span').textContent=tr('إعادة المحاولة')}
     return false;
    }finally{extraBooksPromise=null}
