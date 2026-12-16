@@ -6602,28 +6602,39 @@ Object.assign(UI_TEXT_ES,{
  function readExtraBooksCache(){
   try{
    const cached=JSON.parse(localStorage.getItem(EXTRA_BOOKS_CACHE_KEY)||'null');
-   if(cached?.version===1&&cached.complete===true&&Array.isArray(cached.books)&&
-      cached.books.length>0&&Date.now()-Number(cached.savedAt||0)<EXTRA_BOOKS_CACHE_TTL)return cached.books;
+   if(cached?.version===1&&Array.isArray(cached.books)&&cached.books.length>0&&
+      Date.now()-Number(cached.savedAt||0)<EXTRA_BOOKS_CACHE_TTL){
+    return {books:cached.books,complete:cached.complete===true};
+   }
   }catch(_){}
   return null;
  }
- function saveExtraBooksCache(books){
+ function saveExtraBooksCache(books,complete=false){
   try{
    localStorage.setItem(EXTRA_BOOKS_CACHE_KEY,JSON.stringify({
-    version:1,complete:true,savedAt:Date.now(),books
+    version:1,complete:Boolean(complete),savedAt:Date.now(),books
    }));
   }catch(error){console.warn('Could not cache the extended French catalogue:',error)}
  }
  async function fetchGutenbergCataloguePage(url){
+  const target=new URL(url);
+  if(target.protocol!=='https:'||target.hostname!=='gutendex.com')throw new Error('Invalid Gutendex catalogue endpoint.');
+  const sources=[
+   {label:'Gutendex',url:target.href},
+   {label:'CORS relay',url:'https://proxy.cors.dev/'+target.href}
+  ];
   let lastError;
-  for(let attempt=0;attempt<2;attempt++){
-   try{return await fetchJSON(url,null,24000)}
-   catch(error){
+  for(const source of sources){
+   try{
+    const data=await fetchJSON(source.url,null,30000);
+    if(!data||!Array.isArray(data.results)||!Number.isFinite(Number(data.count)))throw new Error(source.label+' returned an invalid catalogue response.');
+    return data;
+   }catch(error){
     lastError=error;
-    if(attempt===0)await new Promise(resolve=>setTimeout(resolve,850));
+    console.warn('French catalogue source failed ('+source.label+'):',error?.message||error);
    }
   }
-  throw lastError||new Error('Gutendex request failed');
+  throw lastError||new Error('Gutendex catalogue sources are unavailable.');
  }
  async function loadExtendedFrenchCatalogue(){
   if(extraBooksLoaded)return true;
@@ -6636,14 +6647,16 @@ Object.assign(UI_TEXT_ES,{
    try{
     const cached=readExtraBooksCache();
     if(cached){
-     mergeAdditionalBooks(cached);
-     extraBooksLoaded=true;
-     updateExtraBooksProgress(cached.length,tr('تم تحميل الكتب الإضافية'),100);
-     if(button){button.disabled=true;button.querySelector('span').textContent=tr('تم تحميل الكتب الإضافية')}
-     return true;
+     mergeAdditionalBooks(cached.books);
+     if(cached.complete&&cached.books.length>=EXTRA_BOOKS_TARGET){
+      extraBooksLoaded=true;
+      updateExtraBooksProgress(cached.books.length,tr('تم تحميل الكتب الإضافية'),100);
+      if(button){button.disabled=true;button.querySelector('span').textContent=tr('تم تحميل الكتب الإضافية')}
+      return true;
+     }
     }
 
-    const params=new URLSearchParams({languages:'fr',copyright:'false',mime_type:'text',sort:'popular'});
+    const params=new URLSearchParams({languages:'fr',copyright:'false',mime_type:'text/',sort:'popular'});
     const endpoint='https://gutendex.com/books/?'+params.toString();
     const first=await fetchGutenbergCataloguePage(endpoint);
     if(!Array.isArray(first.results)||first.results.length===0)throw new Error('No French book editions were returned by Gutendex.');
@@ -6679,13 +6692,14 @@ Object.assign(UI_TEXT_ES,{
       else failedPages++;
      }
      mergeAdditionalBooks(extra);
+     saveExtraBooksCache(extra,false);
      updateExtraBooksProgress(extra.length,tr('جارٍ تجهيز الكتب الفرنسية…'),Math.round(extra.length/EXTRA_BOOKS_TARGET*100));
      if(extra.length>=EXTRA_BOOKS_TARGET)break;
     }
     mergeAdditionalBooks(extra);
     const complete=extra.length>=EXTRA_BOOKS_TARGET||(page>maxPage&&failedPages===0);
     if(complete){
-     saveExtraBooksCache(extra);
+     saveExtraBooksCache(extra,true);
      extraBooksLoaded=true;
      updateExtraBooksProgress(extra.length,tr('تم تحميل الكتب الإضافية'),100);
      if(button){button.disabled=true;button.querySelector('span').textContent=tr('تم تحميل الكتب الإضافية')}
@@ -6696,7 +6710,9 @@ Object.assign(UI_TEXT_ES,{
     return complete;
    }catch(error){
     console.warn('Could not expand the French book catalogue:',error);
-    const partialCount=catalogue.filter(book=>book.source==='gutenberg').length;
+    const partialBooks=catalogue.filter(book=>book.source==='gutenberg').slice(0,EXTRA_BOOKS_TARGET);
+    const partialCount=partialBooks.length;
+    saveExtraBooksCache(partialBooks,false);
     const reason=String(error?.message||error||'').replace(/\s+/g,' ').slice(0,140);
     updateExtraBooksProgress(partialCount,tr('تعذّر تحميل الكتب الإضافية. تحقق من الاتصال ثم حاول مجدداً.')+(reason?' — '+reason:''),null);
     if(button){button.disabled=false;button.querySelector('span').textContent=tr('إعادة المحاولة')}
