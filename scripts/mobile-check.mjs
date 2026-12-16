@@ -333,7 +333,7 @@ try {
         status: document.getElementById('topicFrenchImportStatus')?.textContent || '',
         button: document.getElementById('topicFrenchExpandButton')?.textContent || ''
       }));
-      if (catalogueState.total <= 50) {
+      if (catalogueState.total < 1050) {
         const retry = page.locator('#topicFrenchExpandButton');
         if (await retry.isEnabled()) {
           await retry.click();
