@@ -245,7 +245,7 @@ try {
     await context.close();
   }
 
-  // Installed-app launches show the cinematic branded splash, including its intro sound control.
+  // Installed-app launches show the current branded logo splash, including its intro sound control.
   for (const size of [
     { width: 390, height: 844, label: 'app-phone' },
     { width: 844, height: 390, label: 'app-short-landscape' }
@@ -281,8 +281,8 @@ try {
       'Readdy logo must load in the splash screen.');
     assert.equal(await splash.locator('.app-splash-headline').count(), 0,
       'Promotional headline must not appear in the app intro.');
-    assert.equal(await splash.locator('.app-splash-art .splash-book-cover').isVisible(), true,
-      'Layered book artwork must be visible in the app intro.');
+    assert.equal(await splash.locator('.app-splash-art .app-splash-logo').isVisible(), true,
+      'Current Readdy logo artwork must be visible in the app intro.');
     assert.equal(await splash.locator('#appSplashSound').isVisible(), true, 'Intro sound control must be available.');
     assert.equal(await splash.locator('#appSplashSkip').isVisible(), true, 'Splash skip control must be available.');
     if(size.height<=500){
