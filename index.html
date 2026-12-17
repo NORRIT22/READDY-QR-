@@ -94,10 +94,21 @@ html:not(.icons) .ms{visibility:hidden}
 /* Give the exact selected word the strongest visual focus. */
 .wt.act{position:relative;z-index:1;background:var(--acs);color:var(--onact);font-size:1.24em;font-weight:750;padding:0 .09em;border-radius:5px;outline:1.5px solid var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%,transparent);animation:pop .25s}
 .wt.bm{border-bottom:1.5px solid var(--ok)}
+/* Full-document bilingual reading */
+#documentTranslationPane{display:none;flex:1 1 0;min-width:0;max-width:50%;height:calc(100dvh - var(--hh) - var(--th));overflow-y:auto;overscroll-behavior:contain;background:var(--cv);border-inline-start:1px solid var(--bd);padding:20px clamp(8px,2vw,18px) 48px}
+body.document-translating #documentTranslationPane{display:block}
+body.document-translating .canvas{flex:1 1 0;min-width:0;height:calc(100dvh - var(--hh) - var(--th));overflow-y:auto;overscroll-behavior:contain}
+.translated-sheet{width:100%;max-width:860px;min-height:220px;margin:0 auto 20px;padding:clamp(18px,4vw,42px);background:var(--sheet);border:1px solid var(--bd);border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);scroll-margin-top:12px}
+.translated-sheet h3{margin:0 0 12px;color:var(--sub);font:600 11px/1.5 Inter,sans-serif}
+.translated-sheet .translated-content{direction:rtl;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;font:700 var(--fs)/1.9 'Dubai Arabic','Noto Sans Arabic',sans-serif}
+.translated-sheet .translation-status{color:var(--sub);font:500 12px/1.8 Inter,sans-serif}
+#docTranslationStatus{font-size:11px;color:var(--sub);white-space:nowrap}
+#docTranslationPane[hidden]{display:none!important}
+@media(max-width:1023px){body.document-translating .split{display:grid;grid-template-columns:1fr;gap:0}body.document-translating .canvas,body.document-translating #documentTranslationPane{height:auto;max-width:none;overflow:visible;border:0}body.document-translating #documentTranslationPane{border-top:1px solid var(--bd)}}
 #panel{background:var(--s1);display:flex;flex-direction:column;z-index:40;position:fixed;inset:auto 0 0 0;max-height:58dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0;border-top:1px solid var(--bd);box-shadow:var(--sh);padding-bottom:env(safe-area-inset-bottom);animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
 body.panel-open .canvas{padding-bottom:62dvh}
 @media(min-width:1024px){#panel{position:sticky;inset:auto;top:calc(var(--hh) + var(--th));width:390px;flex:none;height:calc(100dvh - var(--hh) - var(--th));max-height:none;border-radius:0;border-top:0;border-right:1px solid var(--bd);box-shadow:none;animation:slide .28s cubic-bezier(.2,.8,.2,1)}body.panel-open .canvas{padding-bottom:48px}}
-.ph{position:sticky;top:0;z-index:2;background:var(--s1);display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--bd);font-size:12px;font-weight:600}.ph b{display:flex;align-items:center;gap:6px;flex:1}.ph .ms{color:var(--act)}
+.ph{position:sticky;top:0;z-index:2;background:var(--s1);display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--bd);font-size:12px;font-weight:600;min-width:0}.ph b{display:flex;align-items:center;gap:6px;flex:1;min-width:0;white-space:nowrap;line-height:1.3}.ph .ms{color:var(--act);flex:none}#engineTag{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
 .pc{padding:16px;display:grid;gap:12px;animation:rise .25s both}
 .card{background:var(--s2);border:1px solid var(--bd);border-radius:16px;padding:12px 14px}.card h3{margin:0 0 6px;font-size:12px}.card p{margin:0}
 .wh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--bd)}
@@ -2058,14 +2069,16 @@ html body #empty>.hero>div:nth-child(3)>p{
     <label class="pill hide-sm"><i class="ms k" style="font-size:15px">record_voice_over</i><select id="voiceSel" aria-label="صوت القراءة" dir="ltr" onchange="Speech.uri=this.value"></select></label>
     <div id="wave" class="wave" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="sp"></div>
-    <div class="seg"><button id="fSerif" class="on" onclick="setFont('serif')">Literata</button><button id="fSans" onclick="setFont('sans')">Inter</button></div>
+     <button id="docTranslationToggle" class="btn" type="button" onclick="toggleDocumentTranslation()" aria-pressed="false" title="إظهار الترجمة العربية بجانب النص الأصلي"><i class="ms">vertical_split</i><span>ترجمة النص</span></button>
+     <div class="seg"><button id="fSerif" class="on" onclick="setFont('serif')">Literata</button><button id="fSans" onclick="setFont('sans')">Inter</button></div>
     <div class="seg"><button onclick="setSize(-1)" aria-label="تصغير">A-</button><span id="fSize" class="v">18px</span><button onclick="setSize(1)" aria-label="تكبير">A+</button></div>
     <label class="pill hide-sm"><span class="k">صفحة</span><input id="jump" type="number" min="1" value="1" aria-label="الانتقال إلى رقم الصفحة" onchange="jumpPage(this.value)"><span id="pgCount" class="k">/ 1</span></label>
     <button id="savePlaceBtn" class="btn" onclick="saveReadingPlace(true)" title="حفظ موضع القراءة الحالي" aria-label="حفظ موضع القراءة" disabled><i class="ms">bookmark_add</i><span class="lbl">حفظ المكان</span></button>
      <button class="btn" onclick="goHome()"><i class="ms" style="font-size:16px">add</i>جديد</button>
   </div>
   <div class="split">
-    <div class="canvas"><div id="pages"></div></div>
+    <div class="canvas" id="documentOriginalPane"><div id="pages"></div></div>
+    <aside id="documentTranslationPane" aria-label="الترجمة العربية الكاملة" hidden><div class="ph" style="position:sticky;top:0"><b><i class="ms">translate</i>الترجمة العربية الكاملة</b><span id="docTranslationStatus">جارٍ التحضير…</span><button class="ibtn sm" type="button" onclick="retryDocumentTranslation()" aria-label="إعادة ترجمة المستند" title="إعادة المحاولة"><i class="ms">refresh</i></button></div><div id="translatedPages"></div></aside>
     <aside id="panel" hidden aria-live="polite">
       <div class="ph"><b><i class="ms">translate</i>الترجمة والشرح السياقي</b><span id="engineTag" class="tag"></span><button class="ibtn sm" onclick="closePanel()" aria-label="إغلاق"><i class="ms">close</i></button></div>
       <div id="skel" class="pc" hidden><div class="sk" style="height:46px"></div><div class="sk" style="height:48px"></div><div class="sk" style="height:80px"></div><div class="sk" style="height:96px"></div></div>
@@ -3088,7 +3101,7 @@ function assignSentenceSegments(blocks,pageIndex){
  });
  flush();
 }
-function openDoc(title,pages){Speech.stop();progress(false);
+function openDoc(title,pages){Speech.stop();progress(false);documentTranslationRequest++;documentTranslationCache.clear();document.body.classList.remove('document-translating');$('documentTranslationPane').hidden=true;$('docTranslationToggle')?.classList.remove('on');$('docTranslationToggle')?.setAttribute('aria-pressed','false');
  if(!pages.some(p=>p.blocks.some(b=>b.text.trim().length>0))){toast('لا يوجد نص قابل للقراءة في هذا الملف.');return}
  S.title=title;S.pages=pages;S.recs=[];S.sel=null;S.selIdx=-1;S.lang=detect(pages.slice(0,6).flatMap(p=>p.blocks.map(b=>b.text)).join(' '));$('langSel').value=S.override;Speech.fill(S.lang);
  pages.forEach((pg,pi)=>assignSentenceSegments(pg.blocks,pi));
@@ -3232,6 +3245,83 @@ async function translateLongText(value,sl,tl='ar',maxChunk=850,onProgress=null){
  return out.join('\n\n');
 }
 const trText=(t,l)=>t&&t.trim()?translateLongText(t,l).catch(()=>''):Promise.resolve('');
+/* Full-document translation: one Arabic counterpart for every source page. */
+let documentTranslationRequest=0;
+const documentTranslationCache=new Map();
+function toggleDocumentTranslation(){
+ const enabled=!document.body.classList.contains('document-translating');
+ document.body.classList.toggle('document-translating',enabled);
+ const button=$('docTranslationToggle');
+ button?.classList.toggle('on',enabled);
+ button?.setAttribute('aria-pressed',String(enabled));
+ $('documentTranslationPane').hidden=!enabled;
+ if(enabled){
+  buildTranslatedPages();
+  const original=$('documentOriginalPane'),translated=$('documentTranslationPane');
+  if(original&&!original.dataset.translationSync){
+   let syncing=false;
+   const sync=(source,target)=>{if(syncing)return;syncing=true;syncDocumentTranslationScroll(source,target);requestAnimationFrame(()=>{syncing=false})};
+   original.addEventListener('scroll',()=>sync(original,translated),{passive:true});
+   translated.addEventListener('scroll',()=>sync(translated,original),{passive:true});
+   original.dataset.translationSync='1';
+  }
+  translateEntireDocument();
+ }else documentTranslationRequest++;
+}
+function buildTranslatedPages(){
+ const root=$('translatedPages');root.replaceChildren();
+ S.pages.forEach((page,index)=>{
+  const card=document.createElement('article');card.className='translated-sheet';card.id='translated-page-'+index;
+  const heading=document.createElement('h3');heading.textContent='الترجمة العربية — الصفحة '+page.pageNumber;
+  const body=document.createElement('div');body.className='translated-content';body.id='translated-content-'+index;body.lang='ar';body.dir='rtl';
+  body.textContent=documentTranslationCache.get(index)||'ستظهر الترجمة هنا تلقائياً…';
+  card.append(heading,body);root.append(card);
+ });
+}
+async function translateReaderBlock(text,lang){
+ const value=String(text||'').trim();if(!value)return '';
+ const chunks=splitTranslationChunks(value,650),out=[];
+ for(const chunk of chunks){
+  let translated='';
+  if(localModelInstalled()&&(!navigator.onLine||S.translationMode==='local'))translated=await translateLocalText(chunk,lang);
+  else{
+   try{translated=(await translate(chunk,lang,'ar',Math.max(700,chunk.length+50))).primary}
+   catch(error){if(localModelInstalled())translated=await translateLocalText(chunk,lang);else throw error}
+  }
+  if(!translated||!isPlausibleTranslation(translated,chunk,'ar'))throw new Error('لم ينتج محرك الترجمة نصاً عربياً صالحاً.');
+  out.push(translated);
+ }
+ return out.join('\n\n');
+}
+async function translateEntireDocument(){
+ const request=++documentTranslationRequest,lang=S.lang,status=$('docTranslationStatus');
+ if(!['en','fr'].includes(lang)){status.textContent='الترجمة الكاملة متاحة حالياً للإنجليزية والفرنسية.';return}
+ for(let i=0;i<S.pages.length;i++){
+  if(request!==documentTranslationRequest)return;
+  const target=$('translated-content-'+i);if(!target)continue;
+  const cached=documentTranslationCache.get(i);if(cached){target.textContent=cached;continue}
+  const blocks=S.pages[i].blocks.filter(block=>block.type!=='gap'&&String(block.text||'').trim());
+  try{
+   const translated=[];
+   for(const block of blocks){if(request!==documentTranslationRequest)return;translated.push(await translateReaderBlock(block.text,lang))}
+   const result=translated.join('\n\n').trim();if(!result)throw new Error('لم تصل ترجمة لهذه الصفحة.');
+   documentTranslationCache.set(i,result);target.textContent=result;
+  }catch(error){
+   console.warn('Full document translation failed on page',S.pages[i].pageNumber,error);
+   target.textContent='تعذرت ترجمة هذه الصفحة. تحقق من الاتصال أو من جاهزية المحرك المحلي، ثم أعد المحاولة.';
+   target.classList.add('translation-status');
+  }
+  status.textContent='اكتملت ترجمة '+(i+1)+' من '+S.pages.length+' صفحة';
+ }
+ if(request===documentTranslationRequest)status.textContent='اكتملت ترجمة المستند بالكامل';
+}
+function retryDocumentTranslation(){documentTranslationCache.clear();buildTranslatedPages();translateEntireDocument()}
+function syncDocumentTranslationScroll(source,target){
+ if(!document.body.classList.contains('document-translating')||!target)return;
+ const a=source.scrollHeight-source.clientHeight,b=target.scrollHeight-target.clientHeight;
+ if(a>0&&b>0)target.scrollTop=(source.scrollTop/a)*b;
+}
+
 
 load('fr',`bonjour|مرحباً|تحية
 bonsoir|مساء الخير|تحية
